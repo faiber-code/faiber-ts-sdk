@@ -1306,6 +1306,7 @@ export interface UserRegisterWithEmailPostInput extends JsonObject {
 export interface UserRegisterWithEmailPostResponseDataOtpSent extends JsonObject {
   "phone": boolean;
   "email": boolean;
+  "autofill_tag"?: string | null;
 }
 export interface UserRegisterWithEmailPostResponseData extends JsonObject {
   "user_id": string;
@@ -1324,6 +1325,7 @@ export interface UserRegisterWithPhonePostInput extends JsonObject {
 export interface UserRegisterWithPhonePostResponseDataOtpSent extends JsonObject {
   "phone": boolean;
   "email": boolean;
+  "autofill_tag"?: string | null;
 }
 export interface UserRegisterWithPhonePostResponseData extends JsonObject {
   "user_id": string;
