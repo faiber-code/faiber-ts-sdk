@@ -27,7 +27,8 @@ export interface TransitionWorkItemInput{status:string;rank?:string}
 export interface CreateSprintInput{team_id:string;project_id?:string|null;name:string;goal?:string;starts_at?:string|null;ends_at?:string|null;capacity?:number|null}
 export interface Sprint{ id:string;team_id:string;project_id:string|null;name:string;goal:string;status:string;starts_at:string|null;ends_at:string|null;capacity:number|null;version:number }
 export interface CreateCommentInput{body?:string;mentions?:string[];attachment_ids?:string[];request_id?:string}
-export interface Comment{ id:string;work_item_id:string;author_id:string;body:string;mentions:string[];version:number;created_at:string;attachments:import('./collaboration.js').TaskAttachment[] }
+export interface UpdateCommentInput{body:string}
+export interface Comment{ id:string;work_item_id:string;author_id:string;source_author_name?:string;body:string;mentions:string[];version:number;created_at:string;attachments:import('./collaboration.js').TaskAttachment[] }
 export interface GrantProjectAccessInput{user_id:string;profile_key:string;expires_at?:string|null}
 export interface GrantProjectAccessResult{project_id:string;user_id:string;profile:string}
 /** payload is an opaque serde_json::Value; this endpoint stores a proposal without executing it. */

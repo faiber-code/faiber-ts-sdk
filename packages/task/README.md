@@ -94,6 +94,11 @@ an updated preview before retrying a move.
 Create an attachment reservation with a stable request UUID and SHA-256 checksum, upload
 with `uploadAttachment`, then poll `attachment` until scanning marks it clean. Bind clean
 IDs to a comment or use `attachNoteMedia`/`setNoteCover` with the current note version.
+To change an owned message, pass its task ID, comment ID, and latest comment version
+to `updateComment(workItemId, commentId, version, {body})`. Existing attachments stay
+with the message. `deleteComment(workItemId, commentId, version)` removes the message
+and its attachments from chat. A 409 means the active message changed and should be
+read again before applying the intended change.
 Downloads recheck Task permissions. Storage remains charged while retained originals
 exist; unbinding a file preserves note text and schedules abandoned-object cleanup.
 

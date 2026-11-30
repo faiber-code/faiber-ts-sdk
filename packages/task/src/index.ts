@@ -160,6 +160,33 @@ export class TaskApi extends ServiceApi {
     );
   }
 
+  /**
+   * Replace the body of a comment authored by the authenticated user. Requires
+   * task:access:use and comment.update_own. Pass the comment's current version.
+   * Attached files are kept. Returns the updated comment and ETag, or 409 on conflict.
+   * Request options support cancellation and other Axios settings.
+   */
+  updateComment(workItemId: Identifier, commentId: Identifier, version: number, data: T.UpdateCommentInput, options?: RequestOptions<T.UpdateCommentInput>) {
+    return this.client.patch<T.TaskResponse<T.Comment>, T.UpdateCommentInput>(
+      `/api/v1/work-items/${encodeURIComponent(workItemId)}/comments/${encodeURIComponent(commentId)}`,
+      data,
+      versionOptions(version, options),
+    );
+  }
+
+  /**
+   * Delete an owned comment and remove its attachments from chat. Requires
+   * task:access:use, comment.delete_own, and the comment's current version.
+   * Returns the Axios response with HTTP 204, or 409 if the active comment changed.
+   * Request options support cancellation and other Axios settings.
+   */
+  deleteComment(workItemId: Identifier, commentId: Identifier, version: number, options?: RequestOptions) {
+    return this.client.delete<void>(
+      `/api/v1/work-items/${encodeURIComponent(workItemId)}/comments/${encodeURIComponent(commentId)}`,
+      versionOptions(version, options),
+    );
+  }
+
   /** Creates a sprint in an authorized team/project scope. */
   createSprint(data: T.CreateSprintInput, options?: RequestOptions<T.CreateSprintInput>) {
     return this.client.post<T.TaskResponse<T.Sprint>, T.CreateSprintInput>("/api/v1/sprints", data, options);
