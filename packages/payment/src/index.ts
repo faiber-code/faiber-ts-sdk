@@ -61,3 +61,4 @@ export * from "./contracts.types.js";
 
 export * from "./reward-checkout.js";
 export * from "./reward-refunds.js";
+export * from "./virtual-property.js";
