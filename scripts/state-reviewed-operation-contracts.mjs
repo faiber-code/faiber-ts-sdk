@@ -28,23 +28,23 @@ export const stateReviewedOperationContracts = {
   "state:GET /api/v1/realtime": {
     "response": "import(\"./types.js\").ServerEvent",
     "auth": "short-lived room ticket issued by the authenticated join endpoint",
-    "purpose": "Open room replication with room_id/player_id/ticket query parameters. Five-minute ticket is validated at upgrade; wrong/expired ticket401. Input identity is bound to the upgrade. Receives snapshot/patch/player/ack/pong/error frames.",
+    "purpose": "Open room replication with room_id/player_id/ticket query parameters. Five-minute ticket is validated at upgrade; wrong or expired tickets return 401. Input identity is bound to the upgrade. A subscriber that falls behind receives a fresh snapshot.",
     "websocket": "room"
   },
   "state:DELETE /api/v1/rooms/{room_id}": {
     "response": "import(\"./contracts.types.js\").GameResult<boolean>",
     "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:write (state management/wildcard/admin aliases accepted)",
-    "purpose": "Delete an organization room; missing/foreign room404; success data:true."
+    "purpose": "Delete an organization room. Invite-only rooms require State management permission. Missing or inaccessible rooms return 404."
   },
   "state:GET /api/v1/rooms/{room_id}": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").Room>",
     "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:read (state management/wildcard/admin aliases accepted)",
-    "purpose": "Read a complete organization room snapshot including players and entities; missing/foreign room404."
+    "purpose": "Read a room snapshot including players and entities. Invite-only snapshots require an invitation or State management permission. Missing or inaccessible rooms return 404."
   },
   "state:PUT /api/v1/rooms/{room_id}": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").Room>",
     "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:write (state management/wildcard/admin aliases accepted)",
-    "purpose": "Update room name, capacity or status; null fields preserve. Capacity clamps1..4096 and cannot shrink below current players (409); blank name400."
+    "purpose": "Update room name, capacity or status. Invite-only rooms require State management permission. Capacity clamps to 1..4096 and cannot shrink below the current player count (409)."
   },
   "state:POST /api/v1/rooms/{room_id}/endpoints/{slug}": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").StatePatch>",
@@ -54,7 +54,7 @@ export const stateReviewedOperationContracts = {
   "state:POST /api/v1/rooms/{room_id}/join": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").JoinTicket>",
     "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:execute (state management/wildcard/admin aliases accepted)",
-    "purpose": "Create a player/entity and five-minute scoped room ticket. user_id must match caller unless state management grant; full/foreign/missing room400."
+    "purpose": "Create a player/entity and five-minute scoped room ticket. user_id must match the caller unless the caller has State management permission. An invite-only room always requires the target user to be invited."
   },
   "state:GET /api/v1/worlds": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").World[]>",
@@ -69,7 +69,7 @@ export const stateReviewedOperationContracts = {
   "state:DELETE /api/v1/worlds/{world_id}": {
     "response": "import(\"./contracts.types.js\").GameResult<boolean>",
     "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:write (state management/wildcard/admin aliases accepted)",
-    "purpose": "Delete an organization world and its rooms, endpoints and WASM modules; managed world409; missing404; success data:true."
+    "purpose": "Delete an organization world and its rooms, endpoints and WASM modules. A world with invite-only rooms requires State management permission (403). Managed worlds return 409."
   },
   "state:GET /api/v1/worlds/{world_id}": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").World>",
@@ -99,12 +99,13 @@ export const stateReviewedOperationContracts = {
   "state:GET /api/v1/worlds/{world_id}/rooms": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").Room[]>",
     "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:read (state management/wildcard/admin aliases accepted)",
-    "purpose": "List organization rooms for a world. Unknown/foreign world returns an empty list."
+    "purpose": "List the rooms visible to the caller in an organization world. Invite-only rooms are visible to invitees and State managers. Unknown or foreign worlds return an empty list."
   },
   "state:POST /api/v1/worlds/{world_id}/rooms": {
+    "input": "import(\"./types.js\").CreateRoomInput",
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").Room>",
-    "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:write (state management/wildcard/admin aliases accepted)",
-    "purpose": "Create a room in an in-memory organization world. capacity defaults32 and clamps1..4096; absent/foreign world400."
+    "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:write; invite-only requires State management permission",
+    "purpose": "Create an in-memory room. Capacity defaults to 32 and clamps to 1..4096. Optional invite-only access requires service support and 1..4096 non-nil user UUIDs. Public access is the default."
   },
   "state:GET /api/v1/worlds/{world_id}/wasm": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").WasmModuleInfo[]>",

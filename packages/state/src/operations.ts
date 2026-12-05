@@ -59,7 +59,7 @@ export class StateOperations extends ServiceApi {
     return this.client.request<T.RoutesUpdateGameOperationEconomyPatchResponse, T.RoutesUpdateGameOperationEconomyPatchInput>({ ...options, method: "PATCH", url: `/api/v1/game-operations/worlds/${encodeURIComponent(gameId)}/economy`, data: data });
   }
   /**
-   * Open room replication with room_id/player_id/ticket query parameters. Five-minute ticket is validated at upgrade; wrong/expired ticket401. Input identity is bound to the upgrade. Receives snapshot/patch/player/ack/pong/error frames.
+   * Open room replication with room_id/player_id/ticket query parameters. Five-minute ticket is validated at upgrade; wrong or expired tickets return 401. Input identity is bound to the upgrade. A subscriber that falls behind receives a fresh snapshot.
    * Calls `GET /api/v1/realtime` as a WebSocket upgrade.
    * @param ticket Scoped ticket from the authenticated room join endpoint.
    * @param options Injectable WebSocket constructor and AbortSignal; cancellation closes the socket.
@@ -70,7 +70,7 @@ export class StateOperations extends ServiceApi {
     return openRoomRealtime(this.client, ticket, options);
   }
   /**
-   * Delete an organization room; missing/foreign room404; success data:true.
+   * Delete an organization room. Invite-only rooms require State management permission. Missing or inaccessible rooms return 404.
    * Calls `DELETE /api/v1/rooms/{room_id}` through the shared IDP-aware Faiber client.
    * @param roomId Backend path identifier `room_id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -81,7 +81,7 @@ export class StateOperations extends ServiceApi {
     return this.client.request<T.RoutesDeleteRoomDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/rooms/${encodeURIComponent(roomId)}` });
   }
   /**
-   * Read a complete organization room snapshot including players and entities; missing/foreign room404.
+   * Read a room snapshot including players and entities. Invite-only snapshots require an invitation or State management permission. Missing or inaccessible rooms return 404.
    * Calls `GET /api/v1/rooms/{room_id}` through the shared IDP-aware Faiber client.
    * @param roomId Backend path identifier `room_id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -92,7 +92,7 @@ export class StateOperations extends ServiceApi {
     return this.client.request<T.RoutesGetRoomGetResponse>({ ...options, method: "GET", url: `/api/v1/rooms/${encodeURIComponent(roomId)}` });
   }
   /**
-   * Update room name, capacity or status; null fields preserve. Capacity clamps1..4096 and cannot shrink below current players (409); blank name400.
+   * Update room name, capacity or status. Invite-only rooms require State management permission. Capacity clamps to 1..4096 and cannot shrink below the current player count (409).
    * Calls `PUT /api/v1/rooms/{room_id}` through the shared IDP-aware Faiber client.
    * @param roomId Backend path identifier `room_id`.
    * @param data Typed JSON request body.
@@ -117,7 +117,7 @@ export class StateOperations extends ServiceApi {
     return this.client.request<T.RoutesInvokeEndpointPostResponse, T.RoutesInvokeEndpointPostInput>({ ...options, method: "POST", url: `/api/v1/rooms/${encodeURIComponent(roomId)}/endpoints/${encodeURIComponent(slug)}`, data: data });
   }
   /**
-   * Create a player/entity and five-minute scoped room ticket. user_id must match caller unless state management grant; full/foreign/missing room400.
+   * Create a player/entity and five-minute scoped room ticket. user_id must match the caller unless the caller has State management permission. An invite-only room always requires the target user to be invited.
    * Calls `POST /api/v1/rooms/{room_id}/join` through the shared IDP-aware Faiber client.
    * @param roomId Backend path identifier `room_id`.
    * @param data Typed JSON request body.
@@ -150,7 +150,7 @@ export class StateOperations extends ServiceApi {
     return this.client.request<T.RoutesCreateWorldPostResponse, T.RoutesCreateWorldPostInput>({ ...options, method: "POST", url: `/api/v1/worlds`, data: data });
   }
   /**
-   * Delete an organization world and its rooms, endpoints and WASM modules; managed world409; missing404; success data:true.
+   * Delete an organization world and its rooms, endpoints and WASM modules. A world with invite-only rooms requires State management permission (403). Managed worlds return 409.
    * Calls `DELETE /api/v1/worlds/{world_id}` through the shared IDP-aware Faiber client.
    * @param worldId Backend path identifier `world_id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -219,7 +219,7 @@ export class StateOperations extends ServiceApi {
     return this.client.request<T.RoutesDeleteEndpointDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/worlds/${encodeURIComponent(worldId)}/endpoints/${encodeURIComponent(endpointId)}` });
   }
   /**
-   * List organization rooms for a world. Unknown/foreign world returns an empty list.
+   * List the rooms visible to the caller in an organization world. Invite-only rooms are visible to invitees and State managers. Unknown or foreign worlds return an empty list.
    * Calls `GET /api/v1/worlds/{world_id}/rooms` through the shared IDP-aware Faiber client.
    * @param worldId Backend path identifier `world_id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -230,13 +230,13 @@ export class StateOperations extends ServiceApi {
     return this.client.request<T.RoutesListRoomsGetResponse>({ ...options, method: "GET", url: `/api/v1/worlds/${encodeURIComponent(worldId)}/rooms` });
   }
   /**
-   * Create a room in an in-memory organization world. capacity defaults32 and clamps1..4096; absent/foreign world400.
+   * Create an in-memory room. Capacity defaults to 32 and clamps to 1..4096. Optional invite-only access requires service support and 1..4096 non-nil user UUIDs. Public access is the default.
    * Calls `POST /api/v1/worlds/{world_id}/rooms` through the shared IDP-aware Faiber client.
    * @param worldId Backend path identifier `world_id`.
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: authenticated IDP user, non-nil x-organization-id UUID and state:write (state management/wildcard/admin aliases accepted).
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: authenticated IDP user, non-nil x-organization-id UUID and state:write; invite-only requires State management permission.
    */
   routesCreateRoomPost(worldId: Identifier, data: T.RoutesCreateRoomPostInput, options?: RequestOptions<T.RoutesCreateRoomPostInput>) {
     return this.client.request<T.RoutesCreateRoomPostResponse, T.RoutesCreateRoomPostInput>({ ...options, method: "POST", url: `/api/v1/worlds/${encodeURIComponent(worldId)}/rooms`, data: data });

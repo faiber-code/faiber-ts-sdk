@@ -11,10 +11,12 @@ export interface World { id:string; organization_id:string; name:string; slug:st
 export interface CreateWorldInput { name:string; slug:string; components?:ComponentSchemaInput[]; replication?:Partial<ReplicationConfig>; physics?:Partial<PhysicsConfig> }
 export interface UpdateWorldInput { name?:string|null; components?:ComponentSchemaInput[]|null; replication?:Partial<ReplicationConfig>|null; physics?:Partial<PhysicsConfig>|null }
 export type RoomStatus = "waiting"|"running"|"paused"|"closed";
+export type RoomVisibility = "public" | "invite_only";
+export type RoomAccess = { mode: "public" } | { mode: "invite_only"; allowed_users: string[] };
 export interface Player { id:string; user_id:string; joined_at:string; last_input:number }
 export interface Entity { id:string; owner_id:string|null; components:Record<string,JsonObject>; revision:number }
-export interface Room { id:string; world_id:string; organization_id:string; name:string; capacity:number; status:RoomStatus; tick:number; players:Record<string,Player>; entities:Record<string,Entity>; created_at:string }
-export interface CreateRoomInput { name:string; capacity?:number }
+export interface Room { id:string; world_id:string; organization_id:string; name:string; capacity:number; visibility?:RoomVisibility; status:RoomStatus; tick:number; players:Record<string,Player>; entities:Record<string,Entity>; created_at:string }
+export interface CreateRoomInput { name:string; capacity?:number; access?:RoomAccess }
 export interface JoinTicket { room_id:string; player_id:string; ticket:string; websocket_url:string; udp_address:string; expires_at:string }
 export type Delivery = "reliable"|"unreliable"|"acked";
 export interface InputFrame { room_id:string; player_id:string; ticket?:string|null; sequence:number; delivery?:Delivery|null; values:JsonObject }

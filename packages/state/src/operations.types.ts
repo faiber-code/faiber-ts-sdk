@@ -184,10 +184,7 @@ export type RoutesDeleteEndpointDeleteResponse = import("./contracts.types.js").
 export type RoutesListRoomsGetResponse = import("./contracts.types.js").GameResult<import("./types.js").Room[]>;
 
 /** Backend request type: CreateRoom. */
-export interface RoutesCreateRoomPostInput extends JsonObject {
-  "name": string;
-  "capacity"?: number;
-}
+export type RoutesCreateRoomPostInput = import("./types.js").CreateRoomInput;
 /** Backend response type: api. */
 export type RoutesCreateRoomPostResponse = import("./contracts.types.js").GameResult<import("./types.js").Room>;
 
