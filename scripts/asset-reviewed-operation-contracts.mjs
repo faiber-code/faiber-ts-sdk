@@ -238,6 +238,9 @@ export const assetReviewedOperationContracts = {
   "asset:GET /api/v1/me/assets": {
     "purpose": "Read and enrich the current profile wallet: exact Coin/XP/Charge/Gem balances, positive badges and optional Charge/rank projections. A nonnil profile identity is required."
   },
+  "asset:POST /api/v1/me/coin-transfers": {
+    "purpose": "Move a positive integer amount of the configured coin from the authenticated wallet to an existing profile wallet. Replaying a request UUID returns the original receipt; reusing it for different details returns 409. Insufficient available funds return 422."
+  },
   "asset:GET /api/v1/me/badges": {
     "purpose": "Read badge definitions and balances scoped to the current profile and optional subject_type/subject_id; absent subject_type defaults to profile. A nonnil profile identity is required."
   },

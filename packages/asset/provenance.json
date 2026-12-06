@@ -5,7 +5,7 @@
   "source_revisions": {
     "asset": {
       "directory": "infera-asset",
-      "revision": "b2bc37afd17377950e4eef75c619ac7f74c498ae"
+      "revision": "ddfccf090410098d83c0516e2ef17aed67333b21"
     }
   },
   "package_source_sha256": {
@@ -16,17 +16,17 @@
     "packages/asset/src/index.ts": "8c14a9d2893390cad82255c58f679e53046f702e615de5bcdc92ded31c5dd64f",
     "packages/asset/src/ledger-contracts.ts": "7c82ebb6b33fc88e4fada010124d0833623229095cdb267ee68e6d79c673a1b8",
     "packages/asset/src/marketplace.ts": "79e0566d3da5e35faeea8f26df2d376fb80d1e95507a5578d77d0e667f7e0550",
-    "packages/asset/src/operations.ts": "376478e2a159c023003e9c485236d2ffe2baedef302d239b75846c4ab0a6826b",
-    "packages/asset/src/operations.types.ts": "ce6b594f6051c9537086c21203a9ddcc6026d267afdfa5ca221b4cdbcdcff1d1",
+    "packages/asset/src/operations.ts": "e34108debae6d26018a016179d430d4037501759bb216521fa76668927fdba1c",
+    "packages/asset/src/operations.types.ts": "6948e3906a6bd24d872ba90142c241f41933ea1996287214de6622634e81fa56",
     "packages/asset/src/types.ts": "90a430de5470a388757b612f6634e729cccf62edb0b36fedac11aa108dab1cf4"
   },
   "capability_review_sha256": "da618f3bbbba06bb3241f18a849cc2d8055e1a6fd6947524725b9fb19129af0e",
-  "source_pin_file_sha256": "60d98cd7402eb00469ac34d46cd02244f2ebef2e34f45b2a4b74a66ef067de38",
-  "http_contract_file_sha256": "3075baace00f57a1d653d2be4b262e30fc3e902383cfafd9627ab8a2d079a8ed",
+  "source_pin_file_sha256": "e3a3a7f42ed98794190b6e07f74589e7be37faba48530ba13d52caa9802ec041",
+  "http_contract_file_sha256": "da25532925ccb1dfe9ff13579545860af1462879259a7cc7e0aae50396bce063",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 126,
-    "sha256": "12f89811fc90287654d68a628a0339922741c5f4388477eba2d18e7db8c06ae2"
+    "operation_count": 127,
+    "sha256": "48cfa71414046494e287835ab95eb916a909508a22971691365cd3588dd06ede"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

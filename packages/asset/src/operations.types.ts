@@ -992,6 +992,7 @@ export interface WalletMeAssetHistoryGetResponseItem extends JsonObject {
   "id": string;
   "action_log_id": string | null;
   "reversal_of_id": string | null;
+  "coin_transfer_id": string | null;
   "profile_id": string;
   "action_id": string;
   "asset_id": string;
@@ -1133,6 +1134,24 @@ export interface WalletMeBadgeTodosShowGetResponseData extends JsonObject {
   "badges": WalletMeBadgeTodosShowGetResponseDataBadges[];
 }
 export interface WalletMeBadgeTodosShowGetResponse extends ApiEnvelope<WalletMeBadgeTodosShowGetResponseData> {
+}
+
+/** Backend request type: crate::reward::transfers::CoinTransferRequest. */
+export interface WalletMeCoinTransferPostInput extends JsonObject {
+  "asset_name": string;
+  "recipient_id": string;
+  "request_id": string;
+  "amount": number;
+}
+/** Backend response type: crate::reward::transfers::CoinTransfer. */
+export interface WalletMeCoinTransferPostResponseData extends JsonObject {
+  "id": string;
+  "asset_name": string;
+  "sender_id": string;
+  "recipient_id": string;
+  "amount": number;
+}
+export interface WalletMeCoinTransferPostResponse extends ApiEnvelope<WalletMeCoinTransferPostResponseData> {
 }
 
 /** Backend query type: UsageQuery. */
@@ -1634,6 +1653,7 @@ export interface LogsUserAssetLogsIndexGetResponseItem extends JsonObject {
   "id": string;
   "action_log_id": string | null;
   "reversal_of_id": string | null;
+  "coin_transfer_id": string | null;
   "profile_id": string;
   "action_id": string;
   "asset_id": string;

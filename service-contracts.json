@@ -1294,6 +1294,21 @@
       "formUrlEncoded": false
     },
     {
+      "method": "POST",
+      "path": "/api/v1/me/coin-transfers",
+      "module": "wallet",
+      "handler": "me_coin_transfer",
+      "permissions": [
+        "admin:wallet:transfer_coin_own"
+      ],
+      "source": "infera-asset/src/wallet/routes.rs",
+      "body": "crate::reward::transfers::CoinTransferRequest",
+      "response": "crate::reward::transfers::CoinTransfer",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
       "method": "GET",
       "path": "/api/v1/me/llm-usage",
       "module": "wallet",

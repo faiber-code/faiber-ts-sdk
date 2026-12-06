@@ -992,6 +992,17 @@ export class AssetOperations extends ServiceApi {
     return this.client.request<T.WalletMeBadgeTodosShowGetResponse>({ ...options, method: "GET", url: `/api/v1/me/badges/todos`, params });
   }
   /**
+   * Move a positive integer amount of the configured coin from the authenticated wallet to an existing profile wallet. Replaying a request UUID returns the original receipt; reusing it for different details returns 409. Insufficient available funds return 422.
+   * Calls `POST /api/v1/me/coin-transfers` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:wallet:transfer_coin_own.
+   */
+  walletMeCoinTransferPost(data: T.WalletMeCoinTransferPostInput, options?: RequestOptions<T.WalletMeCoinTransferPostInput>) {
+    return this.client.request<T.WalletMeCoinTransferPostResponse, T.WalletMeCoinTransferPostInput>({ ...options, method: "POST", url: `/api/v1/me/coin-transfers`, data: data });
+  }
+  /**
    * Read current profile metered LLM buckets and totals. range accepts 24h/week/month/year; absent or unrecognized values become 24h. Decimal points remain strings.
    * Calls `GET /api/v1/me/llm-usage` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
