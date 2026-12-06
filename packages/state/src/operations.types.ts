@@ -75,11 +75,14 @@ export interface RoutesInvokeEndpointPostInput extends JsonObject {
 export type RoutesInvokeEndpointPostResponse = import("./contracts.types.js").GameResult<import("./types.js").StatePatch>;
 
 /** Backend request type: JoinRoom. */
-export interface RoutesJoinRoomPostInput extends JsonObject {
-  "user_id": string;
-}
+export type RoutesJoinRoomPostInput = import("./types.js").JoinRoomInput;
 /** Backend response type: api. */
 export type RoutesJoinRoomPostResponse = import("./contracts.types.js").GameResult<import("./types.js").JoinTicket>;
+
+/** Backend request type: LeaveRoom. */
+export type RoutesLeaveRoomPostInput = import("./types.js").LeaveRoomInput;
+/** Backend response type: api. */
+export type RoutesLeaveRoomPostResponse = import("./types.js").LeaveRoomResponse;
 
 /** Backend response type: api. */
 export type RoutesListWorldsGetResponse = import("./contracts.types.js").GameResult<import("./types.js").World[]>;

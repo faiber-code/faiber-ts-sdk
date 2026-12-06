@@ -7,13 +7,32 @@ import { stateReviewedOperationContracts } from '../scripts/state-reviewed-opera
 
 test('State source review inventories every mounted operation, including two upgrades', () => {
   const routes = JSON.parse(readFileSync(new URL('../service-contracts.json', import.meta.url))).state;
-  assert.equal(routes.length, 45);
+  assert.equal(routes.length, 46);
   assert.deepEqual(Object.keys(stateReviewedOperationContracts).sort(), routes.map(route => `state:${route.method} ${route.path}`).sort());
   assert.equal(Object.values(stateReviewedOperationContracts).filter(value => value.websocket).length, 2);
   for (const contract of Object.values(stateReviewedOperationContracts)) {
     assert.ok(contract.auth);
     assert.ok(contract.purpose.length > 45);
   }
+});
+
+test('room session calls send resume and leave through the scoped State transport', async () => {
+  const seen = [];
+  const client = new FaiberClient('state', {
+    domains: { state: 'https://state.example.test' },
+    axios: { adapter: async config => {
+      seen.push(config);
+      return { data: { data: true }, status: 200, statusText: 'OK', headers: {}, config };
+    } },
+  });
+  const api = new StateApi(client);
+  await api.joinSession('starting/room', { user_id: 'player-user', resume: true });
+  const leave = await api.leaveRoom('venue/room', { player_id: 'player-id', ticket: 'current-ticket' });
+  assert.equal(leave.data.data, true);
+  assert.deepEqual(seen.map(request => [request.url, JSON.parse(request.data)]), [
+    ['/api/v1/rooms/starting%2Froom/join', { user_id: 'player-user', resume: true }],
+    ['/api/v1/rooms/venue%2Froom/leave', { player_id: 'player-id', ticket: 'current-ticket' }],
+  ]);
 });
 
 test('State game operations preserve snake_case queries, body and authenticated Axios transport', async () => {

@@ -22266,6 +22266,21 @@
       "formUrlEncoded": false
     },
     {
+      "method": "POST",
+      "path": "/api/v1/rooms/{room_id}/leave",
+      "module": "routes",
+      "handler": "leave_room",
+      "permissions": [
+        "state:execute"
+      ],
+      "source": "infera-state/src/routes.rs",
+      "body": "LeaveRoom",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
       "method": "GET",
       "path": "/api/v1/worlds",
       "module": "routes",

@@ -117,7 +117,7 @@ export class StateOperations extends ServiceApi {
     return this.client.request<T.RoutesInvokeEndpointPostResponse, T.RoutesInvokeEndpointPostInput>({ ...options, method: "POST", url: `/api/v1/rooms/${encodeURIComponent(roomId)}/endpoints/${encodeURIComponent(slug)}`, data: data });
   }
   /**
-   * Create a player/entity and five-minute scoped room ticket. user_id must match the caller unless the caller has State management permission. An invite-only room always requires the target user to be invited.
+   * Join an authorized room and issue a five-minute ticket. With durable rooms enabled, resume restores the caller's saved membership within the requested world. Portals and room capacity apply to transfers.
    * Calls `POST /api/v1/rooms/{room_id}/join` through the shared IDP-aware Faiber client.
    * @param roomId Backend path identifier `room_id`.
    * @param data Typed JSON request body.
@@ -127,6 +127,18 @@ export class StateOperations extends ServiceApi {
    */
   routesJoinRoomPost(roomId: Identifier, data: T.RoutesJoinRoomPostInput, options?: RequestOptions<T.RoutesJoinRoomPostInput>) {
     return this.client.request<T.RoutesJoinRoomPostResponse, T.RoutesJoinRoomPostInput>({ ...options, method: "POST", url: `/api/v1/rooms/${encodeURIComponent(roomId)}/join`, data: data });
+  }
+  /**
+   * Release an active player and revoke its tickets. Durable rooms retain the checkpoint and require the latest issued ticket so an older connection cannot leave a resumed session.
+   * Calls `POST /api/v1/rooms/{room_id}/leave` through the shared IDP-aware Faiber client.
+   * @param roomId Backend path identifier `room_id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: authenticated IDP user with state:execute and ownership of the room player.
+   */
+  routesLeaveRoomPost(roomId: Identifier, data: T.RoutesLeaveRoomPostInput, options?: RequestOptions<T.RoutesLeaveRoomPostInput>) {
+    return this.client.request<T.RoutesLeaveRoomPostResponse, T.RoutesLeaveRoomPostInput>({ ...options, method: "POST", url: `/api/v1/rooms/${encodeURIComponent(roomId)}/leave`, data: data });
   }
   /**
    * List organization worlds with managed game worlds, sorted by name. managed worlds cannot be updated/deleted.

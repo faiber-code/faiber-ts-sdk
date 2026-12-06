@@ -52,9 +52,16 @@ export const stateReviewedOperationContracts = {
     "purpose": "Invoke WASM for a caller-owned player (management grants can act for others). Guest must export ()->i32 returning0; numeric writes and fuel limits apply. Returns authoritative patch; execution errors400."
   },
   "state:POST /api/v1/rooms/{room_id}/join": {
+    "input": "import(\"./types.js\").JoinRoomInput",
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").JoinTicket>",
     "auth": "authenticated IDP user, non-nil x-organization-id UUID and state:execute (state management/wildcard/admin aliases accepted)",
-    "purpose": "Create a player/entity and five-minute scoped room ticket. user_id must match the caller unless the caller has State management permission. An invite-only room always requires the target user to be invited."
+    "purpose": "Join an authorized room and issue a five-minute ticket. With durable rooms enabled, resume restores the caller's saved membership within the requested world. Portals and room capacity apply to transfers."
+  },
+  "state:POST /api/v1/rooms/{room_id}/leave": {
+    "input": "import(\"./types.js\").LeaveRoomInput",
+    "response": "import(\"./types.js\").LeaveRoomResponse",
+    "auth": "authenticated IDP user with state:execute and ownership of the room player",
+    "purpose": "Release an active player and revoke its tickets. Durable rooms retain the checkpoint and require the latest issued ticket so an older connection cannot leave a resumed session."
   },
   "state:GET /api/v1/worlds": {
     "response": "import(\"./contracts.types.js\").GameResult<import(\"./types.js\").World[]>",
