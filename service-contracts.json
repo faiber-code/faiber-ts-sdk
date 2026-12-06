@@ -116,6 +116,20 @@
       "formUrlEncoded": false
     },
     {
+      "method": "POST",
+      "path": "/api/v1/actions/completions/{action_log_id}/coin-refund",
+      "module": "action",
+      "handler": "actions_coin_refund",
+      "permissions": [
+        "admin:action:refund_own"
+      ],
+      "source": "infera-asset/src/action/routes.rs",
+      "response": "crate::reward::refunds::CoinRefund",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
       "method": "GET",
       "path": "/api/v1/admin/plan-products",
       "module": "wallet_billing",

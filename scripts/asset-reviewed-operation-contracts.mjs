@@ -31,6 +31,9 @@ export const assetReviewedOperationContracts = {
   "asset:POST /api/v1/actions/complete": {
     "purpose": "Complete a legacy action for the supplied profile UUID with optional stable event_id, occurrence timestamp and subject. Criteria, frequency, caps and badge rules govern rewards; scoped economy rewards use verified domain evidence instead."
   },
+  "asset:POST /api/v1/actions/completions/{action_log_id}/coin-refund": {
+    "purpose": "Reverses the authenticated profile’s single eligible coin debit using the original completion UUID. A retry returns the same refund receipt. Ineligible, historical unlinked, and foreign completions return 422."
+  },
   "asset:GET /api/v1/admin/plan-products": {
     "purpose": "List all nondeleted plan products including disabled entries, ordered by price; reading may initialize project creation allowance metadata."
   },

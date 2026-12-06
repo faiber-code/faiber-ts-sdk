@@ -90,6 +90,17 @@ export class AssetOperations extends ServiceApi {
     return this.client.request<T.ActionActionsCompletePostResponse, T.ActionActionsCompletePostInput>({ ...options, method: "POST", url: `/api/v1/actions/complete`, data: data });
   }
   /**
+   * Reverses the authenticated profile’s single eligible coin debit using the original completion UUID. A retry returns the same refund receipt. Ineligible, historical unlinked, and foreign completions return 422.
+   * Calls `POST /api/v1/actions/completions/{action_log_id}/coin-refund` through the shared IDP-aware Faiber client.
+   * @param actionLogId Backend path identifier `action_log_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:action:refund_own.
+   */
+  actionActionsCoinRefundPost(actionLogId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ActionActionsCoinRefundPostResponse>({ ...options, method: "POST", url: `/api/v1/actions/completions/${encodeURIComponent(actionLogId)}/coin-refund` });
+  }
+  /**
    * List all nondeleted plan products including disabled entries, ordered by price; reading may initialize project creation allowance metadata.
    * Calls `GET /api/v1/admin/plan-products` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.

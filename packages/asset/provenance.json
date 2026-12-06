@@ -5,27 +5,28 @@
   "source_revisions": {
     "asset": {
       "directory": "infera-asset",
-      "revision": "1e7cc58d63e4a6a8b45fc65ea9b1719bb72ff56c"
+      "revision": "b2bc37afd17377950e4eef75c619ac7f74c498ae"
     }
   },
   "package_source_sha256": {
-    "packages/asset/src/contracts.types.ts": "98f028bd1d35558ac0e1b2ae61db8012ac212bcbf831cb473acfb3d2b82f4fe9",
-    "packages/asset/src/do-dox.ts": "7cdf99f9190c5c64a62029e69c07a1eaa2bc5870962714de8ea354c602de2232",
-    "packages/asset/src/dox.ts": "9540a8d1caf4337a1511a5b4f793fcb671723e67431216ca247590eb4cc16081",
-    "packages/asset/src/economy.types.ts": "4a42bf7b821679a7f79829140f2da49474354ad19ae9d1756b77028aa8270045",
-    "packages/asset/src/index.ts": "9a6a4149e0bc7293ec5c1773abffcc0f96b0990ff277d5e10ac87af4f68a7ae3",
-    "packages/asset/src/ledger-contracts.ts": "22916c6e2ea39ec68aa0d9d235bfd9a7ea05da86791875a4a26d43359d481107",
-    "packages/asset/src/operations.ts": "261d0a51d558a2f241ab520fc0340207d2357e97e6682e101563a43c9a508183",
-    "packages/asset/src/operations.types.ts": "7b2292f5e783044e9128322e083c611bf3e7ca329615bf1f916e144119042fcf",
-    "packages/asset/src/types.ts": "53d89e1644808d1b66f19dc5088213a2c3208ef6b402c9deffc5dd6e647fd0f5"
+    "packages/asset/src/contracts.types.ts": "fce13887113930abfcbf9e28908e38a5b47c7b46e4e01ea7bed7f779a10aa629",
+    "packages/asset/src/do-dox.ts": "afcb40e60ed26d58395241606fd2ef94fd5fb19a84e2af47de8b752391dddd9d",
+    "packages/asset/src/dox.ts": "b53e7484483fa347a245def906a6e777bdd725dd52dbcd3f6b382bfe191bbbed",
+    "packages/asset/src/economy.types.ts": "cf237132a5aa60b6065eea721ba80092c24c90e432acb449ba23351862122778",
+    "packages/asset/src/index.ts": "8c14a9d2893390cad82255c58f679e53046f702e615de5bcdc92ded31c5dd64f",
+    "packages/asset/src/ledger-contracts.ts": "7c82ebb6b33fc88e4fada010124d0833623229095cdb267ee68e6d79c673a1b8",
+    "packages/asset/src/marketplace.ts": "79e0566d3da5e35faeea8f26df2d376fb80d1e95507a5578d77d0e667f7e0550",
+    "packages/asset/src/operations.ts": "376478e2a159c023003e9c485236d2ffe2baedef302d239b75846c4ab0a6826b",
+    "packages/asset/src/operations.types.ts": "ce6b594f6051c9537086c21203a9ddcc6026d267afdfa5ca221b4cdbcdcff1d1",
+    "packages/asset/src/types.ts": "90a430de5470a388757b612f6634e729cccf62edb0b36fedac11aa108dab1cf4"
   },
-  "capability_review_sha256": "27f2fbaa5a58b96d9a7f7666f0b7cb9a9145a5a76c67c5876e965859da092237",
-  "source_pin_file_sha256": "611883598c323bc366b4aac01af4fb087e0b3e3a824b5e5b0d29bc94fbdf6aa7",
-  "http_contract_file_sha256": "1c143d185829525f0ce9e4d39b5e3587cc8b8b4c3273a3ede0fbbfecb5c36783",
+  "capability_review_sha256": "da618f3bbbba06bb3241f18a849cc2d8055e1a6fd6947524725b9fb19129af0e",
+  "source_pin_file_sha256": "60d98cd7402eb00469ac34d46cd02244f2ebef2e34f45b2a4b74a66ef067de38",
+  "http_contract_file_sha256": "3075baace00f57a1d653d2be4b262e30fc3e902383cfafd9627ab8a2d079a8ed",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 125,
-    "sha256": "df2b8444b3fda6276a62a74ae0f1d7ec12130b4764942735a4bc982b9ef17465"
+    "operation_count": 126,
+    "sha256": "12f89811fc90287654d68a628a0339922741c5f4388477eba2d18e7db8c06ae2"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

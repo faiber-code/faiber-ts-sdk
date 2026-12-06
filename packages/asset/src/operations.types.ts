@@ -72,6 +72,15 @@ export interface ActionActionsCompletePostResponseData extends JsonObject {
 export interface ActionActionsCompletePostResponse extends ApiEnvelope<ActionActionsCompletePostResponseData> {
 }
 
+/** Backend response type: crate::reward::refunds::CoinRefund. */
+export interface ActionActionsCoinRefundPostResponseData extends JsonObject {
+  "id": string;
+  "original_action_log_id": string;
+  "amount": string;
+}
+export interface ActionActionsCoinRefundPostResponse extends ApiEnvelope<ActionActionsCoinRefundPostResponseData> {
+}
+
 /** Backend response type: Vec<methods::PlanProduct>. */
 export interface WalletBillingAdminPlanProductsIndexGetResponseItem extends JsonObject {
   "tier": string;
@@ -981,6 +990,8 @@ export interface WalletMeAssetHistoryGetQuery extends QueryParams {
 export type WalletMeAssetHistoryGetResponseItemAssetType = "coin" | "badge" | "xp" | "charge" | "gem";
 export interface WalletMeAssetHistoryGetResponseItem extends JsonObject {
   "id": string;
+  "action_log_id": string | null;
+  "reversal_of_id": string | null;
   "profile_id": string;
   "action_id": string;
   "asset_id": string;
@@ -1047,6 +1058,7 @@ export interface WalletMeAssetsShowGetResponseDataBadges extends JsonObject {
 export interface WalletMeAssetsShowGetResponseData extends JsonObject {
   "profile_id": string;
   "coin": WalletMeAssetsShowGetResponseDataCoin;
+  "coin_reserved"?: string | null;
   "xp": WalletMeAssetsShowGetResponseDataXp;
   "charge": WalletMeAssetsShowGetResponseDataCharge;
   "gems": WalletMeAssetsShowGetResponseDataGems[];
@@ -1620,6 +1632,8 @@ export interface LogsUserAssetLogsIndexGetQuery extends QueryParams {
 export type LogsUserAssetLogsIndexGetResponseItemAssetType = "coin" | "badge" | "xp" | "charge" | "gem";
 export interface LogsUserAssetLogsIndexGetResponseItem extends JsonObject {
   "id": string;
+  "action_log_id": string | null;
+  "reversal_of_id": string | null;
   "profile_id": string;
   "action_id": string;
   "asset_id": string;
