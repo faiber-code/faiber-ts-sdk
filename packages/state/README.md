@@ -33,7 +33,20 @@ v1 world/room/WASM operations require an authenticated user, a non-nil `x-organi
 
 Browsers carry room input over WebSocket. Native hosts can inject `DatagramTransport` for the JSON UDP input gateway; each datagram includes the scoped room ticket. `acked` UDP delivery returns an acknowledgement. The room ticket expires after five minutes and is checked at upgrade; rejoining obtains a new player and ticket. `close()` stops retries. The backend may deliver a patch both as an input response and broadcast; consumers should track entity revisions/sequences. `PredictionBuffer` can replay pending inputs after authoritative updates.
 
-The generated `state.operations` covers all mounted HTTP APIs and both WebSocket upgrades. v2 game catalog reads are public; protected game operations require `state:execute` and applicable owner/member checks. The SQL game runtime uses the tenant configured on the service. Game-operations summary, economy, session pages and event pages have named response models. Their query keys use snake_case (`page_size`, `settlement_status`, `user_id`); returned page metadata uses camelCase. Session pages default to 25 entries, event pages to 50, and both clamp sizes to 10–100.
+Use `state.bots` on State deployments that support managed bot populations. A project server registers mode labels, activity names, default limits, and a pool of unique display names. An operator can then change the count bounds using the current settings revision. Equal bounds create a fixed population. The server roster includes stable identifiers, the current mode and activity, and a generation timestamp in epoch milliseconds.
+
+```ts
+const { data: { data: population } } = await state.bots.settings("arena", options);
+await state.bots.update("arena", {
+  revision: population.revision,
+  modes: { casual: { minimum: 8, maximum: 12 }, ranked: { minimum: 5, maximum: 5 } },
+}, options);
+const roster = await state.bots.roster("arena", options);
+```
+
+Bot population and roster reads require `state:read`. Registration and count changes require `state:write`. A stale settings revision returns 409. Repeating registration preserves previously saved settings.
+
+The generated `state.operations` covers world and game HTTP operations and both WebSocket upgrades. v2 game catalog reads are public; protected game operations require `state:execute` and applicable owner/member checks. The SQL game runtime uses the tenant configured on the service. Game-operations summary, economy, session pages and event pages have named response models. Their query keys use snake_case (`page_size`, `settlement_status`, `user_id`); returned page metadata uses camelCase. Session pages default to 25 entries, event pages to 50, and both clamp sizes to 10–100.
 
 ```ts
 const created = await state.operations.gamesRoutesCreateSessionPost(gameId, {

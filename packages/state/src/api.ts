@@ -1,9 +1,11 @@
 import { StateOperations } from "./operations.js";
+import { StateBotApi } from "./bots.js";
 import { ServiceApi, type RequestOptions } from "@faiber/sdk-core";
 import type * as T from "./types.js";
 
 /** REST control plane for authoritative realtime worlds. Every route requires the shared IDP-authorized organization context. */
 export class StateApi extends ServiceApi {
+  readonly bots = new StateBotApi(this.client);
   readonly operations = new StateOperations(this.client);
   /** Reads the static State process advertisement via `GET /health`. @returns Full Axios response with advertised transports, rulesets and WASM support; no downstream readiness guarantee. @throws AxiosError for unavailable or failed transport responses. */
   health(options?: RequestOptions) { return this.client.get<T.StateHealthResponse>("/health", undefined, options); }
