@@ -1,5 +1,6 @@
 import {CommunityApi} from "./community.js";
 import { CampaignsApi } from "./campaigns.js";
+import { SocialFriendsApi } from "./friends.js";
 import { ServiceApi, multipart, type Identifier, type RequestOptions } from "@faiber/sdk-core";
 import type {
   AnalyticsQuery, SocialTargetCollection, CreateCategoryInput, CreateCommentInput, CreatePostInput, CreateReportInput, FeedQuery, LegacyImportInput, RecordViewInput,
@@ -13,6 +14,7 @@ const id = (value: Identifier) => encodeURIComponent(value);
 
 import { SocialOperations } from "./operations.js";
 export class SocialApi extends ServiceApi {
+  readonly friends = new SocialFriendsApi(this.client);
   readonly community = new CommunityApi(this.client);
   readonly campaigns = new CampaignsApi(this.client);
   readonly operations = new SocialOperations(this.client);
@@ -364,3 +366,4 @@ export * from "./contracts.types.js";
 export * from "./campaigns.js";
 
 export * from "./community.js";
+export * from "./friends.js";
