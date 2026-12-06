@@ -61,6 +61,7 @@ export interface RoutesUpdateRoomPutInput extends JsonObject {
   "name"?: string | null;
   "capacity"?: number | null;
   "status"?: RoutesUpdateRoomPutInputStatus | null;
+  "guest"?: { user_id: string; expires_at: string | null } | null;
 }
 /** Backend response type: api. */
 export type RoutesUpdateRoomPutResponse = import("./contracts.types.js").GameResult<import("./types.js").Room>;
