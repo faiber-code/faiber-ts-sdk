@@ -27,6 +27,8 @@ export interface SocialContactsPage {
 }
 export interface SocialDiscoverCandidates {
   user_ids: string[];
+  /** Return accepted friends regardless of their search discoverability preference. */
+  friends_only?: boolean;
 }
 export interface SocialFriendChange {
   action: "request" | "accept" | "reject" | "cancel" | "remove" | "block" | "unblock";
