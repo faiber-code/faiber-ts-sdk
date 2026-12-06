@@ -24,7 +24,7 @@ test("bot population operations preserve the scoped transport and State wire pat
     modes: [{ key: "casual", label: { en: "Casual", fa: "آزاد" }, minimum: 1, maximum: 2, activities: ["walk"] }],
     names: ["Ava", "Mina"],
   };
-  const update = { revision: 1, modes: { casual: { minimum: 1, maximum: 1 } } };
+  const update = { revision: 1, modes: { casual: { minimum: 1, maximum: 1 } }, names: ["Ava Karimi", "Mina Akbari"] };
   const responses = [
     await state.bots.list(options),
     await state.bots.settings(key, options),

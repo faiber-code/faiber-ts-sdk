@@ -10,7 +10,7 @@
   },
   "package_source_sha256": {
     "packages/state/src/api.ts": "12117f800651ad5c35f75d6d7f8a4a7ceedfb55485ecef970d267cbb7a5825a7",
-    "packages/state/src/bots.ts": "281596947e7d76f608aa069ed1d010d58582f592861ea6f0166eaaa07e9ff7ac",
+    "packages/state/src/bots.ts": "7aa72fc0b9f4b9f9c1e93d7595a95395800e4e924d2f6813360479659f9eb4d9",
     "packages/state/src/contracts.types.ts": "0aed16ec7ec6a100d589b7abf7a9b41952edcba05bca1aae0798f61183726e7c",
     "packages/state/src/index.ts": "3103279e019fc501b5a6e7dfbabdb067e8cce295016ef2f1d324687011b46717",
     "packages/state/src/match-realtime.ts": "8d240d2a8ad0d66b91357a2672ec6543bd9ecea7b883d1f8050a59ea0f0d5cdf",

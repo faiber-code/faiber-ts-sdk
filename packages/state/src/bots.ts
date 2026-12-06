@@ -25,6 +25,8 @@ export interface RegisterBotPopulationInput {
 export interface UpdateBotPopulationInput {
   revision: number;
   modes: Record<string, BotCountBounds>;
+  /** Replaces display names in the existing profile order and preserves bot IDs. */
+  names?: string[];
 }
 
 export interface BotPopulationSettings {
@@ -75,7 +77,7 @@ export class StateBotApi extends ServiceApi {
     return this.client.post<BotPopulationResponse, RegisterBotPopulationInput>(populationPath(key), input, options);
   }
 
-  /** Save limits for every configured mode. Requires state:write. Reload after a 409 revision conflict. */
+  /** Save limits for every mode and optionally rename existing profiles. Requires state:write. Reload after a 409 conflict. */
   update(key: string, input: UpdateBotPopulationInput, options?: RequestOptions<UpdateBotPopulationInput>) {
     return this.client.put<BotPopulationResponse, UpdateBotPopulationInput>(populationPath(key), input, options);
   }
