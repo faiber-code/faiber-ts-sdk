@@ -445,3 +445,15 @@ an interrupted submission; use a new UUID only for an explicitly retryable termi
 failure. Provider keys are never accepted from the browser. Original editing videos
 stay local; the optional generation reference accepts only an image. The APIs retain
 Axios responses and accept request options including cancellation signals.
+
+### Forward and delete messages
+
+```ts
+const forwarded = await chat.forwardMessage(messageId, {
+  recipient_id: recipientId,
+  client_id: crypto.randomUUID(),
+})
+await chat.deleteOwnMessage(forwarded.data.data.id)
+```
+
+Forwarding requires `chat:forward`, `chat:read` and `chat:write`. It returns 201 with a new direct message sent by you, including copies of ready attachments. Reuse the same client ID for a retry. The recipient must be someone you can message directly. Deleting your own message requires `chat:delete_own` and returns 204. Both methods accept Axios options and reject denied access.

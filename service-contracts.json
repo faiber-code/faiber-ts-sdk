@@ -2874,6 +2874,38 @@
       "formUrlEncoded": false
     },
     {
+      "method": "DELETE",
+      "path": "/api/v1/messages/{id}/own",
+      "module": "routes",
+      "handler": "delete_own_message",
+      "permissions": [
+        "chat:delete_own"
+      ],
+      "source": "infera-chat/src/routes.rs",
+      "pathParam": "Uuid",
+      "responseEnvelope": "no-content",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/messages/{id}/forward",
+      "module": "routes",
+      "handler": "forward_message",
+      "permissions": [
+        "chat:forward",
+        "chat:read",
+        "chat:write"
+      ],
+      "source": "infera-chat/src/routes.rs",
+      "body": "ForwardMessage",
+      "pathParam": "Uuid",
+      "response": "Value",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
       "method": "POST",
       "path": "/api/v1/messages/{id}/reactions",
       "module": "routes",

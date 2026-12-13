@@ -245,8 +245,18 @@ export const chatReviewedOperationContracts = {
     "response": "import(\"./reviewed-wire.js\").ChatMessageResponse",
     "auth": "Authenticated IDP session; chat:write"
   },
+  "chat:DELETE /api/v1/messages/{id}/own": {
+    "purpose": "Delete your own message and return 204.",
+    "auth": "Authenticated IDP session; chat:delete_own"
+  },
+  "chat:POST /api/v1/messages/{id}/forward": {
+    "purpose": "Forward to an allowed direct recipient and return the new message (201).",
+    "input": "import(\"./types.js\").ForwardMessageInput",
+    "response": "import(\"./types.js\").MessageResponse",
+    "auth": "Authenticated IDP session; chat:forward, chat:read and chat:write"
+  },
   "chat:DELETE /api/v1/messages/{id}": {
-    "purpose": "Soft-delete an accessible message subject to sender/manager checks; returns 204.",
+    "purpose": "Soft-delete an accessible message with chat:delete and chat:delete_any for another sender; returns 204.",
     "auth": "Authenticated IDP session; chat:delete"
   },
   "chat:POST /api/v1/messages/{id}/reactions": {

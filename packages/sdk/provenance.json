@@ -9,7 +9,7 @@
     },
     "chat": {
       "directory": "infera-chat",
-      "revision": "8b16e1becd3646b5fbca2726976b0643bbb74558"
+      "revision": "bb61d3b85e43307df8b011481280400c97c81d5d"
     },
     "crm": {
       "directory": "infera-crm",
@@ -85,8 +85,8 @@
     "packages/sdk/src/index.ts": "ab1a01f057600af7a036b6196df0ece7214e9db9b652fc8f415598cf600fa3e0"
   },
   "capability_review_sha256": null,
-  "source_pin_file_sha256": "611883598c323bc366b4aac01af4fb087e0b3e3a824b5e5b0d29bc94fbdf6aa7",
-  "http_contract_file_sha256": "1c143d185829525f0ce9e4d39b5e3587cc8b8b4c3273a3ede0fbbfecb5c36783",
+  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
+  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
   "public_contract": {
     "kind": "shared-client-or-facade"
   },

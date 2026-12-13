@@ -16,8 +16,8 @@
     "packages/modules/src/types.ts": "d9f7e7979c76c5294288458af7bd753094cc12724cdb41c23b1dc913e416a2b1"
   },
   "capability_review_sha256": "0eddd732f44394a2a503ed5fbfbf653738be22d55cd364c84d6a94926223f439",
-  "source_pin_file_sha256": "611883598c323bc366b4aac01af4fb087e0b3e3a824b5e5b0d29bc94fbdf6aa7",
-  "http_contract_file_sha256": "1c143d185829525f0ce9e4d39b5e3587cc8b8b4c3273a3ede0fbbfecb5c36783",
+  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
+  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 179,

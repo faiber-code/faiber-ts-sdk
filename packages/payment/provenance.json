@@ -10,16 +10,17 @@
   },
   "package_source_sha256": {
     "packages/payment/src/contracts.types.ts": "795eb1a1a592c669223d3aaec2f663dd82689a590f71cc104b7bcde2099d19eb",
-    "packages/payment/src/index.ts": "52e3b0505216385c6f712076adfa9e1ae3998848568cb57b5fc97bb8c93fb265",
+    "packages/payment/src/index.ts": "3846b88a36453438cbc6fac1dc4326d31234defbb95d1494af2f5bbb2f1cd184",
     "packages/payment/src/operations.ts": "f07161bcf069390eea9472866c49f5bec9eb26e79bf40779e5d802776c6e9d73",
     "packages/payment/src/operations.types.ts": "682460c5960fa3dcbeb3a7cd9898407414ad6d654d435c85bc4e8e922e16e421",
     "packages/payment/src/reward-checkout.ts": "3d50a58ae8669775b1570ed6b50fb7a3c3bf5e2d7abcfff6d5f447b3eda002b4",
     "packages/payment/src/reward-refunds.ts": "0076b7056d317233b89fa87d74fc68546d095be3173eb97c674aec8ef8454fd3",
-    "packages/payment/src/types.ts": "cd9a57df50bf2e8ea26cc10fdda63908f97a66c64492710c552951483812f2ee"
+    "packages/payment/src/types.ts": "cd9a57df50bf2e8ea26cc10fdda63908f97a66c64492710c552951483812f2ee",
+    "packages/payment/src/virtual-property.ts": "2fe2d67d6f2550929093e6150fa24f2722075fde06dbe6981544b5eb5fb1fd51"
   },
   "capability_review_sha256": "2e335010c118007dd92a4c2145fa96cde9025b1b43f8d8e43a9f26f9633fdce6",
-  "source_pin_file_sha256": "611883598c323bc366b4aac01af4fb087e0b3e3a824b5e5b0d29bc94fbdf6aa7",
-  "http_contract_file_sha256": "1c143d185829525f0ce9e4d39b5e3587cc8b8b4c3273a3ede0fbbfecb5c36783",
+  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
+  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 45,

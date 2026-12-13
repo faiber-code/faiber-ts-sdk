@@ -5,35 +5,35 @@
   "source_revisions": {
     "chat": {
       "directory": "infera-chat",
-      "revision": "8b16e1becd3646b5fbca2726976b0643bbb74558"
+      "revision": "bb61d3b85e43307df8b011481280400c97c81d5d"
     }
   },
   "package_source_sha256": {
     "packages/chat/src/assistant-voice.ts": "2646fbad3ad189bfad58dc1d2c3713cdf4169b78cea3f9f0a89396c976b2083b",
     "packages/chat/src/bridge-contracts.ts": "9695d483aab622b625e7e11ff755fb07a1e6e86c26103480354fd109b961d73e",
-    "packages/chat/src/index.ts": "82a09238976ffad5fa420fa0d9aa0d894372230f3148646ae40ec342eaed036f",
+    "packages/chat/src/index.ts": "b2fe5c39f081747f740af40959455477126a047ac1b8db7ec2929257048b5b5b",
     "packages/chat/src/integrations.ts": "30ccd5b57ea07f94d4959dd9352e42e9ad9f60679d57cf75b8f9ea68a5d9dc34",
     "packages/chat/src/learning.ts": "362ca67a1e763cfb8c8e2d9105330b1f61622f4e916d1b77b5257387fa54691f",
-    "packages/chat/src/operations.ts": "7294d5a39a9c17b922f8961c6037a5b7c96805a2c5cd30e84d3a00ea2f4fbd13",
-    "packages/chat/src/operations.types.ts": "d1aa2c7b3ede84b9ff5a3c1d0f5773c1af70db39413b1a8aca11080cfa0706cc",
+    "packages/chat/src/operations.ts": "1bc917cdd88d6c00a6fff27d65669b6cb4625a1c1a02ac4e0faaf3569ae413c4",
+    "packages/chat/src/operations.types.ts": "59449ecd580f66021e13028b72c6bb4fa3d275bd5298dc8eb63e51af96fc5489",
     "packages/chat/src/personal.ts": "60efe3c6e6d29874024f0fb321eebcdb4d8c8ef4ab893ecc390082117f3fbf00",
     "packages/chat/src/reviewed-wire.ts": "753fd5a4cbd1609d21cc9a97b8a356fcde5e3eb55aa4ff62dcc42329c77747c9",
     "packages/chat/src/speech-live.ts": "30fcab33101d3e3a7e5bd9ee1fb4618f910f81c7af39f4a38b38e5ca59782e5e",
     "packages/chat/src/speech-playback.ts": "90f32542a3e6cf392782538b66244d87186f023de73092b2b74470c85b92da46",
     "packages/chat/src/speech-recorder.ts": "695af79a049dc07658aeb7e3001b0c8cc09757232f8f5fdde19cd782a0e1efeb",
     "packages/chat/src/streaming.ts": "5560cc68fbc531c600a1b12db7838c637ba495b3497cccec04c60fc0f904a697",
-    "packages/chat/src/studio.ts": "229393c91c4714db847544f2b8e34323a99e6c5b3254b063fd594cee2c7e6bf2",
-    "packages/chat/src/types.ts": "d6ef5f1cd94b79098960bdb8c5827747b70c54be05b9102602bed081e7c9d419",
+    "packages/chat/src/studio.ts": "a97018055600a94f073fb4d19f217c82b5a065c3d96591d0b98cadf9df7a8e2c",
+    "packages/chat/src/types.ts": "6e820da529279a2a86048e8b759f5d7974d1314a187a67c057dccd3fbff2d80a",
     "packages/chat/src/workspace-read-policy.ts": "65213bb8bf9b2301920689dafc9487d07df140f244a0f5a3488b2605d5278ca2",
     "packages/chat/src/workspace.ts": "45eb9ff1377297fe499f113c51f7e981db2c7f969230ec31aabacee46e89961d"
   },
   "capability_review_sha256": "0ff4d724c1b10021feae5e04af5769c091ea2c668d87ae7be1fff9d10897c965",
-  "source_pin_file_sha256": "611883598c323bc366b4aac01af4fb087e0b3e3a824b5e5b0d29bc94fbdf6aa7",
-  "http_contract_file_sha256": "1c143d185829525f0ce9e4d39b5e3587cc8b8b4c3273a3ede0fbbfecb5c36783",
+  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
+  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 88,
-    "sha256": "e8dab054b06acef758d65a10d04e0675d427a57a51b51bf67b3f27c2831f1197"
+    "operation_count": 90,
+    "sha256": "4ee3d7054e64a668d9a23cd4c52b2a4155f0cecaa2af22253d6ad98007d3e8dd"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

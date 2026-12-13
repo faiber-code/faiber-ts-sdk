@@ -500,3 +500,7 @@ export type RoutesRolesGetResponse = import("./workspace.js").WorkspaceAssistant
 
 /** Backend response type: serde_json::Value. */
 export type MainHealthGetResponse = import("./personal.js").PersonalChatResponse<import("./personal.js").ChatProcessHealth>;
+
+export type RoutesDeleteOwnMessageDeleteResponse = void;
+export type RoutesForwardMessagePostInput = import("./types.js").ForwardMessageInput;
+export type RoutesForwardMessagePostResponse = import("./types.js").MessageResponse;

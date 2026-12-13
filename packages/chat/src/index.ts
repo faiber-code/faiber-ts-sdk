@@ -124,7 +124,22 @@ export class ChatApi extends ServiceApi {
    * @throws AxiosError on validation, current authority, access, conflict or transport failure; Authenticated IDP session; chat:write.
    */
   editMessage(messageId: Identifier, data: T.EditMessageInput, options?: RequestOptions<T.EditMessageInput>) { return this.client.put<T.MessageResponse, T.EditMessageInput>(`/api/v1/messages/${id(messageId)}`, data, options); }
-  /** Soft-delete an accessible message subject to sender/manager checks; returns 204.
+  /** Delete only your own message by ID. Requires chat:delete_own.
+   * Returns the full 204 response. Axios rejects inaccessible or non-owned messages.
+   * Pass Axios options for cancellation or timeouts.
+   */
+  deleteOwnMessage(messageId: Identifier, options?: RequestOptions) {
+    return this.client.delete<void>(`/api/v1/messages/${id(messageId)}/own`, options);
+  }
+  /** Forward a readable message by ID to recipient_id, with optional client_id for retries.
+   * Requires chat:forward, chat:read and chat:write. Returns the full 201 response.
+   * Axios rejects invalid recipients, denied contacts or unavailable messages.
+   * Pass Axios options for cancellation or timeouts.
+   */
+  forwardMessage(messageId: Identifier, data: T.ForwardMessageInput, options?: RequestOptions<T.ForwardMessageInput>) {
+    return this.client.post<T.MessageResponse, T.ForwardMessageInput>(`/api/v1/messages/${id(messageId)}/forward`, data, options);
+  }
+  /** Soft-delete an accessible message with chat:delete and, for another sender, chat:delete_any; returns 204.
    * @returns Complete Axios response with backend status and headers.
    * @throws AxiosError on validation, current authority, access, conflict or transport failure; Authenticated IDP session; chat:delete.
    */

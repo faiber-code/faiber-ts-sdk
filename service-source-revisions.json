@@ -5,7 +5,7 @@
   },
   "chat": {
     "directory": "infera-chat",
-    "revision": "8b16e1becd3646b5fbca2726976b0643bbb74558"
+    "revision": "bb61d3b85e43307df8b011481280400c97c81d5d"
   },
   "crm": {
     "directory": "infera-crm",

@@ -808,8 +808,23 @@ export class ChatOperations extends ServiceApi {
   humanChatUnreadGet(options?: RequestOptions) {
     return this.client.request<T.HumanChatUnreadGetResponse>({ ...options, method: "GET", url: `/api/v1/me/unread-count` });
   }
+  /** Delete only your own message by ID. Requires chat:delete_own.
+   * Returns the full 204 response. Axios rejects inaccessible or non-owned messages.
+   * Pass Axios options for cancellation or timeouts.
+   */
+  routesDeleteOwnMessageDelete(messageId: Identifier, options?: RequestOptions) {
+    return this.client.delete<T.RoutesDeleteOwnMessageDeleteResponse>(`/api/v1/messages/${encodeURIComponent(messageId)}/own`, options);
+  }
+  /** Forward a readable message by ID to recipient_id, with optional client_id for retries.
+   * Requires chat:forward, chat:read and chat:write. Returns the full 201 response.
+   * Axios rejects invalid recipients, denied contacts or unavailable messages.
+   * Pass Axios options for cancellation or timeouts.
+   */
+  routesForwardMessagePost(messageId: Identifier, data: T.RoutesForwardMessagePostInput, options?: RequestOptions<T.RoutesForwardMessagePostInput>) {
+    return this.client.post<T.RoutesForwardMessagePostResponse, T.RoutesForwardMessagePostInput>(`/api/v1/messages/${encodeURIComponent(messageId)}/forward`, data, options);
+  }
   /**
-   * Soft-delete an accessible message subject to sender/manager checks; returns 204.
+   * Soft-delete an accessible message with chat:delete and, for another sender, chat:delete_any; returns 204.
    * Calls `DELETE /api/v1/messages/{id}` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.

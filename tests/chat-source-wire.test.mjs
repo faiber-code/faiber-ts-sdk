@@ -56,3 +56,21 @@ test('Chat reaction returns a reaction record and realtime auth keeps distinct f
  assert.equal(requests[2].headers.get('Content-Type'),'application/json');
  assert.equal(JSON.parse(requests[2].data).channel_name,'private-user');
 });
+
+test('forwarding and own deletion use authenticated, scoped routes', async () => {
+ const {api,requests}=await fixture();
+ const signal=new AbortController().signal;
+ const data={recipient_id:'b70d318c-941e-4e3a-8590-868f3898e826',client_id:'retry-1'};
+ await api.forwardMessage('a/b',data,{signal});
+ await api.deleteOwnMessage('a/b',{signal});
+ await api.operations.routesForwardMessagePost('a/b',data,{signal});
+ await api.operations.routesDeleteOwnMessageDelete('a/b',{signal});
+ assert.equal(requests.length,4);
+ for(const [i,r] of requests.entries()){
+   assert.equal(r.method,i%2?'delete':'post');
+   assert.equal(r.url,'/api/v1/messages/a%2Fb/'+(i%2?'own':'forward'));
+   assert.equal(r.headers.Authorization,'Bearer chat-source-test-token');
+   assert.equal(r.signal,signal);
+   if(!(i%2)) assert.deepEqual(JSON.parse(r.data),data);
+ }
+});

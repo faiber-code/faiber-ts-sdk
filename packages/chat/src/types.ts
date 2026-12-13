@@ -67,6 +67,10 @@ export interface CreateConversationInput extends JsonObject { kind?: import('./r
 export interface UpdateConversationInput extends JsonObject { title?: JsonValue; description?: JsonValue; settings?: JsonValue; status?: string | null; expected_version?: number | null; }
 export interface MemberInput extends JsonObject { user_id: string; role?: string; }
 /** content and metadata are arbitrary user/application JSON stored unchanged by Chat. */
+export interface ForwardMessageInput {
+  recipient_id: string;
+  client_id?: string | null;
+}
 export interface SendMessageInput extends JsonObject { message_type?: string; content: JsonValue; metadata?: JsonValue; reply_to_id?: string | null; thread_root_id?: string | null; client_id?: string | null; attachment_ids?: string[]; }
 export interface EditMessageInput extends JsonObject { content: JsonValue; }
 export interface ReactionInput extends JsonObject { emoji: string; }
