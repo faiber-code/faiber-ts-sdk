@@ -21,7 +21,7 @@ Typed, framework-neutral clients for the public Faiber service platform. Install
 | `@faiber/faiber-version` | Service registry and release history |
 | `@faiber/faiber-flow` | Automations, triggers, actions, validation, runs and execution history |
 | `@faiber/faiber-knowledge` | Knowledge bases, groups, items, graph edges, chat bindings, rules, runtime resolution and actions |
-| `@faiber/faiber-chat` | Direct, group, channel and AI conversations, messages, members, reactions, read state and realtime events |
+| `@faiber/faiber-chat` | Direct, group, channel and AI conversations, message forwarding, sender-only deletion, members, reactions, read state and realtime events |
 | `@faiber/faiber-state-sdk` | Game worlds, rooms, authoritative state, realtime replication, prediction and server-side simulation |
 | `@faiber/faiber-drm` | Audio/video folders, tags, search, uploads, metadata and signed playback |
 | `@faiber/faiber-task` | Projects, work items, sprints, scoped grants, agent proposals and delivery reports |

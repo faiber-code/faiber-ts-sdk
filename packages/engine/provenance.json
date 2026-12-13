@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-engine",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "source_revisions": {},
   "package_source_sha256": {
     "packages/engine/src/index.ts": "870a87551d5fa284b5defe46ca32d4146b9b36e4fc0bffa8d347f2982fda0706"

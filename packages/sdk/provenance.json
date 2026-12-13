@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-ts-sdk",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "source_revisions": {
     "asset": {
       "directory": "infera-asset",
@@ -81,7 +81,7 @@
     }
   },
   "package_source_sha256": {
-    "packages/sdk/src/capabilities.ts": "5d38e415627bc96277285b163f158bb469a6c7d61f97da3ae4f4685f123391a2",
+    "packages/sdk/src/capabilities.ts": "272ad81a5bfb1e26c3ee881526c3a084b234bc68a9eb7dd5bd76f6f2e82db6d8",
     "packages/sdk/src/index.ts": "ab1a01f057600af7a036b6196df0ece7214e9db9b652fc8f415598cf600fa3e0"
   },
   "capability_review_sha256": null,

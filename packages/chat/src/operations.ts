@@ -808,20 +808,28 @@ export class ChatOperations extends ServiceApi {
   humanChatUnreadGet(options?: RequestOptions) {
     return this.client.request<T.HumanChatUnreadGetResponse>({ ...options, method: "GET", url: `/api/v1/me/unread-count` });
   }
-  /** Delete only your own message by ID. Requires chat:delete_own.
-   * Returns the full 204 response. Axios rejects inaccessible or non-owned messages.
-   * Pass Axios options for cancellation or timeouts.
+  /**
+   * Delete only your own message with chat:delete_own.
+   * Calls `DELETE /api/v1/messages/{id}/own` through the shared IDP-aware Faiber client.
+   * @param messageId Original message identifier.
+   * @param options Axios request options, including cancellation and timeouts.
+   * @returns The complete Axios response with status 204 and no body.
+   * @throws AxiosError when the message is unavailable or belongs to someone else.
    */
   routesDeleteOwnMessageDelete(messageId: Identifier, options?: RequestOptions) {
-    return this.client.delete<T.RoutesDeleteOwnMessageDeleteResponse>(`/api/v1/messages/${encodeURIComponent(messageId)}/own`, options);
+    return this.client.request<T.RoutesDeleteOwnMessageDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/messages/${encodeURIComponent(messageId)}/own` });
   }
-  /** Forward a readable message by ID to recipient_id, with optional client_id for retries.
-   * Requires chat:forward, chat:read and chat:write. Returns the full 201 response.
-   * Axios rejects invalid recipients, denied contacts or unavailable messages.
-   * Pass Axios options for cancellation or timeouts.
+  /**
+   * Forward a readable message with chat:forward, chat:read and chat:write.
+   * Calls `POST /api/v1/messages/{id}/forward` through the shared IDP-aware Faiber client.
+   * @param messageId Original message identifier.
+   * @param data Direct recipient and optional retry identifier.
+   * @param options Axios request options, including cancellation and timeouts.
+   * @returns The complete Axios response with status 201 and the new message.
+   * @throws AxiosError for invalid recipients, denied contacts or unavailable messages.
    */
   routesForwardMessagePost(messageId: Identifier, data: T.RoutesForwardMessagePostInput, options?: RequestOptions<T.RoutesForwardMessagePostInput>) {
-    return this.client.post<T.RoutesForwardMessagePostResponse, T.RoutesForwardMessagePostInput>(`/api/v1/messages/${encodeURIComponent(messageId)}/forward`, data, options);
+    return this.client.request<T.RoutesForwardMessagePostResponse, T.RoutesForwardMessagePostInput>({ ...options, method: "POST", url: `/api/v1/messages/${encodeURIComponent(messageId)}/forward`, data });
   }
   /**
    * Soft-delete an accessible message with chat:delete and, for another sender, chat:delete_any; returns 204.

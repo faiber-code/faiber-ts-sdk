@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.0 — 2026-12-13
+
+- Add Chat forwarding and sender-only deletion with typed requests.
+- Expose Studio image, video and audio workflows and the local engine client.
+- Add task comment editing and deletion, marketplace and virtual property checkout, and State bot management.
+- Support local PKCE, browser handoff for provider linking and OTP correlation tags.
+
 ## 2.5.0 — 2026-11-04
 
 - Expose birth dates, creation timestamps and referrer user IDs in profile listings and search results.

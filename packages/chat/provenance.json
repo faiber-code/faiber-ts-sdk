@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-chat",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "source_revisions": {
     "chat": {
       "directory": "infera-chat",
@@ -14,7 +14,7 @@
     "packages/chat/src/index.ts": "b2fe5c39f081747f740af40959455477126a047ac1b8db7ec2929257048b5b5b",
     "packages/chat/src/integrations.ts": "30ccd5b57ea07f94d4959dd9352e42e9ad9f60679d57cf75b8f9ea68a5d9dc34",
     "packages/chat/src/learning.ts": "362ca67a1e763cfb8c8e2d9105330b1f61622f4e916d1b77b5257387fa54691f",
-    "packages/chat/src/operations.ts": "1bc917cdd88d6c00a6fff27d65669b6cb4625a1c1a02ac4e0faaf3569ae413c4",
+    "packages/chat/src/operations.ts": "bc2a941f58d58589a55ddd7e3d257c9c2ae9797e5b675c797827cb7393f700b7",
     "packages/chat/src/operations.types.ts": "59449ecd580f66021e13028b72c6bb4fa3d275bd5298dc8eb63e51af96fc5489",
     "packages/chat/src/personal.ts": "60efe3c6e6d29874024f0fb321eebcdb4d8c8ef4ab893ecc390082117f3fbf00",
     "packages/chat/src/reviewed-wire.ts": "753fd5a4cbd1609d21cc9a97b8a356fcde5e3eb55aa4ff62dcc42329c77747c9",
