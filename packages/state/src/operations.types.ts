@@ -1,6 +1,48 @@
 import type { ApiEnvelope, BackendJson, JsonObject, JsonValue, QueryParams, QueryValue } from "@faiber/sdk-core";
 
 /** Generated route contracts. Dynamic payload members remain JSON-safe and are documented with their Rust source type. */
+/** Backend response type: api. */
+export type BotsListGetResponse = Awaited<ReturnType<import("./bots.js").StateBotApi["list"]>>["data"];
+
+/** Backend response type: api. */
+export type BotsSettingsGetResponse = Awaited<ReturnType<import("./bots.js").StateBotApi["settings"]>>["data"];
+
+/** Backend request type: Population. */
+export interface BotsRegisterPostInputLabel extends JsonObject {
+  "en": string;
+  "fa": string;
+}
+export interface BotsRegisterPostInputModesLabel extends JsonObject {
+  "en": string;
+  "fa": string;
+}
+export interface BotsRegisterPostInputModes extends JsonObject {
+  "key": string;
+  "label": BotsRegisterPostInputModesLabel;
+  "minimum": number;
+  "maximum": number;
+  "activities": string[];
+}
+export interface BotsRegisterPostInput extends JsonObject {
+  "label": BotsRegisterPostInputLabel;
+  "modes": BotsRegisterPostInputModes[];
+  "names": string[];
+}
+/** Backend response type: api. */
+export type BotsRegisterPostResponse = Awaited<ReturnType<import("./bots.js").StateBotApi["register"]>>["data"];
+
+/** Backend request type: ChangeSettings. */
+export interface BotsChangeSettingsPutInput extends JsonObject {
+  "revision": number;
+  "modes": Record<string, BackendJson<"Bounds">>;
+  "names"?: string[] | null;
+}
+/** Backend response type: api. */
+export type BotsChangeSettingsPutResponse = Awaited<ReturnType<import("./bots.js").StateBotApi["update"]>>["data"];
+
+/** Backend response type: api. */
+export type BotsRosterGetResponse = Awaited<ReturnType<import("./bots.js").StateBotApi["roster"]>>["data"];
+
 /** Backend query type: AdminSessionFilter. */
 export interface RoutesGameOperationSessionsGetQuery extends QueryParams {
   "page"?: number | null;
@@ -11,9 +53,14 @@ export interface RoutesGameOperationSessionsGetQuery extends QueryParams {
   "paid"?: boolean | null;
   "user_id"?: string | null;
   "session_id"?: string | null;
+  "from"?: string | null;
+  "until"?: string | null;
 }
 /** Backend response type: api. */
 export type RoutesGameOperationSessionsGetResponse = import("./contracts.types.js").GameOperationSessionsResponse;
+
+/** Backend response type: api. */
+export type RoutesGameSessionGetResponse = Awaited<ReturnType<import("./world-control.js").WorldControl["session"]>>["data"];
 
 /** Backend query type: AdminEventFilter. */
 export interface RoutesGameOperationEventsGetQuery extends QueryParams {
@@ -24,6 +71,14 @@ export interface RoutesGameOperationEventsGetQuery extends QueryParams {
 }
 /** Backend response type: api. */
 export type RoutesGameOperationEventsGetResponse = import("./contracts.types.js").GameOperationEventsResponse;
+
+/** Backend query type: GamePeriod. */
+export interface RoutesGameStatisticsGetQuery extends QueryParams {
+  "edges": string;
+  "game_id"?: string | null;
+}
+/** Backend response type: api. */
+export type RoutesGameStatisticsGetResponse = Awaited<ReturnType<import("./world-control.js").WorldControl["statistics"]>>["data"];
 
 /** Backend response type: api. */
 export type RoutesGameOperationsSummaryGetResponse = import("./contracts.types.js").GameOperationsSummaryResponse;
@@ -50,17 +105,41 @@ export interface RoutesRealtimeGetQuery extends QueryParams {
 export type RoutesRealtimeGetResponse = import("./types.js").ServerEvent;
 
 /** Backend response type: api. */
+export type RoutesRoomGetResponse = Awaited<ReturnType<import("./world-control.js").WorldControl["room"]>>["data"];
+
+/** Backend response type: api. */
 export type RoutesDeleteRoomDeleteResponse = import("./contracts.types.js").GameResult<boolean>;
 
 /** Backend response type: api. */
 export type RoutesGetRoomGetResponse = import("./contracts.types.js").GameResult<import("./types.js").Room>;
 
 /** Backend request type: UpdateRoom. */
+export type RoutesUpdateRoomPutInputInstanceKind = "public_city" | "residential" | "commercial" | "venue" | "race" | "mini_game" | "story" | "private_city" | "event";
+export interface RoutesUpdateRoomPutInputInstancePortal extends JsonObject {
+  "room_id": string;
+  "at": [number, number, number];
+  "radius": number;
+}
+export interface RoutesUpdateRoomPutInputInstance extends JsonObject {
+  "key": string;
+  "kind": RoutesUpdateRoomPutInputInstanceKind;
+  "spawn": [number, number, number];
+  "portal"?: RoutesUpdateRoomPutInputInstancePortal | null;
+  "interest_radius"?: number | null;
+  "vertical_bounds"?: [number, number] | null;
+}
 export type RoutesUpdateRoomPutInputStatus = "waiting" | "running" | "paused" | "closed";
+export interface RoutesUpdateRoomPutInputGuest extends JsonObject {
+  "user_id": string;
+  "expires_at"?: string | null;
+}
 export interface RoutesUpdateRoomPutInput extends JsonObject {
+  "allowed_users"?: string[] | null;
+  "instance"?: RoutesUpdateRoomPutInputInstance | null;
   "name"?: string | null;
   "capacity"?: number | null;
   "status"?: RoutesUpdateRoomPutInputStatus | null;
+  "guest"?: RoutesUpdateRoomPutInputGuest | null;
 }
 /** Backend response type: api. */
 export type RoutesUpdateRoomPutResponse = import("./contracts.types.js").GameResult<import("./types.js").Room>;
@@ -77,9 +156,24 @@ export type RoutesInvokeEndpointPostResponse = import("./contracts.types.js").Ga
 /** Backend request type: JoinRoom. */
 export interface RoutesJoinRoomPostInput extends JsonObject {
   "user_id": string;
+  "resume"?: boolean;
 }
 /** Backend response type: api. */
 export type RoutesJoinRoomPostResponse = import("./contracts.types.js").GameResult<import("./types.js").JoinTicket>;
+
+/** Backend request type: LeaveRoom. */
+export interface RoutesLeaveRoomPostInput extends JsonObject {
+  "player_id": string;
+  "ticket"?: string | null;
+}
+/** Backend response type: api. */
+export type RoutesLeaveRoomPostResponse = Awaited<ReturnType<import("./world-control.js").WorldControl["leaveRoom"]>>["data"];
+
+/** Backend response type: api. */
+export type RoutesIndexGetResponse = Awaited<ReturnType<import("./world-control.js").WorldControl["list"]>>["data"];
+
+/** Backend response type: api. */
+export type RoutesWorldGetResponse = Awaited<ReturnType<import("./world-control.js").WorldControl["world"]>>["data"];
 
 /** Backend response type: api. */
 export type RoutesListWorldsGetResponse = import("./contracts.types.js").GameResult<import("./types.js").World[]>;
@@ -184,9 +278,29 @@ export type RoutesDeleteEndpointDeleteResponse = import("./contracts.types.js").
 export type RoutesListRoomsGetResponse = import("./contracts.types.js").GameResult<import("./types.js").Room[]>;
 
 /** Backend request type: CreateRoom. */
+export interface RoutesCreateRoomPostInputAccessInviteOnlyPayload extends JsonObject {
+  "allowed_users": string[];
+}
+export type RoutesCreateRoomPostInputAccess = { "mode": "public" } | ({ "mode": "invite_only" } & RoutesCreateRoomPostInputAccessInviteOnlyPayload);
+export type RoutesCreateRoomPostInputInstanceKind = "public_city" | "residential" | "commercial" | "venue" | "race" | "mini_game" | "story" | "private_city" | "event";
+export interface RoutesCreateRoomPostInputInstancePortal extends JsonObject {
+  "room_id": string;
+  "at": [number, number, number];
+  "radius": number;
+}
+export interface RoutesCreateRoomPostInputInstance extends JsonObject {
+  "key": string;
+  "kind": RoutesCreateRoomPostInputInstanceKind;
+  "spawn": [number, number, number];
+  "portal"?: RoutesCreateRoomPostInputInstancePortal | null;
+  "interest_radius"?: number | null;
+  "vertical_bounds"?: [number, number] | null;
+}
 export interface RoutesCreateRoomPostInput extends JsonObject {
   "name": string;
   "capacity"?: number;
+  "access"?: RoutesCreateRoomPostInputAccess;
+  "instance"?: RoutesCreateRoomPostInputInstance | null;
 }
 /** Backend response type: api. */
 export type RoutesCreateRoomPostResponse = import("./contracts.types.js").GameResult<import("./types.js").Room>;
@@ -276,5 +390,8 @@ export type KheradgahRoutesViewGetResponse = import("./contracts.types.js").Game
 /** Backend response type: websocket. */
 export type KheradgahRoutesRealtimeGetResponse = import("./contracts.types.js").KheradgahServerFrame;
 
-/** Backend response type: ProcessHealthResponse. */
+/** Backend response type: StateProcessHealth. */
 export type MainProcessHealthGetResponse = import("./contracts.types.js").StateProcessHealthResponse;
+
+/** Backend response type: raw-response. */
+export type AssetBlobsGetInternalBlobGetResponse = ArrayBuffer;

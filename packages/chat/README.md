@@ -417,6 +417,12 @@ and fall back to the other locale or your generic participant label. Names are r
 under the caller's Profile permissions; unavailable profiles do not block the conversation
 list. Older Chat deployments omit this optional field. No email or phone data is included.
 
+### Reusing Studio jobs
+
+On services with a personal Studio library, use `chat.studio.library.search({kind: "image", favorite: true})` with `chat:studio:list`. Each entry belongs to the current operator and organization. Job prompts, original files and credential fields are excluded. Open an entry with `library.entry(kind,id)` under `chat:studio:read` and use the medium-specific job and content methods to check its current availability.
+
+Keep the job ID if the generation response has `indexed: false`. Operators with `chat:studio:read` and `chat:studio:organize` can call `library.remember(kind,id)` to add an existing job without regenerating it. `library.revise(kind,id,revision,{title, favorite, archived})` requires the same permissions and the captured revision. Read again and review any conflict before saving. Archiving only changes the library view. `library.statistics(edges)` requires `chat:studio:statistics` and counts additions in each interval, including archived entries. All operations also require `chat:ai` and Studio availability.
+
 ### Studio image generation
 
 `chat.studio.models()` reports the connected Faiber account's image availability
@@ -457,3 +463,40 @@ await chat.deleteOwnMessage(forwarded.data.data.id)
 ```
 
 Forwarding requires `chat:forward`, `chat:read` and `chat:write`. It returns 201 with a new direct message sent by you, including copies of ready attachments. Reuse the same client ID for a retry. The recipient must be someone you can message directly. Deleting your own message requires `chat:delete_own` and returns 204. Both methods accept Axios options and reject denied access.
+
+### Audio, dubbing and assistant attachments
+
+Use the same signed-in Chat client for quoting, submitting, polling and downloading.
+Both quotes and submissions require `chat:ai` and `chat:studio:generate`.
+Check `available` and show the returned currency and amount to the user before submission.
+For retrying a request with an unknown outcome, keep its original UUID and exact body.
+Dubbing accepts an HTTPS source URL when the project enables dubbing.
+
+```ts
+import type { ChatApi, StudioAudioQuoteRequest } from "@faiber/faiber-chat";
+
+async function prepareNarration(chat: ChatApi, signal: AbortSignal) {
+  const request: StudioAudioQuoteRequest = {
+    request_id: crypto.randomUUID(), mode: "voice",
+    prompt: "Welcome to the course.", options: { voice: "warm" }
+  };
+  const { data: { data: quote } } = await chat.studio.quoteAudio(request, { signal });
+  if (!quote.available) return null;
+  return { quote, submit: () => chat.studio.generateAudio(
+    { ...request, confirmed_cost: quote.estimated_cost }, { signal }
+  ) };
+}
+```
+
+With `chat:studio:read` and `chat:ai`, check `chat.studio.audioRun(id, { signal })` until the job
+completes, fails, or the user leaves. Download completed output using `chat.studio.audioContent`.
+Use the returned MIME type for playback. The low-level `chat.operations.studioAudioContent`
+and `studioVideoContent` methods return bytes. All methods preserve Axios errors and response metadata.
+Aborting a request stops the local wait. The provider may continue processing a submitted job.
+
+In an accessible AI conversation, `chat.studio.planAudioMessage(conversationId, request)`
+creates the user prompt and an assistant plan. It also requires `chat:write`.
+After uploading a completed result to the same conversation, call
+`chat.studio.attachFiles(assistantMessageId, { attachment_ids: [attachmentId] })`.
+Supply one to twenty distinct, completed uploads owned by the account. The server verifies
+conversation membership, message ownership and any linked Studio audio run.

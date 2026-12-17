@@ -1,3 +1,4 @@
+import { RoomControl } from "./room-control.js";
 import { RestResource, ServiceApi, type Identifier, type RequestOptions } from "@faiber/sdk-core";
 import type * as T from "./types.js";
 import type * as O from "./operations.types.js";
@@ -16,6 +17,7 @@ export class SessionApi extends ServiceApi {
     /** Sends a server-authorized room interaction after Charge and cooldown checks. Requires room:read_own or room:read. Reuse event_id on retries. */
     interact(roomId:Identifier,data:T.RoomInteractionInput,options?:RequestOptions<T.RoomInteractionInput>) { return this.client.post<T.RoomInteractionResponse,T.RoomInteractionInput>(`/api/v1/rooms/${encodeURIComponent(roomId)}/interactions`,data,options); }
     readonly operations = new SessionOperations(this.client);
+    readonly control = new RoomControl(this.client);
     readonly rooms = new RestResource<T.Room, T.CreateRoomInput, T.UpdateRoomInput, T.RoomListResponse, T.RoomResponse, O.RoomRoomsIndexGetQuery, O.RoomRoomsDeleteDeleteResponse>(this.client, "/api/v1/rooms", { supported: ["list", "show", "create", "update", "replace", "delete"] });
     /** analytics via the matching source-reviewed operation; see SessionOperations.
      * @param options Axios cancellation, headers, timeout and credentials.
@@ -217,3 +219,6 @@ export * from "./contracts.types.js";
 export * from "./branding.types.js";
 
 export * from "./reviewed-wire.js";
+
+export * from "./room-control.js";
+export * from "./live-types.js";

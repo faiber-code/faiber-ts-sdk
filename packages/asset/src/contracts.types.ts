@@ -2,12 +2,19 @@
 import type { ApiEnvelope, JsonObject } from '@faiber/sdk-core';
 /** Product-specific gift limits are forwarded to the owning entitlement service. */
 export interface ProductGiftLimits extends JsonObject { responses?: number; plans?: number }
-/** Product-owned JSON is forwarded unchanged. Asset guarantees only can_copy on detail/create/update;
+/** Product settings belong to the configured adapter. Only create/update may include a fresh token. Asset guarantees can_copy on detail/create/update;
  * other keys belong to the configured product adapter and are deliberately not asserted here. */
 export interface ProductTrialGift extends JsonObject { can_copy:boolean }
-/** Product-owned list JSON is forwarded unchanged; Asset annotates any items with can_copy. */
+/** Paginated product settings. Asset annotates each item with can_copy and excludes tokens. */
 export type ProductTrialGiftPage = JsonObject;
-export interface ProductGiftAdapter { id: string; available: true; can_manage: boolean }
+export interface ProductGiftLimitDefinition { min: number; max: number; default: number }
+/** The configured product owns its limit fields. A null schema means no defaults have been supplied. */
+export interface ProductGiftAdapter {
+    id: string;
+    available: true;
+    can_manage: boolean;
+    limits?: Record<string, ProductGiftLimitDefinition> | null;
+}
 export type ProductTrialGiftResponse = ApiEnvelope<ProductTrialGift>;
 export type ProductTrialGiftPageResponse = ApiEnvelope<ProductTrialGiftPage>;
 export type ProductGiftAdaptersResponse = ApiEnvelope<ProductGiftAdapter[]>;
@@ -52,6 +59,7 @@ export interface AssetRewardCapPolicy {asset_name:string;limit:AssetDecimalInput
 export type AssetVerificationPolicy = string|{metadata_key:string;expected_value:import('@faiber/sdk-core').JsonValue};
 /** Stored criteria retain caller JSON and do not materialize deserialization defaults. */
 export interface AssetActionCriteria {
+  gift_only?:boolean;
   idempotency_required?:boolean;subject_type?:string|null;verification?:AssetVerificationPolicy|null;
   frequency?:AssetFrequencyPolicy|null;daily_cap?:AssetRewardCapPolicy|null;reward_caps?:AssetRewardCapPolicy[];
   minimum_balance_to_spend?:AssetDecimalInput|null;economy?:import('./economy.types.js').EconomyActivityPolicy;
@@ -64,7 +72,7 @@ export interface AssetRuleReward {asset_name:string;quantity:AssetDecimalInput;m
 export interface AssetRewardRule {label?:string|null;condition:AssetRewardCondition;rewards?:AssetRuleReward[]}
 /** The handler stores the submitted rule JSON; optional fields may stay absent in responses. */
 export interface AssetAchievementRules {rules?:AssetRewardRule[];match?:string}
-export interface AssetActionRecord {id:string;name:string;title:string|null;description:string|null;season_id:string|null;public:boolean;criteria:AssetActionCriteria;achievement_assets:AssetAchievementRules;status:number}
+export interface AssetActionRecord {id:string;revision?:string;name:string;title:string|null;description:string|null;season_id:string|null;public:boolean;criteria:AssetActionCriteria;achievement_assets:AssetAchievementRules;status:number}
 export interface AssetActionCreateInput {name:string;title?:string|null;description?:string|null;season_id?:string|null;public?:boolean|null;criteria?:AssetActionCriteria|null;achievement_assets?:AssetAchievementRules|null;status?:number|null}
 export type AssetActionUpdateInput = Partial<AssetActionCreateInput>;
 export type AssetActionRecordResponse = ApiEnvelope<AssetActionRecord>;

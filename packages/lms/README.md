@@ -546,3 +546,7 @@ never a role name or a client-supplied reviewer flag. `passed` remains final-res
 Use `lms.operations.displaySnapshotGet()` for the server-configured current-day display. It requires `lms:display:read`, returns raw snapshot JSON (no envelope), and excludes student identities and room credentials. Authorize the returned private channel with `displayAuthorizePost({ socket_id, channel_name })`. The password or access token must never be embedded in a page URL or browser bundle.
 
 Subscribe to `snapshot.socket.event`, fetch a snapshot once after subscription, then apply `LmsDisplayPatch` parts atomically against `base_version`. Ignore already-applied versions. Recover from incomplete parts, version gaps, and reconnects with a fresh snapshot; do not poll. The server fixes timezone/day and returns 503 if the display is disabled or not ready. Student count changes and session lifecycle updates are pushed after committed LMS changes. Staff names are refreshed with the next LMS projection refresh or day rollover.
+
+## Lesson order
+
+If `courseSessions` advertises `data.atomic_reorder === true`, collect every page in order and call `reorderCourseSessions(courseId, { expected_ids, ordered_ids })`. Send the complete original and desired orders. A 409 means the list has changed and needs to be reloaded. Owners require `lms:course:update_own` and unrestricted authors require `lms:course:update`. The shortcut is a single PATCH request.

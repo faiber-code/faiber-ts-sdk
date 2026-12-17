@@ -326,6 +326,37 @@ export interface BlogUpdatePostPutResponseData extends JsonObject {
 export interface BlogUpdatePostPutResponse extends ApiEnvelope<BlogUpdatePostPutResponseData> {
 }
 
+/** Backend query type: PreviewQuery. */
+export interface RouterEmallsPreviewGetQuery extends QueryParams {
+  "page"?: number | null;
+}
+/** Backend response type: EmallsPreview. */
+export type RouterEmallsPreviewGetResponse = Awaited<ReturnType<import("./index.js").ModulesApi["emallsCatalogPreview"]>>["data"];
+
+/** Backend response type: no-content. */
+export type CatalogExportDisconnectDeleteResponse = void;
+
+/** Backend response type: Value. */
+export type CatalogExportStatusGetResponse = {status:string;shop_domain:string;can_configure:boolean;connection_id?:string;approve_url?:string|null;checked_at?:string;last_webhook_accepted_at?:string|null};
+
+/** Backend response type: Connection. */
+export interface CatalogExportConnectPostResponseData extends JsonObject {
+  "connection_id": string;
+  "shop_domain": string;
+  "status": string;
+  "approve_url": string | null;
+}
+export type CatalogExportConnectPostResponse = CatalogExportConnectPostResponseData;
+
+/** Backend response type: Connection. */
+export interface CatalogExportRefreshPostResponseData extends JsonObject {
+  "connection_id": string;
+  "shop_domain": string;
+  "status": string;
+  "approve_url": string | null;
+}
+export type CatalogExportRefreshPostResponse = CatalogExportRefreshPostResponseData;
+
 /** Backend query type: HostedListQuery. */
 export interface CategoryListCategoriesGetQuery extends QueryParams {
   "page_number"?: number | null;
@@ -637,7 +668,7 @@ export interface ContentListContentsGetQuery extends QueryParams {
 /** Backend response type: models::ContentListResponse. */
 export interface ContentListContentsGetResponseDataContents extends JsonObject {
   "id": string;
-  "created_by_user_id": string;
+  "created_by_user_id": string | null;
   "created_by_author_id": string | null;
   "content": string | null;
   "auto_saved_content": string | null;
@@ -661,7 +692,7 @@ export interface ContentCreateContentPostInput extends JsonObject {
 /** Backend response type: models::ContentResponseDTO. */
 export interface ContentCreateContentPostResponseData extends JsonObject {
   "id": string;
-  "created_by_user_id": string;
+  "created_by_user_id": string | null;
   "created_by_author_id": string | null;
   "content": string | null;
   "auto_saved_content": string | null;
@@ -728,7 +759,7 @@ export type ContentDeleteContentDeleteResponse = ContentDeleteContentDeleteRespo
 /** Backend response type: models::ContentResponseDTO. */
 export interface ContentShowContentGetResponseData extends JsonObject {
   "id": string;
-  "created_by_user_id": string;
+  "created_by_user_id": string | null;
   "created_by_author_id": string | null;
   "content": string | null;
   "auto_saved_content": string | null;
@@ -752,7 +783,7 @@ export interface ContentUpdateContentPatchQuery extends QueryParams {
 /** Backend response type: models::ContentResponseDTO. */
 export interface ContentUpdateContentPatchResponseData extends JsonObject {
   "id": string;
-  "created_by_user_id": string;
+  "created_by_user_id": string | null;
   "created_by_author_id": string | null;
   "content": string | null;
   "auto_saved_content": string | null;
@@ -776,7 +807,7 @@ export interface ContentUpdateContentPutQuery extends QueryParams {
 /** Backend response type: models::ContentResponseDTO. */
 export interface ContentUpdateContentPutResponseData extends JsonObject {
   "id": string;
-  "created_by_user_id": string;
+  "created_by_user_id": string | null;
   "created_by_author_id": string | null;
   "content": string | null;
   "auto_saved_content": string | null;
@@ -806,6 +837,7 @@ export interface InventoryListInventoriesGetResponseDataInventories extends Json
   "updated_at": string;
 }
 export interface InventoryListInventoriesGetResponseData extends JsonObject {
+  "reviewed_operations": boolean;
   "inventories": InventoryListInventoriesGetResponseDataInventories[];
   "page_number": number;
   "page_size": number;
@@ -928,7 +960,14 @@ export interface StockMovementListStockMovementsGetResponse extends ApiEnvelope<
 }
 
 /** Backend request type: models::StockMovementCreateRequest. */
+export interface StockMovementCreateStockMovementPostInputReviewed extends JsonObject {
+  "id": string;
+  "quantity": number;
+  "reserved": number;
+}
 export interface StockMovementCreateStockMovementPostInput extends JsonObject {
+  "request_id"?: string | null;
+  "reviewed"?: StockMovementCreateStockMovementPostInputReviewed | null;
   "variant_id": string;
   "warehouse_id": string;
   "type": string;
@@ -949,6 +988,27 @@ export interface StockMovementCreateStockMovementPostResponseData extends JsonOb
 }
 export interface StockMovementCreateStockMovementPostResponse extends ApiEnvelope<StockMovementCreateStockMovementPostResponseData> {
 }
+
+/** Backend request type: Transfer. */
+export interface StockMovementTransferPostInputSource extends JsonObject {
+  "id": string;
+  "quantity": number;
+  "reserved": number;
+}
+export interface StockMovementTransferPostInputDestination extends JsonObject {
+  "id": string;
+  "quantity": number;
+  "reserved": number;
+}
+export interface StockMovementTransferPostInput extends JsonObject {
+  "request_id": string;
+  "source": StockMovementTransferPostInputSource;
+  "destination": StockMovementTransferPostInputDestination;
+  "quantity": number;
+  "reason": string;
+}
+/** Backend response type: Value. */
+export type StockMovementTransferPostResponse = Awaited<ReturnType<import("./index.js").ModulesApi["transferStock"]>>["data"];
 
 /** Backend query type: PaginationQuery. */
 export interface InventoryListWarehousesGetQuery extends QueryParams {
@@ -1153,11 +1213,232 @@ export interface ManagementApiRunAgentPostInput extends JsonObject {
 /** Backend response type: raw-response. */
 export type ManagementApiRunAgentPostResponse = import("./contracts.types.js").ModulesAgentRunResponse;
 
+/** Backend query type: Browse. */
+export interface ManagementApiIndexGetApiV1ManageBlocksHostTargetIdQuery extends QueryParams {
+  "page"?: number | null;
+  "size"?: number | null;
+  "search"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiIndexGetApiV1ManageBlocksHostTargetIdResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["list"]>>["data"];
+
+/** Backend request type: Text. */
+export interface ManagementApiCreatePostApiV1ManageBlocksHostTargetIdInput extends JsonObject {
+  "content": string;
+  "kind": string;
+  "position": number;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiCreatePostApiV1ManageBlocksHostTargetIdResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["create"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiRemoveDeleteApiV1ManageBlocksHostTargetIdLinkIdResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["detach"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiDetailGetApiV1ManageBlocksHostTargetIdLinkIdResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["get"]>>["data"];
+
+/** Backend request type: Place. */
+export interface ManagementApiPositionPatchInput extends JsonObject {
+  "position": number;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiPositionPatchResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["move"]>>["data"];
+
+/** Backend request type: Text. */
+export interface ManagementApiEditPutInput extends JsonObject {
+  "content": string;
+  "kind": string;
+  "position": number;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiEditPutResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["update"]>>["data"];
+
+/** Backend request type: Text. */
+export interface ManagementApiForkPutInput extends JsonObject {
+  "content": string;
+  "kind": string;
+  "position": number;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiForkPutResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["makeIndependent"]>>["data"];
+
+/** Backend query type: Cursor. */
+export interface ManagementApiHistoryGetApiV1ManageBlocksHostTargetIdLinkIdHistoryQuery extends QueryParams {
+  "before"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiHistoryGetApiV1ManageBlocksHostTargetIdLinkIdHistoryResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["history"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiPreviousGetResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["version"]>>["data"];
+
+/** Backend request type: Link. */
+export interface ManagementApiLinkPostApiV1ManageBlocksHostTargetIdLinkInput extends JsonObject {
+  "content_id": string;
+  "source_revision": string;
+  "kind": string;
+  "position": number;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiLinkPostApiV1ManageBlocksHostTargetIdLinkResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["link"]>>["data"];
+
+/** Backend query type: Browse. */
+export interface ManagementApiLibraryGetQuery extends QueryParams {
+  "page"?: number | null;
+  "size"?: number | null;
+  "search"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiLibraryGetResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["library"]>>["data"];
+
+/** Backend request type: CopyInput. */
+export interface ManagementApiInsertPostInput extends JsonObject {
+  "content": string;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiInsertPostResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["createSource"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiDiscardDeleteResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["removeSource"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiSourceGetResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["source"]>>["data"];
+
+/** Backend request type: CopyInput. */
+export interface ManagementApiRevisePatchApiV1ManageBlocksLibraryContentIdInput extends JsonObject {
+  "content": string;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiRevisePatchApiV1ManageBlocksLibraryContentIdResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["reviseSource"]>>["data"];
+
+/** Backend query type: Cursor. */
+export interface ManagementApiLogGetQuery extends QueryParams {
+  "before"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiLogGetResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["sourceHistory"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiOldGetResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["sourceVersion"]>>["data"];
+
+/** Backend query type: Browse. */
+export interface ManagementApiDestinationsGetQuery extends QueryParams {
+  "page"?: number | null;
+  "size"?: number | null;
+  "search"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiDestinationsGetResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["destinations"]>>["data"];
+
+/** Backend query type: Browse. */
+export interface ManagementApiInspectGetQuery extends QueryParams {
+  "page"?: number | null;
+  "size"?: number | null;
+  "search"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiInspectGetResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["impact"]>>["data"];
+
+/** Backend request type: SyncInput. */
+export interface ManagementApiSyncPutInput extends JsonObject {
+  "content": string;
+  "placements": number;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiSyncPutResponse = Awaited<ReturnType<import("./blocks.js").PageBlocks["syncSource"]>>["data"];
+
+/** Backend query type: QueryPage. */
+export interface ManagementApiIndexGetApiV1ManageBlogIndexQuery extends QueryParams {
+  "include_documents"?: boolean | null;
+  "collection"?: string | null;
+  "search"?: string | null;
+  "kind"?: string | null;
+  "locale"?: string | null;
+  "status"?: string | null;
+  "mine"?: boolean | null;
+  "unresolved"?: boolean | null;
+  "page"?: number | null;
+  "page_size"?: number | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiIndexGetApiV1ManageBlogIndexResponse = Awaited<ReturnType<import("./index.js").ModulesApi["blogIndex"]>>["data"];
+
+/** Backend response type: Value. */
+export type ManagementApiRemoveDeleteApiV1ManageBlogPostsIdResponse = Awaited<ReturnType<import("./index.js").ModulesApi["removeBlogPost"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiShowGetApiV1ManageBlogPostsIdResponse = Awaited<ReturnType<import("./index.js").ModulesApi["managedBlogPost"]>>["data"];
+
+/** Backend request type: BeginDraft. */
+export interface ManagementApiAdoptPostInput extends JsonObject {
+  "slug": string;
+  "locale": string;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiAdoptPostResponse = Awaited<ReturnType<import("./index.js").ModulesApi["startBlogDraft"]>>["data"];
+
+/** Backend request type: Visibility. */
+export interface ManagementApiVisibilityPatchInput extends JsonObject {
+  "active": boolean;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiVisibilityPatchResponse = Awaited<ReturnType<import("./index.js").ModulesApi["setBlogVisibility"]>>["data"];
+
+/** Backend query type: Browse. */
+export interface ManagementApiListGetApiV1ManageCatalogQuery extends QueryParams {
+  "ids"?: string | null;
+  "search"?: string | null;
+  "active"?: boolean | null;
+  "category_id"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "issue"?: string | null;
+  "threshold"?: number | null;
+  "sort"?: string | null;
+  "page"?: number | null;
+  "per_page"?: number | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiListGetApiV1ManageCatalogResponse = Awaited<ReturnType<import("./catalog.js").ProductCatalog["list"]>>["data"];
+
+/** Backend query type: Browse. */
+export interface ManagementApiReviewGetQuery extends QueryParams {
+  "ids"?: string | null;
+  "search"?: string | null;
+  "active"?: boolean | null;
+  "category_id"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "issue"?: string | null;
+  "threshold"?: number | null;
+  "sort"?: string | null;
+  "page"?: number | null;
+  "per_page"?: number | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiReviewGetResponse = Awaited<ReturnType<import("./catalog.js").ProductCatalog["review"]>>["data"];
+
+/** Backend request type: Batch. */
+export interface ManagementApiApplyPatchInputItems extends JsonObject {
+  "id": string;
+  "revision": string;
+}
+export interface ManagementApiApplyPatchInput extends JsonObject {
+  "request_id": string;
+  "active": boolean;
+  "items": ManagementApiApplyPatchInputItems[];
+}
+/** Backend response type: Value. */
+export type ManagementApiApplyPatchResponse = Awaited<ReturnType<import("./catalog.js").ProductCatalog["status"]>>["data"];
+
 /** Backend query type: ContentListQuery. */
 export interface ManagementApiListContentGetQuery extends QueryParams {
   "kind"?: string | null;
   "locale"?: string | null;
   "status"?: string | null;
+  "search"?: string | null;
+  "limit"?: number | null;
+  "offset"?: number | null;
 }
 /** Backend response type: Vec<ContentRecord>. */
 export interface ManagementApiListContentGetResponseItem extends JsonObject {
@@ -1173,6 +1454,9 @@ export interface ManagementApiListContentGetResponseItem extends JsonObject {
   "sanitized_html": string;
   "plain_text": string;
   "current_revision": number;
+  "live_revision": number | null;
+  "blog_post_id": string | null;
+  "open_reviews": number;
   "etag": string;
   "publish_at": string | null;
   "published_at": string | null;
@@ -1195,6 +1479,20 @@ export interface ManagementApiCreateContentPostInput extends JsonObject {
 /** Backend response type: raw-response. */
 export type ManagementApiCreateContentPostResponse = import("./types.js").ContentDocument;
 
+/** Backend query type: Search. */
+export interface ManagementApiIndexGetApiV1ManageContentIndexQuery extends QueryParams {
+  "kind"?: string | null;
+  "locale"?: string | null;
+  "status"?: string | null;
+  "search"?: string | null;
+  "mine"?: boolean | null;
+  "unresolved"?: boolean | null;
+  "page"?: number | null;
+  "page_size"?: number | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiIndexGetApiV1ManageContentIndexResponse = Awaited<ReturnType<import("./index.js").ModulesApi["editorialIndex"]>>["data"];
+
 /** Backend response type: raw-response. */
 export type ManagementApiGetContentGetResponse = import("./types.js").ContentDocument;
 
@@ -1211,7 +1509,52 @@ export interface ManagementApiUpdateContentPutInput extends JsonObject {
 export type ManagementApiUpdateContentPutResponse = import("./types.js").ContentDocument;
 
 /** Backend response type: raw-response. */
+export type ManagementApiDetachPostResponse = Awaited<ReturnType<import("./index.js").ModulesApi["detachBlogDocument"]>>["data"];
+
+/** Backend query type: HistoryPage. */
+export interface ManagementApiHistoryGetApiV1ManageContentIdHistoryQuery extends QueryParams {
+  "before"?: number | null;
+  "limit"?: number | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiHistoryGetApiV1ManageContentIdHistoryResponse = Awaited<ReturnType<import("./index.js").ModulesApi["editorialHistory"]>>["data"];
+
+/** Backend query type: NotePage. */
+export interface ManagementApiListGetApiV1ManageContentIdNotesQuery extends QueryParams {
+  "offset"?: number | null;
+}
+/** Backend response type: Vec<Note>. */
+export type ManagementApiListGetApiV1ManageContentIdNotesResponse = Awaited<ReturnType<import("./index.js").ModulesApi["reviewNotes"]>>["data"];
+
+/** Backend request type: NewNote. */
+export interface ManagementApiAddPostInput extends JsonObject {
+  "request_id": string;
+  "revision": number;
+  "body": string;
+  "reply_to"?: string | null;
+}
+/** Backend response type: Note. */
+export type ManagementApiAddPostResponse = Awaited<ReturnType<import("./index.js").ModulesApi["addReviewNote"]>>["data"];
+
+/** Backend request type: Resolve. */
+export interface ManagementApiResolvePatchInput extends JsonObject {
+  "resolved": boolean;
+}
+/** Backend response type: Note. */
+export type ManagementApiResolvePatchResponse = Awaited<ReturnType<import("./index.js").ModulesApi["resolveReviewNote"]>>["data"];
+
+/** Backend response type: raw-response. */
 export type ManagementApiPublishContentPostResponse = import("./types.js").ContentDocument;
+
+/** Backend response type: raw-response. */
+export type ManagementApiPublishNewPostResponse = Awaited<ReturnType<import("./index.js").ModulesApi["publishBlogDocument"]>>["data"];
+
+/** Backend request type: ReviewStatus. */
+export interface ManagementApiSendForReviewPostInput extends JsonObject {
+  "review": boolean;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiSendForReviewPostResponse = Awaited<ReturnType<import("./index.js").ModulesApi["setContentReview"]>>["data"];
 
 /** Backend response type: Vec<ContentRevisionRecord>. */
 export interface ManagementApiListContentRevisionsGetResponseItem extends JsonObject {
@@ -1228,8 +1571,14 @@ export interface ManagementApiListContentRevisionsGetResponseItem extends JsonOb
 }
 export type ManagementApiListContentRevisionsGetResponse = ManagementApiListContentRevisionsGetResponseItem[];
 
+/** Backend response type: ContentRevisionRecord. */
+export type ManagementApiRevisionGetResponse = Awaited<ReturnType<import("./index.js").ModulesApi["contentRevision"]>>["data"];
+
 /** Backend response type: raw-response. */
 export type ManagementApiRestoreContentRevisionPostResponse = import("./types.js").ContentDocument;
+
+/** Backend response type: raw-response. */
+export type ManagementApiWithdrawPostApiV1ManageContentIdWithdrawResponse = Awaited<ReturnType<import("./index.js").ModulesApi["withdrawContent"]>>["data"];
 
 /** Backend request type: CategoryImport. */
 export interface ContentTransferUpsertCategoryPutInput extends JsonObject {
@@ -1303,6 +1652,146 @@ export interface ContentTransferUpsertContentPutResponseData extends JsonObject 
 }
 export type ContentTransferUpsertContentPutResponse = ContentTransferUpsertContentPutResponseData;
 
+/** Backend query type: Orders. */
+export interface ManagementApiOrderListGetQuery extends QueryParams {
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "stage"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "buyer"?: string | null;
+  "payment"?: string | null;
+  "search"?: string | null;
+  "summary"?: boolean | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiOrderListGetResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["listOrders"]>>["data"];
+
+/** Backend request type: Orders. */
+export interface ManagementApiOrderSearchPostInput extends JsonObject {
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "stage"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "buyer"?: string | null;
+  "payment"?: string | null;
+  "search"?: string | null;
+  "summary"?: boolean | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiOrderSearchPostResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["searchOrders"]>>["data"];
+
+/** Backend query type: Interval. */
+export interface ManagementApiActivityGetApiV1ManageReportsEditorialQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type ManagementApiActivityGetApiV1ManageReportsEditorialResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["activity"]>>["data"];
+
+/** Backend query type: StockLimit. */
+export interface ManagementApiStockSummaryGetQuery extends QueryParams {
+  "threshold"?: number | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiStockSummaryGetResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["stockSummary"]>>["data"];
+
+/** Backend query type: Interval. */
+export interface ManagementApiActivityGetApiV1ManageReportsMovementsQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type ManagementApiActivityGetApiV1ManageReportsMovementsResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["activity"]>>["data"];
+
+/** Backend query type: Interval. */
+export interface ManagementApiActivityGetApiV1ManageReportsOrdersQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type ManagementApiActivityGetApiV1ManageReportsOrdersResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["activity"]>>["data"];
+
+/** Backend query type: Interval. */
+export interface ManagementApiActivityGetApiV1ManageReportsPostsQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type ManagementApiActivityGetApiV1ManageReportsPostsResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["activity"]>>["data"];
+
+/** Backend query type: Interval. */
+export interface ManagementApiActivityGetApiV1ManageReportsProductsQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type ManagementApiActivityGetApiV1ManageReportsProductsResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["activity"]>>["data"];
+
+/** Backend query type: Interval. */
+export interface ManagementApiActivityGetApiV1ManageReportsSubmissionsQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type ManagementApiActivityGetApiV1ManageReportsSubmissionsResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["activity"]>>["data"];
+
+/** Backend query type: Search. */
+export interface ManagementApiAuditGetQuery extends QueryParams {
+  "scope": string;
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "active"?: boolean | null;
+  "search"?: string | null;
+  "issue"?: string | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiAuditGetResponse = Awaited<ReturnType<import("./search-appearance.js").SearchAppearanceApi["audit"]>>["data"];
+
+/** Backend request type: Entry. */
+export interface ManagementApiCreatePostApiV1ManageSearchAppearanceInput extends JsonObject {
+  "id": string;
+  "meta_title": string;
+  "meta_url": string;
+  "meta_keyword": string;
+  "meta_description": string;
+  "meta_ld": JsonValue;
+}
+/** Backend response type: Value. */
+export type ManagementApiCreatePostApiV1ManageSearchAppearanceResponse = Awaited<ReturnType<import("./search-appearance.js").SearchAppearanceApi["create"]>>["data"];
+
+/** Backend response type: Value. */
+export type ManagementApiRemoveDeleteApiV1ManageSearchAppearanceScopeIdResponse = Awaited<ReturnType<import("./search-appearance.js").SearchAppearanceApi["remove"]>>["data"];
+
+/** Backend response type: Value. */
+export type ManagementApiDetailGetApiV1ManageSearchAppearanceScopeIdResponse = Awaited<ReturnType<import("./search-appearance.js").SearchAppearanceApi["entry"]>>["data"];
+
+/** Backend request type: Entry. */
+export interface ManagementApiRevisePatchApiV1ManageSearchAppearanceScopeIdInput extends JsonObject {
+  "id": string;
+  "meta_title": string;
+  "meta_url": string;
+  "meta_keyword": string;
+  "meta_description": string;
+  "meta_ld": JsonValue;
+}
+/** Backend response type: Value. */
+export type ManagementApiRevisePatchApiV1ManageSearchAppearanceScopeIdResponse = Awaited<ReturnType<import("./search-appearance.js").SearchAppearanceApi["revise"]>>["data"];
+
+/** Backend response type: Value. */
+export type ManagementApiUnlinkDeleteResponse = Awaited<ReturnType<import("./search-appearance.js").SearchAppearanceApi["unlink"]>>["data"];
+
+/** Backend request type: Candidate. */
+export interface ManagementApiLinkPostApiV1ManageSearchAppearanceScopeIdLinkInput extends JsonObject {
+  "id": string;
+  "revision": string;
+}
+/** Backend response type: Value. */
+export type ManagementApiLinkPostApiV1ManageSearchAppearanceScopeIdLinkResponse = Awaited<ReturnType<import("./search-appearance.js").SearchAppearanceApi["link"]>>["data"];
+
+/** Backend request type: Candidate. */
+export interface ManagementApiReplacePutInput extends JsonObject {
+  "id": string;
+  "revision": string;
+}
+/** Backend response type: Value. */
+export type ManagementApiReplacePutResponse = Awaited<ReturnType<import("./search-appearance.js").SearchAppearanceApi["replace"]>>["data"];
+
 /** Backend response type: raw-response. */
 export type ManagementApiGetSettingsGetResponse = import("./contracts.types.js").ModulesSettingsWire;
 
@@ -1319,6 +1808,99 @@ export interface ManagementApiUpdateSettingsPutInput extends JsonObject {
 }
 /** Backend response type: raw-response. */
 export type ManagementApiUpdateSettingsPutResponse = import("./contracts.types.js").ModulesSettingsWire;
+
+/** Backend response type: raw-response. */
+export type ManagementApiShowGetApiV1ManageSiteResponse = Awaited<ReturnType<import("./site.js").SiteApi["read"]>>["data"];
+
+/** Backend request type: Draft. */
+export interface ManagementApiSavePutInputDetails extends JsonObject {
+  "title": string;
+  "origin"?: string;
+  "description"?: string;
+  "logo_url"?: string;
+  "cover_url"?: string;
+  "email"?: string;
+  "phone"?: string;
+  "address"?: string;
+  "about_url"?: string;
+  "support_url"?: string;
+  "privacy_url"?: string;
+  "terms_url"?: string;
+  "shipping_url"?: string;
+  "returns_url"?: string;
+  "enamad_url"?: string;
+}
+export type ManagementApiSavePutInputSealProgress = "preparing" | "applied" | "provided" | "skipped";
+export interface ManagementApiSavePutInput extends JsonObject {
+  "details": ManagementApiSavePutInputDetails;
+  "seal_progress": ManagementApiSavePutInputSealProgress;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiSavePutResponse = Awaited<ReturnType<import("./site.js").SiteApi["save"]>>["data"];
+
+/** Backend request type: Publication. */
+export interface ManagementApiPublishPostInput extends JsonObject {
+  "confirm_origin": string;
+  "reviewed_seal"?: boolean;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiPublishPostResponse = Awaited<ReturnType<import("./site.js").SiteApi["publish"]>>["data"];
+
+/** Backend query type: History. */
+export interface ManagementApiHistoryGetApiV1ManageSiteRevisionsQuery extends QueryParams {
+  "before"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ManagementApiHistoryGetApiV1ManageSiteRevisionsResponse = Awaited<ReturnType<import("./site.js").SiteApi["history"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiPreviewGetResponse = Awaited<ReturnType<import("./site.js").SiteApi["version"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiRestorePostResponse = Awaited<ReturnType<import("./site.js").SiteApi["restore"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ManagementApiWithdrawPostApiV1ManageSiteWithdrawResponse = Awaited<ReturnType<import("./site.js").SiteApi["withdraw"]>>["data"];
+
+/** Backend request type: Stock. */
+export interface ManagementApiStockIndexPostInput extends JsonObject {
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "threshold"?: number | null;
+  "level"?: string | null;
+  "warehouse_id"?: string | null;
+  "variant_id"?: string | null;
+  "search"?: string | null;
+  "matrix"?: boolean | null;
+  "warehouse_page"?: number | null;
+}
+/** Backend response type: Value. */
+export type ManagementApiStockIndexPostResponse = Awaited<ReturnType<import("./reports.js").ModulesReportsApi["stockIndex"]>>["data"];
+
+/** Backend query type: Filters. */
+export interface RequestIndexGetQuery extends QueryParams {
+  "page_number"?: number | null;
+  "page_size"?: number | null;
+  "request_id"?: string | null;
+  "status"?: number | null;
+  "search"?: string | null;
+  "include_contacts"?: boolean | null;
+}
+/** Backend response type: Value. */
+export type RequestIndexGetResponse = Awaited<ReturnType<import("./index.js").ModulesApi["submissionIndex"]>>["data"];
+
+/** Backend response type: Value. */
+export type RequestDetailGetResponse = Awaited<ReturnType<import("./index.js").ModulesApi["submission"]>>["data"];
+
+/** Backend request type: Decision. */
+export interface RequestReviewPatchInput extends JsonObject {
+  "request_id": string;
+  "expected_revision": number;
+  "status": number;
+  "note": string;
+}
+/** Backend response type: Value. */
+export type RequestReviewPatchResponse = Awaited<ReturnType<import("./index.js").ModulesApi["reviewSubmission"]>>["data"];
 
 /** Backend request type: multipart/form-data. */
 export type MediaUploadAssetPostInput = FormData;
@@ -1615,6 +2197,34 @@ export interface ServicePricingUpdatePricingPutResponseData extends JsonObject {
 export interface ServicePricingUpdatePricingPutResponse extends ApiEnvelope<ServicePricingUpdatePricingPutResponseData> {
 }
 
+/** Backend query type: Approval. */
+export interface CatalogExportApproveGetQuery extends QueryParams {
+  "state": string;
+  "connection_id": string;
+  "code"?: string | null;
+  "error"?: string | null;
+}
+/** Backend response type: Connection. */
+export interface CatalogExportApproveGetResponseData extends JsonObject {
+  "connection_id": string;
+  "shop_domain": string;
+  "status": string;
+  "approve_url": string | null;
+}
+export type CatalogExportApproveGetResponse = CatalogExportApproveGetResponseData;
+
+/** Backend request type: FeedRequest. */
+export type RouterTorobProductsPostInputSort = "date_added_desc" | "date_updated_desc" | "product_id_desc";
+export interface RouterTorobProductsPostInput extends JsonObject {
+  "page_urls"?: string[] | null;
+  "page_uniques"?: string[] | null;
+  "page"?: number | null;
+  "sort"?: RouterTorobProductsPostInputSort | null;
+  "cursor"?: string | null;
+}
+/** Backend response type: Value. */
+export type RouterTorobProductsPostResponse = {api_version:"torob_api_v3";current_page:number|null;total:number|null;max_pages:number|null;next_cursor:string|null;products:Array<{page_unique:string;product_group_id:string;page_url:string;title:string;short_desc:string|null;image_links:string[];current_price:number;availability:boolean;spec:Record<string,string>;date_added:string;date_updated:string}>};
+
 /** Backend response type: Vec<CategoryRecord>. */
 export interface ContentTransferListPublicCategoriesGetResponseItem extends JsonObject {
   "id": string;
@@ -1716,9 +2326,15 @@ export type SearchAutocompleteGetResponse = SearchAutocompleteGetResponseData;
 /** Backend query type: Page. */
 export interface RouterListGetQuery extends QueryParams {
   "page"?: number;
+  "country"?: string | null;
+  "province"?: string | null;
+  "city"?: string | null;
 }
 /** Backend response type: Value. */
 export type RouterListGetResponse = import("./contracts.types.js").ShopCatalogResponse;
+
+/** Backend response type: raw-response. */
+export type ManagementApiPublicGetResponse = Awaited<ReturnType<import("./site.js").SiteApi["publicProfile"]>>["data"];
 
 /** Backend query type: models::ReactionDeleteQuery. */
 export interface ReactionDeleteOnTargetDeleteQuery extends QueryParams {
@@ -2514,6 +3130,16 @@ export interface OrderUpdateOrderPutInput extends JsonObject {
 export type OrderUpdateOrderPutResponseData = import("./contracts.types.js").ModulesOrderRecord;
 export type OrderUpdateOrderPutResponse = import("./contracts.types.js").ModulesOrderResponse;
 
+/** Backend request type: Advance. */
+export interface OrderAdvancePostInput extends JsonObject {
+  "request_id": string;
+  "stage": string;
+  "carrier"?: string | null;
+  "tracking"?: string | null;
+}
+/** Backend response type: OrderResponseDTO. */
+export type OrderAdvancePostResponse = Awaited<ReturnType<import("./index.js").ModulesApi["fulfillOrder"]>>["data"];
+
 /** Backend response type: Vec<models::OrderItemResponseDTO>. */
 export interface OrderListOrderItemsGetResponseItem extends JsonObject {
   "id": string;
@@ -2546,6 +3172,7 @@ export interface ProductListProductsGetQuery extends QueryParams {
 }
 /** Backend response type: models::ProductListResponse. */
 export interface ProductListProductsGetResponseDataProducts extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "description": string | null;
@@ -2582,6 +3209,7 @@ export interface ProductCreateProductPostInput extends JsonObject {
 }
 /** Backend response type: models::ProductResponseDTO. */
 export interface ProductCreateProductPostResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "description": string | null;
@@ -2607,6 +3235,7 @@ export type ProductDeleteProductDeleteResponse = ProductDeleteProductDeleteRespo
 
 /** Backend response type: models::ProductResponseDTO. */
 export interface ProductShowProductGetResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "description": string | null;
@@ -2637,6 +3266,7 @@ export interface ProductUpdateProductPatchInput extends JsonObject {
 }
 /** Backend response type: models::ProductResponseDTO. */
 export interface ProductUpdateProductPatchResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "description": string | null;
@@ -2667,6 +3297,7 @@ export interface ProductUpdateProductPutInput extends JsonObject {
 }
 /** Backend response type: models::ProductResponseDTO. */
 export interface ProductUpdateProductPutResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "description": string | null;
@@ -2690,12 +3321,13 @@ export interface ProductListProductVariantsGetQuery extends QueryParams {
 }
 /** Backend response type: models::VariantListResponse. */
 export interface ProductListProductVariantsGetResponseDataVariants extends JsonObject {
+  "revision"?: string | null;
   "id": string;
   "product_id": string;
   "name": string;
   "sku": JsonValue;
   "price": string;
-  "cost": string;
+  "cost"?: string | null;
   "weight": string;
   "stock_priority": number;
   "status": number;
@@ -2725,12 +3357,13 @@ export interface ProductCreateVariantPostInput extends JsonObject {
 }
 /** Backend response type: models::VariantResponseDTO. */
 export interface ProductCreateVariantPostResponseData extends JsonObject {
+  "revision"?: string | null;
   "id": string;
   "product_id": string;
   "name": string;
   "sku": JsonValue;
   "price": string;
-  "cost": string;
+  "cost"?: string | null;
   "weight": string;
   "stock_priority": number;
   "status": number;
@@ -2749,12 +3382,13 @@ export interface ProductListVariantsGetQuery extends QueryParams {
 }
 /** Backend response type: models::VariantListResponse. */
 export interface ProductListVariantsGetResponseDataVariants extends JsonObject {
+  "revision"?: string | null;
   "id": string;
   "product_id": string;
   "name": string;
   "sku": JsonValue;
   "price": string;
-  "cost": string;
+  "cost"?: string | null;
   "weight": string;
   "stock_priority": number;
   "status": number;
@@ -2780,12 +3414,13 @@ export type ProductDeleteVariantDeleteResponse = ProductDeleteVariantDeleteRespo
 
 /** Backend response type: models::VariantResponseDTO. */
 export interface ProductShowVariantGetResponseData extends JsonObject {
+  "revision"?: string | null;
   "id": string;
   "product_id": string;
   "name": string;
   "sku": JsonValue;
   "price": string;
-  "cost": string;
+  "cost"?: string | null;
   "weight": string;
   "stock_priority": number;
   "status": number;
@@ -2809,12 +3444,13 @@ export interface ProductUpdateVariantPatchInput extends JsonObject {
 }
 /** Backend response type: models::VariantResponseDTO. */
 export interface ProductUpdateVariantPatchResponseData extends JsonObject {
+  "revision"?: string | null;
   "id": string;
   "product_id": string;
   "name": string;
   "sku": JsonValue;
   "price": string;
-  "cost": string;
+  "cost"?: string | null;
   "weight": string;
   "stock_priority": number;
   "status": number;
@@ -2838,12 +3474,13 @@ export interface ProductUpdateVariantPutInput extends JsonObject {
 }
 /** Backend response type: models::VariantResponseDTO. */
 export interface ProductUpdateVariantPutResponseData extends JsonObject {
+  "revision"?: string | null;
   "id": string;
   "product_id": string;
   "name": string;
   "sku": JsonValue;
   "price": string;
-  "cost": string;
+  "cost"?: string | null;
   "weight": string;
   "stock_priority": number;
   "status": number;
@@ -2853,6 +3490,9 @@ export interface ProductUpdateVariantPutResponseData extends JsonObject {
 }
 export interface ProductUpdateVariantPutResponse extends ApiEnvelope<ProductUpdateVariantPutResponseData> {
 }
+
+/** Backend response type: no-content. */
+export type ProductWriteCapabilitiesGetResponse = void;
 
 /** Backend query type: HostedListQuery. */
 export interface TagListTagsGetQuery extends QueryParams {

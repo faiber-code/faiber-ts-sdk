@@ -1,34 +1,39 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-lms",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "lms": {
       "directory": "infera-lms",
-      "revision": "850511b8ce9f8dac7cf51c883c4f6dbcf2335574"
+      "revision": "54669a0d49ab785216afb50bcf9070b3adc1d6a6"
     }
   },
   "package_source_sha256": {
+    "packages/lms/src/activity.ts": "7ead6cb21b329654dd6b55e3cdb871b33d15396ae408bd2e1f46eeb84891b972",
     "packages/lms/src/branding.types.ts": "0d02d978a28df6b3aa126d0de244e58f252368464b47147d71f92eb7dbea02cd",
-    "packages/lms/src/calendar.types.ts": "4fff8da017b478abcd68ff5af633b1d2df87a4a665f2f1823d254133f348240e",
+    "packages/lms/src/calendar.types.ts": "e1d7a9a7b465716852afd098b861d8e4c5561a1b11b71f05c300ea8fc633a4e1",
     "packages/lms/src/contracts.types.ts": "313429cde46b90bd34c5d5276dc1d8e999c96d22393b67dc65cc0495a4622e30",
     "packages/lms/src/display.types.ts": "7060457aa6e85249ec98662d9fadcb38a6a39434605430ddf9ab58a11eacb573",
-    "packages/lms/src/index.ts": "8eee1f103c1f21ff8cf02f6f761a61e36ff3a0d1ebc682af285d23ed6742f8dd",
+    "packages/lms/src/homework-validation.ts": "cc224b85af830bb6a480a8f1bac47eb6811a50c208f04e358dd472dbd3f22807",
+    "packages/lms/src/index.ts": "48f5ee3d913ae7728d782981bb1ff758f0bc27e829eb7ad16970e7045039d2d1",
     "packages/lms/src/interactive.ts": "baa215f4c1ad4f9eda438b94c36a22d3504d0d0d1612510b9b34f3bae7c1d53f",
+    "packages/lms/src/library.ts": "66aa9eb860fa382039ef2a62864236151449eebfcd078d01535c0538fedc7802",
     "packages/lms/src/media.ts": "d5d72f0efbd6bd237ef306e02f9488b9e912b28bf2d4eac23af02ceb07b75512",
     "packages/lms/src/notification-settings.ts": "2784e29db21a6c2b925c3fa9c35a8523590f53bec8650ad0278791ab2c5f240a",
-    "packages/lms/src/operations.ts": "e260ca23bb0d85ee6eb717a00ebc92bf30de7339a6d5a3571bf09ff0271f5673",
-    "packages/lms/src/operations.types.ts": "23df9c5d70ec3b66ae3bdee7e1596328028cdb426dcf9626b7f877ca5ad9e777",
-    "packages/lms/src/types.ts": "63433a2a66d4d38d109fbbd48dcb85d857f7ea73998c50054b31126a1e0bb16b",
+    "packages/lms/src/operations.ts": "d6546e5d8205a797f98988246be26c44a67407398b5a936ce4f17baa8959c1c7",
+    "packages/lms/src/operations.types.ts": "fc5ef4fdd247889e487b574f649f6b691ad261984c06cc5a595bafea7ee2de7d",
+    "packages/lms/src/register.ts": "5f7ccc198fcf8df9249bf288faa44e56dbe2454d08f2c6fd43498cadf418a754",
+    "packages/lms/src/teaching.ts": "be94151dcf306819344b62b949d231c0711daf5638d43b791361f0a19b2b7f7c",
+    "packages/lms/src/types.ts": "16637856db5afc9d4cd2e0c7142c5efe19af8f67a9319c6a26413b347fd86ed8",
     "packages/lms/src/wire.types.ts": "097042cdc470246ae70be80f0fd55ce48d77e58c75c659b49636cf3dc8b3560c"
   },
   "capability_review_sha256": "7c7e8a13f29df9943d0381d80b19a70c64ddb0a761922f66143f1df35a11b60f",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 190,
-    "sha256": "cfa27426b48bcb057d0b35da617dff287de59ea109ba233a4906013bef8ac4e3"
+    "operation_count": 226,
+    "sha256": "023c7a7a8e9ce262e61dfa3c7f10aa5dcda95e89aa798e0d9d1ff42401479aa3"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

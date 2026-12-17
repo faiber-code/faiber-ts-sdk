@@ -110,3 +110,7 @@ A role label alone does not authorize an action. Instances rely on their trusted
 single-project routing boundary; clients must not invent organization identity.
 Customer UUID existence and project membership require the canonical IDP lookup;
 these local SDK tests do not establish live gateway or cross-service identity binding.
+
+## Appointment windows
+
+The new host contract accepts RFC3339 `starts_from` (inclusive) and `starts_before` (exclusive) in `reservations.list`, together with the existing bracket pagination. It returns slot `starts_at` and `ends_at` for list and detail. Older hosts may ignore bounds or omit times, so filter any dated results locally as well. Cancellation uses `reservation:cancel`. Assignments and schedules use `provider_service` and `work_schedule` action grants.

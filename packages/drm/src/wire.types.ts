@@ -522,6 +522,10 @@ export interface DrmLibraryStats {
 
 /** Source: src/models.rs. Wire fields retain snake_case; nullable output members are always present. */
 export interface DrmMediaListQuery extends QueryParams {
+  /** Root-level files only. Mutually exclusive with folder_id. */
+  unfiled?: boolean;
+  /** Files with no tag links. Mutually exclusive with tag_id. */
+  untagged?: boolean;
   search?: string | null;
   media_type?: string | null;
   folder_id?: string | null;
@@ -542,6 +546,8 @@ export interface DrmMediaDrmStatusResponse {
 
 /** Source: src/models.rs. Wire fields retain snake_case; nullable output members are always present. */
 export interface DrmMediaRecord extends DrmMedia {
+  /** Returned by services with atomic media metadata updates. */
+  organization_revision?: string;
   tags: (DrmTag)[];
   transcription: DrmMediaTranscription | null;
 }

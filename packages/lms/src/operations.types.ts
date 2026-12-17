@@ -81,6 +81,120 @@ export type CertificateUpdateCertificatePatchInput = import("./types.js").Update
 export type CertificateUpdateCertificatePatchResponse = import("./types.js").CertificateResponse;
 
 /** Backend query type: PaginationQuery. */
+export interface CertificateListGetQuery extends QueryParams {
+  "page[number]"?: number | null;
+  "page[size]"?: number | null;
+}
+/** Backend response type: PagedResult<models::CertificateTemplateResponse>. */
+export interface CertificateListGetResponseItem extends JsonObject {
+  "id": string;
+  "name": string;
+  "name_en": string | null;
+  "background_url": string;
+  "canvas_width": number;
+  "canvas_height": number;
+  "layout": JsonValue;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface CertificateListGetResponsePageMeta extends JsonObject {
+  "page": number;
+  "page_size": number;
+  "total_items": number;
+  "total_pages": number;
+}
+export interface CertificateListGetResponseData extends JsonObject {
+  "data": CertificateListGetResponseItem[];
+  "meta": CertificateListGetResponsePageMeta;
+}
+export interface CertificateListGetResponse extends ApiEnvelope<CertificateListGetResponseData> {
+}
+
+/** Backend request type: Design. */
+export interface CertificateCreatePostInput extends JsonObject {
+  "name": string;
+  "background_url"?: string | null;
+  "canvas_width": number;
+  "canvas_height": number;
+  "layout": JsonValue;
+  "status": string;
+}
+/** Backend response type: models::CertificateTemplateResponse. */
+export interface CertificateCreatePostResponseData extends JsonObject {
+  "id": string;
+  "name": string;
+  "name_en": string | null;
+  "background_url": string;
+  "canvas_width": number;
+  "canvas_height": number;
+  "layout": JsonValue;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface CertificateCreatePostResponse extends ApiEnvelope<CertificateCreatePostResponseData> {
+}
+
+/** Backend response type: models::CertificateTemplateResponse. */
+export interface CertificateShowGetResponseData extends JsonObject {
+  "id": string;
+  "name": string;
+  "name_en": string | null;
+  "background_url": string;
+  "canvas_width": number;
+  "canvas_height": number;
+  "layout": JsonValue;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface CertificateShowGetResponse extends ApiEnvelope<CertificateShowGetResponseData> {
+}
+
+/** Backend request type: Design. */
+export interface CertificateUpdatePatchInput extends JsonObject {
+  "name": string;
+  "background_url"?: string | null;
+  "canvas_width": number;
+  "canvas_height": number;
+  "layout": JsonValue;
+  "status": string;
+}
+/** Backend response type: models::CertificateTemplateResponse. */
+export interface CertificateUpdatePatchResponseData extends JsonObject {
+  "id": string;
+  "name": string;
+  "name_en": string | null;
+  "background_url": string;
+  "canvas_width": number;
+  "canvas_height": number;
+  "layout": JsonValue;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface CertificateUpdatePatchResponse extends ApiEnvelope<CertificateUpdatePatchResponseData> {
+}
+
+/** Backend response type: raw-response. */
+export type CertificateBackgroundGetResponse = ArrayBuffer;
+
+/** Backend request type: Preview. */
+export interface CertificatePreviewPostInput extends JsonObject {
+  "name": string;
+  "background_url"?: string | null;
+  "canvas_width": number;
+  "canvas_height": number;
+  "layout": JsonValue;
+  "status": string;
+  "sample_name": string;
+  "sample_course": string;
+}
+/** Backend response type: raw-response. */
+export type CertificatePreviewPostResponse = ArrayBuffer;
+
+/** Backend query type: PaginationQuery. */
 export interface CertificateIndexTemplateGetQuery extends QueryParams {
   "page[number]"?: number | null;
   "page[size]"?: number | null;
@@ -755,6 +869,7 @@ export interface ClassroomIndexSessionGetResponseItem extends JsonObject {
   "course_session": ClassroomIndexSessionGetResponseItemCourseSession | null;
   "course_session_type_id": string | null;
   "session_type": ClassroomIndexSessionGetResponseItemSessionType | null;
+  "is_complementary": boolean;
   "name": string | null;
   "session_number": number | null;
   "duration_minutes": number | null;
@@ -764,6 +879,9 @@ export interface ClassroomIndexSessionGetResponseItem extends JsonObject {
   "locked": boolean;
   "auto_unlock": boolean;
   "auto_present": boolean;
+  "playback_attendance_eligible"?: boolean | null;
+  "solo_video_teacher_id"?: string | null;
+  "solo_video_student"?: boolean | null;
   "invited": boolean;
   "student_user_ids": string[] | null;
   "session_room_id": string | null;
@@ -857,6 +975,7 @@ export interface ClassroomStoreSessionPostResponseData extends JsonObject {
   "course_session": ClassroomStoreSessionPostResponseDataCourseSession | null;
   "course_session_type_id": string | null;
   "session_type": ClassroomStoreSessionPostResponseDataSessionType | null;
+  "is_complementary": boolean;
   "name": string | null;
   "session_number": number | null;
   "duration_minutes": number | null;
@@ -866,6 +985,9 @@ export interface ClassroomStoreSessionPostResponseData extends JsonObject {
   "locked": boolean;
   "auto_unlock": boolean;
   "auto_present": boolean;
+  "playback_attendance_eligible"?: boolean | null;
+  "solo_video_teacher_id"?: string | null;
+  "solo_video_student"?: boolean | null;
   "invited": boolean;
   "student_user_ids": string[] | null;
   "session_room_id": string | null;
@@ -934,6 +1056,7 @@ export interface ClassroomShowSessionGetResponseData extends JsonObject {
   "course_session": ClassroomShowSessionGetResponseDataCourseSession | null;
   "course_session_type_id": string | null;
   "session_type": ClassroomShowSessionGetResponseDataSessionType | null;
+  "is_complementary": boolean;
   "name": string | null;
   "session_number": number | null;
   "duration_minutes": number | null;
@@ -943,6 +1066,9 @@ export interface ClassroomShowSessionGetResponseData extends JsonObject {
   "locked": boolean;
   "auto_unlock": boolean;
   "auto_present": boolean;
+  "playback_attendance_eligible"?: boolean | null;
+  "solo_video_teacher_id"?: string | null;
+  "solo_video_student"?: boolean | null;
   "invited": boolean;
   "student_user_ids": string[] | null;
   "session_room_id": string | null;
@@ -1027,6 +1153,7 @@ export interface ClassroomUpdateSessionPatchResponseData extends JsonObject {
   "course_session": ClassroomUpdateSessionPatchResponseDataCourseSession | null;
   "course_session_type_id": string | null;
   "session_type": ClassroomUpdateSessionPatchResponseDataSessionType | null;
+  "is_complementary": boolean;
   "name": string | null;
   "session_number": number | null;
   "duration_minutes": number | null;
@@ -1036,6 +1163,9 @@ export interface ClassroomUpdateSessionPatchResponseData extends JsonObject {
   "locked": boolean;
   "auto_unlock": boolean;
   "auto_present": boolean;
+  "playback_attendance_eligible"?: boolean | null;
+  "solo_video_teacher_id"?: string | null;
+  "solo_video_student"?: boolean | null;
   "invited": boolean;
   "student_user_ids": string[] | null;
   "session_room_id": string | null;
@@ -1118,11 +1248,48 @@ export interface ClassroomRecordAttendancePutResponseData extends JsonObject {
 export interface ClassroomRecordAttendancePutResponse extends ApiEnvelope<ClassroomRecordAttendancePutResponseData> {
 }
 
+/** Backend query type: Filters. */
+export interface ClassroomIndexGetApiV1ClassroomsSessionsIdRegisterQuery extends QueryParams {
+  "status"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ClassroomIndexGetApiV1ClassroomsSessionsIdRegisterResponse = Awaited<ReturnType<import("./register.js").ClassroomRegisters["get"]>>["data"];
+
+/** Backend request type: Batch. */
+export interface ClassroomUpdatePatchInputItems extends JsonObject {
+  "user_id": string;
+  "status": string;
+  "absence_reason"?: string | null;
+  "online": boolean;
+}
+export interface ClassroomUpdatePatchInput extends JsonObject {
+  "request_id": string;
+  "confirm_economy"?: boolean;
+  "items": ClassroomUpdatePatchInputItems[];
+}
+/** Backend response type: raw-response. */
+export type ClassroomUpdatePatchResponse = Awaited<ReturnType<import("./register.js").ClassroomRegisters["save"]>>["data"];
+
+/** Backend response type: bool. */
+export interface ClassroomModerationGetResponse extends ApiEnvelope<boolean> {
+}
+
 /** Backend query type: super::calendar::CalendarQuery. */
 export type ClassroomCalendarGetQuery = import("./calendar.types.js").ClassroomCalendarQuery;
 /** Backend response type: super::calendar::CalendarResponse. */
 export type ClassroomCalendarGetResponseData = import("./calendar.types.js").ClassroomCalendarData;
 export type ClassroomCalendarGetResponse = import("./calendar.types.js").ClassroomCalendarResponse;
+
+/** Backend response type: Vec<RoomLink>. */
+export interface ClassroomIndexGetApiV1ClassroomsSessionsRoomLinksResponseItem extends JsonObject {
+  "session_id": string;
+  "room_id": string;
+  "teaching": boolean;
+}
+export interface ClassroomIndexGetApiV1ClassroomsSessionsRoomLinksResponse extends ApiEnvelope<ClassroomIndexGetApiV1ClassroomsSessionsRoomLinksResponseItem[]> {
+}
 
 /** Backend query type: models::TodaySessionListQuery. */
 export interface ClassroomIndexTodaySessionsGetQuery extends QueryParams {
@@ -1180,6 +1347,7 @@ export interface ClassroomIndexTodaySessionsGetResponseItem extends JsonObject {
   "course_session": ClassroomIndexTodaySessionsGetResponseItemCourseSession | null;
   "course_session_type_id": string | null;
   "session_type": ClassroomIndexTodaySessionsGetResponseItemSessionType | null;
+  "is_complementary": boolean;
   "name": string | null;
   "session_number": number | null;
   "duration_minutes": number | null;
@@ -1189,6 +1357,9 @@ export interface ClassroomIndexTodaySessionsGetResponseItem extends JsonObject {
   "locked": boolean;
   "auto_unlock": boolean;
   "auto_present": boolean;
+  "playback_attendance_eligible"?: boolean | null;
+  "solo_video_teacher_id"?: string | null;
+  "solo_video_student"?: boolean | null;
   "invited": boolean;
   "student_user_ids": string[] | null;
   "session_room_id": string | null;
@@ -1630,6 +1801,7 @@ export interface ConfigUpdateWeekendPatchResponse extends ApiEnvelope<ConfigUpda
 
 /** Backend query type: CourseListQuery. */
 export interface CourseIndexCourseGetQuery extends QueryParams {
+  "owned_only"?: boolean;
   "page[number]"?: number | null;
   "page[size]"?: number | null;
   "category_ids"?: string | null;
@@ -1671,6 +1843,7 @@ export interface CourseIndexCourseGetResponse extends ApiEnvelope<CourseIndexCou
 
 /** Backend request type: models::CreateCourseRequest. */
 export interface CourseStoreCoursePostInput extends JsonObject {
+  "personal"?: boolean;
   "category_id"?: string | null;
   "name": string;
   "title"?: string | null;
@@ -1712,35 +1885,9 @@ export interface CourseIndexSessionGetQuery extends QueryParams {
   "page[number]"?: number | null;
   "page[size]"?: number | null;
 }
-/** Backend response type: crate::models::PagedResult<models::SessionResponse>. */
-export interface CourseIndexSessionGetResponseItem extends JsonObject {
-  "id": string;
-  "course_id": string;
-  "name": string;
-  "description": string | null;
-  "sort_order": number;
-  "session_type": string;
-  "session_type_id": string | null;
-  "exam_id": string | null;
-  "duration_minutes": number | null;
-  "auto_unlock": boolean;
-  "info": string | null;
-  "video_type": string | null;
-  "external_url": string | null;
-  "drm_mixed_media_id": string | null;
-  "status": string;
-  "created_at": string;
-  "updated_at": string;
-}
-export interface CourseIndexSessionGetResponsePageMeta extends JsonObject {
-  "page": number;
-  "page_size": number;
-  "total_items": number;
-  "total_pages": number;
-}
+/** Backend response type: super::lesson_order::SessionPage. */
 export interface CourseIndexSessionGetResponseData extends JsonObject {
-  "data": CourseIndexSessionGetResponseItem[];
-  "meta": CourseIndexSessionGetResponsePageMeta;
+  "atomic_reorder": boolean;
 }
 export interface CourseIndexSessionGetResponse extends ApiEnvelope<CourseIndexSessionGetResponseData> {
 }
@@ -1849,6 +1996,14 @@ export interface CourseUpdateSessionPatchResponseData extends JsonObject {
 }
 export interface CourseUpdateSessionPatchResponse extends ApiEnvelope<CourseUpdateSessionPatchResponseData> {
 }
+
+/** Backend request type: Reorder. */
+export interface CourseReorderPatchInput extends JsonObject {
+  "expected_ids": string[];
+  "ordered_ids": string[];
+}
+/** Backend response type: Order. */
+export type CourseReorderPatchResponse = Awaited<ReturnType<import("./index.js").LmsApi["reorderCourseSessions"]>>["data"];
 
 /** Backend response type: serde_json::Value. */
 export type CourseDestroyCourseDeleteResponse = import("./wire.types.js").LmsEmptyMutationResponse;
@@ -2746,6 +2901,171 @@ export interface ExamSubmitAttemptPostResponseData extends JsonObject {
   "questions": ExamSubmitAttemptPostResponseDataQuestions[];
 }
 export interface ExamSubmitAttemptPostResponse extends ApiEnvelope<ExamSubmitAttemptPostResponseData> {
+}
+
+/** Backend query type: PaginationQuery. */
+export interface ExamListGetQuery extends QueryParams {
+  "page[number]"?: number | null;
+  "page[size]"?: number | null;
+}
+/** Backend response type: PagedResult<models::ExamResponse>. */
+export interface ExamListGetResponseItem extends JsonObject {
+  "id": string;
+  "course_id": string | null;
+  "grade_id": string | null;
+  "name": string;
+  "description": string | null;
+  "info": string | null;
+  "cover_url": string | null;
+  "duration_minutes": number | null;
+  "passing_mark": number | null;
+  "questions_count": number | null;
+  "easy_count": number | null;
+  "medium_count": number | null;
+  "hard_count": number | null;
+  "selection_mode": string;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface ExamListGetResponsePageMeta extends JsonObject {
+  "page": number;
+  "page_size": number;
+  "total_items": number;
+  "total_pages": number;
+}
+export interface ExamListGetResponseData extends JsonObject {
+  "data": ExamListGetResponseItem[];
+  "meta": ExamListGetResponsePageMeta;
+}
+export interface ExamListGetResponse extends ApiEnvelope<ExamListGetResponseData> {
+}
+
+/** Backend request type: CreateBank. */
+export interface ExamCreatePostInput extends JsonObject {
+  "course_id": string;
+  "name": string;
+  "description"?: string | null;
+  "duration_minutes": number;
+  "passing_mark": number;
+}
+/** Backend response type: models::ExamResponse. */
+export interface ExamCreatePostResponseData extends JsonObject {
+  "id": string;
+  "course_id": string | null;
+  "grade_id": string | null;
+  "name": string;
+  "description": string | null;
+  "info": string | null;
+  "cover_url": string | null;
+  "duration_minutes": number | null;
+  "passing_mark": number | null;
+  "questions_count": number | null;
+  "easy_count": number | null;
+  "medium_count": number | null;
+  "hard_count": number | null;
+  "selection_mode": string;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface ExamCreatePostResponse extends ApiEnvelope<ExamCreatePostResponseData> {
+}
+
+/** Backend response type: models::ExamResponse. */
+export interface ExamShowGetResponseData extends JsonObject {
+  "id": string;
+  "course_id": string | null;
+  "grade_id": string | null;
+  "name": string;
+  "description": string | null;
+  "info": string | null;
+  "cover_url": string | null;
+  "duration_minutes": number | null;
+  "passing_mark": number | null;
+  "questions_count": number | null;
+  "easy_count": number | null;
+  "medium_count": number | null;
+  "hard_count": number | null;
+  "selection_mode": string;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface ExamShowGetResponse extends ApiEnvelope<ExamShowGetResponseData> {
+}
+
+/** Backend request type: Assign. */
+export interface ExamAssignPostInput extends JsonObject {
+  "request_id": string;
+  "classroom_id": string;
+  "starts_at": string;
+  "ends_at": string;
+  "student_ids"?: BackendJson<"BTreeSet<Uuid>"> | null;
+  "template_ids": BackendJson<"BTreeSet<Uuid>">;
+}
+/** Backend response type: Uuid. */
+export interface ExamAssignPostResponse extends ApiEnvelope<string> {
+}
+
+/** Backend query type: PaginationQuery. */
+export interface ExamQuestionsGetQuery extends QueryParams {
+  "page[number]"?: number | null;
+  "page[size]"?: number | null;
+}
+/** Backend response type: PagedResult<models::QuestionResponse>. */
+export interface ExamQuestionsGetResponseItem extends JsonObject {
+  "id": string;
+  "exam_id": string | null;
+  "question_text": string;
+  "question_type": string;
+  "options": JsonValue | null;
+  "correct_answer": string | null;
+  "sort_order": number;
+  "difficulty": string;
+  "points": number;
+  "media": JsonValue;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface ExamQuestionsGetResponsePageMeta extends JsonObject {
+  "page": number;
+  "page_size": number;
+  "total_items": number;
+  "total_pages": number;
+}
+export interface ExamQuestionsGetResponseData extends JsonObject {
+  "data": ExamQuestionsGetResponseItem[];
+  "meta": ExamQuestionsGetResponsePageMeta;
+}
+export interface ExamQuestionsGetResponse extends ApiEnvelope<ExamQuestionsGetResponseData> {
+}
+
+/** Backend request type: CreateQuestion. */
+export interface ExamCreateQuestionPostInput extends JsonObject {
+  "question_text": string;
+  "choices": string[];
+  "correct_choice": number;
+  "points": number;
+}
+/** Backend response type: models::QuestionResponse. */
+export interface ExamCreateQuestionPostResponseData extends JsonObject {
+  "id": string;
+  "exam_id": string | null;
+  "question_text": string;
+  "question_type": string;
+  "options": JsonValue | null;
+  "correct_answer": string | null;
+  "sort_order": number;
+  "difficulty": string;
+  "points": number;
+  "media": JsonValue;
+  "status": string;
+  "created_at": string;
+  "updated_at": string;
+}
+export interface ExamCreateQuestionPostResponse extends ApiEnvelope<ExamCreateQuestionPostResponseData> {
 }
 
 /** Backend query type: models::QuestionListQuery. */
@@ -3657,6 +3977,7 @@ export interface HomeworkIndexAssignmentGetResponseItemSupportProfile extends Js
   "gender": string | null;
 }
 export interface HomeworkIndexAssignmentGetResponseItem extends JsonObject {
+  "has_unread_messages": boolean;
   "id": string;
   "homework_id": string;
   "homework_question_id": string | null;
@@ -3742,6 +4063,7 @@ export interface HomeworkStoreAssignmentPostResponseDataSupportProfile extends J
   "gender": string | null;
 }
 export interface HomeworkStoreAssignmentPostResponseData extends JsonObject {
+  "has_unread_messages": boolean;
   "id": string;
   "homework_id": string;
   "homework_question_id": string | null;
@@ -3818,6 +4140,7 @@ export interface HomeworkShowAssignmentGetResponseDataSupportProfile extends Jso
   "gender": string | null;
 }
 export interface HomeworkShowAssignmentGetResponseData extends JsonObject {
+  "has_unread_messages": boolean;
   "id": string;
   "homework_id": string;
   "homework_question_id": string | null;
@@ -3907,6 +4230,7 @@ export interface HomeworkUpdateAssignmentPatchResponseDataSupportProfile extends
   "gender": string | null;
 }
 export interface HomeworkUpdateAssignmentPatchResponseData extends JsonObject {
+  "has_unread_messages": boolean;
   "id": string;
   "homework_id": string;
   "homework_question_id": string | null;
@@ -3937,6 +4261,39 @@ export interface HomeworkUpdateAssignmentPatchResponseData extends JsonObject {
 }
 export interface HomeworkUpdateAssignmentPatchResponse extends ApiEnvelope<HomeworkUpdateAssignmentPatchResponseData> {
 }
+
+/** Backend query type: History. */
+export interface HomeworkMessagesGetQuery extends QueryParams {
+  "before"?: string | null;
+}
+/** Backend response type: Vec<Message>. */
+export type HomeworkMessagesGetResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["thread"]>>["data"];
+
+/** Backend request type: multipart/form-data. */
+export type HomeworkSendPostInput = FormData;
+/** Backend response type: Uuid. */
+export type HomeworkSendPostResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["postMessage"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type HomeworkFileGetResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["file"]>>["data"];
+
+/** Backend request type: ReadThrough. */
+export interface HomeworkMarkReadPostInput extends JsonObject {
+  "message_id": string;
+}
+/** Backend response type: (). */
+export type HomeworkMarkReadPostResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["markRead"]>>["data"];
+
+/** Backend request type: Batch. */
+export interface HomeworkAssignBatchPostInput extends JsonObject {
+  "request_id": string;
+  "classroom_id": string;
+  "homework_id": string;
+  "student_ids"?: BackendJson<"BTreeSet<Uuid>"> | null;
+  "due_at"?: string | null;
+}
+/** Backend response type: i32. */
+export type HomeworkAssignBatchPostResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["assign"]>>["data"];
 
 /** Backend query type: models::AssignmentListQuery. */
 export interface HomeworkIndexCurrentTermAssignmentGetQuery extends QueryParams {
@@ -3996,6 +4353,7 @@ export interface HomeworkIndexCurrentTermAssignmentGetResponseItemSupportProfile
   "gender": string | null;
 }
 export interface HomeworkIndexCurrentTermAssignmentGetResponseItem extends JsonObject {
+  "has_unread_messages": boolean;
   "id": string;
   "homework_id": string;
   "homework_question_id": string | null;
@@ -4036,6 +4394,46 @@ export interface HomeworkIndexCurrentTermAssignmentGetResponseData extends JsonO
 }
 export interface HomeworkIndexCurrentTermAssignmentGetResponse extends ApiEnvelope<HomeworkIndexCurrentTermAssignmentGetResponseData> {
 }
+
+/** Backend request type: Batch. */
+export interface HomeworkPreviewPostInput extends JsonObject {
+  "request_id": string;
+  "classroom_id": string;
+  "homework_id": string;
+  "student_ids"?: BackendJson<"BTreeSet<Uuid>"> | null;
+  "due_at"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type HomeworkPreviewPostResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["preview"]>>["data"];
+
+/** Backend query type: Filters. */
+export interface HomeworkIndexGetApiV1HomeworksLibraryQuery extends QueryParams {
+  "view"?: QueryValue;
+  "set_id"?: string | null;
+  "course_id"?: string | null;
+  "search"?: string | null;
+  "status"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type HomeworkIndexGetApiV1HomeworksLibraryResponse = Awaited<ReturnType<import("./library.js").HomeworkLibraryApi["list"]>>["data"];
+
+/** Backend request type: multipart/form-data. */
+export type HomeworkCreatePostInput = import("./library.js").HomeworkLibraryInput<import("./library.js").HomeworkView>;
+/** Backend response type: raw-response. */
+export type HomeworkCreatePostResponse = Awaited<ReturnType<import("./library.js").HomeworkLibraryApi["create"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type HomeworkRemoveDeleteResponse = Awaited<ReturnType<import("./library.js").HomeworkLibraryApi["remove"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type HomeworkShowGetApiV1HomeworksLibraryKindIdResponse = Awaited<ReturnType<import("./library.js").HomeworkLibraryApi["detail"]>>["data"];
+
+/** Backend request type: multipart/form-data. */
+export type HomeworkUpdatePatchApiV1HomeworksLibraryKindIdInput = import("./library.js").HomeworkLibraryInput<import("./library.js").HomeworkView>;
+/** Backend response type: raw-response. */
+export type HomeworkUpdatePatchApiV1HomeworksLibraryKindIdResponse = Awaited<ReturnType<import("./library.js").HomeworkLibraryApi["update"]>>["data"];
 
 /** Backend query type: models::QuestionListQuery. */
 export interface HomeworkIndexQuestionGetQuery extends QueryParams {
@@ -4182,6 +4580,40 @@ export interface HomeworkUpdateQuestionPatchResponseData extends JsonObject {
 }
 export interface HomeworkUpdateQuestionPatchResponse extends ApiEnvelope<HomeworkUpdateQuestionPatchResponseData> {
 }
+
+/** Backend query type: Filters. */
+export interface HomeworkIndexGetApiV1HomeworksReviewsQuery extends QueryParams {
+  "mode"?: string | null;
+  "classroom_id"?: string | null;
+  "search"?: string | null;
+  "lane"?: string | null;
+  "overdue"?: boolean | null;
+  "page"?: number | null;
+  "size"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type HomeworkIndexGetApiV1HomeworksReviewsResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["reviews"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type HomeworkShowGetApiV1HomeworksReviewsIdResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["review"]>>["data"];
+
+/** Backend request type: Value. */
+export type HomeworkUpdatePatchApiV1HomeworksReviewsIdInput = JsonValue;
+/** Backend response type: raw-response. */
+export type HomeworkUpdatePatchApiV1HomeworksReviewsIdResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["decide"]>>["data"];
+
+/** Backend query type: Filters. */
+export interface HomeworkOptionsGetQuery extends QueryParams {
+  "classroom_id"?: string | null;
+  "selected_id"?: string | null;
+  "exercise_id"?: string | null;
+  "search"?: string | null;
+  "roster"?: boolean | null;
+  "page"?: number | null;
+  "size"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type HomeworkOptionsGetResponse = Awaited<ReturnType<import("./teaching.js").TeachingApi["roster"]>>["data"] | Awaited<ReturnType<import("./teaching.js").TeachingApi["exercises"]>>["data"] | Awaited<ReturnType<import("./teaching.js").TeachingApi["classrooms"]>>["data"];
 
 /** Backend request type: TransferUserDataInput. */
 export type TransferTransferUserDataPostInput = import("./types.js").TransferUserDataInput;
@@ -4341,6 +4773,12 @@ export type CertificateVerifyCertificateGetResponse = import("./types.js").Publi
 /** Backend response type: raw-response. */
 export type CertificateRenderCertificateImageGetResponse = import("./types.js").CertificateSvgResponse;
 
+/** Backend response type: raw-response. */
+export type ReportOverviewGetResponse = Awaited<ReturnType<import("./index.js").LmsApi["activity"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ReportClassroomsGetApiV1ReportsActivityClassroomsResponse = Awaited<ReturnType<import("./index.js").LmsApi["activityClassrooms"]>>["data"];
+
 /** Backend query type: models::AssignedStudentsQuery. */
 export interface ReportAssignedChatContactsGetQuery extends QueryParams {
   "page[number]"?: number | null;
@@ -4490,6 +4928,21 @@ export interface ReportCoursesGetQuery extends QueryParams {
 export type ReportCoursesGetResponseData = import("./wire.types.js").LmsCourseReport[];
 export type ReportCoursesGetResponse = ApiEnvelope<import("./wire.types.js").LmsCourseReport[]>;
 
+/** Backend response type: Vec<models::AssignedChatContact>. */
+export interface ReportCurrentStaffContactsGetResponseItem extends JsonObject {
+  "user_id": string;
+  "short_id"?: string | null;
+  "first_name": JsonValue | null;
+  "last_name": JsonValue | null;
+  "email": string | null;
+  "national_code": string | null;
+  "phone": string | null;
+  "gender": string | null;
+  "contact_role": string;
+}
+export interface ReportCurrentStaffContactsGetResponse extends ApiEnvelope<ReportCurrentStaffContactsGetResponseItem[]> {
+}
+
 /** Backend response type: Vec<crate::profile::ProfileSummary>. */
 export interface ReportMyStudentsGetResponseItem extends JsonObject {
   "user_id": string;
@@ -4503,6 +4956,9 @@ export interface ReportMyStudentsGetResponseItem extends JsonObject {
 }
 export interface ReportMyStudentsGetResponse extends ApiEnvelope<ReportMyStudentsGetResponseItem[]> {
 }
+
+/** Backend response type: raw-response. */
+export type ReportReportGetResponse = Awaited<ReturnType<import("./index.js").LmsApi["participation"]>>["data"];
 
 /** Backend query type: models::StudentSummaryQuery. */
 export interface ReportStudentSummaryGetQuery extends QueryParams {

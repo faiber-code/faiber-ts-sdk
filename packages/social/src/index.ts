@@ -1,6 +1,8 @@
+import { SocialReviews } from "./reviews.js";
+import type { SocialActivityResponse } from "./types.js";
 import {CommunityApi} from "./community.js";
 import { CampaignsApi } from "./campaigns.js";
-import { ServiceApi, multipart, type Identifier, type RequestOptions } from "@faiber/sdk-core";
+import { activityEdges, ServiceApi, multipart, type Identifier, type RequestOptions } from "@faiber/sdk-core";
 import type {
   AnalyticsQuery, SocialTargetCollection, CreateCategoryInput, CreateCommentInput, CreatePostInput, CreateReportInput, FeedQuery, LegacyImportInput, RecordViewInput,
   ModerateTargetInput, ModerationQueueResponse, ReactionSummaryResponse,
@@ -13,6 +15,11 @@ const id = (value: Identifier) => encodeURIComponent(value);
 
 import { SocialOperations } from "./operations.js";
 export class SocialApi extends ServiceApi {
+  /** Count new posts and comments still present, filed and closed reports and moderation decisions. Requires social:analytics:read. Returns aggregate counts without individual records. */
+  activity(edges: readonly (string | Date)[], options?: RequestOptions) {
+    return this.client.get<SocialActivityResponse>("/api/v1/admin/social/statistics/activity", { edges: activityEdges(edges) }, options);
+  }
+  readonly reviews = new SocialReviews(this.client);
   readonly community = new CommunityApi(this.client);
   readonly campaigns = new CampaignsApi(this.client);
   readonly operations = new SocialOperations(this.client);
@@ -364,3 +371,5 @@ export * from "./contracts.types.js";
 export * from "./campaigns.js";
 
 export * from "./community.js";
+
+export * from "./reviews.js";

@@ -212,6 +212,7 @@ export interface RoutesAiSendPostInput extends JsonObject {
   "knowledge_group_slugs"?: string[];
   "knowledge_level"?: number | null;
   "drm_media_ids"?: string[];
+  "attachment_ids"?: string[];
   "session_room_id"?: string | null;
 }
 /** Backend response type: Value. */
@@ -282,6 +283,7 @@ export type RoutesMembersGetResponse = import("./reviewed-wire.js").ChatMembersR
 export interface RoutesAddMemberPostInput extends JsonObject {
   "user_id": string;
   "role"?: string;
+  "can_manage"?: boolean;
 }
 /** Backend response type: Value. */
 export type RoutesAddMemberPostResponse = import("./reviewed-wire.js").ChatMemberResponse;
@@ -327,6 +329,11 @@ export type RoutesRealtimeAuthPostResponse = import("./reviewed-wire.js").ChatRe
 
 /** Backend response type: Value. */
 export type RoutesRealtimeConfigGetResponse = import("./types.js").ChatRealtimeConfigResponse;
+
+/** Backend request type: AudioMessage. */
+export type ChatStudioPlanAudioMessageInput = import("./studio.js").StudioAudioQuoteRequest;
+/** Backend response type: Value. */
+export type ChatStudioPlanAudioMessageResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioAudioMessages>;
 
 /** Backend query type: crate::conversation_history::HistoryQuery. */
 export type RoutesHistoryGetApiV1ConversationsHistoryQuery = NonNullable<Parameters<import("./integrations.js").ChatIntegrationsApi["history"]>[0]>;
@@ -398,6 +405,9 @@ export interface MemoryImportSourcePostInput extends JsonObject {
 /** Backend response type: Value. */
 export type MemoryImportSourcePostResponse = import("./reviewed-wire.js").ImportedSourceResponse;
 
+/** Backend response type: no-content. */
+export type ChatCleanupSessionArtifactsResponse = void;
+
 /** Backend response type: Vec<LearningMessage>. */
 export type RoutesHistoryGetResponse = import("./learning.js").LearningHistoryResponse;
 
@@ -419,6 +429,39 @@ export type HumanChatEventsGetQuery = import("./personal.js").PersonalChatEventQ
 /** Backend response type: UserEventPage. */
 export type HumanChatEventsGetResponse = import("./personal.js").PersonalChatResponse<import("./personal.js").PersonalChatEventPage>;
 
+/** Backend query type: Filters. */
+export interface InboxListGetQuery extends QueryParams {
+  "kind"?: string | null;
+  "unread"?: boolean;
+  "summary"?: boolean;
+  "limit"?: number | null;
+  "cursor"?: string | null;
+  "participant_id"?: string | null;
+  "q"?: string | null;
+}
+/** Backend response type: api. */
+export type InboxListGetResponse = Awaited<ReturnType<import("./personal.js").PersonalChatApi["listInbox"]>>["data"];
+
+/** Backend query type: Report. */
+export interface InboxInsightsGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: api. */
+export type InboxInsightsGetResponse = Awaited<ReturnType<import("./personal.js").PersonalChatApi["inboxInsights"]>>["data"];
+
+/** Backend request type: Filters. */
+export interface InboxSearchPostInput extends JsonObject {
+  "kind"?: string | null;
+  "unread"?: boolean;
+  "summary"?: boolean;
+  "limit"?: number | null;
+  "cursor"?: string | null;
+  "participant_id"?: string | null;
+  "q"?: string | null;
+}
+/** Backend response type: api. */
+export type InboxSearchPostResponse = Awaited<ReturnType<import("./personal.js").PersonalChatApi["searchInbox"]>>["data"];
+
 /** Backend request type: AuthInput. */
 export type HumanChatRealtimeAuthPostInput = import("./personal.js").PersonalChatRealtimeAuthInput;
 /** Backend response type: Value. */
@@ -439,6 +482,19 @@ export interface RoutesEditPutInput extends JsonObject {
 }
 /** Backend response type: Value. */
 export type RoutesEditPutResponse = import("./reviewed-wire.js").ChatMessageResponse;
+
+/** Backend request type: AttachMessageFiles. */
+export type ChatAttachAssistantFilesInput = import("./studio.js").AssistantMessageFiles;
+/** Backend response type: Value. */
+export type ChatAttachAssistantFilesResponse = import("./reviewed-wire.js").ChatEnvelope<import("./reviewed-wire.js").ChatHistoryMessage>;
+
+/** Backend request type: ForwardMessage. */
+export type RoutesForwardMessagePostInput = import("./types.js").ForwardMessageInput;
+/** Backend response type: Value. */
+export type RoutesForwardMessagePostResponse = import("./types.js").MessageResponse;
+
+/** Backend response type: no-content. */
+export type RoutesDeleteOwnMessageDeleteResponse = void;
 
 /** Backend request type: ReactionInput. */
 export interface RoutesReactPostInput extends JsonObject {
@@ -477,6 +533,89 @@ export type RoutesStreamPostInput = Parameters<import("./streaming.js").ChatStre
 /** Backend response type: raw-response. */
 export type RoutesStreamPostResponse = Awaited<ReturnType<import("./streaming.js").ChatStreamingApi["audio"]>>["data"];
 
+/** Backend request type: Value. */
+export type ChatStudioCreateAudioInput = import("./studio.js").StudioAudioSubmission;
+/** Backend response type: Value. */
+export type ChatStudioCreateAudioResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioVideoRun>;
+
+/** Backend response type: Value. */
+export type ChatStudioAudioRunResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioVideoRun>;
+
+/** Backend response type: api. */
+export type ChatStudioAudioContentResponse = ArrayBuffer | Uint8Array;
+
+/** Backend request type: Value. */
+export type ChatStudioAudioQuoteInput = import("./studio.js").StudioAudioQuoteRequest;
+/** Backend response type: Value. */
+export type ChatStudioAudioQuoteResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioAudioQuote>;
+
+/** Backend response type: Value. */
+export type ChatStudioImageModelsResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioImageCatalog>;
+
+/** Backend request type: Generate. */
+export type ChatStudioCreateImageInput = import("./studio.js").StudioImageRequest;
+/** Backend response type: Value. */
+export type ChatStudioCreateImageResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioImageRun>;
+
+/** Backend response type: Value. */
+export type ChatStudioImageRunResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioImageRun>;
+
+/** Backend response type: Value. */
+export type ChatStudioCancelImageResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioImageRun>;
+
+/** Backend response type: Value. */
+export type ChatStudioImageContentResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioImageContent>;
+
+/** Backend response type: api. */
+export type StudioLibraryEntryGetResponse = Awaited<ReturnType<import("./studio-library.js").StudioLibrary["entry"]>>["data"];
+
+/** Backend request type: Change. */
+export interface StudioLibraryRevisePatchInput extends JsonObject {
+  "title": string;
+  "favorite": boolean;
+  "archived": boolean;
+}
+/** Backend response type: api. */
+export type StudioLibraryRevisePatchResponse = Awaited<ReturnType<import("./studio-library.js").StudioLibrary["revise"]>>["data"];
+
+/** Backend response type: api. */
+export type StudioLibraryRememberPostResponse = Awaited<ReturnType<import("./studio-library.js").StudioLibrary["remember"]>>["data"];
+
+/** Backend request type: Filters. */
+export interface StudioLibrarySearchPostInput extends JsonObject {
+  "kind"?: string | null;
+  "favorite"?: boolean;
+  "view"?: string | null;
+  "q"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+  "from"?: string | null;
+  "before"?: string | null;
+}
+/** Backend response type: api. */
+export type StudioLibrarySearchPostResponse = Awaited<ReturnType<import("./studio-library.js").StudioLibrary["search"]>>["data"];
+
+/** Backend query type: Periods. */
+export interface StudioLibraryStatisticsGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: api. */
+export type StudioLibraryStatisticsGetResponse = Awaited<ReturnType<import("./studio-library.js").StudioLibrary["statistics"]>>["data"];
+
+/** Backend response type: Value. */
+export type ChatStudioVideoModelsResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioVideoCatalog>;
+
+/** Backend request type: Generate. */
+export type ChatStudioCreateVideoInput = import("./studio.js").StudioVideoRequest;
+/** Backend response type: Value. */
+export type ChatStudioCreateVideoResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioVideoRun>;
+
+/** Backend response type: Value. */
+export type ChatStudioVideoRunResponse = import("./reviewed-wire.js").ChatEnvelope<import("./studio.js").StudioVideoRun>;
+
+/** Backend response type: api. */
+export type ChatStudioVideoContentResponse = ArrayBuffer | Uint8Array;
+
 /** Backend response type: Value. */
 export type NativeAccessGetStatusGetResponse = import("@faiber/sdk-core").NativeSummaryAccessResponse;
 
@@ -500,7 +639,3 @@ export type RoutesRolesGetResponse = import("./workspace.js").WorkspaceAssistant
 
 /** Backend response type: serde_json::Value. */
 export type MainHealthGetResponse = import("./personal.js").PersonalChatResponse<import("./personal.js").ChatProcessHealth>;
-
-export type RoutesDeleteOwnMessageDeleteResponse = void;
-export type RoutesForwardMessagePostInput = import("./types.js").ForwardMessageInput;
-export type RoutesForwardMessagePostResponse = import("./types.js").MessageResponse;

@@ -1,6 +1,6 @@
 {
   "name": "faiber-ts-sdk-monorepo",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "description": "Framework-agnostic TypeScript SDK for Faiber services",
   "private": true,
   "workspaces": [
@@ -29,6 +29,7 @@
     "node": ">=18"
   },
   "devDependencies": {
+    "js-yaml": "^4.3.2",
     "openapi-typescript": "^7.13.0",
     "typescript": "^5.9.3"
   },

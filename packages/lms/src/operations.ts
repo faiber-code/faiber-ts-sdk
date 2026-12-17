@@ -180,6 +180,73 @@ export class LmsOperations extends ServiceApi {
     return this.client.request<T.CertificateUpdateCertificatePatchResponse, T.CertificateUpdateCertificatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/certificates/${encodeURIComponent(id)}`, data: data });
   }
   /**
+   * Performs the list operation for the certificate capability.
+   * Calls `GET /api/v1/certificates/owned-templates` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:certificate:template:read_own.
+   */
+  certificateListGet(params?: T.CertificateListGetQuery, options?: RequestOptions) {
+    return this.client.request<T.CertificateListGetResponse>({ ...options, method: "GET", url: `/api/v1/certificates/owned-templates`, params });
+  }
+  /**
+   * Performs the create operation for the certificate capability.
+   * Calls `POST /api/v1/certificates/owned-templates` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:certificate:template:write_own.
+   */
+  certificateCreatePost(data: T.CertificateCreatePostInput, options?: RequestOptions<T.CertificateCreatePostInput>) {
+    return this.client.request<T.CertificateCreatePostResponse, T.CertificateCreatePostInput>({ ...options, method: "POST", url: `/api/v1/certificates/owned-templates`, data: data });
+  }
+  /**
+   * Performs the show operation for the certificate capability.
+   * Calls `GET /api/v1/certificates/owned-templates/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:certificate:template:read_own.
+   */
+  certificateShowGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.CertificateShowGetResponse>({ ...options, method: "GET", url: `/api/v1/certificates/owned-templates/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the update operation for the certificate capability.
+   * Calls `PATCH /api/v1/certificates/owned-templates/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:certificate:template:write_own.
+   */
+  certificateUpdatePatch(id: Identifier, data: T.CertificateUpdatePatchInput, options?: RequestOptions<T.CertificateUpdatePatchInput>) {
+    return this.client.request<T.CertificateUpdatePatchResponse, T.CertificateUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/certificates/owned-templates/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the background operation for the certificate capability.
+   * Calls `GET /api/v1/certificates/owned-templates/{id}/background` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:certificate:template:read_own.
+   */
+  certificateBackgroundGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.CertificateBackgroundGetResponse>({ ...options, method: "GET", url: `/api/v1/certificates/owned-templates/${encodeURIComponent(id)}/background`, responseType: "arraybuffer" });
+  }
+  /**
+   * Performs the preview operation for the certificate capability.
+   * Calls `POST /api/v1/certificates/owned-templates/preview` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:certificate:template:write_own.
+   */
+  certificatePreviewPost(data: T.CertificatePreviewPostInput, options?: RequestOptions<T.CertificatePreviewPostInput>) {
+    return this.client.request<T.CertificatePreviewPostResponse, T.CertificatePreviewPostInput>({ ...options, method: "POST", url: `/api/v1/certificates/owned-templates/preview`, data: data, responseType: "arraybuffer" });
+  }
+  /**
    * List certificate template records through the mounted LMS certificate::routes handler. Returns data.data rows and data.meta pagination (page 1, size 20 by default, maximum 100).
    * Calls `GET /api/v1/certificates/templates` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -510,15 +577,62 @@ export class LmsOperations extends ServiceApi {
     return this.client.request<T.ClassroomRecordAttendancePutResponse, T.ClassroomRecordAttendancePutInput>({ ...options, method: "PUT", url: `/api/v1/classrooms/sessions/${encodeURIComponent(id)}/attendance`, data: data });
   }
   /**
+   * Performs the index operation for the classroom capability.
+   * Calls `GET /api/v1/classrooms/sessions/{id}/register` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:classroom:attendance:read.
+   */
+  classroomIndexGetApiV1ClassroomsSessionsIdRegister(id: Identifier, params?: T.ClassroomIndexGetApiV1ClassroomsSessionsIdRegisterQuery, options?: RequestOptions) {
+    return this.client.request<T.ClassroomIndexGetApiV1ClassroomsSessionsIdRegisterResponse>({ ...options, method: "GET", url: `/api/v1/classrooms/sessions/${encodeURIComponent(id)}/register`, params });
+  }
+  /**
+   * Performs the update operation for the classroom capability.
+   * Calls `PATCH /api/v1/classrooms/sessions/{id}/register` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:classroom:attendance:update.
+   */
+  classroomUpdatePatch(id: Identifier, data: T.ClassroomUpdatePatchInput, options?: RequestOptions<T.ClassroomUpdatePatchInput>) {
+    return this.client.request<T.ClassroomUpdatePatchResponse, T.ClassroomUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/classrooms/sessions/${encodeURIComponent(id)}/register`, data: data });
+  }
+  /**
+   * Performs the moderation operation for the classroom capability.
+   * Calls `GET /api/v1/classrooms/sessions/{session_id}/rooms/{room_id}/moderation/{target_id}` through the shared IDP-aware Faiber client.
+   * @param sessionId Backend path identifier `session_id`.
+   * @param roomId Backend path identifier `room_id`.
+   * @param targetId Backend path identifier `target_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session:room:moderate, session:room:moderate_own.
+   */
+  classroomModerationGet(sessionId: Identifier, roomId: Identifier, targetId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ClassroomModerationGetResponse>({ ...options, method: "GET", url: `/api/v1/classrooms/sessions/${encodeURIComponent(sessionId)}/rooms/${encodeURIComponent(roomId)}/moderation/${encodeURIComponent(targetId)}` });
+  }
+  /**
    * Return every authorized session and complete calendar details for 1–7 local days. Requires an IANA timezone and date or half-open midnight range. Type counts ignore selected type filters; summary respects all filters. Rejects invalid ranges (422), malformed queries (400), missing read permission (403), and unavailable profile enrichment (502). No pagination or enrichment requests are needed.
    * Calls `GET /api/v1/classrooms/sessions/calendar` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:classroom:read.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:classroom:read, lms:classroom:read_own.
    */
   classroomCalendarGet(params: T.ClassroomCalendarGetQuery, options?: RequestOptions) {
     return this.client.request<T.ClassroomCalendarGetResponse>({ ...options, method: "GET", url: `/api/v1/classrooms/sessions/calendar`, params });
+  }
+  /**
+   * Performs the index operation for the classroom capability.
+   * Calls `GET /api/v1/classrooms/sessions/room-links` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session:room:read_own, session:room:read, session:room:read_all, session:room:monitor_own, session:room:end_own, session:room:moderate_own, lms:classroom:read_own, lms:classroom:read.
+   */
+  classroomIndexGetApiV1ClassroomsSessionsRoomLinks(options?: RequestOptions) {
+    return this.client.request<T.ClassroomIndexGetApiV1ClassroomsSessionsRoomLinksResponse>({ ...options, method: "GET", url: `/api/v1/classrooms/sessions/room-links` });
   }
   /**
    * List today sessions records through the mounted LMS classroom::routes handler. Returns data.data rows and data.meta pagination (page 1, size 20 by default, maximum 100).
@@ -904,6 +1018,18 @@ export class LmsOperations extends ServiceApi {
     return this.client.request<T.CourseUpdateSessionPatchResponse, T.CourseUpdateSessionPatchInput>({ ...options, method: "PATCH", url: `/api/v1/courses/${encodeURIComponent(courseId)}/sessions/${encodeURIComponent(id)}`, data: data });
   }
   /**
+   * Performs the reorder operation for the course capability.
+   * Calls `PATCH /api/v1/courses/{course_id}/sessions/reorder` through the shared IDP-aware Faiber client.
+   * @param courseId Backend path identifier `course_id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:course:update, lms:course:update_own.
+   */
+  courseReorderPatch(courseId: Identifier, data: T.CourseReorderPatchInput, options?: RequestOptions<T.CourseReorderPatchInput>) {
+    return this.client.request<T.CourseReorderPatchResponse, T.CourseReorderPatchInput>({ ...options, method: "PATCH", url: `/api/v1/courses/${encodeURIComponent(courseId)}/sessions/reorder`, data: data });
+  }
+  /**
    * Delete course records through the mounted LMS course::routes handler. Successful deletion returns an empty data object.
    * Calls `DELETE /api/v1/courses/{id}` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
@@ -1271,6 +1397,75 @@ export class LmsOperations extends ServiceApi {
     return this.client.request<T.ExamSubmitAttemptPostResponse>({ ...options, method: "POST", url: `/api/v1/exams/attempts/${encodeURIComponent(id)}/submit` });
   }
   /**
+   * Performs the list operation for the exam capability.
+   * Calls `GET /api/v1/exams/banks` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:exam:bank:read_own.
+   */
+  examListGet(params?: T.ExamListGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ExamListGetResponse>({ ...options, method: "GET", url: `/api/v1/exams/banks`, params });
+  }
+  /**
+   * Performs the create operation for the exam capability.
+   * Calls `POST /api/v1/exams/banks` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:exam:bank:create_own.
+   */
+  examCreatePost(data: T.ExamCreatePostInput, options?: RequestOptions<T.ExamCreatePostInput>) {
+    return this.client.request<T.ExamCreatePostResponse, T.ExamCreatePostInput>({ ...options, method: "POST", url: `/api/v1/exams/banks`, data: data });
+  }
+  /**
+   * Performs the show operation for the exam capability.
+   * Calls `GET /api/v1/exams/banks/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:exam:bank:read_own.
+   */
+  examShowGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ExamShowGetResponse>({ ...options, method: "GET", url: `/api/v1/exams/banks/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the assign operation for the exam capability.
+   * Calls `POST /api/v1/exams/banks/{id}/assign` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:exam:assign_own.
+   */
+  examAssignPost(id: Identifier, data: T.ExamAssignPostInput, options?: RequestOptions<T.ExamAssignPostInput>) {
+    return this.client.request<T.ExamAssignPostResponse, T.ExamAssignPostInput>({ ...options, method: "POST", url: `/api/v1/exams/banks/${encodeURIComponent(id)}/assign`, data: data });
+  }
+  /**
+   * Performs the questions operation for the exam capability.
+   * Calls `GET /api/v1/exams/banks/{id}/questions` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:exam:bank:read_own.
+   */
+  examQuestionsGet(id: Identifier, params?: T.ExamQuestionsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ExamQuestionsGetResponse>({ ...options, method: "GET", url: `/api/v1/exams/banks/${encodeURIComponent(id)}/questions`, params });
+  }
+  /**
+   * Performs the create question operation for the exam capability.
+   * Calls `POST /api/v1/exams/banks/{id}/questions` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:exam:bank:update_own.
+   */
+  examCreateQuestionPost(id: Identifier, data: T.ExamCreateQuestionPostInput, options?: RequestOptions<T.ExamCreateQuestionPostInput>) {
+    return this.client.request<T.ExamCreateQuestionPostResponse, T.ExamCreateQuestionPostInput>({ ...options, method: "POST", url: `/api/v1/exams/banks/${encodeURIComponent(id)}/questions`, data: data });
+  }
+  /**
    * List exercise/question records through the mounted LMS exam::routes handler. Returns data.data rows and data.meta pagination (page 1, size 20 by default, maximum 100).
    * Calls `GET /api/v1/exams/questions` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -1612,6 +1807,65 @@ export class LmsOperations extends ServiceApi {
     return this.client.request<T.HomeworkUpdateAssignmentPatchResponse, T.HomeworkUpdateAssignmentPatchInput>({ ...options, method: "PATCH", url: `/api/v1/homeworks/assignments/${encodeURIComponent(id)}`, data: data });
   }
   /**
+   * Performs the messages operation for the homework capability.
+   * Calls `GET /api/v1/homeworks/assignments/{id}/messages` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:submit_own, lms:homework:review_own, lms:homework:review.
+   */
+  homeworkMessagesGet(id: Identifier, params?: T.HomeworkMessagesGetQuery, options?: RequestOptions) {
+    return this.client.request<T.HomeworkMessagesGetResponse>({ ...options, method: "GET", url: `/api/v1/homeworks/assignments/${encodeURIComponent(id)}/messages`, params });
+  }
+  /**
+   * Performs the send operation for the homework capability.
+   * Calls `POST /api/v1/homeworks/assignments/{id}/messages` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed multipart form.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:submit_own, lms:homework:review_own, lms:homework:review.
+   */
+  homeworkSendPost(id: Identifier, data: T.HomeworkSendPostInput, options?: RequestOptions<T.HomeworkSendPostInput>) {
+    return this.client.request<T.HomeworkSendPostResponse, T.HomeworkSendPostInput>({ ...options, method: "POST", url: `/api/v1/homeworks/assignments/${encodeURIComponent(id)}/messages`, data: data });
+  }
+  /**
+   * Performs the file operation for the homework capability.
+   * Calls `GET /api/v1/homeworks/assignments/{id}/messages/{message}/file` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param message Backend path identifier `message`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:submit_own, lms:homework:review_own, lms:homework:review.
+   */
+  homeworkFileGet(id: Identifier, message: Identifier, options?: RequestOptions) {
+    return this.client.request<T.HomeworkFileGetResponse>({ ...options, method: "GET", url: `/api/v1/homeworks/assignments/${encodeURIComponent(id)}/messages/${encodeURIComponent(message)}/file`, responseType: "arraybuffer" });
+  }
+  /**
+   * Performs the mark read operation for the homework capability.
+   * Calls `POST /api/v1/homeworks/assignments/{id}/messages/read` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:submit_own, lms:homework:review_own, lms:homework:review.
+   */
+  homeworkMarkReadPost(id: Identifier, data: T.HomeworkMarkReadPostInput, options?: RequestOptions<T.HomeworkMarkReadPostInput>) {
+    return this.client.request<T.HomeworkMarkReadPostResponse, T.HomeworkMarkReadPostInput>({ ...options, method: "POST", url: `/api/v1/homeworks/assignments/${encodeURIComponent(id)}/messages/read`, data: data });
+  }
+  /**
+   * Performs the assign batch operation for the homework capability.
+   * Calls `POST /api/v1/homeworks/assignments/batch` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:assign_own.
+   */
+  homeworkAssignBatchPost(data: T.HomeworkAssignBatchPostInput, options?: RequestOptions<T.HomeworkAssignBatchPostInput>) {
+    return this.client.request<T.HomeworkAssignBatchPostResponse, T.HomeworkAssignBatchPostInput>({ ...options, method: "POST", url: `/api/v1/homeworks/assignments/batch`, data: data });
+  }
+  /**
    * List current term assignment records through the mounted LMS homework::routes handler. Returns data.data rows and data.meta pagination (page 1, size 20 by default, maximum 100).
    * Calls `GET /api/v1/homeworks/assignments/current-term` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -1621,6 +1875,77 @@ export class LmsOperations extends ServiceApi {
    */
   homeworkIndexCurrentTermAssignmentGet(params?: T.HomeworkIndexCurrentTermAssignmentGetQuery, options?: RequestOptions) {
     return this.client.request<T.HomeworkIndexCurrentTermAssignmentGetResponse>({ ...options, method: "GET", url: `/api/v1/homeworks/assignments/current-term`, params });
+  }
+  /**
+   * Performs the preview operation for the homework capability.
+   * Calls `POST /api/v1/homeworks/assignments/preview` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:assign_own.
+   */
+  homeworkPreviewPost(data: T.HomeworkPreviewPostInput, options?: RequestOptions<T.HomeworkPreviewPostInput>) {
+    return this.client.request<T.HomeworkPreviewPostResponse, T.HomeworkPreviewPostInput>({ ...options, method: "POST", url: `/api/v1/homeworks/assignments/preview`, data: data });
+  }
+  /**
+   * Performs the index operation for the homework capability.
+   * Calls `GET /api/v1/homeworks/library` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:list, lms:homework:read, lms:homework:read_own.
+   */
+  homeworkIndexGetApiV1HomeworksLibrary(params?: T.HomeworkIndexGetApiV1HomeworksLibraryQuery, options?: RequestOptions) {
+    return this.client.request<T.HomeworkIndexGetApiV1HomeworksLibraryResponse>({ ...options, method: "GET", url: `/api/v1/homeworks/library`, params });
+  }
+  /**
+   * Performs the create operation for the homework capability.
+   * Calls `POST /api/v1/homeworks/library/{kind}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:create.
+   */
+  homeworkCreatePost(kind: Identifier, data: T.HomeworkCreatePostInput, options?: RequestOptions<T.HomeworkCreatePostInput>) {
+    return this.client.request<T.HomeworkCreatePostResponse, T.HomeworkCreatePostInput>({ ...options, method: "POST", url: `/api/v1/homeworks/library/${encodeURIComponent(kind)}`, data: data });
+  }
+  /**
+   * Performs the remove operation for the homework capability.
+   * Calls `DELETE /api/v1/homeworks/library/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework_bank:delete, lms:homework:delete, lms:homework:delete_all.
+   */
+  homeworkRemoveDelete(kind: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.HomeworkRemoveDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/homeworks/library/${encodeURIComponent(kind)}/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the show operation for the homework capability.
+   * Calls `GET /api/v1/homeworks/library/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:read.
+   */
+  homeworkShowGetApiV1HomeworksLibraryKindId(kind: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.HomeworkShowGetApiV1HomeworksLibraryKindIdResponse>({ ...options, method: "GET", url: `/api/v1/homeworks/library/${encodeURIComponent(kind)}/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the update operation for the homework capability.
+   * Calls `PATCH /api/v1/homeworks/library/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:update.
+   */
+  homeworkUpdatePatchApiV1HomeworksLibraryKindId(kind: Identifier, id: Identifier, data: T.HomeworkUpdatePatchApiV1HomeworksLibraryKindIdInput, options?: RequestOptions<T.HomeworkUpdatePatchApiV1HomeworksLibraryKindIdInput>) {
+    return this.client.request<T.HomeworkUpdatePatchApiV1HomeworksLibraryKindIdResponse, T.HomeworkUpdatePatchApiV1HomeworksLibraryKindIdInput>({ ...options, method: "PATCH", url: `/api/v1/homeworks/library/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`, data: data });
   }
   /**
    * List exercise/question records through the mounted LMS homework::routes handler. Returns data.data rows and data.meta pagination (page 1, size 20 by default, maximum 100).
@@ -1666,6 +1991,51 @@ export class LmsOperations extends ServiceApi {
    */
   homeworkUpdateQuestionPatch(id: Identifier, data: T.HomeworkUpdateQuestionPatchInput, options?: RequestOptions<T.HomeworkUpdateQuestionPatchInput>) {
     return this.client.request<T.HomeworkUpdateQuestionPatchResponse, T.HomeworkUpdateQuestionPatchInput>({ ...options, method: "PATCH", url: `/api/v1/homeworks/questions/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the index operation for the homework capability.
+   * Calls `GET /api/v1/homeworks/reviews` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:review, lms:homework:review_own.
+   */
+  homeworkIndexGetApiV1HomeworksReviews(params?: T.HomeworkIndexGetApiV1HomeworksReviewsQuery, options?: RequestOptions) {
+    return this.client.request<T.HomeworkIndexGetApiV1HomeworksReviewsResponse>({ ...options, method: "GET", url: `/api/v1/homeworks/reviews`, params });
+  }
+  /**
+   * Performs the show operation for the homework capability.
+   * Calls `GET /api/v1/homeworks/reviews/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:review, lms:homework:review_own.
+   */
+  homeworkShowGetApiV1HomeworksReviewsId(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.HomeworkShowGetApiV1HomeworksReviewsIdResponse>({ ...options, method: "GET", url: `/api/v1/homeworks/reviews/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the update operation for the homework capability.
+   * Calls `PATCH /api/v1/homeworks/reviews/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:review, lms:homework:review_own.
+   */
+  homeworkUpdatePatchApiV1HomeworksReviewsId(id: Identifier, data: T.HomeworkUpdatePatchApiV1HomeworksReviewsIdInput, options?: RequestOptions<T.HomeworkUpdatePatchApiV1HomeworksReviewsIdInput>) {
+    return this.client.request<T.HomeworkUpdatePatchApiV1HomeworksReviewsIdResponse, T.HomeworkUpdatePatchApiV1HomeworksReviewsIdInput>({ ...options, method: "PATCH", url: `/api/v1/homeworks/reviews/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the options operation for the homework capability.
+   * Calls `GET /api/v1/homeworks/teaching-options` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:homework:assign_own.
+   */
+  homeworkOptionsGet(params?: T.HomeworkOptionsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.HomeworkOptionsGetResponse>({ ...options, method: "GET", url: `/api/v1/homeworks/teaching-options`, params });
   }
   /**
    * Transfer learner-owned educational records transactionally between distinct nonnil Profile user UUIDs. Requires Idempotency-Key (1–128 printable ASCII characters without spaces); identical actor/key/payload retries replay success. Conflicts or active attempts return 409; Profile outages return 502. Declared IDP permission is user_data:transfer; the pinned handler itself checks actor presence.
@@ -2002,6 +2372,26 @@ export class LmsOperations extends ServiceApi {
     return this.client.request<T.CertificateRenderCertificateImageGetResponse>({ ...options, method: "GET", url: `/api/v1/public/certificates/${encodeURIComponent(code)}/image.svg`, responseType: "text" });
   }
   /**
+   * Performs the overview operation for the report capability.
+   * Calls `GET /api/v1/reports/activity` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:report:read.
+   */
+  reportOverviewGet(options?: RequestOptions) {
+    return this.client.request<T.ReportOverviewGetResponse>({ ...options, method: "GET", url: `/api/v1/reports/activity` });
+  }
+  /**
+   * Performs the classrooms operation for the report capability.
+   * Calls `GET /api/v1/reports/activity/classrooms` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:report:read.
+   */
+  reportClassroomsGetApiV1ReportsActivityClassrooms(options?: RequestOptions) {
+    return this.client.request<T.ReportClassroomsGetApiV1ReportsActivityClassroomsResponse>({ ...options, method: "GET", url: `/api/v1/reports/activity/classrooms` });
+  }
+  /**
    * List authorized supervised students and their Profile-linked parents, with search and standard pagination. contact_role and Profile fields are flattened in each row; upstream validation failures return 502.
    * Calls `GET /api/v1/reports/assigned-chat-contacts` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -2057,6 +2447,16 @@ export class LmsOperations extends ServiceApi {
     return this.client.request<T.ReportCoursesGetResponse>({ ...options, method: "GET", url: `/api/v1/reports/courses`, params });
   }
   /**
+   * Performs the current staff contacts operation for the report capability.
+   * Calls `GET /api/v1/reports/current-staff-contacts` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:report:read_own.
+   */
+  reportCurrentStaffContactsGet(options?: RequestOptions) {
+    return this.client.request<T.ReportCurrentStaffContactsGetResponse>({ ...options, method: "GET", url: `/api/v1/reports/current-staff-contacts` });
+  }
+  /**
    * Read Profile-verified child summaries for the authenticated parent. Upstream Profile failure returns 502.
    * Calls `GET /api/v1/reports/my-students` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -2065,6 +2465,16 @@ export class LmsOperations extends ServiceApi {
    */
   reportMyStudentsGet(options?: RequestOptions) {
     return this.client.request<T.ReportMyStudentsGetResponse>({ ...options, method: "GET", url: `/api/v1/reports/my-students` });
+  }
+  /**
+   * Performs the report operation for the report capability.
+   * Calls `GET /api/v1/reports/participation` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: lms:report:read.
+   */
+  reportReportGet(options?: RequestOptions) {
+    return this.client.request<T.ReportReportGetResponse>({ ...options, method: "GET", url: `/api/v1/reports/participation` });
   }
   /**
    * Read the authenticated learner or selected student_user_id summary and nested courses/sessions/deliveries/exams. Own access permits self or a Profile-verified child; unrelated students return 403 and Profile outages return 502.

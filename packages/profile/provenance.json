@@ -1,30 +1,32 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-profile",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "profile": {
       "directory": "infera-profile",
-      "revision": "8d4af53bddae5fcfdb0df79dd6e785912090e8f1"
+      "revision": "b8ed19a70c422207bd193b7f4e1b77b4a128895e"
     }
   },
   "package_source_sha256": {
+    "packages/profile/src/address-book.ts": "60d74324b2a5dac2d5113ccf0d167b851166f19efad74738c5a4dc0f72f44843",
     "packages/profile/src/contracts.types.ts": "3affd8fa185f1f9552f2e0f1b838fef071476c035f3a7d9479868983952caec5",
-    "packages/profile/src/index.ts": "54b81d4b2d40ea15e8eba09f26393ac61e0454823001ed6d95af60e01c8e5304",
-    "packages/profile/src/operations.ts": "0353d7bb06ae22fa47eb8a7685aa815379597f01cbec436e8bc6565334a27f3c",
-    "packages/profile/src/operations.types.ts": "da7591606cded47e3288f0c7d78431efc144c44a81de85eb47b9d27aea90d2b3",
+    "packages/profile/src/fitness-admin.ts": "4cec8f61fe7a4e5ff4da86ed05f6d4080f32f8b55ab2e7445ab41482b3e51859",
+    "packages/profile/src/index.ts": "5ebde4551ab03491cd064273a1fae64ba7428779f25c9abe6f3d5a3bc1ec984a",
+    "packages/profile/src/operations.ts": "83745236b655f1cfdd1b0269340115d4427944fe608333f9316f85e7278ffb69",
+    "packages/profile/src/operations.types.ts": "b21db8d6a05ef14d4077b0ab4ca5764b481237d232781828669f7f204f3fc859",
     "packages/profile/src/summaries.ts": "5a9ef534ec724d10b0f4251591792a39e1e50adb5c2bfdd3fe45f5699dbd01fa",
     "packages/profile/src/summaries.types.ts": "721a04a4e857881100372aa40c2a55f1395ed309e68dea33cfb697259e44facb",
-    "packages/profile/src/types.ts": "d6ef58e4da6a9084cfc68de76620eb850f6a786925890cacc69062a2234a303c",
+    "packages/profile/src/types.ts": "f821d0d51be0c195fae3b99cd1f3f2c3b0f91c588ff3e85ed216e837173133c9",
     "packages/profile/src/wire.types.ts": "11dd781597d453337c82216fba1d4de9519e969d85342e41e554b52851db23d3"
   },
   "capability_review_sha256": "fb280ef8a146c670faf81da7f6733d1fc3328be67fecb55e03c43a631a059059",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 239,
-    "sha256": "ce752332c148ec2786d341d6836430e057847376daf7b1cfd60f23115a83602a"
+    "operation_count": 254,
+    "sha256": "c4db37caa5aabecf9594281dc73089b08978d08dedfba1c8b43272d9157c6bc0"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

@@ -1,7 +1,7 @@
 /** Wire models reviewed against the pinned service handlers and repositories. */
 import type { GatewayProvider, PaymentEnvelope } from './types.js';
-export type PaymentGatewayCheckReason = 'missing_production_credentials' | 'manual_provider_verification_required' | 'credential_verified' | 'provider_rejected' | 'verification_unavailable';
-export interface PaymentGatewayCheck { id: number; provider: GatewayProvider; configured: boolean; providerVerified: boolean; reason: PaymentGatewayCheckReason }
+export type PaymentGatewayCheckReason = 'checkout_disabled' | 'sandbox' | 'missing_production_credentials' | 'manual_provider_verification_required' | 'credential_verified' | 'provider_rejected' | 'verification_unavailable';
+export interface PaymentGatewayCheck { id: number; enabled?: boolean; revision?: string; provider: GatewayProvider; configured: boolean; providerVerified: boolean; reason: PaymentGatewayCheckReason }
 export interface PaymentSetupCheck { configured: boolean; providerVerified: boolean; providers: PaymentGatewayCheck[]; checkedAt: string }
 export type PaymentSetupResponse = PaymentEnvelope<PaymentSetupCheck>;
 export type PaymentReceiptStatus = 'pending' | 'accepted' | 'rejected' | 'cancelled';

@@ -1,6 +1,34 @@
 // Source-only semantic corrections from immutable IDP 828799249ef714d333b03bded092a9d6af6ba7bb.
 // Native evidence remains independently required; these declarations do not certify release gates.
 export const idpSourceContracts = {
+  "idp:POST /api/v1/auth/secure/manage-identity/{subject}": {
+    methodName:"manageIdentity", typeBase:"IdpManageIdentity",
+    auth:"Trusted server identity launch only. Requires the internal service guard.",
+    purpose:"Resolve the project membership for a Faiber subject and issue a one-use identity grant. Pass optional member metadata in options.data.",
+    optionalInputInOptions:true,
+    input:'import("./phone-link.js").ManageMemberProfile',response:'import("./phone-link.js").ManageIdentityGrantResponse'
+  },
+  "idp:POST /api/v1/auth/support/{user_id}": {
+    methodName:"issueSupportSession", typeBase:"IdpSupportSession",
+    auth:"Server-only support gateway key plus an eligible signed-in operator with idp:user:impersonate and target visibility. The target must allow support.",
+    purpose:"Issue a short-lived access-only credential. Ineligible targets, chained sessions and insufficient authority return 403.",
+    response:'import("./phone-link.js").SupportSessionResponse'
+  },
+  "idp:GET /api/v1/users/self/phone-link": {
+    methodName:"phoneLinkStatus", typeBase:"IdpPhoneLinkStatus", auth:"Current signed-in account and valid session",
+    purpose:"Check whether this account has a verified phone before offering to link one.",
+    response:'import("./phone-link.js").PhoneLinkStatusResponse'
+  },
+  "idp:POST /api/v1/users/self/phone-link": {
+    methodName:"requestPhoneLink", typeBase:"IdpPhoneLinkSend", auth:"Current signed-in account and valid session",
+    purpose:"Request a one-time phone-link code. Sends an SMS and is rate limited. A conflicting phone can return 409.",
+    input:'import("./phone-link.js").PhoneLinkSendInput',response:'import("./phone-link.js").PhoneLinkSendResponse'
+  },
+  "idp:PUT /api/v1/users/self/phone-link": {
+    methodName:"confirmPhoneLink", typeBase:"IdpPhoneLinkConfirm", auth:"Same signed-in account and session as the request",
+    purpose:"Verify the pending code, then link the phone. Invalid or expired codes fail and may consume a verification attempt.",
+    input:'import("./phone-link.js").PhoneLinkConfirmInput',response:'import("./phone-link.js").PhoneLinkConfirmResponse'
+  },
   "idp:GET /health": {
     "auth": "no handler authentication check; deployment gateway policy is separate",
     "purpose": "Read process health and the static service version; does not verify database, broker or downstream readiness."
@@ -207,6 +235,7 @@ export const idpSourceContracts = {
     "purpose": "Fill missing self identifiers only; trims values and lowercases email. Existing identifiers cannot be replaced (409); empty input returns 422. Publishes Profile/LMS identity updates."
   },
   "idp:GET /api/v1/users/self/password": {
+    methodName:"userStatusGet",typeBase:"UserStatusGet",
     "auth": "current active Bearer/cookie session",
     "purpose": "Read whether the current account has a password identity; returns data.has_password."
   },

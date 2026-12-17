@@ -1,3 +1,4 @@
+import type { ActivityReport } from "@faiber/sdk-core";
 import type { JsonValue, QueryParams } from "@faiber/sdk-core";
 
 /** Social success envelope; meta is only emitted by paginated handlers. */
@@ -118,3 +119,7 @@ export interface SocialHealth { service: "infera-social"; version: string; statu
 export type SocialHealthResponse = SocialResponse<SocialHealth>;
 export type SocialBinaryMediaResponse = ArrayBuffer | Uint8Array;
 export type SetFeedLocationResponse = SocialResponse<FeedLocationPreference>;
+
+export type SocialMetric = "posts" | "comments" | "reports" | "resolved" | "decisions";
+export type SocialActivity = ActivityReport<SocialMetric>;
+export type SocialActivityResponse = SocialResponse<SocialActivity>;

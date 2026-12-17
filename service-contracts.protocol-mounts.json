@@ -7,11 +7,6 @@
       "service_expression": " service",
       "mounted_via": [
         {
-          "path": "infera-chat/src/main.rs",
-          "line": 6,
-          "function": "main"
-        },
-        {
           "path": "infera-chat/src/application.rs",
           "line": 17,
           "function": "router"
@@ -38,12 +33,12 @@
       "mounted_via": [
         {
           "path": "infera-crm/src/router.rs",
-          "line": 20,
+          "line": 23,
           "function": "application"
         },
         {
           "path": "infera-crm/src/router.rs",
-          "line": 71,
+          "line": 112,
           "function": "routes"
         },
         {
@@ -101,7 +96,7 @@
         },
         {
           "path": "infera-lms/src/router.rs",
-          "line": 181,
+          "line": 196,
           "function": "routes"
         }
       ]
@@ -124,7 +119,7 @@
         },
         {
           "path": "infera-lms/src/router.rs",
-          "line": 181,
+          "line": 196,
           "function": "routes"
         }
       ]
@@ -139,7 +134,7 @@
       "mounted_via": [
         {
           "path": "infera-session/src/main.rs",
-          "line": 200,
+          "line": 307,
           "function": "application_router"
         },
         {

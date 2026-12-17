@@ -24,6 +24,98 @@ export class VersionOperations extends ServiceApi {
     return this.client.request<T.RouterPublishApkPostResponse, T.RouterPublishApkPostInput>({ ...options, method: "POST", url: `/api/v1/apk/releases`, data: data });
   }
   /**
+   * Performs the release operation for the management capability.
+   * Calls `GET /api/v1/management/releases/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: release:read.
+   */
+  managementReleaseGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ManagementReleaseGetResponse>({ ...options, method: "GET", url: `/api/v1/management/releases/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the notes operation for the management capability.
+   * Calls `PUT /api/v1/management/releases/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: release:update.
+   */
+  managementNotesPut(id: Identifier, data: T.ManagementNotesPutInput, options?: RequestOptions<T.ManagementNotesPutInput>) {
+    return this.client.request<T.ManagementNotesPutResponse, T.ManagementNotesPutInput>({ ...options, method: "PUT", url: `/api/v1/management/releases/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the release status operation for the management capability.
+   * Calls `PATCH /api/v1/management/releases/{id}/status` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: release:status.
+   */
+  managementReleaseStatusPatch(id: Identifier, data: T.ManagementReleaseStatusPatchInput, options?: RequestOptions<T.ManagementReleaseStatusPatchInput>) {
+    return this.client.request<T.ManagementReleaseStatusPatchResponse, T.ManagementReleaseStatusPatchInput>({ ...options, method: "PATCH", url: `/api/v1/management/releases/${encodeURIComponent(id)}/status`, data: data });
+  }
+  /**
+   * Performs the releases operation for the management capability.
+   * Calls `POST /api/v1/management/releases/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: release:list, release:read.
+   */
+  managementReleasesPost(data: T.ManagementReleasesPostInput, options?: RequestOptions<T.ManagementReleasesPostInput>) {
+    return this.client.request<T.ManagementReleasesPostResponse, T.ManagementReleasesPostInput>({ ...options, method: "POST", url: `/api/v1/management/releases/search`, data: data });
+  }
+  /**
+   * Performs the service operation for the management capability.
+   * Calls `GET /api/v1/management/services/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: service:read.
+   */
+  managementServiceGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ManagementServiceGetResponse>({ ...options, method: "GET", url: `/api/v1/management/services/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the title operation for the management capability.
+   * Calls `PUT /api/v1/management/services/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: service:update.
+   */
+  managementTitlePut(id: Identifier, data: T.ManagementTitlePutInput, options?: RequestOptions<T.ManagementTitlePutInput>) {
+    return this.client.request<T.ManagementTitlePutResponse, T.ManagementTitlePutInput>({ ...options, method: "PUT", url: `/api/v1/management/services/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the service status operation for the management capability.
+   * Calls `PATCH /api/v1/management/services/{id}/status` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: service:status.
+   */
+  managementServiceStatusPatch(id: Identifier, data: T.ManagementServiceStatusPatchInput, options?: RequestOptions<T.ManagementServiceStatusPatchInput>) {
+    return this.client.request<T.ManagementServiceStatusPatchResponse, T.ManagementServiceStatusPatchInput>({ ...options, method: "PATCH", url: `/api/v1/management/services/${encodeURIComponent(id)}/status`, data: data });
+  }
+  /**
+   * Performs the services operation for the management capability.
+   * Calls `POST /api/v1/management/services/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: service:list, service:read.
+   */
+  managementServicesPost(data: T.ManagementServicesPostInput, options?: RequestOptions<T.ManagementServicesPostInput>) {
+    return this.client.request<T.ManagementServicesPostResponse, T.ManagementServicesPostInput>({ ...options, method: "POST", url: `/api/v1/management/services/search`, data: data });
+  }
+  /**
    * List active registered services without pagination or filters. last_version is null in this list; read a service by slug to resolve its newest active release.
    * Calls `GET /api/v1/services` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -54,6 +146,17 @@ export class VersionOperations extends ServiceApi {
    */
   serviceServiceShowAllGet(serviceSlug: string, options?: RequestOptions) {
     return this.client.request<T.ServiceServiceShowAllGetResponse>({ ...options, method: "GET", url: `/api/v1/services/${encodeURIComponent(serviceSlug)}/all` });
+  }
+  /**
+   * Performs the report operation for the management capability.
+   * Calls `GET /api/v1/statistics/activity` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: catalog:statistics.
+   */
+  managementReportGet(params?: T.ManagementReportGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ManagementReportGetResponse>({ ...options, method: "GET", url: `/api/v1/statistics/activity`, params });
   }
   /**
    * Read an active version by UUID. Malformed UUIDs return 400 and missing or inactive versions return 404. Scope is metadata, not an access filter in this handler.

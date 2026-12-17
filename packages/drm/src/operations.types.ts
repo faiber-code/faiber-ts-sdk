@@ -223,6 +223,9 @@ export type RouterDrmStatusesGetQuery = import("./wire.types.js").DrmStatusesQue
 /** Backend response type: Vec<MediaDrmStatusResponse>. */
 export type RouterDrmStatusesGetResponse = (import("./wire.types.js").DrmMediaDrmStatusResponse)[];
 
+/** Backend response type: Value. */
+export type RouterOrganizationGetResponse = Awaited<ReturnType<import("./index.js").DrmApi["organization"]>>["data"];
+
 /** Backend response type: no-content. */
 export type RouterArchivePackageDeleteResponse = void;
 
@@ -346,6 +349,13 @@ export type RouterLegacyStatusGetResponse = import("./wire.types.js").DrmLegacyS
 /** Backend response type: raw-response. */
 export type RouterPackageFileGetResponse = import("./wire.types.js").DrmPackageFile;
 
+/** Backend query type: Range. */
+export interface RouterReportGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type RouterReportGetResponse = Awaited<ReturnType<import("./index.js").DrmApi["activity"]>>["data"];
+
 /** Backend response type: serde_json::Value. */
 export type RouterStatusGetResponse = import("./wire.types.js").DrmStatus;
 
@@ -359,6 +369,13 @@ export type RouterCreateTagPostResponse = import("./wire.types.js").DrmTag;
 
 /** Backend response type: no-content. */
 export type RouterDeleteTagDeleteResponse = void;
+
+/** Backend request type: TagInput. */
+export interface RouterUpdateTagPatchInput extends JsonObject {
+  "name": string;
+}
+/** Backend response type: tag::Model. */
+export type RouterUpdateTagPatchResponse = Awaited<ReturnType<import("./index.js").DrmApi["updateTag"]>>["data"];
 
 /** Backend request type: UploadSessionInput. */
 export type RouterCreateUploadSessionPostInput = import("./wire.types.js").DrmUploadSessionInput;

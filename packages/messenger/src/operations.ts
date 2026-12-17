@@ -13,6 +13,62 @@ export class MessengerOperations extends ServiceApi {
     return this.client.request<T.RouterOpenapiJsonGetResponse>({ ...options, method: "GET", url: `/api/openapi.json` });
   }
   /**
+   * Performs the list operation for the notification capability.
+   * Calls `GET /api/v1/campaigns` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:campaign:list.
+   */
+  notificationListGetApiV1Campaigns(params?: T.NotificationListGetApiV1CampaignsQuery, options?: RequestOptions) {
+    return this.client.request<T.NotificationListGetApiV1CampaignsResponse>({ ...options, method: "GET", url: `/api/v1/campaigns`, params });
+  }
+  /**
+   * Performs the send operation for the notification capability.
+   * Calls `POST /api/v1/campaigns` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:campaign:send.
+   */
+  notificationSendPost(data: T.NotificationSendPostInput, options?: RequestOptions<T.NotificationSendPostInput>) {
+    return this.client.request<T.NotificationSendPostResponse, T.NotificationSendPostInput>({ ...options, method: "POST", url: `/api/v1/campaigns`, data: data });
+  }
+  /**
+   * Performs the show operation for the notification capability.
+   * Calls `GET /api/v1/campaigns/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:campaign:read.
+   */
+  notificationShowGetApiV1CampaignsId(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.NotificationShowGetApiV1CampaignsIdResponse>({ ...options, method: "GET", url: `/api/v1/campaigns/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the cancel operation for the notification capability.
+   * Calls `POST /api/v1/campaigns/{id}/cancel` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:campaign:cancel.
+   */
+  notificationCancelPost(id: Identifier, data: T.NotificationCancelPostInput, options?: RequestOptions<T.NotificationCancelPostInput>) {
+    return this.client.request<T.NotificationCancelPostResponse, T.NotificationCancelPostInput>({ ...options, method: "POST", url: `/api/v1/campaigns/${encodeURIComponent(id)}/cancel`, data: data });
+  }
+  /**
+   * Performs the review operation for the notification capability.
+   * Calls `POST /api/v1/campaigns/preview` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:campaign:preview.
+   */
+  notificationReviewPost(data: T.NotificationReviewPostInput, options?: RequestOptions<T.NotificationReviewPostInput>) {
+    return this.client.request<T.NotificationReviewPostResponse, T.NotificationReviewPostInput>({ ...options, method: "POST", url: `/api/v1/campaigns/preview`, data: data });
+  }
+  /**
    * List non-deleted numeric channel groupings without pagination; each item has id and name.
    * Calls `GET /api/v1/channels` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -89,6 +145,39 @@ export class MessengerOperations extends ServiceApi {
     return this.client.request<T.DashboardDashboardShowGetResponse>({ ...options, method: "GET", url: `/api/v1/dashboard` });
   }
   /**
+   * Performs the list operation for the notification capability.
+   * Calls `GET /api/v1/deliveries` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:notification:list.
+   */
+  notificationListGetApiV1Deliveries(params?: T.NotificationListGetApiV1DeliveriesQuery, options?: RequestOptions) {
+    return this.client.request<T.NotificationListGetApiV1DeliveriesResponse>({ ...options, method: "GET", url: `/api/v1/deliveries`, params });
+  }
+  /**
+   * Performs the show operation for the notification capability.
+   * Calls `GET /api/v1/deliveries/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:notification:read.
+   */
+  notificationShowGetApiV1DeliveriesId(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.NotificationShowGetApiV1DeliveriesIdResponse>({ ...options, method: "GET", url: `/api/v1/deliveries/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the search operation for the notification capability.
+   * Calls `POST /api/v1/deliveries/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:notification:read.
+   */
+  notificationSearchPost(data: T.NotificationSearchPostInput, options?: RequestOptions<T.NotificationSearchPostInput>) {
+    return this.client.request<T.NotificationSearchPostResponse, T.NotificationSearchPostInput>({ ...options, method: "POST", url: `/api/v1/deliveries/search`, data: data });
+  }
+  /**
    * Read direct integration fields and SDK language snippets in an API envelope. Optional direct fields are omitted when absent.
    * Calls `GET /api/v1/integration/docs` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -162,6 +251,18 @@ export class MessengerOperations extends ServiceApi {
    */
   notificationNotificationsMarkReadPatch(id: Identifier, params?: T.NotificationNotificationsMarkReadPatchQuery, options?: RequestOptions) {
     return this.client.request<T.NotificationNotificationsMarkReadPatchResponse>({ ...options, method: "PATCH", url: `/api/v1/notifications/${encodeURIComponent(id)}/read`, params });
+  }
+  /**
+   * Performs the notifications sms delivery operation for the notification capability.
+   * Calls `GET /api/v1/notifications/{id}/sms-deliveries/{service_id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param serviceId Backend path identifier `service_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:notification:read.
+   */
+  notificationNotificationsSmsDeliveryGet(id: Identifier, serviceId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.NotificationNotificationsSmsDeliveryGetResponse>({ ...options, method: "GET", url: `/api/v1/notifications/${encodeURIComponent(id)}/sms-deliveries/${encodeURIComponent(serviceId)}` });
   }
   /**
    * Page current non-nil actor recipient records using literal page[number]/page[size], default 1/20 and size clamp 1..100; filtered by optional important before pagination, ordered created_at/id descending. Recipient DTO excludes routing/provider diagnostics; description is body copy. Unauthenticated actor is 401, missing self-read permission is 403.
@@ -372,14 +473,26 @@ export class MessengerOperations extends ServiceApi {
     return this.client.request<T.ServiceServicesUpdatePatchResponse, T.ServiceServicesUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/services/${encodeURIComponent(id)}`, data: data });
   }
   /**
+   * Performs the create paused operation for the service capability.
+   * Calls `POST /api/v1/services/paused` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:service:create.
+   */
+  serviceCreatePausedPost(data: T.ServiceCreatePausedPostInput, options?: RequestOptions<T.ServiceCreatePausedPostInput>) {
+    return this.client.request<T.ServiceCreatePausedPostResponse, T.ServiceCreatePausedPostInput>({ ...options, method: "POST", url: `/api/v1/services/paused`, data: data });
+  }
+  /**
    * Inspect provider setup and return configured/providerVerified per channel/provider with checkedAt. May contact SMTP and Ghasedak account/template APIs, without sending notifications. Provider enum labels in this report use Rust variant casing; HTTP 200 is not evidence every provider is verified.
    * Calls `POST /api/v1/services/setup-check` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Authenticated IDP context; admin:service:read.
    */
-  serviceSetupCheckPost(options?: RequestOptions) {
-    return this.client.request<T.ServiceSetupCheckPostResponse>({ ...options, method: "POST", url: `/api/v1/services/setup-check` });
+  serviceSetupCheckPost(params?: T.ServiceSetupCheckPostQuery, options?: RequestOptions) {
+    return this.client.request<T.ServiceSetupCheckPostResponse>({ ...options, method: "POST", url: `/api/v1/services/setup-check`, params });
   }
   /**
    * Server-only OTP readiness using x-website-otp-token header; token must be configured with >=32 characters. Missing configuration is 503, wrong token 401. May contact Ghasedak read APIs; sends no messages. Returns raw {ready}, no envelope.
@@ -390,6 +503,37 @@ export class MessengerOperations extends ServiceApi {
    */
   serviceReadinessPost(options?: RequestOptions) {
     return this.client.request<T.ServiceReadinessPostResponse>({ ...options, method: "POST", url: `/api/v1/services/website-otp-readiness` });
+  }
+  /**
+   * Performs the statistics operation for the notification capability.
+   * Calls `GET /api/v1/statistics/notifications` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:notification:statistics.
+   */
+  notificationStatisticsGet(params?: T.NotificationStatisticsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.NotificationStatisticsGetResponse>({ ...options, method: "GET", url: `/api/v1/statistics/notifications`, params });
+  }
+  /**
+   * Performs the directory operation for the template capability.
+   * Calls `GET /api/v1/template-directory` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:template:list.
+   */
+  templateDirectoryGet(options?: RequestOptions) {
+    return this.client.request<T.TemplateDirectoryGetResponse>({ ...options, method: "GET", url: `/api/v1/template-directory` });
+  }
+  /**
+   * Performs the directory operation for the template capability.
+   * Calls `POST /api/v1/template-directory` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:template:read.
+   */
+  templateDirectoryPost(options?: RequestOptions) {
+    return this.client.request<T.TemplateDirectoryPostResponse>({ ...options, method: "POST", url: `/api/v1/template-directory` });
   }
   /**
    * List non-deleted templates without pagination; params is persisted dynamic JSON and channel_id is nullable.
@@ -470,6 +614,28 @@ export class MessengerOperations extends ServiceApi {
     return this.client.request<T.TemplateTemplateContentsCreatePostResponse, T.TemplateTemplateContentsCreatePostInput>({ ...options, method: "POST", url: `/api/v1/templates/${encodeURIComponent(id)}/contents`, data: data });
   }
   /**
+   * Performs the review operation for the template capability.
+   * Calls `GET /api/v1/templates/{id}/review` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:template:read.
+   */
+  templateReviewGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.TemplateReviewGetResponse>({ ...options, method: "GET", url: `/api/v1/templates/${encodeURIComponent(id)}/review` });
+  }
+  /**
+   * Performs the remove content operation for the template capability.
+   * Calls `DELETE /api/v1/templates/contents/{content_id}` through the shared IDP-aware Faiber client.
+   * @param contentId Backend path identifier `content_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:template:delete_content.
+   */
+  templateRemoveContentDelete(contentId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.TemplateRemoveContentDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/templates/contents/${encodeURIComponent(contentId)}` });
+  }
+  /**
    * Patch text/options for numeric content_id. Null/omission preserves; channel cannot change. Missing/deleted content is 404; returns HTTP 200.
    * Calls `PATCH /api/v1/templates/contents/{content_id}` through the shared IDP-aware Faiber client.
    * @param contentId Backend path identifier `content_id`.
@@ -480,6 +646,17 @@ export class MessengerOperations extends ServiceApi {
    */
   templateTemplateContentsUpdatePatch(contentId: Identifier, data: T.TemplateTemplateContentsUpdatePatchInput, options?: RequestOptions<T.TemplateTemplateContentsUpdatePatchInput>) {
     return this.client.request<T.TemplateTemplateContentsUpdatePatchResponse, T.TemplateTemplateContentsUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/templates/contents/${encodeURIComponent(contentId)}`, data: data });
+  }
+  /**
+   * Performs the create with content operation for the template capability.
+   * Calls `POST /api/v1/templates/with-content` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:template:create_content.
+   */
+  templateCreateWithContentPost(data: T.TemplateCreateWithContentPostInput, options?: RequestOptions<T.TemplateCreateWithContentPostInput>) {
+    return this.client.request<T.TemplateCreateWithContentPostResponse, T.TemplateCreateWithContentPostInput>({ ...options, method: "POST", url: `/api/v1/templates/with-content`, data: data });
   }
   /**
    * Read authenticated Web Push availability and public key. Missing/invalid VAPID configuration returns enabled=false/public_key=null (HTTP 200).

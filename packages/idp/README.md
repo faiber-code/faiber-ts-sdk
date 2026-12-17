@@ -199,3 +199,13 @@ and refresh tokens are never included in the navigation URL. Do not log or store
 that URL. The final redirect must be approved by the IDP. Local apps should return
 through their registered PKCE authorization callback, then restore the profile
 route. A callback marker alone does not prove linking: reload linked identities.
+
+### Linking a phone to the signed-in account
+
+Use `idp.operations.phoneLinkStatus({ signal })` to check `response.data.data.verified`.
+After a user asks to link a phone, call `idp.operations.requestPhoneLink({ phone }, { signal })`.
+This sends an SMS. Finish in the same authenticated session with
+`idp.operations.confirmPhoneLink({ code }, { signal })`. Keep the code in memory and avoid
+automatic retries. Invalid codes consume attempts, and an existing link can produce a conflict.
+All three methods return complete Axios responses and reject with Axios errors.
+The Manage identity and support credential operations are restricted to trusted backend callers.

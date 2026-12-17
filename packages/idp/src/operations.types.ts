@@ -311,6 +311,7 @@ export interface AuthLinkedFaiberWalletTopupPostResponse extends ApiEnvelope<Aut
 
 /** Backend request type: PasswordTokenRequest. */
 export interface AuthLoginPostInput extends JsonObject {
+  "session_target"?: string | null;
   "grant_type": string;
   "username": string;
   "password": string;
@@ -388,6 +389,7 @@ export interface AuthOauthProvidersGetResponse extends ApiEnvelope<AuthOauthProv
 
 /** Backend request type: OTPTokenRequest. */
 export interface AuthOtpLoginPostInput extends JsonObject {
+  "session_target"?: string | null;
   "grant_type": string;
   "username": string;
   "otp_code": string;
@@ -418,6 +420,11 @@ export interface AuthIssueHandoffTokenPostInput extends JsonObject {
 /** Backend response type: api. */
 export type AuthIssueHandoffTokenPostResponse = import("./contracts.types.js").HandoffTokenResponse;
 
+/** Backend request type: super::manage_identity::MemberProfile. */
+export type IdpManageIdentityInput = import("./phone-link.js").ManageMemberProfile;
+/** Backend response type: ManageIdentityToken. */
+export type IdpManageIdentityResponse = import("./phone-link.js").ManageIdentityGrantResponse;
+
 /** Backend response type: Vec<SessionResponse>. */
 export interface AuthListSessionsGetResponseItemClient extends JsonObject {
   "id": string;
@@ -446,6 +453,9 @@ export interface AuthDeleteSessionDeleteResponseData extends JsonObject {
 }
 export type AuthDeleteSessionDeleteResponse = AuthDeleteSessionDeleteResponseData;
 
+/** Backend response type: serde_json::Value. */
+export type IdpSupportSessionResponse = import("./phone-link.js").SupportSessionResponse;
+
 /** Backend query type: TokenQuery. */
 export interface AuthLoginTokenGetQuery extends QueryParams {
   "token": string;
@@ -462,6 +472,7 @@ export type AuthValidateOptionsResponse = void;
 
 /** Backend request type: PasswordTokenRequest. */
 export interface AuthLoginWebPostInput extends JsonObject {
+  "session_target"?: string | null;
   "grant_type": string;
   "username": string;
   "password": string;
@@ -889,6 +900,9 @@ export interface OauthClientsBootstrapWebsitePostResponse extends ApiEnvelope<Oa
 
 /** Backend query type: UsersQuery. */
 export interface UserUsersIndexGetQuery extends QueryParams {
+  "created_from"?: string | null;
+  "created_before"?: string | null;
+  "has_session"?: boolean | null;
   "search"?: string | null;
   "status"?: string | null;
   "role_id"?: string | null;
@@ -901,7 +915,15 @@ export interface UserUsersIndexGetResponseDataUsersRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserUsersIndexGetResponseDataUsersManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUsersIndexGetResponseDataUsers extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -912,6 +934,7 @@ export interface UserUsersIndexGetResponseDataUsers extends JsonObject {
   "active_sessions": number;
   "roles": UserUsersIndexGetResponseDataUsersRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUsersIndexGetResponseDataUsersManageProfile | null;
 }
 export interface UserUsersIndexGetResponseDataRoleFilter extends JsonObject {
   "version": number;
@@ -926,12 +949,14 @@ export interface UserUsersIndexGetResponseData extends JsonObject {
   "page": number;
   "per_page": number;
   "role_filter"?: UserUsersIndexGetResponseDataRoleFilter | null;
+  "directory_filters": number;
 }
 export interface UserUsersIndexGetResponse extends ApiEnvelope<UserUsersIndexGetResponseData> {
 }
 
 /** Backend request type: CreateUser. */
 export interface UserUserCreatePostInput extends JsonObject {
+  "display_name"?: string | null;
   "phone"?: string | null;
   "email"?: string | null;
   "national_code"?: string | null;
@@ -943,7 +968,15 @@ export interface UserUserCreatePostResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserUserCreatePostResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUserCreatePostResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -954,6 +987,7 @@ export interface UserUserCreatePostResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserUserCreatePostResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUserCreatePostResponseDataUserManageProfile | null;
 }
 export interface UserUserCreatePostResponseData extends JsonObject {
   "user": UserUserCreatePostResponseDataUser;
@@ -966,7 +1000,15 @@ export interface UserUserDeleteDeleteResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserUserDeleteDeleteResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUserDeleteDeleteResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -977,6 +1019,7 @@ export interface UserUserDeleteDeleteResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserUserDeleteDeleteResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUserDeleteDeleteResponseDataUserManageProfile | null;
 }
 export interface UserUserDeleteDeleteResponseData extends JsonObject {
   "user": UserUserDeleteDeleteResponseDataUser;
@@ -989,7 +1032,15 @@ export interface UserUserFindGetResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserUserFindGetResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUserFindGetResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1000,6 +1051,7 @@ export interface UserUserFindGetResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserUserFindGetResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUserFindGetResponseDataUserManageProfile | null;
 }
 export interface UserUserFindGetResponseData extends JsonObject {
   "user": UserUserFindGetResponseDataUser;
@@ -1007,18 +1059,22 @@ export interface UserUserFindGetResponseData extends JsonObject {
 export interface UserUserFindGetResponse extends ApiEnvelope<UserUserFindGetResponseData> {
 }
 
-/** Backend request type: UpdateUser. */
-export interface UserUserUpdatePatchInput extends JsonObject {
-  "phone"?: string | null;
-  "email"?: string | null;
-  "national_code"?: string | null;
-}
+/** Backend request type: serde_json::Value. */
+export type UserUserUpdatePatchInput = JsonValue;
 /** Backend response type: UserResponse. */
 export interface UserUserUpdatePatchResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserUserUpdatePatchResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUserUpdatePatchResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1029,6 +1085,7 @@ export interface UserUserUpdatePatchResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserUserUpdatePatchResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUserUpdatePatchResponseDataUserManageProfile | null;
 }
 export interface UserUserUpdatePatchResponseData extends JsonObject {
   "user": UserUserUpdatePatchResponseDataUser;
@@ -1036,18 +1093,22 @@ export interface UserUserUpdatePatchResponseData extends JsonObject {
 export interface UserUserUpdatePatchResponse extends ApiEnvelope<UserUserUpdatePatchResponseData> {
 }
 
-/** Backend request type: UpdateUser. */
-export interface UserUserUpdatePutInput extends JsonObject {
-  "phone"?: string | null;
-  "email"?: string | null;
-  "national_code"?: string | null;
-}
+/** Backend request type: serde_json::Value. */
+export type UserUserUpdatePutInput = JsonValue;
 /** Backend response type: UserResponse. */
 export interface UserUserUpdatePutResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserUserUpdatePutResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUserUpdatePutResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1058,6 +1119,7 @@ export interface UserUserUpdatePutResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserUserUpdatePutResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUserUpdatePutResponseDataUserManageProfile | null;
 }
 export interface UserUserUpdatePutResponseData extends JsonObject {
   "user": UserUserUpdatePutResponseDataUser;
@@ -1074,7 +1136,15 @@ export interface UserChangePasswordPatchResponseDataUserRoles extends JsonObject
   "id": string;
   "name": string;
 }
+export interface UserChangePasswordPatchResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserChangePasswordPatchResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1085,6 +1155,7 @@ export interface UserChangePasswordPatchResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserChangePasswordPatchResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserChangePasswordPatchResponseDataUserManageProfile | null;
 }
 export interface UserChangePasswordPatchResponseData extends JsonObject {
   "user": UserChangePasswordPatchResponseDataUser;
@@ -1101,7 +1172,15 @@ export interface UserChangePasswordPutResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserChangePasswordPutResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserChangePasswordPutResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1112,6 +1191,7 @@ export interface UserChangePasswordPutResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserChangePasswordPutResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserChangePasswordPutResponseDataUserManageProfile | null;
 }
 export interface UserChangePasswordPutResponseData extends JsonObject {
   "user": UserChangePasswordPutResponseDataUser;
@@ -1128,7 +1208,15 @@ export interface UserChangeRolesPatchResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserChangeRolesPatchResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserChangeRolesPatchResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1139,6 +1227,7 @@ export interface UserChangeRolesPatchResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserChangeRolesPatchResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserChangeRolesPatchResponseDataUserManageProfile | null;
 }
 export interface UserChangeRolesPatchResponseData extends JsonObject {
   "user": UserChangeRolesPatchResponseDataUser;
@@ -1155,7 +1244,15 @@ export interface UserChangeRolesPutResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserChangeRolesPutResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserChangeRolesPutResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1166,6 +1263,7 @@ export interface UserChangeRolesPutResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserChangeRolesPutResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserChangeRolesPutResponseDataUserManageProfile | null;
 }
 export interface UserChangeRolesPutResponseData extends JsonObject {
   "user": UserChangeRolesPutResponseDataUser;
@@ -1182,7 +1280,15 @@ export interface UserUserLogoutGetResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserUserLogoutGetResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUserLogoutGetResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1193,6 +1299,7 @@ export interface UserUserLogoutGetResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserUserLogoutGetResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUserLogoutGetResponseDataUserManageProfile | null;
 }
 export interface UserUserLogoutGetResponseData extends JsonObject {
   "user": UserUserLogoutGetResponseDataUser;
@@ -1208,6 +1315,9 @@ export type UserRoleMembershipsPostInput = import("./memberships.js").AddUserRol
 /** Backend response type: AddUserRoleMembershipsResult. */
 export type UserRoleMembershipsPostResponse = import("./memberships.js").AddUserRoleMembershipsResponse;
 
+/** Backend response type: raw-response. */
+export type UserRoleOptionsGetResponse = Awaited<ReturnType<import("./resources.js").IdpUserResource["roleOptions"]>>["data"];
+
 /** Backend request type: UpdateUserStatus. */
 export interface UserUserSetStatusPatchInput extends JsonObject {
   "enabled": boolean;
@@ -1217,7 +1327,15 @@ export interface UserUserSetStatusPatchResponseDataUserRoles extends JsonObject 
   "id": string;
   "name": string;
 }
+export interface UserUserSetStatusPatchResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUserSetStatusPatchResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1228,6 +1346,7 @@ export interface UserUserSetStatusPatchResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserUserSetStatusPatchResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUserSetStatusPatchResponseDataUserManageProfile | null;
 }
 export interface UserUserSetStatusPatchResponseData extends JsonObject {
   "user": UserUserSetStatusPatchResponseDataUser;
@@ -1244,7 +1363,15 @@ export interface UserUserSetStatusPutResponseDataUserRoles extends JsonObject {
   "id": string;
   "name": string;
 }
+export interface UserUserSetStatusPutResponseDataUserManageProfile extends JsonObject {
+  "user_id": string;
+  "display_name": string | null;
+  "email": string | null;
+}
 export interface UserUserSetStatusPutResponseDataUser extends JsonObject {
+  "contact_revision"?: string | null;
+  "delete_revision"?: string | null;
+  "profile_pending"?: boolean | null;
   "id": string;
   "created_at": string;
   "display_name": string | null;
@@ -1255,6 +1382,7 @@ export interface UserUserSetStatusPutResponseDataUser extends JsonObject {
   "active_sessions": number;
   "roles": UserUserSetStatusPutResponseDataUserRoles[];
   "linked_providers": string[];
+  "manage_profile"?: UserUserSetStatusPutResponseDataUserManageProfile | null;
 }
 export interface UserUserSetStatusPutResponseData extends JsonObject {
   "user": UserUserSetStatusPutResponseDataUser;
@@ -1278,6 +1406,20 @@ export interface UserUsersDirectoryGetResponseData extends JsonObject {
 }
 export interface UserUsersDirectoryGetResponse extends ApiEnvelope<UserUsersDirectoryGetResponseData> {
 }
+
+/** Backend query type: StatisticsQuery. */
+export interface UserStatisticsGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: raw-response. */
+export type UserStatisticsGetResponse = Awaited<ReturnType<import("./resources.js").IdpUserResource["insights"]>>["data"];
+
+/** Backend query type: Lookup. */
+export interface UserReadGetApiV1UsersLabelsQuery extends QueryParams {
+  "ids": string;
+}
+/** Backend response type: Vec<AccountLabel>. */
+export type UserReadGetApiV1UsersLabelsResponse = Awaited<ReturnType<import("./resources.js").IdpUserResource["labels"]>>["data"];
 
 /** Backend request type: FullRegister. */
 export interface UserRegisterPostInput extends JsonObject {
@@ -1349,6 +1491,18 @@ export interface UserUsersRegistrationStatsGetResponseData extends JsonObject {
 export interface UserUsersRegistrationStatsGetResponse extends ApiEnvelope<UserUsersRegistrationStatsGetResponseData> {
 }
 
+/** Backend query type: RosterQuery. */
+export interface UserRosterGetQuery extends QueryParams {
+  "search"?: string | null;
+  "status"?: string | null;
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "created_from"?: string | null;
+  "created_before"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type UserRosterGetResponse = Awaited<ReturnType<import("./resources.js").IdpUserResource["roster"]>>["data"];
+
 /** Backend response type: UserSelfResponse. */
 export interface UserUserFindSelfGetResponseDataRoles extends JsonObject {
   "id": string;
@@ -1359,6 +1513,8 @@ export interface UserUserFindSelfGetResponseDataPermissions extends JsonObject {
   "name": string;
 }
 export interface UserUserFindSelfGetResponseData extends JsonObject {
+  "display_name": string | null;
+  "contact_updates": number;
   "id": string;
   "phone": string | null;
   "email": string | null;
@@ -1386,6 +1542,8 @@ export interface UserUserUpdateSelfPatchResponseDataPermissions extends JsonObje
   "name": string;
 }
 export interface UserUserUpdateSelfPatchResponseData extends JsonObject {
+  "display_name": string | null;
+  "contact_updates": number;
   "id": string;
   "phone": string | null;
   "email": string | null;
@@ -1407,6 +1565,19 @@ export interface UserSavePutInput extends JsonObject {
 }
 /** Backend response type: serde_json::Value. */
 export type UserSavePutResponse = import("./contracts.types.js").PasswordStatusResponse;
+
+/** Backend response type: Value. */
+export type IdpPhoneLinkStatusResponse = import("./phone-link.js").PhoneLinkStatusResponse;
+
+/** Backend request type: Phone. */
+export type IdpPhoneLinkSendInput = import("./phone-link.js").PhoneLinkSendInput;
+/** Backend response type: Value. */
+export type IdpPhoneLinkSendResponse = import("./phone-link.js").PhoneLinkSendResponse;
+
+/** Backend request type: Code. */
+export type IdpPhoneLinkConfirmInput = import("./phone-link.js").PhoneLinkConfirmInput;
+/** Backend response type: Value. */
+export type IdpPhoneLinkConfirmResponse = import("./phone-link.js").PhoneLinkConfirmResponse;
 
 /** Backend response type: UserStatsResponse. */
 export interface UserUsersStatsGetResponseData extends JsonObject {

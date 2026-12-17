@@ -1,3 +1,4 @@
+import type { ActivityReport } from "@faiber/sdk-core";
 import type { JsonObject, JsonValue, QueryParams } from "@faiber/sdk-core";
 
 /** Flow success envelope; application errors instead return { error: string }. */
@@ -80,3 +81,7 @@ export interface FlowIntegrationField { name: string; field_type: string; requir
 export interface FlowIntegrationEvent { event_name: string; payload_fields: FlowIntegrationField[] }
 export interface FlowIntegrationResult { queue: string; events: FlowIntegrationEvent[] }
 export type FlowIntegrationResponse = FlowEnvelope<FlowIntegrationResult>;
+
+export type FlowMetric = "runs" | "completed" | "failed" | "running";
+export type FlowActivity = ActivityReport<FlowMetric>;
+export type FlowActivityResponse = FlowEnvelope<FlowActivity>;

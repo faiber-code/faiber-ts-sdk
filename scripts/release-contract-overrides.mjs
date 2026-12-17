@@ -815,3 +815,12 @@ for (const [key, correction] of Object.entries(reservationReviewedOperationContr
 for(const [key,correction] of Object.entries(spaceRewardContracts))releaseContracts[key]={...releaseContracts[key],...correction};
 
 for(const [key,correction] of Object.entries(communityContracts))releaseContracts[key]={...releaseContracts[key],...correction};
+
+// Keep the pre-existing classrooms operation stable alongside the activity report.
+releaseContracts["lms:GET /api/v1/reports/classrooms"] = {
+  ...releaseContracts["lms:GET /api/v1/reports/classrooms"],
+  typeBase:"ReportClassroomsGet", methodName:"reportClassroomsGet",
+};
+
+import workspaceContracts from "./workspace-other-contracts.mjs";
+Object.assign(releaseContracts,workspaceContracts);

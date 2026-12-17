@@ -5,7 +5,7 @@ function wildcardPath(path: Identifier): string {
   if (parts.some(part => !part || part === "." || part === ".." || /[%?#\\]/.test(part))) throw new TypeError("Wildcard paths require nonempty raw segments without dot traversal, percent escapes, query, fragment or backslash");
   return parts.map(part => encodeURIComponent(part)).join("/");
 }
-const registeredApiPaths = ["^/api/v1/activities$","^/api/v1/activities/with-reminder$","^/api/v1/automation/jobs$","^/api/v1/automation/webhooks$","^/api/v1/boards/[^/]+/[^/]+$","^/api/v1/campaigns$","^/api/v1/companies$","^/api/v1/companies/[^/]+$","^/api/v1/contacts$","^/api/v1/contacts/[^/]+$","^/api/v1/context$","^/api/v1/deals$","^/api/v1/deals/[^/]+$","^/api/v1/deals/[^/]+/assignment$","^/api/v1/deals/[^/]+/stage$","^/api/v1/integration/office/leads/find$","^/api/v1/leads$","^/api/v1/leads/[^/]+$","^/api/v1/leads/[^/]+/assignment$","^/api/v1/leads/[^/]+/history$","^/api/v1/leads/[^/]+/reminders$","^/api/v1/leads/[^/]+/sos$","^/api/v1/leads/[^/]+/stage$","^/api/v1/leads/light$","^/api/v1/pipelines$","^/api/v1/pipelines/[^/]+$","^/api/v1/reports/[^/]+$","^/api/v1/reports/[^/]+/agentic$","^/api/v1/reports/catalog$","^/api/v1/reports/overview$","^/api/v1/reports/refresh$","^/api/v1/sos$","^/api/v1/sources$","^/api/v1/stats/daily$","^/api/v1/stats/lead$","^/api/v1/tasks$","^/api/v1/tasks/[^/]+$","^/api/v1/tasks/[^/]+/status$","^/api/v1/teams$","^/api/v1/teams/[^/]+$","^/api/v1/teams/[^/]+/members$","^/api/v1/teams/[^/]+/members/[^/]+$","^/api/v1/workflow$","^/api/v1/workflow-node$","^/api/v1/workflow-node/[^/]+$","^/api/v1/workflow/[^/]+$","^/api/v1/workflows$","^/api/v1/workflows/[^/]+$","^/api/v1/workflows/[^/]+/assignments$","^/api/v1/workflows/[^/]+/assignments/[^/]+$","^/api/v1/workflows/[^/]+/nodes$","^/api/v1/workflows/[^/]+/nodes/[^/]+$","^/api/v1/workflows/member-based$","^/api/v1/worklog$","^/api/v1/workspace/settings$"].map(pattern => new RegExp(pattern));
+const registeredApiPaths = ["^/api/v1/acquisition$","^/api/v1/acquisition/[^/]+$","^/api/v1/acquisition/statistics$","^/api/v1/activities$","^/api/v1/activities/[^/]+$","^/api/v1/activities/index$","^/api/v1/activities/search$","^/api/v1/activities/statistics$","^/api/v1/activities/with-reminder$","^/api/v1/automation/jobs$","^/api/v1/automation/monitor/jobs/[^/]+/cancel$","^/api/v1/automation/monitor/list$","^/api/v1/automation/monitor/records$","^/api/v1/automation/monitor/records/[^/]+$","^/api/v1/automation/monitor/statistics$","^/api/v1/automation/monitor/subscriptions$","^/api/v1/automation/monitor/subscriptions/[^/]+$","^/api/v1/automation/webhooks$","^/api/v1/boards/[^/]+/[^/]+$","^/api/v1/campaigns$","^/api/v1/companies$","^/api/v1/companies/[^/]+$","^/api/v1/contacts$","^/api/v1/contacts/[^/]+$","^/api/v1/context$","^/api/v1/deals$","^/api/v1/deals/[^/]+$","^/api/v1/deals/[^/]+/assignment$","^/api/v1/deals/[^/]+/stage$","^/api/v1/directory/companies$","^/api/v1/directory/companies/[^/]+/archive$","^/api/v1/directory/companies/labels$","^/api/v1/directory/contacts$","^/api/v1/directory/contacts/[^/]+/archive$","^/api/v1/directory/contacts/labels$","^/api/v1/integration/office/leads/find$","^/api/v1/leads$","^/api/v1/leads/[^/]+$","^/api/v1/leads/[^/]+/assignment$","^/api/v1/leads/[^/]+/attribution$","^/api/v1/leads/[^/]+/history$","^/api/v1/leads/[^/]+/reminders$","^/api/v1/leads/[^/]+/sos$","^/api/v1/leads/[^/]+/stage$","^/api/v1/leads/light$","^/api/v1/pipelines$","^/api/v1/pipelines/[^/]+$","^/api/v1/pipelines/[^/]+/design$","^/api/v1/pipelines/[^/]+/order$","^/api/v1/pipelines/[^/]+/stages$","^/api/v1/pipelines/[^/]+/stages/[^/]+$","^/api/v1/pipelines/design$","^/api/v1/reports/[^/]+$","^/api/v1/reports/[^/]+/agentic$","^/api/v1/reports/catalog$","^/api/v1/reports/overview$","^/api/v1/reports/refresh$","^/api/v1/reports/runs$","^/api/v1/sales-insights$","^/api/v1/sos$","^/api/v1/sources$","^/api/v1/stats/daily$","^/api/v1/stats/lead$","^/api/v1/tasks$","^/api/v1/tasks/[^/]+$","^/api/v1/tasks/[^/]+/status$","^/api/v1/teams$","^/api/v1/teams/[^/]+$","^/api/v1/teams/[^/]+/members$","^/api/v1/teams/[^/]+/review$","^/api/v1/teams/[^/]+/roster$","^/api/v1/teams/[^/]+/members/[^/]+$","^/api/v1/workflow$","^/api/v1/workflow-node$","^/api/v1/workflow-node/[^/]+$","^/api/v1/workflow/[^/]+$","^/api/v1/workflows$","^/api/v1/workflows/[^/]+$","^/api/v1/workflows/[^/]+/assignments$","^/api/v1/workflows/[^/]+/assignments/[^/]+$","^/api/v1/workflows/[^/]+/nodes$","^/api/v1/workflows/[^/]+/nodes/[^/]+$","^/api/v1/workflows/member-based$","^/api/v1/worklog$","^/api/v1/workspace/settings$"].map(pattern => new RegExp(pattern));
 function unregisteredApiPath(path: Identifier): string {
   const encoded = wildcardPath(path);
   if (registeredApiPaths.some(pattern => pattern.test(`/api/${encoded}`))) throw new TypeError("Use the named CRM operation for registered API paths");
@@ -51,6 +51,50 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.RouterApiPathNotFoundAnyResponse>({ ...options, method: method, url: `/api/${unregisteredApiPath(path)}` });
   }
   /**
+   * Performs the catalogue operation for the api capability.
+   * Calls `GET /api/v1/acquisition` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:marketing:read.
+   */
+  apiCatalogueGet(options?: RequestOptions) {
+    return this.client.request<T.ApiCatalogueGetResponse>({ ...options, method: "GET", url: `/api/v1/acquisition` });
+  }
+  /**
+   * Performs the create operation for the api capability.
+   * Calls `POST /api/v1/acquisition` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:marketing:manage.
+   */
+  apiCreatePostApiV1Acquisition(data: T.ApiCreatePostApiV1AcquisitionInput, options?: RequestOptions<T.ApiCreatePostApiV1AcquisitionInput>) {
+    return this.client.request<T.ApiCreatePostApiV1AcquisitionResponse, T.ApiCreatePostApiV1AcquisitionInput>({ ...options, method: "POST", url: `/api/v1/acquisition`, data: data });
+  }
+  /**
+   * Performs the update operation for the api capability.
+   * Calls `PATCH /api/v1/acquisition/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:marketing:manage.
+   */
+  apiUpdatePatch(id: Identifier, data: T.ApiUpdatePatchInput, options?: RequestOptions<T.ApiUpdatePatchInput>) {
+    return this.client.request<T.ApiUpdatePatchResponse, T.ApiUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/acquisition/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the statistics operation for the api capability.
+   * Calls `GET /api/v1/acquisition/statistics` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:marketing:statistics.
+   */
+  apiStatisticsGetApiV1AcquisitionStatistics(params?: T.ApiStatisticsGetApiV1AcquisitionStatisticsQuery, options?: RequestOptions) {
+    return this.client.request<T.ApiStatisticsGetApiV1AcquisitionStatisticsResponse>({ ...options, method: "GET", url: `/api/v1/acquisition/statistics`, params });
+  }
+  /**
    * List workspace activities ordered by occurred_at DESC,id DESC, with id < cursor; enrich nullable owner profiles. Only cursor/limit are consumed. Limit defaults 50, clamped 1..100.
    * Calls `GET /api/v1/activities` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -73,6 +117,50 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiCreateActivityPostResponse, T.ApiCreateActivityPostInput>({ ...options, method: "POST", url: `/api/v1/activities`, data: data });
   }
   /**
+   * Performs the detail operation for the api capability.
+   * Calls `GET /api/v1/activities/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:activity:read.
+   */
+  apiDetailGetApiV1ActivitiesId(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ApiDetailGetApiV1ActivitiesIdResponse>({ ...options, method: "GET", url: `/api/v1/activities/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the list operation for the api capability.
+   * Calls `POST /api/v1/activities/index` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:activity:list.
+   */
+  apiListPost(data: T.ApiListPostInput, options?: RequestOptions<T.ApiListPostInput>) {
+    return this.client.request<T.ApiListPostResponse, T.ApiListPostInput>({ ...options, method: "POST", url: `/api/v1/activities/index`, data: data });
+  }
+  /**
+   * Performs the search operation for the api capability.
+   * Calls `POST /api/v1/activities/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:activity:read.
+   */
+  apiSearchPost(data: T.ApiSearchPostInput, options?: RequestOptions<T.ApiSearchPostInput>) {
+    return this.client.request<T.ApiSearchPostResponse, T.ApiSearchPostInput>({ ...options, method: "POST", url: `/api/v1/activities/search`, data: data });
+  }
+  /**
+   * Performs the statistics operation for the api capability.
+   * Calls `POST /api/v1/activities/statistics` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:activity:statistics.
+   */
+  apiStatisticsPost(data: T.ApiStatisticsPostInput, options?: RequestOptions<T.ApiStatisticsPostInput>) {
+    return this.client.request<T.ApiStatisticsPostResponse, T.ApiStatisticsPostInput>({ ...options, method: "POST", url: `/api/v1/activities/statistics`, data: data });
+  }
+  /**
    * Create an activity and reminder task atomically under one key. Validate activity type, nonempty reminder title and priority; reminder assignee defaults caller and type defaults reminder. Returns 201 with both records. Authorization accepts either listed create permission. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.
    * Calls `POST /api/v1/activities/with-reminder` through the shared IDP-aware Faiber client.
    * @param data Typed JSON request body.
@@ -93,6 +181,85 @@ export class CrmOperations extends ServiceApi {
    */
   apiAutomationJobsGet(params?: T.ApiAutomationJobsGetQuery, options?: RequestOptions) {
     return this.client.request<T.ApiAutomationJobsGetResponse>({ ...options, method: "GET", url: `/api/v1/automation/jobs`, params });
+  }
+  /**
+   * Performs the cancel operation for the api capability.
+   * Calls `POST /api/v1/automation/monitor/jobs/{id}/cancel` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:agent:cancel.
+   */
+  apiCancelPost(id: Identifier, data: T.ApiCancelPostInput, options?: RequestOptions<T.ApiCancelPostInput>) {
+    return this.client.request<T.ApiCancelPostResponse, T.ApiCancelPostInput>({ ...options, method: "POST", url: `/api/v1/automation/monitor/jobs/${encodeURIComponent(id)}/cancel`, data: data });
+  }
+  /**
+   * Performs the list operation for the api capability.
+   * Calls `GET /api/v1/automation/monitor/list` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:automation:list.
+   */
+  apiListGetApiV1AutomationMonitorList(params?: T.ApiListGetApiV1AutomationMonitorListQuery, options?: RequestOptions) {
+    return this.client.request<T.ApiListGetApiV1AutomationMonitorListResponse>({ ...options, method: "GET", url: `/api/v1/automation/monitor/list`, params });
+  }
+  /**
+   * Performs the records operation for the api capability.
+   * Calls `GET /api/v1/automation/monitor/records` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:automation:read.
+   */
+  apiRecordsGet(params?: T.ApiRecordsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ApiRecordsGetResponse>({ ...options, method: "GET", url: `/api/v1/automation/monitor/records`, params });
+  }
+  /**
+   * Performs the detail operation for the api capability.
+   * Calls `GET /api/v1/automation/monitor/records/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:automation:read.
+   */
+  apiDetailGetApiV1AutomationMonitorRecordsId(id: Identifier, params?: T.ApiDetailGetApiV1AutomationMonitorRecordsIdQuery, options?: RequestOptions) {
+    return this.client.request<T.ApiDetailGetApiV1AutomationMonitorRecordsIdResponse>({ ...options, method: "GET", url: `/api/v1/automation/monitor/records/${encodeURIComponent(id)}`, params });
+  }
+  /**
+   * Performs the statistics operation for the api capability.
+   * Calls `GET /api/v1/automation/monitor/statistics` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:automation:statistics.
+   */
+  apiStatisticsGetApiV1AutomationMonitorStatistics(params?: T.ApiStatisticsGetApiV1AutomationMonitorStatisticsQuery, options?: RequestOptions) {
+    return this.client.request<T.ApiStatisticsGetApiV1AutomationMonitorStatisticsResponse>({ ...options, method: "GET", url: `/api/v1/automation/monitor/statistics`, params });
+  }
+  /**
+   * Performs the subscriptions operation for the api capability.
+   * Calls `GET /api/v1/automation/monitor/subscriptions` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:automation:read.
+   */
+  apiSubscriptionsGet(options?: RequestOptions) {
+    return this.client.request<T.ApiSubscriptionsGetResponse>({ ...options, method: "GET", url: `/api/v1/automation/monitor/subscriptions` });
+  }
+  /**
+   * Performs the change operation for the api capability.
+   * Calls `PATCH /api/v1/automation/monitor/subscriptions/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:automation:update.
+   */
+  apiChangePatch(id: Identifier, data: T.ApiChangePatchInput, options?: RequestOptions<T.ApiChangePatchInput>) {
+    return this.client.request<T.ApiChangePatchResponse, T.ApiChangePatchInput>({ ...options, method: "PATCH", url: `/api/v1/automation/monitor/subscriptions/${encodeURIComponent(id)}`, data: data });
   }
   /**
    * List workspace webhook subscriptions, including inactive entries, with total and failed/dead-letter delivery counts.
@@ -307,6 +474,74 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiMoveDealStagePatchResponse, T.ApiMoveDealStagePatchInput>({ ...options, method: "PATCH", url: `/api/v1/deals/${encodeURIComponent(id)}/stage`, data: data });
   }
   /**
+   * Performs the index operation for the api capability.
+   * Calls `POST /api/v1/directory/companies` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:company:read.
+   */
+  apiIndexPostApiV1DirectoryCompanies(data: T.ApiIndexPostApiV1DirectoryCompaniesInput, options?: RequestOptions<T.ApiIndexPostApiV1DirectoryCompaniesInput>) {
+    return this.client.request<T.ApiIndexPostApiV1DirectoryCompaniesResponse, T.ApiIndexPostApiV1DirectoryCompaniesInput>({ ...options, method: "POST", url: `/api/v1/directory/companies`, data: data });
+  }
+  /**
+   * Performs the archive operation for the api capability.
+   * Calls `POST /api/v1/directory/companies/{id}/archive` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:company:archive.
+   */
+  apiArchivePostApiV1DirectoryCompaniesIdArchive(id: Identifier, data: T.ApiArchivePostApiV1DirectoryCompaniesIdArchiveInput, options?: RequestOptions<T.ApiArchivePostApiV1DirectoryCompaniesIdArchiveInput>) {
+    return this.client.request<T.ApiArchivePostApiV1DirectoryCompaniesIdArchiveResponse, T.ApiArchivePostApiV1DirectoryCompaniesIdArchiveInput>({ ...options, method: "POST", url: `/api/v1/directory/companies/${encodeURIComponent(id)}/archive`, data: data });
+  }
+  /**
+   * Performs the index operation for the api capability.
+   * Calls `POST /api/v1/directory/companies/labels` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:company:list.
+   */
+  apiIndexPostApiV1DirectoryCompaniesLabels(data: T.ApiIndexPostApiV1DirectoryCompaniesLabelsInput, options?: RequestOptions<T.ApiIndexPostApiV1DirectoryCompaniesLabelsInput>) {
+    return this.client.request<T.ApiIndexPostApiV1DirectoryCompaniesLabelsResponse, T.ApiIndexPostApiV1DirectoryCompaniesLabelsInput>({ ...options, method: "POST", url: `/api/v1/directory/companies/labels`, data: data });
+  }
+  /**
+   * Performs the index operation for the api capability.
+   * Calls `POST /api/v1/directory/contacts` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:contact:read.
+   */
+  apiIndexPostApiV1DirectoryContacts(data: T.ApiIndexPostApiV1DirectoryContactsInput, options?: RequestOptions<T.ApiIndexPostApiV1DirectoryContactsInput>) {
+    return this.client.request<T.ApiIndexPostApiV1DirectoryContactsResponse, T.ApiIndexPostApiV1DirectoryContactsInput>({ ...options, method: "POST", url: `/api/v1/directory/contacts`, data: data });
+  }
+  /**
+   * Performs the archive operation for the api capability.
+   * Calls `POST /api/v1/directory/contacts/{id}/archive` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:contact:archive.
+   */
+  apiArchivePostApiV1DirectoryContactsIdArchive(id: Identifier, data: T.ApiArchivePostApiV1DirectoryContactsIdArchiveInput, options?: RequestOptions<T.ApiArchivePostApiV1DirectoryContactsIdArchiveInput>) {
+    return this.client.request<T.ApiArchivePostApiV1DirectoryContactsIdArchiveResponse, T.ApiArchivePostApiV1DirectoryContactsIdArchiveInput>({ ...options, method: "POST", url: `/api/v1/directory/contacts/${encodeURIComponent(id)}/archive`, data: data });
+  }
+  /**
+   * Performs the index operation for the api capability.
+   * Calls `POST /api/v1/directory/contacts/labels` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:contact:list.
+   */
+  apiIndexPostApiV1DirectoryContactsLabels(data: T.ApiIndexPostApiV1DirectoryContactsLabelsInput, options?: RequestOptions<T.ApiIndexPostApiV1DirectoryContactsLabelsInput>) {
+    return this.client.request<T.ApiIndexPostApiV1DirectoryContactsLabelsResponse, T.ApiIndexPostApiV1DirectoryContactsLabelsInput>({ ...options, method: "POST", url: `/api/v1/directory/contacts/labels`, data: data });
+  }
+  /**
    * Find a nullable legacy leads-table row by profile_id, foreign_key and comma-separated flags. Empty flags may match a single candidate. Response is legacy status/message/data without meta. This handler has no local authorization or workspace predicate.
    * Calls `GET /api/v1/integration/office/leads/find` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -373,6 +608,18 @@ export class CrmOperations extends ServiceApi {
    */
   apiAssignLeadPatch(id: Identifier, data: T.ApiAssignLeadPatchInput, options?: RequestOptions<T.ApiAssignLeadPatchInput>) {
     return this.client.request<T.ApiAssignLeadPatchResponse, T.ApiAssignLeadPatchInput>({ ...options, method: "PATCH", url: `/api/v1/leads/${encodeURIComponent(id)}/assignment`, data: data });
+  }
+  /**
+   * Performs the assign operation for the api capability.
+   * Calls `PATCH /api/v1/leads/{id}/attribution` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:lead:update.
+   */
+  apiAssignPatch(id: Identifier, data: T.ApiAssignPatchInput, options?: RequestOptions<T.ApiAssignPatchInput>) {
+    return this.client.request<T.ApiAssignPatchResponse, T.ApiAssignPatchInput>({ ...options, method: "PATCH", url: `/api/v1/leads/${encodeURIComponent(id)}/attribution`, data: data });
   }
   /**
    * Merge activities and audit events for a workspace lead, newest first, with nullable actor profiles and extensible event data. Either crm:lead:read or crm:activity:read suffices; this handler does not apply lead ownership filtering.
@@ -464,58 +711,184 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiUpdatePipelinePatchResponse, T.ApiUpdatePipelinePatchInput>({ ...options, method: "PATCH", url: `/api/v1/pipelines/${encodeURIComponent(id)}`, data: data });
   }
   /**
-   * Read a workspace report run by UUID, including nullable deterministic summary, AI result/error and completion timestamp; missing or foreign run returns 404.
+   * Performs the archive operation for the api capability.
+   * Calls `DELETE /api/v1/pipelines/{id}/design` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: workflow:delete.
+   */
+  apiArchiveDelete(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ApiArchiveDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/pipelines/${encodeURIComponent(id)}/design` });
+  }
+  /**
+   * Performs the read operation for the api capability.
+   * Calls `GET /api/v1/pipelines/{id}/design` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:pipeline:read.
+   */
+  apiReadGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ApiReadGetResponse>({ ...options, method: "GET", url: `/api/v1/pipelines/${encodeURIComponent(id)}/design` });
+  }
+  /**
+   * Performs the edit operation for the api capability.
+   * Calls `PATCH /api/v1/pipelines/{id}/design` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:pipeline:update.
+   */
+  apiEditPatch(id: Identifier, data: T.ApiEditPatchInput, options?: RequestOptions<T.ApiEditPatchInput>) {
+    return this.client.request<T.ApiEditPatchResponse, T.ApiEditPatchInput>({ ...options, method: "PATCH", url: `/api/v1/pipelines/${encodeURIComponent(id)}/design`, data: data });
+  }
+  /**
+   * Performs the order operation for the api capability.
+   * Calls `PATCH /api/v1/pipelines/{id}/order` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: workflow_node:update.
+   */
+  apiOrderPatch(id: Identifier, data: T.ApiOrderPatchInput, options?: RequestOptions<T.ApiOrderPatchInput>) {
+    return this.client.request<T.ApiOrderPatchResponse, T.ApiOrderPatchInput>({ ...options, method: "PATCH", url: `/api/v1/pipelines/${encodeURIComponent(id)}/order`, data: data });
+  }
+  /**
+   * Performs the add stage operation for the api capability.
+   * Calls `POST /api/v1/pipelines/{id}/stages` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: workflow_node:create.
+   */
+  apiAddStagePost(id: Identifier, data: T.ApiAddStagePostInput, options?: RequestOptions<T.ApiAddStagePostInput>) {
+    return this.client.request<T.ApiAddStagePostResponse, T.ApiAddStagePostInput>({ ...options, method: "POST", url: `/api/v1/pipelines/${encodeURIComponent(id)}/stages`, data: data });
+  }
+  /**
+   * Performs the remove stage operation for the api capability.
+   * Calls `DELETE /api/v1/pipelines/{id}/stages/{stage}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param stage Backend path identifier `stage`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: workflow_node:delete.
+   */
+  apiRemoveStageDelete(id: Identifier, stage: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ApiRemoveStageDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/pipelines/${encodeURIComponent(id)}/stages/${encodeURIComponent(stage)}` });
+  }
+  /**
+   * Performs the edit stage operation for the api capability.
+   * Calls `PATCH /api/v1/pipelines/{id}/stages/{stage}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param stage Backend path identifier `stage`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: workflow_node:update.
+   */
+  apiEditStagePatch(id: Identifier, stage: Identifier, data: T.ApiEditStagePatchInput, options?: RequestOptions<T.ApiEditStagePatchInput>) {
+    return this.client.request<T.ApiEditStagePatchResponse, T.ApiEditStagePatchInput>({ ...options, method: "PATCH", url: `/api/v1/pipelines/${encodeURIComponent(id)}/stages/${encodeURIComponent(stage)}`, data: data });
+  }
+  /**
+   * Performs the list operation for the api capability.
+   * Calls `GET /api/v1/pipelines/design` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:pipeline:read.
+   */
+  apiListGetApiV1PipelinesDesign(options?: RequestOptions) {
+    return this.client.request<T.ApiListGetApiV1PipelinesDesignResponse>({ ...options, method: "GET", url: `/api/v1/pipelines/design` });
+  }
+  /**
+   * Performs the create operation for the api capability.
+   * Calls `POST /api/v1/pipelines/design` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: workflow:create.
+   */
+  apiCreatePostApiV1PipelinesDesign(data: T.ApiCreatePostApiV1PipelinesDesignInput, options?: RequestOptions<T.ApiCreatePostApiV1PipelinesDesignInput>) {
+    return this.client.request<T.ApiCreatePostApiV1PipelinesDesignResponse, T.ApiCreatePostApiV1PipelinesDesignInput>({ ...options, method: "POST", url: `/api/v1/pipelines/design`, data: data });
+  }
+  /**
+   * Read one saved report with its deterministic summary and optional AI interpretation. Missing and foreign report IDs return 404.
    * Calls `GET /api/v1/reports/{id}` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:admin or any one of crm:report:read.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:report:read.
    */
   apiReportRunGet(id: Identifier, options?: RequestOptions) {
     return this.client.request<T.ApiReportRunGetResponse>({ ...options, method: "GET", url: `/api/v1/reports/${encodeURIComponent(id)}` });
   }
   /**
-   * Queue report insight for a ready/ready_without_ai report, charge to configured project owner only when execution starts. Disabled AI or missing owner returns 422; missing ready run 404. Return queued job/project-owner UUIDs with HTTP 202. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.
+   * Start an AI summary of a ready report after explicit approval. The project owner pays when execution starts. Supply an Idempotency-Key. Disabled AI or a missing owner returns 422. Duplicate or ineligible requests return 409.
    * Calls `POST /api/v1/reports/{id}/agentic` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:admin or any one of crm:agent:run.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: both crm:agent:run and crm:report:read.
    */
   apiRequestAgenticInsightPost(id: Identifier, options?: RequestOptions) {
     return this.client.request<T.ApiRequestAgenticInsightPostResponse>({ ...options, method: "POST", url: `/api/v1/reports/${encodeURIComponent(id)}/agentic` });
   }
   /**
-   * Read workspace report definitions and global metric definitions as concrete reports/metrics arrays, ordered by report name/UUID and metric key.
+   * Read workspace report definitions ordered by name and global metric definitions ordered by key.
    * Calls `GET /api/v1/reports/catalog` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:admin or any one of crm:report:read.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:report:read.
    */
   apiReportCatalogGet(options?: RequestOptions) {
     return this.client.request<T.ApiReportCatalogGetResponse>({ ...options, method: "GET", url: `/api/v1/reports/catalog` });
   }
   /**
-   * Calculate provisional metrics and data-quality warnings for period_start/period_end query. Default start is the first UTC day of end month and default end now; financial totals depend on ingested actuals.
+   * Read project metrics for a half-open date range. The currency selects a single set of amounts. Use value_exact for arithmetic and keep current balances out of period comparisons. Older releases omit those fields.
    * Calls `GET /api/v1/reports/overview` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:admin or any one of crm:report:read.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:report:read.
    */
   apiOverviewGet(params?: T.ApiOverviewGetQuery, options?: RequestOptions) {
     return this.client.request<T.ApiOverviewGetResponse>({ ...options, method: "GET", url: `/api/v1/reports/overview`, params });
   }
   /**
-   * Calculate and persist certified metric snapshots/report run; period bounds are query parameters and no JSON body is read. Returns 201 with ready status, overview and agentic_started:false. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.
+   * Save a deterministic version of a report using query parameters without a JSON body. On success the response has status 201 and agentic_started is false. Use an Idempotency-Key up to 128 characters. Repeated keys return 409.
    * Calls `POST /api/v1/reports/refresh` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:admin or any one of crm:report:refresh.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: both crm:report:refresh and crm:report:read.
    */
   apiRefreshReportsPost(params?: T.ApiRefreshReportsPostQuery, options?: RequestOptions) {
     return this.client.request<T.ApiRefreshReportsPostResponse>({ ...options, method: "POST", url: `/api/v1/reports/refresh`, params });
+  }
+  /**
+   * Performs the list operation for the api capability.
+   * Calls `GET /api/v1/reports/runs` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:report:list.
+   */
+  apiListGetApiV1ReportsRuns(params?: T.ApiListGetApiV1ReportsRunsQuery, options?: RequestOptions) {
+    return this.client.request<T.ApiListGetApiV1ReportsRunsResponse>({ ...options, method: "GET", url: `/api/v1/reports/runs`, params });
+  }
+  /**
+   * Performs the insights operation for the api capability.
+   * Calls `GET /api/v1/sales-insights` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:report:read.
+   */
+  apiInsightsGet(params?: T.ApiInsightsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ApiInsightsGetResponse>({ ...options, method: "GET", url: `/api/v1/sales-insights`, params });
   }
   /**
    * List SOS entries whose leads are nondeleted in this workspace, newest first; returns SOS records rather than enriched lead objects.
@@ -658,6 +1031,18 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiTeamGetResponse>({ ...options, method: "GET", url: `/api/v1/teams/${encodeURIComponent(id)}` });
   }
   /**
+   * Performs the revise operation for the api capability.
+   * Calls `PATCH /api/v1/teams/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:team:update.
+   */
+  apiRevisePatch(id: Identifier, data: T.ApiRevisePatchInput, options?: RequestOptions<T.ApiRevisePatchInput>) {
+    return this.client.request<T.ApiRevisePatchResponse, T.ApiRevisePatchInput>({ ...options, method: "PATCH", url: `/api/v1/teams/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
    * Upsert/reactivate a team user membership with optional title and capacity default 1 in 0..100; missing nondeleted team returns 404. Returns 201. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.
    * Calls `POST /api/v1/teams/{id}/members` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
@@ -668,6 +1053,29 @@ export class CrmOperations extends ServiceApi {
    */
   apiAddTeamMemberPost(id: Identifier, data: T.ApiAddTeamMemberPostInput, options?: RequestOptions<T.ApiAddTeamMemberPostInput>) {
     return this.client.request<T.ApiAddTeamMemberPostResponse, T.ApiAddTeamMemberPostInput>({ ...options, method: "POST", url: `/api/v1/teams/${encodeURIComponent(id)}/members`, data: data });
+  }
+  /**
+   * Performs the review operation for the api capability.
+   * Calls `GET /api/v1/teams/{id}/review` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:team:read.
+   */
+  apiReviewGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ApiReviewGetResponse>({ ...options, method: "GET", url: `/api/v1/teams/${encodeURIComponent(id)}/review` });
+  }
+  /**
+   * Performs the roster operation for the api capability.
+   * Calls `PATCH /api/v1/teams/{id}/roster` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:team:manage_members.
+   */
+  apiRosterPatch(id: Identifier, data: T.ApiRosterPatchInput, options?: RequestOptions<T.ApiRosterPatchInput>) {
+    return this.client.request<T.ApiRosterPatchResponse, T.ApiRosterPatchInput>({ ...options, method: "PATCH", url: `/api/v1/teams/${encodeURIComponent(id)}/roster`, data: data });
   }
   /**
    * Deactivate an active membership identified by member UUID under the team; return the updated membership, or 404 if inactive/missing. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.
@@ -990,6 +1398,16 @@ export class CrmOperations extends ServiceApi {
    */
   apiWorklogsGet(params?: T.ApiWorklogsGetQuery, options?: RequestOptions) {
     return this.client.request<T.ApiWorklogsGetResponse>({ ...options, method: "GET", url: `/api/v1/worklog`, params });
+  }
+  /**
+   * Performs the settings operation for the api capability.
+   * Calls `GET /api/v1/workspace/settings` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:workspace:read.
+   */
+  apiSettingsGet(options?: RequestOptions) {
+    return this.client.request<T.ApiSettingsGetResponse>({ ...options, method: "GET", url: `/api/v1/workspace/settings` });
   }
   /**
    * Patch workspace settings with required version. AI mode must be off/advisory/approval_required/bounded_auto; ordinary optional nulls preserve values. Missing workspace returns 404; stale version 409. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.

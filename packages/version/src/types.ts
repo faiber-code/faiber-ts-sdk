@@ -1,3 +1,4 @@
+import type { ActivityReport } from "@faiber/sdk-core";
 import type { JsonObject } from "@faiber/sdk-core";
 
 export interface VersionServiceIdentity {
@@ -68,3 +69,7 @@ export interface VersionOpenApiDocument extends JsonObject {
   tags?: VersionOpenApiTag[];
   security?: Record<string, string[]>[];
 }
+
+export type VersionMetric = "applications" | "releases" | "stable" | "preview";
+export type VersionActivity = ActivityReport<VersionMetric>;
+export type VersionActivityResponse = VersionSuccessEnvelope<VersionActivity>;

@@ -10,6 +10,20 @@ const api=client();let assertions=0;
 const denied=async(action,status)=>{await assert.rejects(action,e=>e.response?.status===status);assertions++;};
 try {
  const page=await api.personal.conversations({limit:1});assert.equal(page.data.data.items.length,1);assert.equal(page.data.data.items[0].id,env.INFERA_CHAT_SDK_CONVERSATION);assert.equal(page.data.data.items[0].unread_count,1);assert.equal(page.data.data.next_cursor,null);assertions++;
+ if(env.INFERA_CHAT_MANAGE_INBOX==="1"){
+   const reader=client(user,org,"chat:inbox:list").personal;
+   const page=(await reader.listInbox({unread:true})).data.data;
+   assert.equal(page.items.length,1);assert.equal(page.items[0].preview,undefined);assertions+=2;
+   await denied(()=>reader.searchInbox(),403);
+   const stream=(await api.personal.inboxActivity({unread:true})).data.data;
+   assert.deepEqual(stream,page);
+   assert.ok(stream.items[0].last_unread_at);
+   const full=(await api.personal.searchInbox({q:"SDK fixture",kind:"group"})).data.data;
+   assert.equal(full.items[0].id,env.INFERA_CHAT_SDK_CONVERSATION);assert.ok(full.items[0].preview);assertions+=2;
+   const reporter=client(user,org,"chat:chat:inbox:statistics").personal;
+   const report=(await reporter.inboxInsights(["2020-01-01T00:00:00Z","2070-01-01T00:00:00Z"])).data.data;
+   assert.deepEqual(report,{received:[1],sent:[1]});assertions++;
+ }
  const unread=await api.personal.unreadCount();assert.equal(unread.data.data.unread_count,1);assertions++;
  const initial=await api.personal.events({wait_seconds:0});assert.deepEqual(initial.data.data.events,[]);assert.ok(initial.data.data.cursor>=1);assertions++;
  const replay=await api.personal.events({cursor:0,wait_seconds:0});assert.ok(replay.data.data.events.length>=1);assert.equal(replay.data.data.cursor,initial.data.data.cursor);assert.ok(replay.data.data.events.every(e=>e.conversation_id===env.INFERA_CHAT_SDK_CONVERSATION));assert.ok(!JSON.stringify(replay.data).includes('must-not-leak'));assertions++;

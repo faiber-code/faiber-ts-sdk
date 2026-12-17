@@ -1,30 +1,31 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-payment",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "payment": {
       "directory": "infera-payment",
-      "revision": "9b24401b49b8a0337c7c37b79bbb12d7860f1a53"
+      "revision": "b31dd964497c7b7d8960491fd6705c6071a9f5a2"
     }
   },
   "package_source_sha256": {
-    "packages/payment/src/contracts.types.ts": "795eb1a1a592c669223d3aaec2f663dd82689a590f71cc104b7bcde2099d19eb",
-    "packages/payment/src/index.ts": "3846b88a36453438cbc6fac1dc4326d31234defbb95d1494af2f5bbb2f1cd184",
-    "packages/payment/src/operations.ts": "f07161bcf069390eea9472866c49f5bec9eb26e79bf40779e5d802776c6e9d73",
-    "packages/payment/src/operations.types.ts": "682460c5960fa3dcbeb3a7cd9898407414ad6d654d435c85bc4e8e922e16e421",
+    "packages/payment/src/contracts.types.ts": "a079f43203a00acc67887d5e02ff79e3d73e1eec5d72d04c60119c66ca2038d0",
+    "packages/payment/src/index.ts": "04230b87d5a8de3b26eb71a2a2dadab88e4d6ff12822ec0e0ad308d56a5dbf91",
+    "packages/payment/src/management.ts": "825d2fff62c7081cb1e77cbe568ab5cb19ea07ef510d156dac7fb01a6cca9fc1",
+    "packages/payment/src/operations.ts": "8c79fcda1cfe82b1ebe946670023c22816e7ebf01f217fa38b36842ac121ff1f",
+    "packages/payment/src/operations.types.ts": "1d3183e79602ff988b7dafc1846275a2ebf7e3cce89cc7e912277315cc118519",
     "packages/payment/src/reward-checkout.ts": "3d50a58ae8669775b1570ed6b50fb7a3c3bf5e2d7abcfff6d5f447b3eda002b4",
     "packages/payment/src/reward-refunds.ts": "0076b7056d317233b89fa87d74fc68546d095be3173eb97c674aec8ef8454fd3",
-    "packages/payment/src/types.ts": "cd9a57df50bf2e8ea26cc10fdda63908f97a66c64492710c552951483812f2ee",
+    "packages/payment/src/types.ts": "0023158f41c6b80a3c39ff3877b686223a71b171dd5195386d2dddb525f136cd",
     "packages/payment/src/virtual-property.ts": "2fe2d67d6f2550929093e6150fa24f2722075fde06dbe6981544b5eb5fb1fd51"
   },
   "capability_review_sha256": "2e335010c118007dd92a4c2145fa96cde9025b1b43f8d8e43a9f26f9633fdce6",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 45,
-    "sha256": "9a0b4e999452e8d649cb804fbd7bf429529b23559483682d30c54f228d258301"
+    "operation_count": 59,
+    "sha256": "e96c9c47ce3c4029afa148c253548b9c44386bb542677578c94a209c868d54a0"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

@@ -92,7 +92,8 @@ export interface ManageAgentOllamaModelConfig extends JsonObject {
 
 export interface ManageAgentModelsResponse extends JsonObject {
   cloud: ManageAgentModelOption[];
-  ollama: ManageAgentOllamaModelConfig;
+  /** Older Manage versions may expose local model settings. */
+  ollama?: ManageAgentOllamaModelConfig;
 }
 
 export interface ManageDevLoginInput extends JsonObject {
@@ -203,9 +204,11 @@ export interface ManageAgentChatInput extends JsonObject {
   agent_slug?: string;
   context?: ManageAgentPreferences;
   project_slug?: string;
-  selected_node_ids?: string[];
+  /** @deprecated Manage does not accept IDE selections. */
+  selected_node_ids?: never[];
   model_ref?: string | null;
-  model_strategy?: string | null;
+  /** @deprecated Model strategy is IDE-only. */
+  model_strategy?: null;
   images?: ManagePromptImageInput[];
 }
 
@@ -268,10 +271,16 @@ export interface ManageAgentAction extends JsonObject {
 export interface ManageAgentQuestion extends JsonObject {
   ask_id: string;
   question: string;
+  thread_id?: string;
+  kind?: "text" | "textarea" | "single_select" | "number" | "boolean" | "date";
+  options?: { label: string; value: string }[];
 }
 
 export interface ManageAgentComplete extends JsonObject {
   message: string;
+  message_id?: string;
+  run_id?: string;
+  status?: "queued" | "running" | "waiting_for_input" | "completed" | "failed" | "cancelled";
 }
 
 export interface ManageAgentActionCompletionInput extends JsonObject {

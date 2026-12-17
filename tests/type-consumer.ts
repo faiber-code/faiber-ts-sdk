@@ -240,7 +240,7 @@ void manageDomains;
 
 sdk.manage.listAgentModels({ signal: AbortSignal.timeout(1_000) }).then(response => {
   response.data.cloud.forEach(model => model.provider.toUpperCase());
-  response.data.ollama.think_levels.forEach(level => level.toUpperCase());
+  response.data.ollama?.think_levels.forEach(level => level.toUpperCase());
 });
 sdk.crm.listLeads({ status: "open" }).then(response => response.data.meta.request_id);
 sdk.crm.getLead("lead-1").then(response => response.data.data.profile?.user_id);

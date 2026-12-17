@@ -29,7 +29,7 @@ const nullableChannel: number | null = item.channel_id;
 declare const service: DeliveryProvider;
 const noSecrets: null = service.options;
 declare const report: MessengerSetupResponse;
-const reportProvider: 'Ghasedak' | 'Armaghan' | 'Pusher' | 'Firebase' | 'Smtp' | undefined = report.data.providers[0]?.provider;
+const reportProvider: 'Ghasedak' | 'Armaghan' | 'Kavenegar' | 'Melipayamak' | 'SmsIr' | 'IpPanel' | 'Pusher' | 'Firebase' | 'Smtp' | undefined = report.data.providers[0]?.provider;
 declare const spec: RouterOpenapiJsonGetResponse;
 const specVersion: string = spec.openapi;
 declare const realtime: NotificationNotificationsRealtimeAuthPostResponse;
@@ -52,3 +52,12 @@ async function consume() {
  return [ids, deleted, count, recordId];
 }
 void [template, clear, channel, rename, provider, send, subscribe, badTemplate, badRename, badSend, badSubscribe, badProvider, badReadAll, numericId, nullableChannel, noSecrets, reportProvider, specVersion, auth, ready, queue, consume];
+
+declare const reviewedMessenger:import("../packages/messenger/dist/index.js").MessengerApi;
+reviewedMessenger.connections.create({name:"Email",provider:"smtp",channel:"email",options:{host:"relay.example.com",port:587,from_email:"test@example.com"}});
+// @ts-expect-error a paused create must never activate the new connection
+reviewedMessenger.connections.create({name:"SMS",enabled:true,provider:"ghasedak",channel:"sms",options:{api_key:"test"}});
+// @ts-expect-error an email transport cannot handle SMS
+reviewedMessenger.connections.create({name:"Email",provider:"smtp",channel:"sms",options:{host:"relay.example.com",port:587,from_email:"test@example.com"}});
+// @ts-expect-error SMS OTP requires the provider's approved template identifier
+reviewedMessenger.connections.create({name:"SMS",provider:"smsir",channel:"sms-otp",options:{api_key:"test"}});

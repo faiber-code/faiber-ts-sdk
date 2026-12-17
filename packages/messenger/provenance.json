@@ -1,29 +1,33 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-messenger",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "messenger": {
       "directory": "infera-messenger",
-      "revision": "5e6963aa2ffab0ad4f5e18161544143229af08be"
+      "revision": "094d973f16aebef46e528ab5472d54d0e67b2440"
     }
   },
   "package_source_sha256": {
-    "packages/messenger/src/contracts.types.ts": "f1a99249d3a851ec18bb87529daadb86cf47b6652ef4aac05aa820e1c36dfe3f",
+    "packages/messenger/src/campaigns.ts": "007d488d4a3ee099fd0ec1981517a621608397656217cfd498ebae70c0025d81",
+    "packages/messenger/src/connections.ts": "f7e6368418389f1276b6f8cf8e1dafbd432e8399b1b2a6657b9a389511143f76",
+    "packages/messenger/src/contracts.types.ts": "6fd632e3352d86503d9abe39f4687218506c2e13c4cc23547b1e46d54f147866",
     "packages/messenger/src/delivery.ts": "589e7078ee846c7872d7a98967b4b8c3b3a01fb51695a16428e91c613856122a",
     "packages/messenger/src/device-runtime.ts": "557abfe3caa4bc620d3bbab58ecd77775e9d849605d192397bb5b0cb352796ab",
-    "packages/messenger/src/index.ts": "14635a7d8f69be5b6a4845d1a1e7b51f5aaf77cecdd52ab21336ed795bb7e374",
-    "packages/messenger/src/operations.ts": "e842a772647899045a485096136a0c7cb4fccb227a7fc039bfdae44f58146e8c",
-    "packages/messenger/src/operations.types.ts": "92ce7e9d58a59f918e7a690514703fe7190141a9d5ee9ef67fab6f7dd3905b57",
-    "packages/messenger/src/types.ts": "eba79eb275b74bfa040330a66fa45aa36c13751918c9d6221e53d8966bf05f18"
+    "packages/messenger/src/history.ts": "d53f00e21341b8f558cec13cca42d4a4d57524960604ae3bdfde8052168fffaa",
+    "packages/messenger/src/index.ts": "9135d1c9fda6ee744c643a8ca085b7b67d614697b50c1af1b42709402682a3cb",
+    "packages/messenger/src/library.ts": "46981551f421a81d79e628bb7672db73368c1501e1121a96f56f5e02f8de11b2",
+    "packages/messenger/src/operations.ts": "79b11fdec8e3e7c27eccebfa03cd7476c606c8ca4e3cf7f5e76e8c7a5d82b6cb",
+    "packages/messenger/src/operations.types.ts": "bc5a254d5dbf95aae31931df3722fec6c817d8156e947eaaae1e3bfeee8a6588",
+    "packages/messenger/src/types.ts": "667f6db4b90caa6f02b47b34656c03aa3bacc9b1d491e1522e960b22fc551a51"
   },
   "capability_review_sha256": "3929060c87bcd154562640856f6dfd0bddce7fd81ca0dc7da32a62a64ba44a3b",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 51,
-    "sha256": "c80594e917a59e3e569f8ad47d78f51ab62d33503eaded60a8c8819a39e6f3e7"
+    "operation_count": 67,
+    "sha256": "c2146604057e5599428ffad6ffc9b428e1a75a648724521749ddba2b7ae0d914"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

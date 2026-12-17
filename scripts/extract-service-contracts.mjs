@@ -1,3 +1,4 @@
+import {load as readAcl} from "js-yaml";
 import { classifyReviewedProtocolAlternatives } from './reviewed-protocol-alternatives.mjs';
 import { sourceIndex } from "./capability-source.mjs";
 import { mountedRouterOperations } from "./capability-router.mjs";
@@ -448,6 +449,12 @@ for (const service of services) {
     if (graph.unresolved.length || graph.duplicates.length || graph.operations.some(op=>op.unresolved_handler || (op.inline_handler && !stateHealth(op)))) {
       throw new Error(`${service}: mounted source graph requires review: ${JSON.stringify(graph.unresolved)} ${JSON.stringify(graph.duplicates)} ${JSON.stringify(graph.operations.filter(op=>op.unresolved_handler || op.inline_handler))}`);
     }
+    // Match exact method and route from the immutable IDP catalog. The
+    // service can additionally enforce actor, scope and record permissions.
+    const aclName=({messenger:"message",payment:"pay"})[service]??service;
+    const aclFile=join(servicesRoot,"infera-idp/entity/config/acl",aclName+"_service.yaml");
+    const acl=service==="gis"|| (process.env.FAIBER_SERVICES_ROOT && !await access(aclFile).then(()=>true,()=>false)) ? []: readAcl(await readFile(aclFile,"utf8")).endpoints;
+    const canonical=path=>path.replace(/^\/+|\/+$/g,"").replace(/\{[^}]+\}/g,"{}");
     const reviewed=[];
     for (const op of graph.operations) {
       if (stateHealth(op)) {
@@ -461,11 +468,23 @@ for (const service of services) {
       const exact=candidates.find(old=>old.path===op.path);
       const previous=exact??(candidates.length===1?candidates[0]:null);
       const routeModule=op.module.split("::")[0];
-      const mountedHandler=handlerFile.functions.find(fn=>fn.name===op.handler);
+      const mountedHandler=handlerFile.functions.find(fn=>fn.name===op.handler && !/\(\s*(?:&\s*)?(?:mut\s+)?self\b/.test(fn.signature));
       // Source-defined declaration macros are expanded by sourceIndex. Parse
       // that exact declaration so role-list schemas and permissions survive.
       const declaration=mountedHandler?`${mountedHandler.attributes}\n${mountedHandler.signature}{${mountedHandler.body}}`:handlerFile.source;
       const signature=handlerSignature(declaration,op.handler);
+      // Reviewed body extractors run only after service authorization.
+      const direct=declaration.match(/Json::<(\w+)>::from_request/);
+      const query=declaration.match(/Query::<(\w+)>::try_from_uri/);
+      if(direct&&!signature.body) signature.body=direct[1];
+      if(query&&!signature.query) signature.query=query[1];
+      if(service==="messenger"&&op.handler==="notifications_realtime_auth"&&declaration.includes("RealtimeAuthPayload")) signature.body="RealtimeAuthRequest";
+      if(service==="modules"&&declaration.includes("checked_editor_body(")){
+        const body={create_product:"ProductCreateRequest",update_product:"ProductUpdateRequest",create_post:"PostCreateRequest",update_post:"PostUpdateRequest"}[op.handler];
+        if(body) signature.body="models::"+body;
+      }
+      if(service==="session" && op.handler==="rooms_index" && declaration.includes("super::monitor::legacy")) signature.response="RoomListResponse";
+      const grants=acl.filter(e=>e.method===op.method&&canonical(String(e.route))===canonical(op.path)).flatMap(e=>e.permissions??[]);
       const nativeSummaryAdmin=['chat','session'].includes(service)
         && op.source===`infera-${service}/shared/infera-summary-sdk/src/native_access.rs`
         && ['get_status','update_policy','revoke','restore'].includes(op.handler)
@@ -485,7 +504,7 @@ for (const service of services) {
         }
       }
       reviewed.push({method:op.method,path:op.path,module:previous?.module??routeModule,handler:op.handler,
-        permissions:nativeSummaryAdmin?[`${service}:summary_access:manage`]:permissionAnnotations(declaration).get(op.handler)??(op.permissions.length?op.permissions:previous?.permissions??[]),source:op.source,
+        permissions:nativeSummaryAdmin?[`${service}:summary_access:manage`]:permissionAnnotations(declaration).get(op.handler)??(op.permissions.length?op.permissions:previous?.permissions?.length?previous.permissions:[...new Set(grants)]),source:op.source,
         ...(op.handlerModule!==op.module?{handlerModule:op.handlerModule.split("::").at(-1)}:{}),...signature});
     }
     endpoints.splice(0,endpoints.length,...reviewed);

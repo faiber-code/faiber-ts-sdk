@@ -273,6 +273,27 @@ export class ProfileOperations extends ServiceApi {
     return this.client.request<T.SessionUpdateSelfNamePatchResponse, T.SessionUpdateSelfNamePatchInput>({ ...options, method: "PATCH", url: `/api/v1/auth/self`, data: data });
   }
   /**
+   * Performs the read app data operation for the session capability.
+   * Calls `GET /api/v1/auth/self/app-data` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session-derived or public bootstrap route.
+   */
+  sessionReadAppDataGet(options?: RequestOptions) {
+    return this.client.request<T.SessionReadAppDataGetResponse>({ ...options, method: "GET", url: `/api/v1/auth/self/app-data` });
+  }
+  /**
+   * Performs the write app data operation for the session capability.
+   * Calls `PUT /api/v1/auth/self/app-data` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session-derived or public bootstrap route.
+   */
+  sessionWriteAppDataPut(data: T.SessionWriteAppDataPutInput, options?: RequestOptions<T.SessionWriteAppDataPutInput>) {
+    return this.client.request<T.SessionWriteAppDataPutResponse, T.SessionWriteAppDataPutInput>({ ...options, method: "PUT", url: `/api/v1/auth/self/app-data`, data: data });
+  }
+  /**
    * Validate age/height/weight/goal, merge onboarding app fields in PostgreSQL, and return the current session. Caller-supplied identity/role fields are rejected.
    * Calls `PUT /api/v1/auth/self/onboarding` through the shared IDP-aware Faiber client.
    * @param data Typed JSON request body.
@@ -570,6 +591,88 @@ export class ProfileOperations extends ServiceApi {
    */
   fitnessImportCatalogPost(data: T.FitnessImportCatalogPostInput, options?: RequestOptions<T.FitnessImportCatalogPostInput>) {
     return this.client.request<T.FitnessImportCatalogPostResponse, T.FitnessImportCatalogPostInput>({ ...options, method: "POST", url: `/api/v1/fitness/admin/catalog`, data: data });
+  }
+  /**
+   * Performs the list catalog operation for the fitness capability.
+   * Calls `GET /api/v1/fitness/admin/catalog/items` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Scoped fitness manager with read access to the selected gym.
+   */
+  fitnessListCatalogGetApiV1FitnessAdminCatalogItems(params?: T.FitnessListCatalogGetApiV1FitnessAdminCatalogItemsQuery, options?: RequestOptions) {
+    return this.client.request<T.FitnessListCatalogGetApiV1FitnessAdminCatalogItemsResponse>({ ...options, method: "GET", url: `/api/v1/fitness/admin/catalog/items`, params });
+  }
+  /**
+   * Performs the archive catalog operation for the fitness capability.
+   * Calls `DELETE /api/v1/fitness/admin/catalog/items/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Scoped fitness manager with profile:fitness_catalog:write.
+   */
+  fitnessArchiveCatalogDelete(id: Identifier, data: T.FitnessArchiveCatalogDeleteInput, params?: T.FitnessArchiveCatalogDeleteQuery, options?: RequestOptions<T.FitnessArchiveCatalogDeleteInput>) {
+    return this.client.request<T.FitnessArchiveCatalogDeleteResponse, T.FitnessArchiveCatalogDeleteInput>({ ...options, method: "DELETE", url: `/api/v1/fitness/admin/catalog/items/${encodeURIComponent(id)}`, data: data, params });
+  }
+  /**
+   * Performs the get catalog operation for the fitness capability.
+   * Calls `GET /api/v1/fitness/admin/catalog/items/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Scoped fitness manager with read access to the selected gym.
+   */
+  fitnessGetCatalogGet(id: Identifier, params?: T.FitnessGetCatalogGetQuery, options?: RequestOptions) {
+    return this.client.request<T.FitnessGetCatalogGetResponse>({ ...options, method: "GET", url: `/api/v1/fitness/admin/catalog/items/${encodeURIComponent(id)}`, params });
+  }
+  /**
+   * Performs the save catalog operation for the fitness capability.
+   * Calls `PUT /api/v1/fitness/admin/catalog/items/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Scoped fitness manager with profile:fitness_catalog:write.
+   */
+  fitnessSaveCatalogPut(id: Identifier, data: T.FitnessSaveCatalogPutInput, params?: T.FitnessSaveCatalogPutQuery, options?: RequestOptions<T.FitnessSaveCatalogPutInput>) {
+    return this.client.request<T.FitnessSaveCatalogPutResponse, T.FitnessSaveCatalogPutInput>({ ...options, method: "PUT", url: `/api/v1/fitness/admin/catalog/items/${encodeURIComponent(id)}`, data: data, params });
+  }
+  /**
+   * Performs the customer orders operation for the fitness capability.
+   * Calls `GET /api/v1/fitness/admin/customers/{id}/orders` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Scoped fitness manager with read access to the selected gym.
+   */
+  fitnessCustomerOrdersGet(id: Identifier, params?: T.FitnessCustomerOrdersGetQuery, options?: RequestOptions) {
+    return this.client.request<T.FitnessCustomerOrdersGetResponse>({ ...options, method: "GET", url: `/api/v1/fitness/admin/customers/${encodeURIComponent(id)}/orders`, params });
+  }
+  /**
+   * Performs the list offers operation for the fitness capability.
+   * Calls `GET /api/v1/fitness/admin/offers` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Scoped fitness manager with read access to the selected gym.
+   */
+  fitnessListOffersGet(options?: RequestOptions) {
+    return this.client.request<T.FitnessListOffersGetResponse>({ ...options, method: "GET", url: `/api/v1/fitness/admin/offers` });
+  }
+  /**
+   * Performs the save offer operation for the fitness capability.
+   * Calls `PUT /api/v1/fitness/admin/offers` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Scoped fitness manager with profile:fitness_offer:write.
+   */
+  fitnessSaveOfferPut(data: T.FitnessSaveOfferPutInput, options?: RequestOptions<T.FitnessSaveOfferPutInput>) {
+    return this.client.request<T.FitnessSaveOfferPutResponse, T.FitnessSaveOfferPutInput>({ ...options, method: "PUT", url: `/api/v1/fitness/admin/offers`, data: data });
   }
   /**
    * As fitness admin, idempotently provision the main gym and Asset products. Validate manager/AI-coach profiles and required model/assistant choices; enabling requires a complete catalog.
@@ -1264,6 +1367,67 @@ export class ProfileOperations extends ServiceApi {
    */
   profileUpdatePatch(uuid: Identifier, data: T.ProfileUpdatePatchInput, options?: RequestOptions<T.ProfileUpdatePatchInput>) {
     return this.client.request<T.ProfileUpdatePatchResponse, T.ProfileUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/profile/${encodeURIComponent(uuid)}`, data: data });
+  }
+  /**
+   * Performs the list operation for the profile capability.
+   * Calls `GET /api/v1/profile/{uuid}/addresses` through the shared IDP-aware Faiber client.
+   * @param uuid Backend path identifier `uuid`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: address:list.
+   */
+  profileListGet(uuid: Identifier, params?: T.ProfileListGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ProfileListGetResponse>({ ...options, method: "GET", url: `/api/v1/profile/${encodeURIComponent(uuid)}/addresses`, params });
+  }
+  /**
+   * Performs the create operation for the profile capability.
+   * Calls `POST /api/v1/profile/{uuid}/addresses` through the shared IDP-aware Faiber client.
+   * @param uuid Backend path identifier `uuid`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: address:create.
+   */
+  profileCreatePost(uuid: Identifier, data: T.ProfileCreatePostInput, options?: RequestOptions<T.ProfileCreatePostInput>) {
+    return this.client.request<T.ProfileCreatePostResponse, T.ProfileCreatePostInput>({ ...options, method: "POST", url: `/api/v1/profile/${encodeURIComponent(uuid)}/addresses`, data: data });
+  }
+  /**
+   * Performs the remove operation for the profile capability.
+   * Calls `DELETE /api/v1/profile/{uuid}/addresses/{address_id}` through the shared IDP-aware Faiber client.
+   * @param uuid Backend path identifier `uuid`.
+   * @param addressId Backend path identifier `address_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: address:delete.
+   */
+  profileRemoveDelete(uuid: Identifier, addressId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ProfileRemoveDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/profile/${encodeURIComponent(uuid)}/addresses/${encodeURIComponent(addressId)}` });
+  }
+  /**
+   * Performs the detail operation for the profile capability.
+   * Calls `GET /api/v1/profile/{uuid}/addresses/{address_id}` through the shared IDP-aware Faiber client.
+   * @param uuid Backend path identifier `uuid`.
+   * @param addressId Backend path identifier `address_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: address:read.
+   */
+  profileDetailGet(uuid: Identifier, addressId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ProfileDetailGetResponse>({ ...options, method: "GET", url: `/api/v1/profile/${encodeURIComponent(uuid)}/addresses/${encodeURIComponent(addressId)}` });
+  }
+  /**
+   * Performs the edit operation for the profile capability.
+   * Calls `PATCH /api/v1/profile/{uuid}/addresses/{address_id}` through the shared IDP-aware Faiber client.
+   * @param uuid Backend path identifier `uuid`.
+   * @param addressId Backend path identifier `address_id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: address:update.
+   */
+  profileEditPatch(uuid: Identifier, addressId: Identifier, data: T.ProfileEditPatchInput, options?: RequestOptions<T.ProfileEditPatchInput>) {
+    return this.client.request<T.ProfileEditPatchResponse, T.ProfileEditPatchInput>({ ...options, method: "PATCH", url: `/api/v1/profile/${encodeURIComponent(uuid)}/addresses/${encodeURIComponent(addressId)}`, data: data });
   }
   /**
    * Read an admin profile by IDP user UUID with admin-visible properties and trusted service data.
@@ -2074,6 +2238,17 @@ export class ProfileOperations extends ServiceApi {
    */
   referralUpdatePut(id: Identifier, data: T.ReferralUpdatePutInput, options?: RequestOptions<T.ReferralUpdatePutInput>) {
     return this.client.request<T.ReferralUpdatePutResponse, T.ReferralUpdatePutInput>({ ...options, method: "PUT", url: `/api/v1/referral-source/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the lookup operation for the router capability.
+   * Calls `GET /api/v1/regions` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: region:list.
+   */
+  routerLookupGet(params?: T.RouterLookupGetQuery, options?: RequestOptions) {
+    return this.client.request<T.RouterLookupGetResponse>({ ...options, method: "GET", url: `/api/v1/regions`, params });
   }
   /**
    * List undeleted relation types ordered by sort_order.

@@ -1,4 +1,4 @@
-import type { ApiEnvelope, JsonObject, JsonValue, QueryParams } from "@faiber/sdk-core";
+import type { ActivityReport, ApiEnvelope, JsonObject, JsonValue, QueryParams } from "@faiber/sdk-core";
 
 /** Accepted by the backend importance validator; response records remain strings for historical data. */
 export type KnowledgeImportance = "debug" | "info" | "notice" | "warning" | "urgent" | "critical";
@@ -344,3 +344,17 @@ export type PlatformQueryAssistantPostResponseData = AssistantRuntimeResult;
 /** Bounded identity fields explicitly projected by the management handler; other profile attributes are omitted. */
 export interface MemorySubjectProfile extends JsonObject {display_name?:string;full_name?:string;name?:string;first_name?:string;last_name?:string;email?:string;phone?:string;national_code?:string;}
 export interface MemoryScopeEpochs extends JsonObject {short:number;long:number;}
+
+/** The outline intentionally omits bodies, inclusion policy, predicates, rules and settings. */
+export interface KnowledgeMap extends JsonObject {
+  knowledge_base: Pick<KnowledgeBase, "id" | "name" | "status" | "published_release_id" | "version">;
+  groups: Pick<KnowledgeGroup, "id" | "knowledge_base_id" | "name" | "parent_id" | "slug" | "sort_order" | "status" | "version">[];
+  items: Pick<KnowledgeItem, "id" | "knowledge_base_id" | "title" | "group_id" | "slug" | "importance" | "status" | "version" | "updated_at">[];
+  edges: (Pick<KnowledgeEdge, "id" | "knowledge_base_id" | "from_item_id" | "to_item_id" | "edge_type" | "status" | "version" | "weight"> & {conditional:boolean})[];
+  edge_preconditions: boolean;
+}
+export type KnowledgeMapResponse = ApiEnvelope<KnowledgeMap>;
+
+export type KnowledgeMetric = "systems" | "items" | "documents" | "releases" | "jobs" | "failed_jobs";
+export type KnowledgeActivity = ActivityReport<KnowledgeMetric>;
+export type KnowledgeActivityResponse = ApiEnvelope<KnowledgeActivity>;

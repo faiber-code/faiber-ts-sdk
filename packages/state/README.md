@@ -64,3 +64,9 @@ Game commands include a stable command UUID and the expected state version. Stal
 `connectMatchRealtime` validates the configured service origin and sends a 30-second one-use connection ticket in the initial hello frame within five seconds. Acquire a fresh ticket after reconnecting. `MatchRealtimeClient` automatically reconnects only when supplied `refreshTicket`; a consumed ticket cannot be reused. The server validates allowed browser Origins. `routesRealtimeGet(ticket, { signal })` opens v1 room replication against the configured service origin. Socket operations return a connected WebSocket/client.
 
 `health()` and `operations.mainProcessHealthGet()` read the static `/health` advertisement (`service`, `status`, `transports`, `rulesets`, `wasm`). This advertises WebSocket and `kheradgah.v1`; it does not verify database, gameplay, persistence, gateway or WebSocket readiness.
+
+### World and game operations
+
+Use `api.control.list()`, `world(id)` and `room(id)` to read visible room counts and project capabilities. The room detail includes player identities only with `state:room:monitor`. Supply the returned settings revision to `reviseRoom`, `reviseWorld`, `removeRoom` or `removeWorld`. Reload and review if the request fails with HTTP 412. A room with players or dependent portals cannot be removed.
+
+Game session list, detail and reports use separate permissions. `sessions()` returns summaries. `session(id)` and `events(id)` load the player results and event history without answer keys. `statistics(edges, gameId)` counts starts and finishes by their own timestamps. For entry rules, load `entries()`, review the enabled state, entry coins and burn percentage, then call `changeEntry(gameId, revision, rules)`. Queued paid matches and active paid invitations block price changes.

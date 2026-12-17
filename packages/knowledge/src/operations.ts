@@ -361,6 +361,17 @@ export class KnowledgeOperations extends ServiceApi {
     return this.client.request<T.RoutesCreateItemPostResponse, T.RoutesCreateItemPostInput>({ ...options, method: "POST", url: `/api/v1/knowledge-bases/${encodeURIComponent(id)}/items`, data: data });
   }
   /**
+   * Performs the map operation for the routes capability.
+   * Calls `GET /api/v1/knowledge-bases/{id}/map` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: knowledge:read.
+   */
+  routesMapGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.RoutesMapGetResponse>({ ...options, method: "GET", url: `/api/v1/knowledge-bases/${encodeURIComponent(id)}/map` });
+  }
+  /**
    * Publish an immutable release snapshot of complete authorized content and update the base release pointer transactionally. Invalid content fails with 400.
    * Calls `POST /api/v1/knowledge-bases/{id}/publish` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
@@ -868,6 +879,17 @@ export class KnowledgeOperations extends ServiceApi {
    */
   platformSyncSourcePost(id: Identifier, options?: RequestOptions) {
     return this.client.request<T.PlatformSyncSourcePostResponse>({ ...options, method: "POST", url: `/api/v1/sources/${encodeURIComponent(id)}/sync` });
+  }
+  /**
+   * Performs the report operation for the routes capability.
+   * Calls `GET /api/v1/statistics/activity` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: knowledge:statistics.
+   */
+  routesReportGet(params?: T.RoutesReportGetQuery, options?: RequestOptions) {
+    return this.client.request<T.RoutesReportGetResponse>({ ...options, method: "GET", url: `/api/v1/statistics/activity`, params });
   }
   /**
    * Read database readiness with commit/version. HTTP 503 returns the same success envelope with degraded status; Axios rejects by default.

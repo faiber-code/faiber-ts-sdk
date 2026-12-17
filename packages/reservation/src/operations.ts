@@ -23,6 +23,322 @@ export class ReservationOperations extends ServiceApi {
     return this.client.request<T.RouterOpenapiJsonGetResponse>({ ...options, method: "GET", url: `/api/openapi.json` });
   }
   /**
+   * Performs the index operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:list.
+   */
+  deskIndexGet(params?: T.DeskIndexGetQuery, options?: RequestOptions) {
+    return this.client.request<T.DeskIndexGetResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk`, params });
+  }
+  /**
+   * Performs the create operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:create.
+   */
+  deskCreatePostApiV1BookingDesk(data: T.DeskCreatePostApiV1BookingDeskInput, options?: RequestOptions<T.DeskCreatePostApiV1BookingDeskInput>) {
+    return this.client.request<T.DeskCreatePostApiV1BookingDeskResponse, T.DeskCreatePostApiV1BookingDeskInput>({ ...options, method: "POST", url: `/api/v1/booking-desk`, data: data });
+  }
+  /**
+   * Performs the detail operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:read.
+   */
+  deskDetailGetApiV1BookingDeskId(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.DeskDetailGetApiV1BookingDeskIdResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the update operation for the desk capability.
+   * Calls `PATCH /api/v1/booking-desk/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:update.
+   */
+  deskUpdatePatch(id: Identifier, data: T.DeskUpdatePatchInput, options?: RequestOptions<T.DeskUpdatePatchInput>) {
+    return this.client.request<T.DeskUpdatePatchResponse, T.DeskUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/booking-desk/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the alternatives operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/{id}/alternatives` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:reschedule.
+   */
+  deskAlternativesGet(id: Identifier, params?: T.DeskAlternativesGetQuery, options?: RequestOptions) {
+    return this.client.request<T.DeskAlternativesGetResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/${encodeURIComponent(id)}/alternatives`, params });
+  }
+  /**
+   * Performs the cancel operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/{id}/cancel` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:cancel.
+   */
+  deskCancelPost(id: Identifier, data: T.DeskCancelPostInput, options?: RequestOptions<T.DeskCancelPostInput>) {
+    return this.client.request<T.DeskCancelPostResponse, T.DeskCancelPostInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/${encodeURIComponent(id)}/cancel`, data: data });
+  }
+  /**
+   * Performs the move to operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/{id}/move` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:reschedule.
+   */
+  deskMoveToPost(id: Identifier, data: T.DeskMoveToPostInput, options?: RequestOptions<T.DeskMoveToPostInput>) {
+    return this.client.request<T.DeskMoveToPostResponse, T.DeskMoveToPostInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/${encodeURIComponent(id)}/move`, data: data });
+  }
+  /**
+   * Performs the week operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/availability` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: time_slot:list, time_slot:read.
+   */
+  deskWeekGet(params?: T.DeskWeekGetQuery, options?: RequestOptions) {
+    return this.client.request<T.DeskWeekGetResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/availability`, params });
+  }
+  /**
+   * Performs the remove operation for the desk capability.
+   * Calls `DELETE /api/v1/booking-desk/availability/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: time_slot:delete.
+   */
+  deskRemoveDelete(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.DeskRemoveDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/booking-desk/availability/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the detail operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/availability/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: time_slot:read.
+   */
+  deskDetailGetApiV1BookingDeskAvailabilityId(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.DeskDetailGetApiV1BookingDeskAvailabilityIdResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/availability/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the move to operation for the desk capability.
+   * Calls `PATCH /api/v1/booking-desk/availability/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: time_slot:update.
+   */
+  deskMoveToPatch(id: Identifier, data: T.DeskMoveToPatchInput, options?: RequestOptions<T.DeskMoveToPatchInput>) {
+    return this.client.request<T.DeskMoveToPatchResponse, T.DeskMoveToPatchInput>({ ...options, method: "PATCH", url: `/api/v1/booking-desk/availability/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the catalog operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/catalog` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: time_slot:list, time_slot:read, reservation:list, reservation:read, reservation:statistics.
+   */
+  deskCatalogGet(params?: T.DeskCatalogGetQuery, options?: RequestOptions) {
+    return this.client.request<T.DeskCatalogGetResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/catalog`, params });
+  }
+  /**
+   * Performs the list operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/directory/{kind}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Requires list, detail or mutation access for the selected booking resource and its project scope.
+   */
+  deskListGet(kind: Identifier, params?: T.DeskListGetQuery, options?: RequestOptions) {
+    return this.client.request<T.DeskListGetResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/directory/${encodeURIComponent(kind)}`, params });
+  }
+  /**
+   * Performs the create operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/directory/{kind}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Requires list, detail or mutation access for the selected booking resource and its project scope.
+   */
+  deskCreatePostApiV1BookingDeskDirectoryKind(kind: Identifier, data: T.DeskCreatePostApiV1BookingDeskDirectoryKindInput, options?: RequestOptions<T.DeskCreatePostApiV1BookingDeskDirectoryKindInput>) {
+    return this.client.request<T.DeskCreatePostApiV1BookingDeskDirectoryKindResponse, T.DeskCreatePostApiV1BookingDeskDirectoryKindInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/directory/${encodeURIComponent(kind)}`, data: data });
+  }
+  /**
+   * Performs the show operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/directory/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Requires list, detail or mutation access for the selected booking resource and its project scope.
+   */
+  deskShowGetApiV1BookingDeskDirectoryKindId(kind: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.DeskShowGetApiV1BookingDeskDirectoryKindIdResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/directory/${encodeURIComponent(kind)}/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the toggle operation for the desk capability.
+   * Calls `PATCH /api/v1/booking-desk/directory/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Requires list, detail or mutation access for the selected booking resource and its project scope.
+   */
+  deskTogglePatch(kind: Identifier, id: Identifier, data: T.DeskTogglePatchInput, options?: RequestOptions<T.DeskTogglePatchInput>) {
+    return this.client.request<T.DeskTogglePatchResponse, T.DeskTogglePatchInput>({ ...options, method: "PATCH", url: `/api/v1/booking-desk/directory/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the replace operation for the desk capability.
+   * Calls `PUT /api/v1/booking-desk/directory/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Requires list, detail or mutation access for the selected booking resource and its project scope.
+   */
+  deskReplacePutApiV1BookingDeskDirectoryKindId(kind: Identifier, id: Identifier, data: T.DeskReplacePutApiV1BookingDeskDirectoryKindIdInput, options?: RequestOptions<T.DeskReplacePutApiV1BookingDeskDirectoryKindIdInput>) {
+    return this.client.request<T.DeskReplacePutApiV1BookingDeskDirectoryKindIdResponse, T.DeskReplacePutApiV1BookingDeskDirectoryKindIdInput>({ ...options, method: "PUT", url: `/api/v1/booking-desk/directory/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the remove operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/directory/{kind}/{id}/remove` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Requires list, detail or mutation access for the selected booking resource and its project scope.
+   */
+  deskRemovePost(kind: Identifier, id: Identifier, data: T.DeskRemovePostInput, options?: RequestOptions<T.DeskRemovePostInput>) {
+    return this.client.request<T.DeskRemovePostResponse, T.DeskRemovePostInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/directory/${encodeURIComponent(kind)}/${encodeURIComponent(id)}/remove`, data: data });
+  }
+  /**
+   * Performs the show operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/planning/{provider}` through the shared IDP-aware Faiber client.
+   * @param provider Backend path identifier `provider`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: work_schedule:read.
+   */
+  deskShowGetApiV1BookingDeskPlanningProvider(provider: Identifier, options?: RequestOptions) {
+    return this.client.request<T.DeskShowGetApiV1BookingDeskPlanningProviderResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/planning/${encodeURIComponent(provider)}` });
+  }
+  /**
+   * Performs the replace operation for the desk capability.
+   * Calls `PUT /api/v1/booking-desk/planning/{provider}` through the shared IDP-aware Faiber client.
+   * @param provider Backend path identifier `provider`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: work_schedule:update.
+   */
+  deskReplacePutApiV1BookingDeskPlanningProvider(provider: Identifier, data: T.DeskReplacePutApiV1BookingDeskPlanningProviderInput, options?: RequestOptions<T.DeskReplacePutApiV1BookingDeskPlanningProviderInput>) {
+    return this.client.request<T.DeskReplacePutApiV1BookingDeskPlanningProviderResponse, T.DeskReplacePutApiV1BookingDeskPlanningProviderInput>({ ...options, method: "PUT", url: `/api/v1/booking-desk/planning/${encodeURIComponent(provider)}`, data: data });
+  }
+  /**
+   * Performs the generate operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/planning/{provider}/generate` through the shared IDP-aware Faiber client.
+   * @param provider Backend path identifier `provider`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: time_slot:create.
+   */
+  deskGeneratePost(provider: Identifier, data: T.DeskGeneratePostInput, options?: RequestOptions<T.DeskGeneratePostInput>) {
+    return this.client.request<T.DeskGeneratePostResponse, T.DeskGeneratePostInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/planning/${encodeURIComponent(provider)}/generate`, data: data });
+  }
+  /**
+   * Performs the link operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/planning/{provider}/link` through the shared IDP-aware Faiber client.
+   * @param provider Backend path identifier `provider`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: provider_service:create.
+   */
+  deskLinkPost(provider: Identifier, data: T.DeskLinkPostInput, options?: RequestOptions<T.DeskLinkPostInput>) {
+    return this.client.request<T.DeskLinkPostResponse, T.DeskLinkPostInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/planning/${encodeURIComponent(provider)}/link`, data: data });
+  }
+  /**
+   * Performs the preview operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/planning/{provider}/preview` through the shared IDP-aware Faiber client.
+   * @param provider Backend path identifier `provider`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: time_slot:create.
+   */
+  deskPreviewPost(provider: Identifier, data: T.DeskPreviewPostInput, options?: RequestOptions<T.DeskPreviewPostInput>) {
+    return this.client.request<T.DeskPreviewPostResponse, T.DeskPreviewPostInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/planning/${encodeURIComponent(provider)}/preview`, data: data });
+  }
+  /**
+   * Performs the unlink operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/planning/{provider}/unlink` through the shared IDP-aware Faiber client.
+   * @param provider Backend path identifier `provider`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: provider_service:delete.
+   */
+  deskUnlinkPost(provider: Identifier, data: T.DeskUnlinkPostInput, options?: RequestOptions<T.DeskUnlinkPostInput>) {
+    return this.client.request<T.DeskUnlinkPostResponse, T.DeskUnlinkPostInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/planning/${encodeURIComponent(provider)}/unlink`, data: data });
+  }
+  /**
+   * Performs the search operation for the desk capability.
+   * Calls `POST /api/v1/booking-desk/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:read.
+   */
+  deskSearchPost(data: T.DeskSearchPostInput, options?: RequestOptions<T.DeskSearchPostInput>) {
+    return this.client.request<T.DeskSearchPostResponse, T.DeskSearchPostInput>({ ...options, method: "POST", url: `/api/v1/booking-desk/search`, data: data });
+  }
+  /**
+   * Performs the slots operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/slots` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: time_slot:list.
+   */
+  deskSlotsGet(params?: T.DeskSlotsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.DeskSlotsGetResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/slots`, params });
+  }
+  /**
+   * Performs the statistics operation for the desk capability.
+   * Calls `GET /api/v1/booking-desk/statistics` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: reservation:statistics.
+   */
+  deskStatisticsGet(params?: T.DeskStatisticsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.DeskStatisticsGetResponse>({ ...options, method: "GET", url: `/api/v1/booking-desk/statistics`, params });
+  }
+  /**
    * Public GET; success envelope with configured RABBITMQ_QUEUE defaultreservation_queue and empty action list. Metadata is not proof of event publication, durable delivery or consumer deduplication. Success uses {status:"success",message,data}; AppError uses {error:string}, extractor failures may be text.
    * Calls `GET /api/v1/integration/flow` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.

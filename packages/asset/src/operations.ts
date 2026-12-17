@@ -440,6 +440,39 @@ export class AssetOperations extends ServiceApi {
     return this.client.request<T.BankBankTransactionsCreatePostResponse, T.BankBankTransactionsCreatePostInput>({ ...options, method: "POST", url: `/api/v1/bank-transactions`, data: data });
   }
   /**
+   * Performs the show operation for the bank capability.
+   * Calls `GET /api/v1/bank-transactions/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:bank_transaction:read.
+   */
+  bankShowGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.BankShowGetResponse>({ ...options, method: "GET", url: `/api/v1/bank-transactions/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the list operation for the bank capability.
+   * Calls `POST /api/v1/bank-transactions/list` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:bank_transaction:list.
+   */
+  bankListPost(data: T.BankListPostInput, options?: RequestOptions<T.BankListPostInput>) {
+    return this.client.request<T.BankListPostResponse, T.BankListPostInput>({ ...options, method: "POST", url: `/api/v1/bank-transactions/list`, data: data });
+  }
+  /**
+   * Performs the search operation for the bank capability.
+   * Calls `POST /api/v1/bank-transactions/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:bank_transaction:read.
+   */
+  bankSearchPost(data: T.BankSearchPostInput, options?: RequestOptions<T.BankSearchPostInput>) {
+    return this.client.request<T.BankSearchPostResponse, T.BankSearchPostInput>({ ...options, method: "POST", url: `/api/v1/bank-transactions/search`, data: data });
+  }
+  /**
    * Read Charge mapping rules; initialize empty first-match defaults if no settings exist. Conditions are tagged objects, and decimal values serialize as strings.
    * Calls `GET /api/v1/charge/settings` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -459,6 +492,117 @@ export class AssetOperations extends ServiceApi {
    */
   chargeChargeSettingsUpdatePatch(data: T.ChargeChargeSettingsUpdatePatchInput, options?: RequestOptions<T.ChargeChargeSettingsUpdatePatchInput>) {
     return this.client.request<T.ChargeChargeSettingsUpdatePatchResponse, T.ChargeChargeSettingsUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/charge/settings`, data: data });
+  }
+  /**
+   * Performs the options operation for the club capability.
+   * Calls `GET /api/v1/club/gift-options` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:gift:create.
+   */
+  clubOptionsGet(options?: RequestOptions) {
+    return this.client.request<T.ClubOptionsGetResponse>({ ...options, method: "GET", url: `/api/v1/club/gift-options` });
+  }
+  /**
+   * Performs the list operation for the club capability.
+   * Calls `GET /api/v1/club/gifts` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:gift:list.
+   */
+  clubListGet(params?: T.ClubListGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ClubListGetResponse>({ ...options, method: "GET", url: `/api/v1/club/gifts`, params });
+  }
+  /**
+   * Performs the create operation for the club capability.
+   * Calls `POST /api/v1/club/gifts` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:gift:create.
+   */
+  clubCreatePost(data: T.ClubCreatePostInput, options?: RequestOptions<T.ClubCreatePostInput>) {
+    return this.client.request<T.ClubCreatePostResponse, T.ClubCreatePostInput>({ ...options, method: "POST", url: `/api/v1/club/gifts`, data: data });
+  }
+  /**
+   * Performs the detail operation for the club capability.
+   * Calls `GET /api/v1/club/gifts/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:gift:read.
+   */
+  clubDetailGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ClubDetailGetResponse>({ ...options, method: "GET", url: `/api/v1/club/gifts/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the update operation for the club capability.
+   * Calls `PATCH /api/v1/club/gifts/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:gift:update.
+   */
+  clubUpdatePatch(id: Identifier, data: T.ClubUpdatePatchInput, options?: RequestOptions<T.ClubUpdatePatchInput>) {
+    return this.client.request<T.ClubUpdatePatchResponse, T.ClubUpdatePatchInput>({ ...options, method: "PATCH", url: `/api/v1/club/gifts/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the rotate operation for the club capability.
+   * Calls `POST /api/v1/club/gifts/{id}/rotate` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:gift:rotate.
+   */
+  clubRotatePost(id: Identifier, data: T.ClubRotatePostInput, options?: RequestOptions<T.ClubRotatePostInput>) {
+    return this.client.request<T.ClubRotatePostResponse, T.ClubRotatePostInput>({ ...options, method: "POST", url: `/api/v1/club/gifts/${encodeURIComponent(id)}/rotate`, data: data });
+  }
+  /**
+   * Performs the members operation for the club capability.
+   * Calls `GET /api/v1/club/members` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:club_member:list.
+   */
+  clubMembersGet(params?: T.ClubMembersGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ClubMembersGetResponse>({ ...options, method: "GET", url: `/api/v1/club/members`, params });
+  }
+  /**
+   * Performs the member operation for the club capability.
+   * Calls `GET /api/v1/club/members/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:club_member:read.
+   */
+  clubMemberGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ClubMemberGetResponse>({ ...options, method: "GET", url: `/api/v1/club/members/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the preview operation for the club capability.
+   * Calls `POST /api/v1/club/preview` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:action:read.
+   */
+  clubPreviewPost(data: T.ClubPreviewPostInput, options?: RequestOptions<T.ClubPreviewPostInput>) {
+    return this.client.request<T.ClubPreviewPostResponse, T.ClubPreviewPostInput>({ ...options, method: "POST", url: `/api/v1/club/preview`, data: data });
+  }
+  /**
+   * Performs the statistics operation for the club capability.
+   * Calls `GET /api/v1/club/statistics` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:club:statistics.
+   */
+  clubStatisticsGet(params?: T.ClubStatisticsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.ClubStatisticsGetResponse>({ ...options, method: "GET", url: `/api/v1/club/statistics`, params });
   }
   /**
    * Read legacy Coin counters and derived unit value; initialize default settings if absent.
@@ -491,6 +635,17 @@ export class AssetOperations extends ServiceApi {
    */
   dashboardDashboardShowGet(params?: T.DashboardDashboardShowGetQuery, options?: RequestOptions) {
     return this.client.request<T.DashboardDashboardShowGetResponse>({ ...options, method: "GET", url: `/api/v1/dashboard`, params });
+  }
+  /**
+   * Performs the ledger operation for the dashboard capability.
+   * Calls `GET /api/v1/dashboard/ledger` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:dashboard:statistics.
+   */
+  dashboardLedgerGet(params?: T.DashboardLedgerGetQuery, options?: RequestOptions) {
+    return this.client.request<T.DashboardLedgerGetResponse>({ ...options, method: "GET", url: `/api/v1/dashboard/ledger`, params });
   }
   /**
    * Reads outstanding backing and the latest 100 operator audit records. Requires admin:coin_settings:read.
@@ -784,6 +939,17 @@ export class AssetOperations extends ServiceApi {
     return this.client.request<T.ProfileAiCreditsGrantRoutePostResponse, T.ProfileAiCreditsGrantRoutePostInput>({ ...options, method: "POST", url: `/api/v1/internal/ai-credits/grant`, data: data });
   }
   /**
+   * Performs the reconcile route operation for the profile ai credits capability.
+   * Calls `POST /api/v1/internal/ai-credits/reconcile` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  profileAiCreditsReconcileRoutePost(data: T.ProfileAiCreditsReconcileRoutePostInput, options?: RequestOptions<T.ProfileAiCreditsReconcileRoutePostInput>) {
+    return this.client.request<T.ProfileAiCreditsReconcileRoutePostResponse, T.ProfileAiCreditsReconcileRoutePostInput>({ ...options, method: "POST", url: `/api/v1/internal/ai-credits/reconcile`, data: data });
+  }
+  /**
    * Read or mutate the scoped service resource; preserve the full response and service validation errors.
    * Calls `POST /api/v1/internal/ai-credits/reserve` through the shared IDP-aware Faiber client.
    * @param data Typed JSON request body.
@@ -880,6 +1046,19 @@ export class AssetOperations extends ServiceApi {
    */
   fitnessPublishPut(data: T.FitnessPublishPutInput, options?: RequestOptions<T.FitnessPublishPutInput>) {
     return this.client.request<T.FitnessPublishPutResponse, T.FitnessPublishPutInput>({ ...options, method: "PUT", url: `/api/v1/internal/fitness/products`, data: data });
+  }
+  /**
+   * Performs the entitlement operation for the wallet billing capability.
+   * Calls `GET /api/v1/internal/marketplace/{project}/orders/{profile_id}/{id}` through the shared IDP-aware Faiber client.
+   * @param project Backend path identifier `project`.
+   * @param profileId Backend path identifier `profile_id`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  walletBillingEntitlementGet(project: Identifier, profileId: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.WalletBillingEntitlementGetResponse>({ ...options, method: "GET", url: `/api/v1/internal/marketplace/${encodeURIComponent(project)}/orders/${encodeURIComponent(profileId)}/${encodeURIComponent(id)}` });
   }
   /**
    * Read Coin/Gem rankings and current profile neighbors. profile_ids is a comma-separated cohort; invalid UUIDs are ignored and the current profile always participates. top/neighbors default to 3 and clamp to 1–10.
@@ -981,6 +1160,17 @@ export class AssetOperations extends ServiceApi {
     return this.client.request<T.WalletMeBadgeTodosShowGetResponse>({ ...options, method: "GET", url: `/api/v1/me/badges/todos`, params });
   }
   /**
+   * Performs the redeem operation for the club capability.
+   * Calls `POST /api/v1/me/club/redeem` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:gift:redeem_own.
+   */
+  clubRedeemPost(data: T.ClubRedeemPostInput, options?: RequestOptions<T.ClubRedeemPostInput>) {
+    return this.client.request<T.ClubRedeemPostResponse, T.ClubRedeemPostInput>({ ...options, method: "POST", url: `/api/v1/me/club/redeem`, data: data });
+  }
+  /**
    * Read current profile metered LLM buckets and totals. range accepts 24h/week/month/year; absent or unrecognized values become 24h. Decimal points remain strings.
    * Calls `GET /api/v1/me/llm-usage` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -1055,6 +1245,55 @@ export class AssetOperations extends ServiceApi {
    */
   walletBillingCurrentPlanGet(options?: RequestOptions) {
     return this.client.request<T.WalletBillingCurrentPlanGetResponse>({ ...options, method: "GET", url: `/api/v1/plans/current` });
+  }
+  /**
+   * Performs the offers operation for the wallet billing capability.
+   * Calls `GET /api/v1/plans/marketplace/{project}/offers/{store}` through the shared IDP-aware Faiber client.
+   * @param project Backend path identifier `project`.
+   * @param store Backend path identifier `store`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session-derived or public bootstrap route.
+   */
+  walletBillingOffersGet(project: Identifier, store: Identifier, options?: RequestOptions) {
+    return this.client.request<T.WalletBillingOffersGetResponse>({ ...options, method: "GET", url: `/api/v1/plans/marketplace/${encodeURIComponent(project)}/offers/${encodeURIComponent(store)}` });
+  }
+  /**
+   * Performs the start operation for the wallet billing capability.
+   * Calls `POST /api/v1/plans/marketplace/{project}/orders` through the shared IDP-aware Faiber client.
+   * @param project Backend path identifier `project`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session-derived or public bootstrap route.
+   */
+  walletBillingStartPost(project: Identifier, data: T.WalletBillingStartPostInput, options?: RequestOptions<T.WalletBillingStartPostInput>) {
+    return this.client.request<T.WalletBillingStartPostResponse, T.WalletBillingStartPostInput>({ ...options, method: "POST", url: `/api/v1/plans/marketplace/${encodeURIComponent(project)}/orders`, data: data });
+  }
+  /**
+   * Performs the status operation for the wallet billing capability.
+   * Calls `GET /api/v1/plans/marketplace/{project}/orders/{id}` through the shared IDP-aware Faiber client.
+   * @param project Backend path identifier `project`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session-derived or public bootstrap route.
+   */
+  walletBillingStatusGet(project: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.WalletBillingStatusGetResponse>({ ...options, method: "GET", url: `/api/v1/plans/marketplace/${encodeURIComponent(project)}/orders/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the verify operation for the wallet billing capability.
+   * Calls `POST /api/v1/plans/marketplace/{project}/orders/{id}/verify` through the shared IDP-aware Faiber client.
+   * @param project Backend path identifier `project`.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session-derived or public bootstrap route.
+   */
+  walletBillingVerifyPost(project: Identifier, id: Identifier, data: T.WalletBillingVerifyPostInput, options?: RequestOptions<T.WalletBillingVerifyPostInput>) {
+    return this.client.request<T.WalletBillingVerifyPostResponse, T.WalletBillingVerifyPostInput>({ ...options, method: "POST", url: `/api/v1/plans/marketplace/${encodeURIComponent(project)}/orders/${encodeURIComponent(id)}/verify`, data: data });
   }
   /**
    * Start a configured plan checkout; fitness tiers require their owning checkout. Same-tier renewal before the final seven days conflicts; eligible Pro-to-Max upgrade uses the configured price difference.

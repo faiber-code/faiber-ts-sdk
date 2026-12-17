@@ -265,3 +265,13 @@ six-character code; collisions return all matching results within pagination.
 Select the intended profile using its other details, then use its `user_id` for
 profile read/update routes. `shortIdFromUuid` is exported for offline display.
 Deploy the service's short-ID migration before using these searches.
+
+### Place picker
+
+Use `profile.regions({level:"city",q:"تهران",page:1,size:12})` with
+`profile:region:list` for names and parent paths. The page contains
+`items` and an exact filtered `total`. Narrow by `country_id` or
+`province_id`, or supply up to 60 `ids` to resolve saved choices.
+Disabled or deleted areas and their descendants are hidden. Keep previously
+saved codes when a label cannot be resolved. Location details and updates
+require the separate action on each record type.

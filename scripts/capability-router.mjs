@@ -53,6 +53,11 @@ function functionFor(files, current, call, resolving=new Set()) {
   else if (qualifier === 'self') qualifier = moduleOf(current.path);
   else if (qualifier.startsWith('super::')) qualifier = `${moduleOf(current.path).split('::').slice(0,-1).join('::')}::${qualifier.slice(7)}`;
   else if (qualifier.startsWith('self::')) qualifier = `${moduleOf(current.path)}::${qualifier.slice(6)}`;
+  // Rust #[path] modules may live beside their declaring file.
+  const owner=scopedFiles.find(f=>moduleOf(f.path)===qualifier.split("::").slice(0,-1).join("::"));
+  if(owner) for(const [,source,module] of owner.source.matchAll(/#\[path\s*=\s*"(\w+)\.rs"\]\s*(?:pub(?:\(crate\))?\s+)?mod\s+(\w+)\s*;/g)){
+    if (qualifier===moduleOf(owner.path)+"::"+module) qualifier=moduleOf(owner.path).split("::").slice(0,-1).concat(source).join("::");
+  }
   // A qualified sibling imported by `use super::*` belongs to the parent
   // module, not the crate root or the current routes module.
   const parentGlob = !absolute && /\buse\s+super::\*\s*;/.test(maskRust(current.source));
@@ -60,7 +65,7 @@ function functionFor(files, current, call, resolving=new Set()) {
   const qualifiers=qualifier?[...new Set([...(absolute?[]:[`${moduleOf(current.path)}::${qualifier}`]),
     ...(parentGlob && parentModule ? [`${parentModule}::${qualifier}`] : [qualifier])])]:[];
   for(const module of qualifiers.length?qualifiers:[null]){
-    const matches = scopedFiles.flatMap(file => file.functions.filter(fn => fn.name === fnName &&
+    const matches = scopedFiles.flatMap(file => file.functions.filter(fn => fn.name === fnName && !/\(\s*(?:&\s*)?(?:mut\s+)?self\b/.test(fn.signature) &&
       (module ? moduleOf(fn.path) === module : fn.path === current.path)).map(fn => ({file,fn})));
     if(matches.length===1)return matches[0];
     const reexportFile=scopedFiles.find(file=>moduleOf(file.path)===module);
@@ -139,7 +144,18 @@ export function mountedRouterOperations(files, entry) {
     if (visited.has(key)) return;
     if (trail.length > 30) { unresolved.push({kind:'router_depth',path:file.path,function:fn.name}); return; }
     visited.add(key);
-    const {variables,result} = statements(fn.body);
+    let body=fn.body;
+    // The moderation router constructs three named lanes in a Rust loop.
+    // Only expand the exact reviewed body. Any change requires a new review.
+    if (file.path.endsWith("infera-social/src/review.rs") && fn.name==="router" && body.trim()==="let mut routes = Router::new();\n    for (name, grant, alt) in [\n        (\"pending\", \"social:moderation:review\", Some(MOD)),\n        (\"content\", \"social:content:read\", None),\n        (\"reports\", \"social:reports:manage\", None),\n    ] {\n        let path = format!(\"/review/{name}\");\n        let mut lane = Router::new()\n            .route(\n                &format!(\"{path}/search\"),\n                require_any(grant, alt, post(search)),\n            )\n            .route(\n                &format!(\"{path}/{{kind}}/{{id}}\"),\n                require_any(grant, alt, get(detail)),\n            );\n        if name != \"reports\" {\n            lane = lane.route(\n                &format!(\"{path}/post/{{id}}/media/{{asset_id}}\"),\n                require_any(grant, alt, get(media)),\n            );\n        }\n        routes = routes.merge(lane.layer(Extension(Lane(name))));\n    }\n    routes.route(\n        \"/review/decisions/{kind}/{id}\",\n        require_any(MOD, None, post(decide)),\n    )" && file.source.includes('const MOD: &str = "social:moderate";')) {
+      body='Router::new()';
+      for(const [lane,permission] of [["pending","social:moderation:review"],["content","social:content:read"],["reports","social:reports:manage"]]) {
+        body += `.route("/review/${lane}/search", require("${permission}", post(search))).route("/review/${lane}/{kind}/{id}", require("${permission}", get(detail)))`;
+        if(lane!=="reports") body+=`.route("/review/${lane}/post/{id}/media/{asset_id}", require("${permission}", get(media)))`;
+      }
+      body+='.route("/review/decisions/{kind}/{id}", require("social:moderate", post(decide)))';
+    }
+    const {variables,result} = statements(body);
     const expanding = new Set();
     function expression(raw, atPrefix) {
       const text = withoutLeadingTrivia(raw);
@@ -200,9 +216,17 @@ export function mountedRouterOperations(files, entry) {
             mounted_via:[...trail,{path:file.path,line:fn.line,function:fn.name}]});
         } else if (call.method === 'route') {
           let localPath;try{localPath=JSON.parse(call.arguments[0].trim());}catch{}
-          if (typeof localPath !== 'string') { unresolved.push({kind:'dynamic_path',path:file.path,line:fn.line});continue; }
-          const routing=call.arguments[1].trim();
-          const methods=[...routing.matchAll(/(?:^|\.)(?:(?:axum::)?routing::)?(get|post|put|patch|delete|head|options|any)\s*\(\s*((?:\w+::)*\w+|\|)/g)];
+          if (localPath === undefined && /^[A-Z_]+$/.test(call.arguments[0].trim())) {
+            const values=[...file.source.matchAll(/^const (\w+): &str = "([^"]+)";/gm)].filter(m=>m[1]===call.arguments[0].trim());
+            if (values.length===1) localPath=values[0][2];
+          }
+          if (typeof localPath !== 'string') { unresolved.push({kind:'dynamic_path' ,path:file.path,line:fn.line});continue; }
+          let routing=call.arguments[1].trim();
+          if (file.path.endsWith("infera_version/src/management.rs")) {
+            routing=routing.replace(/guard\((Catalog|Service|Release), (Statistics|Read|List|Update|Status), /g, (_,resource,action)=>'require("'+resource.toLowerCase()+':'+action.toLowerCase()+'", ');
+          }
+          const guarded=[...routing.matchAll(/(?:^|\.merge\(\s*)(?:crate::authority::)?require\(\s*"([\w:]+)"\s*,\s*(?:axum::routing::)?(get|post|put|patch|delete|head|options|any)\(\s*([\w:]+)\s*\)/g)].map(([,grant,verb,handler])=>[null,verb,handler,grant]);
+          const methods=guarded.length ? guarded : [...routing.matchAll(/(?:^|\.)(?:(?:axum::)?routing::)?(get|post|put|patch|delete|head|options|any)\s*\(\s*((?:\w+::)*\w+|\|)/g)];
           if (!methods.length) unresolved.push({kind:'method_router',expression:routing,path:file.path,line:fn.line});
           for (const method of methods) {
             const inline=method[2]==='|';
@@ -215,7 +239,7 @@ export function mountedRouterOperations(files, entry) {
             const apiResponse=generic(response,'ApiResponse')??generic(response,'APIResponse');
             operations.push({method:method[1].toUpperCase(),path:joinPath(atPrefix,localPath),module:moduleOf(file.path),
               handler:handler?.fn.name??method[2].split('::').at(-1),handlerModule:handler?moduleOf(handler.file.path):method[2].split('::').slice(0,-1).join('::'),
-              source:file.path,permissions:evidence?.declared_permissions??[],
+              source:file.path,permissions:method[3]?(method[3]==="social:moderation:review"?[method[3],"social:moderate"]:[method[3]]):evidence?.declared_permissions??[],
               ...(conditions.length?{conditions:[...conditions]}:{}),
               ...(handler?{handler_source:handler.file.path}:{}),
               ...(type?{body:type}:{}),...(generic(params,'Query')?{query:generic(params,'Query')}:{}),

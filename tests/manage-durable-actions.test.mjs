@@ -11,7 +11,7 @@ async function fixture(run){
   if(mode==='conflict'){res.writeHead(409,{'content-type':'application/json'});res.end('{"error":"action_revision_or_state_conflict"}');return;}
   res.setHeader('content-type','application/json');
   const capabilities=mode==='unavailable'?{durable:false}:{protocol:'durable-manage-action-v1',durable:true,legacy_completion:false,schema_mode:'closed-json-schema-subset'};
-  res.end(JSON.stringify(req.url.endsWith('/capabilities')?capabilities:req.url.endsWith('/actions')?[]:{action:{id:action,state:'outcome_unknown'},replayed:true}));
+  res.end(JSON.stringify(req.url.endsWith('/capabilities')?capabilities:req.url.endsWith('/actions')?[]:{admission:mode==='route'?{mode:'workspace',target:'studio'}:mode==='bad-route'?{mode:'workspace',target:'https://example.test'}:undefined,action:{id:action,state:'outcome_unknown'},replayed:true}));
  });await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const sdk=new FaiberSDK({domains:{manage:'http://127.0.0.1:'+server.address().port},authMode:'cookie'});
  try{await run({sdk,seen,mode:value=>{mode=value;}});}finally{await new Promise(resolve=>server.close(resolve));}
@@ -51,3 +51,11 @@ test('durable SSE is a strict reference and never a legacy executable browser ac
  assert.equal(isManageAgentActionEvent({event:'browser_action',data:{action_id:action,name:'manage_sdk',arguments:{service:'profile'}},raw:''}),false);
  assert.equal(isManageAgentActionEvent({event:'browser_action',data:{action_id:action,name:'browser_click'},raw:''}),true);
 });
+
+test('Manage returns only a recognized workspace identifier for conditional or quoted actions',()=>fixture(async({sdk,mode,seen})=>{
+  mode('route');
+  assert.deepEqual((await sdk.manage.getAgentAction(thread,action)).data.admission,{mode:'workspace',target:'studio'});
+  mode('bad-route');
+  assert.deepEqual((await sdk.manage.getAgentAction(thread,action)).data.admission,{mode:'unavailable'});
+  assert.deepEqual(seen.map(request=>request.method),['GET','GET']);
+}));

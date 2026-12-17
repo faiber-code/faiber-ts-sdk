@@ -1,7 +1,14 @@
-import { RestResource, ServiceApi, type Identifier, type RequestOptions } from "@faiber/sdk-core";
+import { AutomationApi } from "./automations.js";
+import type { FlowActivityResponse } from "./types.js";
+import { RestResource, activityEdges, ServiceApi, type Identifier, type RequestOptions } from "@faiber/sdk-core";
 import type * as T from "./types.js";
 import { FlowOperations } from "./operations.js";
 export class FlowApi extends ServiceApi {
+  /** Count runs by start time and current outcome. Requires flow_run:statistics. Returns aggregate counts without individual records. */
+  activity(edges: readonly (string | Date)[], options?: RequestOptions) {
+    return this.client.get<FlowActivityResponse>("/api/v1/statistics/activity", { edges: activityEdges(edges) }, options);
+  }
+    readonly automations = new AutomationApi(this.client);
     readonly operations = new FlowOperations(this.client);
     /** List/read/create/partially PUT/delete flows; declared flow permissions vary by verb. Errors: 400 graph, 404 missing, 409 slug, 500 persistence/notification. */
     readonly flows = new RestResource<T.Flow, T.CreateFlowInput, T.UpdateFlowInput, T.FlowListResponse, T.FlowResponse, T.FlowListQuery, T.FlowDeleteResponse>(this.client, "/api/v1/flows", { supported: ["list", "show", "create", "update", "replace", "delete"], updateMethod: "PUT" });
@@ -28,3 +35,5 @@ export * from "./types.js";
 export * from "@faiber/sdk-core";
 export * from "./operations.js";
 export * from "./operations.types.js";
+
+export * from "./automations.js";

@@ -459,6 +459,27 @@ function renderedFields(files, module, raw, seen = new Set(), query = false, dec
     if (!query && /^(CategoryListCategoriesGet|TagListTagsGet|SeoContentListSeoContentsGet)ResponseData$/.test(base) && field.name === "search") return [{ name: field.name, optional: false, type: "string | null" }];
     return [{ name: field.name, optional: input ? optional || field.defaulted : field.conditionalOutput, type: optional && !renderedType.includes("null") ? `${renderedType} | null` : renderedType }];
   });
+  // Accommodate the permission-dependent projections on newer Modules
+  // deployments while retaining compatibility with the pinned service.
+  if (!input && !query && name === "ContentResponseDTO"
+      && resolved.file.path.endsWith("infera-modules/src/content/models.rs")) {
+    const creator = fields.find(field => field.name === "created_by_user_id");
+    if (creator && !creator.type.includes("null")) creator.type += " | null";
+  }
+  if (!input && !query && ["ProductResponseDTO", "VariantResponseDTO"].includes(name)
+      && resolved.file.path.endsWith("infera-modules/src/product/models.rs")) {
+    if (!fields.some(field => field.name === "revision"))
+      fields.push({ name: "revision", optional: true, type: "string" });
+    if (name === "VariantResponseDTO") {
+      const cost = fields.find(field => field.name === "cost");
+      if (cost) cost.optional = true;
+    }
+  }
+  if (query && name === "Page" && resolved.file.path.endsWith("infera-modules/src/product/public.rs")) {
+    for (const key of ["country", "province", "city"]) {
+      if (!fields.some(field => field.name === key)) fields.push({ name: key, optional: true, type: "string" });
+    }
+  }
   if (!query) return fields;
   // A backend can accept legacy nested pagination and literal bracket keys.
   // Both become the same URL parameter; retain each accepted scalar spelling.
@@ -561,7 +582,7 @@ for (const [service, endpoints] of Object.entries(manifest)) {
     const reviewed = {...collaborationContracts[`${service}:${endpoint.method} ${endpoint.path}`], ...reviewedRelease};
     if (endpoint.method === "ANY" && !reviewed?.dynamicMethod) throw new Error(`Unreviewed dynamic HTTP method: ${service} ${endpoint.path}`);
     const optionalInputInOptions = Boolean(reviewed?.optionalInputInOptions);
-    const hasInput = Boolean(endpoint.body || endpoint.multipart || endpoint.binary || optionalInputInOptions);
+    const hasInput = Boolean(reviewed?.input || endpoint.body || endpoint.multipart || endpoint.binary || optionalInputInOptions);
     if (endpoint.source.includes('/shared/') && (!reviewed?.response || (hasInput && !reviewed?.input))) {
       throw new Error(`Public path-dependency wire types require explicit review: ${service} ${endpoint.method} ${endpoint.path}`);
     }

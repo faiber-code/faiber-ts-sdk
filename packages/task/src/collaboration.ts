@@ -3,7 +3,7 @@ import type { TaskResponse } from './types.js';
 
 export type StageCategory = 'backlog' | 'unstarted' | 'started' | 'completed' | 'cancelled';
 export interface BoardStage { id: string; key: string; name: Record<string, string>; category: StageCategory; position: number; wip_limit: number | null }
-export interface BoardWorkflow { id: string; project_id: string; version: number; stages: BoardStage[] }
+export interface BoardWorkflow { editing_enabled?:boolean; id: string; project_id: string; version: number; stages: BoardStage[] }
 export interface SaveBoardWorkflow { version: number; stages: BoardStage[]; destinations?: Record<string, string> }
 export type MemoryBucket = 'storage_bytes' | 'imports' | 'research' | 'audio_seconds';
 export interface MemoryAllowance { bucket: MemoryBucket; limit: number; used: number; reserved: number; remaining: number }

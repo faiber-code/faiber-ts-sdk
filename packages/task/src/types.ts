@@ -50,7 +50,7 @@ export interface ProjectMember { id:string; role:string; version:number }
 export interface RemovalResult { removed:boolean }
 export type ReminderTrigger = {kind:'relative';minutes_before:number}|{kind:'same_day';time:string};
 export interface ReminderInput { anchor_at:string; timezone:string; recurrence?:'once'|'daily'|'monthly';triggers?:ReminderTrigger[] }
-export interface Reminder extends ReminderInput { recurrence:'once'|'daily'|'monthly';triggers:ReminderTrigger[]; work_item_id:string; workspace_id:string; user_id:string; next_at:string|null; last_queued_at:string|null; version:number }
+export interface Reminder extends Omit<ReminderInput,"triggers"> { recurrence:'once'|'daily'|'monthly';triggers:ReminderTrigger[]|null; work_item_id:string; workspace_id:string; user_id:string; next_at:string|null; last_queued_at:string|null; version:number }
 
 /** Present only when product-plan enforcement is enabled. */
 export interface ProjectPlanAccess { allowed:boolean }

@@ -1,27 +1,28 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-reservation",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "reservation": {
       "directory": "infera-reservation",
-      "revision": "80aef6037cec20bb808903f15737160cef5f6a66"
+      "revision": "9e35ab0a0c5f479eb71a40bc39dc0096a66b0779"
     }
   },
   "package_source_sha256": {
     "packages/reservation/src/contracts.types.ts": "41f1edcc67636f7c7ff4f8542e54fd1dbe06c1c6e8bc92a3d6ef2b88b14fdc5e",
-    "packages/reservation/src/index.ts": "a02910e05621ad4733376e609f8fba0e0d3b4162a26d2a50a2dd4ded6496b7b2",
-    "packages/reservation/src/operations.ts": "d7687f8d3fbf7e0199681d0ab863d5a1a164ae01c8c1dc74221b4744d607d3bf",
-    "packages/reservation/src/operations.types.ts": "5f34f2b6fc2b948728697caded2d51401a50cf3119448deb13fa39ba930bffc3",
-    "packages/reservation/src/types.ts": "cc62ec3c494ae40e6e0d24ecf69d261ac84c37ba8b048c45512e5faa6e205a43"
+    "packages/reservation/src/desk.ts": "bbad9cf4a55f822284af739e63dbaf1e35c76f7a14d2135bab6e4b82a39d5d7a",
+    "packages/reservation/src/index.ts": "c16b9667ddc50ab5e58a31fc0e75dc913e0cb43d5a08471f17c7ad154b36bb58",
+    "packages/reservation/src/operations.ts": "e1654a213940c12dfb3cd880236d897cc477748295570fcfaafca2c2b02a782b",
+    "packages/reservation/src/operations.types.ts": "4717914c7bff7c49596403fc0d5c0ee4cfbda6e9af35d2e9ad58764083446a02",
+    "packages/reservation/src/types.ts": "c928dbfeaabc6464187cb7e717830114be4855f84e9382d6c0ec3e1d50ea6312"
   },
   "capability_review_sha256": "f7d58de4714cc71716e5d98bebd1664d5e3a405f050d266d386a7b7f0dd45158",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 30,
-    "sha256": "30212a48ac57ff6b7072a10dfa6a55e15ea5e3e086d014598a67d13d12d5db41"
+    "operation_count": 57,
+    "sha256": "3684cd4e2e6ad2ea16f14ad1026ffd841009f98b3ab6b7459f1113536a9c7739"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

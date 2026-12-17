@@ -1,27 +1,32 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-modules",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "modules": {
       "directory": "infera-modules",
-      "revision": "2a1063315b85c4c222763b88a463b489b2e6d521"
+      "revision": "f403b98085996180cf5031a233e61e6937cef5f7"
     }
   },
   "package_source_sha256": {
-    "packages/modules/src/contracts.types.ts": "a8150cc5a85b72f6d4317dd84a82ce13bb31f2daa69494def7794e42afa088d1",
-    "packages/modules/src/index.ts": "b6a5006773513c4f1fc63df4863d041e99e7c602c76da96e935b91bfe33ffe64",
-    "packages/modules/src/operations.ts": "37796ab9d5aa173ddea8843f89a49a61bec9fcdb640fb0d945464cde331d9b06",
-    "packages/modules/src/operations.types.ts": "a1f2119d4d4b5c2358f76828c5c4bf8c0f820425c6d530ae998c1403df9f4e5e",
-    "packages/modules/src/types.ts": "d9f7e7979c76c5294288458af7bd753094cc12724cdb41c23b1dc913e416a2b1"
+    "packages/modules/src/blocks.ts": "8e32fcee4b6a81b06bafb764f009562944515ba1d4c9284a06016c0ef2f5518d",
+    "packages/modules/src/catalog.ts": "87b49e70d4331cada1a8d7f6142712094b58ca797c54ed72e74eff25f9f13c7c",
+    "packages/modules/src/contracts.types.ts": "be68c303e7ed4279564e6cee0c6822f986dc1fe6e2ead69a6e2a02a542f73e44",
+    "packages/modules/src/index.ts": "dfc9b1a0ca5f01742b6a48cd760886124e1475adbb15662acbe3585889801b2c",
+    "packages/modules/src/operations.ts": "63354568293cfaa6bf7b10004ef1d25adaeeb2ed6b7d91f55912a3aee67332aa",
+    "packages/modules/src/operations.types.ts": "68869899f01b837aae534939f68f1797748a0f85dc758bf8141dea524950209a",
+    "packages/modules/src/reports.ts": "874656aaf6660381c25b5dfdb512cfbb6840117a2e7e4d3511edf174501248d5",
+    "packages/modules/src/search-appearance.ts": "c6d4dda29d0f42c352961275b2154ecf5e9102d607b243d33aed44454b1fd586",
+    "packages/modules/src/site.ts": "182713738ec3fbe8281090c00237419d19cd834e0f605dff6732bf7319564372",
+    "packages/modules/src/types.ts": "22dee68df6a6e5f9dc83249462dbe29fa4173ab07f70c8dde4f717e0ce33cfd6"
   },
   "capability_review_sha256": "0eddd732f44394a2a503ed5fbfbf653738be22d55cd364c84d6a94926223f439",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 179,
-    "sha256": "df26dbbb5442f617d3e5f5baa9dcb7f07c30e272e37537a4ec883446ecb5b628"
+    "operation_count": 256,
+    "sha256": "a01e06d1705fd78e5badcf9390abd0c6e6eeae50ed1dc6484d2202fda26822b8"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

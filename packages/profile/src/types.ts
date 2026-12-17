@@ -30,6 +30,8 @@ export interface ProfileListQuery extends QueryParams {
 
 }
 export interface Profile extends JsonObject {
+    /** Present on current admin and detail projections. */
+    name_job_revision?:string;
     id: string;
     /** Six-character alias derived from id, not user_id; collisions are possible. */
     short_id: string;
@@ -460,3 +462,9 @@ export interface ProfileSortClause { path: ProfileFilterPath; dir: "asc" | "desc
 export interface ProfileSearchInput extends FilterProfilesInput { search: string; }
 
 export interface FilterProfilesInput { filters?: readonly ProfileFilterClause[]; sort?: readonly ProfileSortClause[]; page?: number; per_page?: number; role?: string; search?: string; }
+
+export type ProfileNameChanges = {
+    first_name?:{en?:string|null;fa?:string|null};
+    last_name?:{en?:string|null;fa?:string|null};
+    job?:string|null;
+};

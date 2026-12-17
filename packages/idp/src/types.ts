@@ -156,9 +156,9 @@ export interface RegisterUserInput extends JsonObject {
     roles?: string[];
 }
 /** Native wire input shared with the complete operation; Rust nullable/default fields are preserved. */
-export type CreateUserInput = import("./operations.types.js").UserUserCreatePostInput;
+export type CreateUserInput = import("./operations.types.js").UserUserCreatePostInput & {display_name?:string|null};
 /** Native wire input shared with the complete operation; Rust nullable/default fields are preserved. */
-export type UpdateUserInput = import("./operations.types.js").UserUserUpdatePatchInput;
+export type UpdateUserInput = import("./operations.types.js").UserUserUpdatePatchInput & {display_name?:string|null};
 export interface ChangePasswordInput {
     password?: string;
 }
@@ -188,10 +188,10 @@ export interface ValidateSessionResponse { status: string; message: string }
 export interface UserData extends JsonObject { user: User; }
 export interface UserResponse extends ApiEnvelope<UserData> {
 }
-export interface UserListData extends JsonObject { users: User[]; total: number; page: number; per_page: number; role_filter?: ActiveRoleFilter; }
+export interface UserListData extends JsonObject { directory_filters?: number; users: User[]; total: number; page: number; per_page: number; role_filter?: ActiveRoleFilter; }
 export interface UserListResponse extends ApiEnvelope<UserListData> {
 }
-export interface UserSelf extends JsonObject { id: string; phone: string | null; email: string | null; national_code: string | null; status: number; roles: Role[]; permissions: Permission[]; }
+export interface UserSelf extends JsonObject { display_name?: string | null; contact_updates?:number; id: string; phone: string | null; email: string | null; national_code: string | null; status: number; roles: Role[]; permissions: Permission[]; }
 export interface UserSelfResponse extends ApiEnvelope<UserSelf> {
 }
 export interface RoleData extends JsonObject { role: Role; }
@@ -217,4 +217,42 @@ export interface LogoutUserResponse extends UserResponse {
 export interface RegistrationUser extends JsonObject { user_id: string; created: boolean }
 export interface RegistrationData extends JsonObject { user: RegistrationUser }
 export type RegistrationResponse = ApiEnvelope<RegistrationData>;
-export type IdpUserListQuery = import("./operations.types.js").UserUsersIndexGetQuery;
+export interface DirectoryWindow {
+    /** RFC 3339 lower bound, inclusive. */
+    created_from?:string;
+    /** RFC 3339 upper bound, exclusive. */
+    created_before?:string;
+}
+export interface AccountRosterQuery extends QueryParams,DirectoryWindow {
+    page?:number;per_page?:number;search?:string;status?:"enabled"|"disabled";
+}
+export interface AccountRosterItem {
+    id:string;display_name:string|null;status:number;created_at:string;
+}
+export type AccountRosterResponse=ApiEnvelope<{page:number;per_page:number;total:number;users:AccountRosterItem[]}>;
+export type RoleOptionsResponse=ApiEnvelope<{user_id:string;roles:{id:string;name:string}[]}>;
+export type AccountInsightsResponse=ApiEnvelope<{
+    scoped:boolean;total:number;enabled:number;disabled:number;signed_in:number;active_sessions:number;registrations:number[];
+}>;
+export type IdpUserListQuery = import("./operations.types.js").UserUsersIndexGetQuery & DirectoryWindow & {has_session?:boolean};
+export type IdpFilteredDirectoryResponse=ApiEnvelope<import("./operations.types.js").UserUsersIndexGetResponseData & {directory_filters?:number}>;
+
+/** Minimal, visibility-filtered identity label. Missing IDs can be outside the actor's scope. */
+export interface AccountLabel extends JsonObject {
+    id: string;
+    display_name: string | null;
+    enabled: boolean;
+}
+export type AccountLabelsResponse = ApiEnvelope<AccountLabel[]>;
+
+/** Opaque contact revision is omitted by older IDP deployments and by the directory. */
+export type ManagedAccountResponse=ApiEnvelope<{
+  user:import("./operations.types.js").UserUserFindGetResponseDataUser & {
+    /** If-Match input for contact edits and status changes. */
+    contact_revision?:string;
+    /** Fresh deletion proof covers contacts, status and memberships. Available on show. */
+    delete_revision?:string;
+    /** True until the broker confirms the latest Profile notification. */
+    profile_pending?:boolean;
+  };
+}>;

@@ -1,6 +1,6 @@
 {
   "name": "@faiber/faiber-task",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
@@ -13,12 +13,13 @@
   },
   "files": [
     "dist",
+    "!dist/*.tsbuildinfo",
     "README.md",
     "provenance.json"
   ],
   "dependencies": {
-    "@faiber/sdk-core": "2.9.0",
-    "@faiber/faiber-asset": "2.9.0",
-    "@faiber/faiber-social": "2.9.0"
+    "@faiber/sdk-core": "3.0.0",
+    "@faiber/faiber-asset": "3.0.0",
+    "@faiber/faiber-social": "3.0.0"
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0 — 2026-12-17
+
+- Game session lists now expose summaries. Use the authorized session detail request for members. Event history excludes private move payloads.
+- Check for optional local model capabilities before reading Ollama settings. Handle the expanded messaging provider union and solo video classroom mode.
+- Add typed workspace APIs for reviewed assistant actions, media, content, commerce, schedules, CRM, account and club management, and activity reports.
+- Keep list, detail, report and mutation permissions separate. The new workflows require matching service versions and IDP grants. Package installation does not activate server features.
+
 ## 2.9.0 — 2026-12-13
 
 - Add Chat forwarding and sender-only deletion with typed requests.

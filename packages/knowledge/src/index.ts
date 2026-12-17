@@ -1,4 +1,4 @@
-import { ServiceApi, type Identifier, type RequestOptions } from "@faiber/sdk-core";
+import { activityEdges, ServiceApi, type Identifier, type RequestOptions } from "@faiber/sdk-core";
 import type * as T from "./types.js";
 import { KnowledgeOperations } from "./operations.js";
 const id = (value: Identifier) => encodeURIComponent(value);
@@ -8,6 +8,30 @@ export class KnowledgeApi extends ServiceApi {
   /** Searches active match rules across authorized bases. Requires `knowledge:read`. Filters apply before stable pagination; foreign/deleted bases contribute no rows. */
   matchRules(params?: T.KnowledgeRuleListQuery, options?: RequestOptions) { return this.client.get<T.MatchRuleListResponse>("/api/v1/match-rules", params, options); }
   readonly operations = new KnowledgeOperations(this.client);
+  /** Aggregate project knowledge activity. Requires knowledge:statistics. No document text, identifiers or individual activity. */
+  activity(edges: readonly (string | Date)[], options?: RequestOptions) {
+    return this.client.get<T.KnowledgeActivityResponse>("/api/v1/statistics/activity", { edges: activityEdges(edges) }, options);
+  }
+  /** Current organization only. GET returns a single consistent outline without article bodies or predicate values. Requires knowledge:read. */
+  editorMap(baseId:Identifier,options?:RequestOptions){
+    return this.client.get<T.KnowledgeMapResponse>(`/api/v1/knowledge-bases/${id(baseId)}/map`, undefined, options);
+  }
+  /** Create a directed draft relationship between articles in this base. Requires knowledge:write. */
+  createEdge(baseId:Identifier, data:T.CreateEdgeInput, options?:RequestOptions<T.CreateEdgeInput>){
+    if(data.from_item_id === data.to_item_id || !data.edge_type.trim() || !Number.isFinite(data.weight ?? 1)) throw new RangeError("Invalid knowledge link");
+    return this.operations.routesCreateEdgePost(baseId,data,options);
+  }
+  /** Requires knowledge:write. Preserve unedited conditions by omitting them. A concurrent change returns 409. */
+  updateReviewedEdge(edgeId:Identifier, data:T.UpdateEdgeInput & {expected_version:number}, options?:RequestOptions<T.UpdateEdgeInput>){
+    if(!Number.isSafeInteger(data.expected_version)||data.expected_version<1)throw new RangeError("Expected reviewed version");
+    return this.operations.routesUpdateEdgePut(edgeId,data,options);
+  }
+  /** Requires knowledge:delete. Use only if the editor map advertises edge_preconditions. */
+  deleteReviewedEdge(edgeId:Identifier, version:number, options?:RequestOptions){
+    if(!Number.isSafeInteger(version)||version<1)throw new RangeError("Expected reviewed version");
+    return this.operations.routesDeleteEdgeDelete(edgeId,{...options,headers:{...options?.headers,"If-Match":`"${version}"`}});
+  }
+
   /** Search current-organization nondeleted bases by name/slug and optional status. Page defaults to 1 and limit to 50, clamped to 1–200.
    * Parameters carry the named wire input/path/query; options preserve Axios headers, timeout and AbortSignal.
    * @returns Full Axios response with typed envelope, status and headers.

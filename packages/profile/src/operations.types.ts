@@ -52,7 +52,7 @@ export type AiSummaryJobsGetResponse = import("@faiber/sdk-core").ApiEnvelope<im
 /** Backend response type: Value. */
 export type AiSummaryRetryPostResponse = import("@faiber/sdk-core").ApiEnvelope<import("./summaries.types.js").SummaryRetryResponse>;
 
-/** Backend query type: ListQuery. */
+/** Backend query type: LatestQuery. */
 export type AiSummaryLatestGetQuery = import("./summaries.types.js").SummaryLatestQuery;
 /** Backend response type: Value. */
 export type AiSummaryLatestGetResponse = import("@faiber/sdk-core").ApiEnvelope<import("./summaries.types.js").SummaryLatest>;
@@ -99,11 +99,32 @@ export type SessionGetSelfGetResponse = ApiEnvelope<import("./wire.types.js").Pr
 /** Backend request type: SelfName. */
 export interface SessionUpdateSelfNamePatchInput extends JsonObject {
   "first_name": string;
-  "last_name": string;
+  "last_name"?: string | null;
   "locale": string;
 }
 /** Backend response type: SessionResponse. */
 export type SessionUpdateSelfNamePatchResponse = ApiEnvelope<import("./wire.types.js").ProfileSession>;
+
+/** Backend response type: AppData. */
+export interface SessionReadAppDataGetResponseData extends JsonObject {
+  "revision": number;
+  "data": JsonValue;
+}
+export interface SessionReadAppDataGetResponse extends ApiEnvelope<SessionReadAppDataGetResponseData> {
+}
+
+/** Backend request type: AppDataUpdate. */
+export interface SessionWriteAppDataPutInput extends JsonObject {
+  "expected_revision": number;
+  "data": JsonValue;
+}
+/** Backend response type: AppData. */
+export interface SessionWriteAppDataPutResponseData extends JsonObject {
+  "revision": number;
+  "data": JsonValue;
+}
+export interface SessionWriteAppDataPutResponse extends ApiEnvelope<SessionWriteAppDataPutResponseData> {
+}
 
 /** Backend request type: OnboardingInput. */
 export interface SessionCompleteOnboardingPutInput extends JsonObject {
@@ -460,6 +481,94 @@ export interface FitnessImportCatalogPostInput extends JsonObject {
 /** Backend response type: Value. */
 export type FitnessImportCatalogPostResponse = import("@faiber/sdk-core").ApiEnvelope<import("./contracts.types.js").FitnessImportReceipt>;
 
+/** Backend query type: CatalogQuery. */
+export interface FitnessListCatalogGetApiV1FitnessAdminCatalogItemsQuery extends QueryParams {
+  "kind": string;
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "q"?: string | null;
+  "status"?: string | null;
+}
+/** Backend response type: Value. */
+export type FitnessListCatalogGetApiV1FitnessAdminCatalogItemsResponse = ApiEnvelope<{rows:import("./fitness-admin.js").FitnessCatalogItem[];total:number;writable:boolean}>;
+
+/** Backend request type: CatalogEdit. */
+export interface FitnessArchiveCatalogDeleteInput extends JsonObject {
+  "expected_revision"?: string | null;
+  "item"?: JsonValue | null;
+}
+/** Backend query type: CatalogQuery. */
+export interface FitnessArchiveCatalogDeleteQuery extends QueryParams {
+  "kind": string;
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "q"?: string | null;
+  "status"?: string | null;
+}
+/** Backend response type: Value. */
+export type FitnessArchiveCatalogDeleteResponse = ApiEnvelope<{item:import("./fitness-admin.js").FitnessCatalogItem}>;
+
+/** Backend query type: CatalogQuery. */
+export interface FitnessGetCatalogGetQuery extends QueryParams {
+  "kind": string;
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "q"?: string | null;
+  "status"?: string | null;
+}
+/** Backend response type: Value. */
+export type FitnessGetCatalogGetResponse = ApiEnvelope<{item:import("./fitness-admin.js").FitnessCatalogItem;writable:boolean}>;
+
+/** Backend request type: CatalogEdit. */
+export interface FitnessSaveCatalogPutInput extends JsonObject {
+  "expected_revision"?: string | null;
+  "item"?: JsonValue | null;
+}
+/** Backend query type: CatalogQuery. */
+export interface FitnessSaveCatalogPutQuery extends QueryParams {
+  "kind": string;
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "q"?: string | null;
+  "status"?: string | null;
+}
+/** Backend response type: Value. */
+export type FitnessSaveCatalogPutResponse = ApiEnvelope<{item:import("./fitness-admin.js").FitnessCatalogItem}>;
+
+/** Backend query type: CustomerOrderQuery. */
+export interface FitnessCustomerOrdersGetQuery extends QueryParams {
+  "page"?: number | null;
+  "per_page"?: number | null;
+  "q"?: string | null;
+  "status"?: string | null;
+}
+/** Backend response type: Value. */
+export type FitnessCustomerOrdersGetResponse = ApiEnvelope<{rows:import("./fitness-admin.js").FitnessOrder[];total:number}>;
+
+/** Backend response type: Value. */
+export type FitnessListOffersGetResponse = ApiEnvelope<{version:number;writable:boolean;offers:import("./fitness-admin.js").FitnessOffer[]}>;
+
+/** Backend request type: OfferEdit. */
+export interface FitnessSaveOfferPutInputOffer extends JsonObject {
+  "enabled"?: boolean;
+  "offer_id": string;
+  "amount_irr": number;
+  "original_amount_irr"?: number | null;
+  "duration_days": number;
+  "includes_coach": boolean;
+  "free_first_plan"?: boolean;
+  "test_plan_permission"?: string | null;
+  "public_test_plan"?: boolean;
+}
+export interface FitnessSaveOfferPutInput extends JsonObject {
+  "expected_version": number;
+  "action": string;
+  "offer_id": string;
+  "offer"?: FitnessSaveOfferPutInputOffer | null;
+}
+/** Backend response type: Value. */
+export type FitnessSaveOfferPutResponse = ApiEnvelope<{item:import("./fitness-admin.js").FitnessOffer}>;
+
 /** Backend request type: Provision. */
 export type FitnessProvisionPostInput = import("./contracts.types.js").FitnessProvisionInput;
 /** Backend response type: Value. */
@@ -500,6 +609,8 @@ export interface FitnessPurchasePostInput extends JsonObject {
   "idempotency_key": string;
   "tariff_id"?: string | null;
   "parent_order_id"?: string | null;
+  "offer_id"?: string | null;
+  "expected_amount_irr"?: number | null;
 }
 /** Backend response type: Value. */
 export type FitnessPurchasePostResponse = import("@faiber/sdk-core").ApiEnvelope<import("./contracts.types.js").FitnessOrder>;
@@ -1086,6 +1197,30 @@ export interface ProfileUpdatePatchInput extends JsonObject {
 /** Backend response type: models::SingleData. */
 export type ProfileUpdatePatchResponse = import("./types.js").ProfileResponse;
 
+/** Backend query type: Pages. */
+export interface ProfileListGetQuery extends QueryParams {
+  "page"?: number | null;
+  "per_page"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ProfileListGetResponse = Awaited<ReturnType<import("./address-book.js").AddressBook["list"]>>["data"];
+
+/** Backend request type: Value. */
+export type ProfileCreatePostInput = JsonValue;
+/** Backend response type: raw-response. */
+export type ProfileCreatePostResponse = Awaited<ReturnType<import("./address-book.js").AddressBook["create"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ProfileRemoveDeleteResponse = Awaited<ReturnType<import("./address-book.js").AddressBook["remove"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ProfileDetailGetResponse = Awaited<ReturnType<import("./address-book.js").AddressBook["get"]>>["data"];
+
+/** Backend request type: Value. */
+export type ProfileEditPatchInput = JsonValue;
+/** Backend response type: raw-response. */
+export type ProfileEditPatchResponse = Awaited<ReturnType<import("./address-book.js").AddressBook["update"]>>["data"];
+
 /** Backend response type: models::SingleData. */
 export type ProfileShowAdminGetResponse = import("./types.js").ProfileResponse;
 
@@ -1659,6 +1794,19 @@ export type ReferralShowGetResponse = ApiEnvelope<import("./wire.types.js").Prof
 export type ReferralUpdatePutInput = import("./wire.types.js").ProfileReferralSourceInput;
 /** Backend response type: entity::referral_source::Model. */
 export type ReferralUpdatePutResponse = ApiEnvelope<import("./wire.types.js").ProfileReferralSource>;
+
+/** Backend query type: Filters. */
+export interface RouterLookupGetQuery extends QueryParams {
+  "level": QueryValue;
+  "q"?: string | null;
+  "country_id"?: string | null;
+  "province_id"?: string | null;
+  "ids"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+}
+/** Backend response type: api. */
+export type RouterLookupGetResponse = Awaited<ReturnType<import("./index.js").ProfileApi["regions"]>>["data"];
 
 /** Backend response type: Vec<entity::relation_type::Model>. */
 export type RelationListTypesGetResponse = ApiEnvelope<import("./wire.types.js").ProfileRelationType[]>;

@@ -101,12 +101,13 @@ export class PaymentOperations extends ServiceApi {
   /**
    * Inspect active production gateway credentials at HTTP 200 without creating a purchase. May call Zarinpal credential verification; configured differs from providerVerified and non-Zarinpal providers require manual verification. Database/provider-client setup failure returns 500.
    * Calls `POST /api/v1/gateways/setup-check` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Authenticated non-nil IDP user; admin:gateway:read (payment: prefix, * and payment:* accepted). Bearer/secure cookies use shared FaiberClient; ingress must authenticate and strip forwarded identity headers.
    */
-  gatewaySetupCheckPost(options?: RequestOptions) {
-    return this.client.request<T.GatewaySetupCheckPostResponse>({ ...options, method: "POST", url: `/api/v1/gateways/setup-check` });
+  gatewaySetupCheckPost(params?: T.GatewaySetupCheckPostQuery, options?: RequestOptions) {
+    return this.client.request<T.GatewaySetupCheckPostResponse>({ ...options, method: "POST", url: `/api/v1/gateways/setup-check`, params });
   }
   /**
    * Read HTTP integration queue/base URL hints, event fields and SDK code snippets. Absent optional direct metadata members are omitted (never null). HTTP 200 does not verify broker/provider connectivity.
@@ -172,6 +173,18 @@ export class PaymentOperations extends ServiceApi {
     return this.client.request<T.AssetCheckoutReceiptGetResponse>({ ...options, method: "GET", url: `/api/v1/internal/asset/purchases/${encodeURIComponent(id)}` });
   }
   /**
+   * Performs the verify operation for the store billing capability.
+   * Calls `POST /api/v1/internal/asset/purchases/{id}/store-receipt` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  storeBillingVerifyPost(id: Identifier, data: T.StoreBillingVerifyPostInput, options?: RequestOptions<T.StoreBillingVerifyPostInput>) {
+    return this.client.request<T.StoreBillingVerifyPostResponse, T.StoreBillingVerifyPostInput>({ ...options, method: "POST", url: `/api/v1/internal/asset/purchases/${encodeURIComponent(id)}/store-receipt`, data: data });
+  }
+  /**
    * Create trusted fitness link at HTTP 200 with positive amount, UUID service_id, configured project service_name, service_model=fitness_order and idempotency_key=fitness:{order}. Advisory lock serializes order creation; gateway must meet live or project-scoped sandbox opt-in policy. Invalid order/amount returns 422; contract mismatch 403; unsuitable provider 503.
    * Calls `POST /api/v1/internal/fitness/payment` through the shared IDP-aware Faiber client.
    * @param data Typed JSON request body.
@@ -203,6 +216,41 @@ export class PaymentOperations extends ServiceApi {
    */
   fitnessRetryPost(id: string, options?: RequestOptions) {
     return this.client.request<T.FitnessRetryPostResponse>({ ...options, method: "POST", url: `/api/v1/internal/fitness/transactions/${encodeURIComponent(id)}/retry` });
+  }
+  /**
+   * Performs the availability operation for the profile credit checkout capability.
+   * Calls `GET /api/v1/internal/profile-credit/{project}/availability` through the shared IDP-aware Faiber client.
+   * @param project Backend path identifier `project`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  profileCreditCheckoutAvailabilityGet(project: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ProfileCreditCheckoutAvailabilityGetResponse>({ ...options, method: "GET", url: `/api/v1/internal/profile-credit/${encodeURIComponent(project)}/availability` });
+  }
+  /**
+   * Performs the create operation for the profile credit checkout capability.
+   * Calls `POST /api/v1/internal/profile-credit/{project}/payments` through the shared IDP-aware Faiber client.
+   * @param project Backend path identifier `project`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  profileCreditCheckoutCreatePost(project: Identifier, data: T.ProfileCreditCheckoutCreatePostInput, options?: RequestOptions<T.ProfileCreditCheckoutCreatePostInput>) {
+    return this.client.request<T.ProfileCreditCheckoutCreatePostResponse, T.ProfileCreditCheckoutCreatePostInput>({ ...options, method: "POST", url: `/api/v1/internal/profile-credit/${encodeURIComponent(project)}/payments`, data: data });
+  }
+  /**
+   * Performs the receipt operation for the profile credit checkout capability.
+   * Calls `GET /api/v1/internal/profile-credit/{project}/payments/{order}` through the shared IDP-aware Faiber client.
+   * @param project Backend path identifier `project`.
+   * @param order Backend path identifier `order`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  profileCreditCheckoutReceiptGet(project: Identifier, order: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ProfileCreditCheckoutReceiptGetResponse>({ ...options, method: "GET", url: `/api/v1/internal/profile-credit/${encodeURIComponent(project)}/payments/${encodeURIComponent(order)}` });
   }
   /**
    * Configured product create; validates product scope and server-owned prices and payment identity. Never infer successful settlement from checkout creation or readiness. Reuse operation IDs on retry.
@@ -284,6 +332,65 @@ export class PaymentOperations extends ServiceApi {
     return this.client.request<T.ShopCheckoutReceiptGetResponse>({ ...options, method: "GET", url: `/api/v1/internal/shop/transactions/${encodeURIComponent(id)}` });
   }
   /**
+   * Performs the receipt operation for the virtual property checkout capability.
+   * Calls `GET /api/v1/internal/virtual-properties/{product}/orders/{order}` through the shared IDP-aware Faiber client.
+   * @param product Backend path identifier `product`.
+   * @param order Backend path identifier `order`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  virtualPropertyCheckoutReceiptGet(product: Identifier, order: Identifier, options?: RequestOptions) {
+    return this.client.request<T.VirtualPropertyCheckoutReceiptGetResponse>({ ...options, method: "GET", url: `/api/v1/internal/virtual-properties/${encodeURIComponent(product)}/orders/${encodeURIComponent(order)}` });
+  }
+  /**
+   * Performs the create operation for the virtual property checkout capability.
+   * Calls `POST /api/v1/internal/virtual-properties/{product}/payment` through the shared IDP-aware Faiber client.
+   * @param product Backend path identifier `product`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  virtualPropertyCheckoutCreatePost(product: Identifier, data: T.VirtualPropertyCheckoutCreatePostInput, options?: RequestOptions<T.VirtualPropertyCheckoutCreatePostInput>) {
+    return this.client.request<T.VirtualPropertyCheckoutCreatePostResponse, T.VirtualPropertyCheckoutCreatePostInput>({ ...options, method: "POST", url: `/api/v1/internal/virtual-properties/${encodeURIComponent(product)}/payment`, data: data });
+  }
+  /**
+   * Performs the readiness operation for the virtual property checkout capability.
+   * Calls `GET /api/v1/internal/virtual-properties/{product}/readiness` through the shared IDP-aware Faiber client.
+   * @param product Backend path identifier `product`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  virtualPropertyCheckoutReadinessGet(product: Identifier, options?: RequestOptions) {
+    return this.client.request<T.VirtualPropertyCheckoutReadinessGetResponse>({ ...options, method: "GET", url: `/api/v1/internal/virtual-properties/${encodeURIComponent(product)}/readiness` });
+  }
+  /**
+   * Performs the create operation for the wallet checkout capability.
+   * Calls `POST /api/v1/internal/wallet-checkouts/{product}/payment` through the shared IDP-aware Faiber client.
+   * @param product Backend path identifier `product`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  walletCheckoutCreatePost(product: Identifier, data: T.WalletCheckoutCreatePostInput, options?: RequestOptions<T.WalletCheckoutCreatePostInput>) {
+    return this.client.request<T.WalletCheckoutCreatePostResponse, T.WalletCheckoutCreatePostInput>({ ...options, method: "POST", url: `/api/v1/internal/wallet-checkouts/${encodeURIComponent(product)}/payment`, data: data });
+  }
+  /**
+   * Performs the receipt operation for the wallet checkout capability.
+   * Calls `GET /api/v1/internal/wallet-checkouts/{product}/transactions/{id}` through the shared IDP-aware Faiber client.
+   * @param product Backend path identifier `product`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: trusted backend service credential and tenant scope; not a public browser endpoint.
+   */
+  walletCheckoutReceiptGet(product: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.WalletCheckoutReceiptGetResponse>({ ...options, method: "GET", url: `/api/v1/internal/wallet-checkouts/${encodeURIComponent(product)}/transactions/${encodeURIComponent(id)}` });
+  }
+  /**
    * Create generic positive integer payment link at HTTP 200. Body idempotency_key reuses matching amount/service/model/id and returns 409 on mismatch. Dedicated 2Done/fitness/storefront reservations are rejected with 403. Asset protected requests require x-asset-payment-token when configured. Missing active gateway returns 404, invalid amount 422, provider pay failure 502. Backend declares no currency field; callers must follow their service currency contract.
    * Calls `POST /api/v1/payment` through the shared IDP-aware Faiber client.
    * @param data Typed JSON request body.
@@ -293,6 +400,17 @@ export class PaymentOperations extends ServiceApi {
    */
   paymentCreatePaymentPost(data: T.PaymentCreatePaymentPostInput, options?: RequestOptions<T.PaymentCreatePaymentPostInput>) {
     return this.client.request<T.PaymentCreatePaymentPostResponse, T.PaymentCreatePaymentPostInput>({ ...options, method: "POST", url: `/api/v1/payment`, data: data });
+  }
+  /**
+   * Performs the discover gateways operation for the payment capability.
+   * Calls `GET /api/v1/payment/gateways` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: payment:gateway:list.
+   */
+  paymentDiscoverGatewaysGet(params?: T.PaymentDiscoverGatewaysGetQuery, options?: RequestOptions) {
+    return this.client.request<T.PaymentDiscoverGatewaysGetResponse>({ ...options, method: "GET", url: `/api/v1/payment/gateways`, params });
   }
   /**
    * Bank refund list; retains immutable review rounds and idempotency. Writes require current version and independent operator verification; conflicts return 409. Reopening a review never executes another bank refund.
@@ -395,6 +513,28 @@ export class PaymentOperations extends ServiceApi {
     return this.client.request<T.RouterShowStatusGetResponse>({ ...options, method: "GET", url: `/api/v1/transactions/${encodeURIComponent(uuid)}` });
   }
   /**
+   * Performs the detail operation for the transaction capability.
+   * Calls `GET /api/v1/transactions/{uuid}/detail` through the shared IDP-aware Faiber client.
+   * @param uuid Backend path identifier `uuid`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:transaction:read.
+   */
+  transactionDetailGet(uuid: Identifier, options?: RequestOptions) {
+    return this.client.request<T.TransactionDetailGetResponse>({ ...options, method: "GET", url: `/api/v1/transactions/${encodeURIComponent(uuid)}/detail` });
+  }
+  /**
+   * Performs the inquire payment operation for the transaction capability.
+   * Calls `GET /api/v1/transactions/{uuid}/inquiry` through the shared IDP-aware Faiber client.
+   * @param uuid Backend path identifier `uuid`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:transaction:inquire.
+   */
+  transactionInquirePaymentGet(uuid: Identifier, options?: RequestOptions) {
+    return this.client.request<T.TransactionInquirePaymentGetResponse>({ ...options, method: "GET", url: `/api/v1/transactions/${encodeURIComponent(uuid)}/inquiry` });
+  }
+  /**
    * Reject only pending UUID transaction and record authenticated verifier and unsuccessful verification; emit result. Returns both records at HTTP 200; nonpending state returns 409, missing row 404. No request body.
    * Calls `POST /api/v1/transactions/{uuid}/reject` through the shared IDP-aware Faiber client.
    * @param uuid Backend path identifier `uuid`.
@@ -437,6 +577,28 @@ export class PaymentOperations extends ServiceApi {
    */
   transactionDailyIncomeGet(params?: T.TransactionDailyIncomeGetQuery, options?: RequestOptions) {
     return this.client.request<T.TransactionDailyIncomeGetResponse>({ ...options, method: "GET", url: `/api/v1/transactions/daily-income`, params });
+  }
+  /**
+   * Performs the search operation for the transaction capability.
+   * Calls `POST /api/v1/transactions/queue` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:transaction:list, admin:transaction:read.
+   */
+  transactionSearchPost(data: T.TransactionSearchPostInput, options?: RequestOptions<T.TransactionSearchPostInput>) {
+    return this.client.request<T.TransactionSearchPostResponse, T.TransactionSearchPostInput>({ ...options, method: "POST", url: `/api/v1/transactions/queue`, data: data });
+  }
+  /**
+   * Performs the statistics operation for the transaction capability.
+   * Calls `GET /api/v1/transactions/statistics` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: admin:transaction:statistics.
+   */
+  transactionStatisticsGet(params?: T.TransactionStatisticsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.TransactionStatisticsGetResponse>({ ...options, method: "GET", url: `/api/v1/transactions/statistics`, params });
   }
   /**
    * Read process version with required status/message/data at HTTP 200. Does not probe database, broker or provider readiness.

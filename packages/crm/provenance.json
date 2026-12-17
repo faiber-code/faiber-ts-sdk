@@ -1,27 +1,35 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-crm",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "crm": {
       "directory": "infera-crm",
-      "revision": "05df60696dfcb2a214abf6cd9184f80c1642f1a1"
+      "revision": "09aadd02cd5cfcfbb5b3ed657950474640776713"
     }
   },
   "package_source_sha256": {
-    "packages/crm/src/contracts.types.ts": "a258fa87a503da5572b1078e544424d7b9aca6c773b25d771af0930a379be048",
-    "packages/crm/src/index.ts": "a7dac3acee33c5eb937be500a2978c40dda55bcf19aceaf70c2711eeaa6ea91d",
-    "packages/crm/src/operations.ts": "b26cce8c5f6de2c6ad110d56593b4f55425eee90814ebe7ad0f712298e5d8d71",
-    "packages/crm/src/operations.types.ts": "dc8882f596c6ce0289b6a6f444d70e3f79d6d42ed252bdd6d608ee3723abdc9d",
-    "packages/crm/src/types.ts": "a7f76317f3a0062efb3d937d6b9180269385c6b58d3868f71589d28b5f72e9cf"
+    "packages/crm/src/acquisition.ts": "d30b4d51f2ceec56d1c3f742d21fab6631716974ae4363bd8c997db983764d0e",
+    "packages/crm/src/commands.ts": "af70803ffa1f6b5719bff4411338882c6cb44a00ba4cea2946112277a0c66938",
+    "packages/crm/src/contracts.types.ts": "20b66ac7c89774c42f782f6933b98c114bda90b67fa8a1c8774e874fff146f41",
+    "packages/crm/src/design.ts": "54c0d5fa9e1ca5ab25ecdd5d1798d6b3db3c6bafe29ad1b5a678927fe57e9c4c",
+    "packages/crm/src/directory.ts": "7b0998d5230f270541f9eaf5caa27f1e17050489c1e3e3b807bad02b1fa8f852",
+    "packages/crm/src/index.ts": "668c8b524c98fd9eaa41a4ebec4d60ccc0180b73317de41b4464690d24cc9e49",
+    "packages/crm/src/insights.ts": "bd0ea934073726501babebd412fe65c5da50f4b0c9dcb667d550270f4f59e480",
+    "packages/crm/src/journal.ts": "90a10f9e01b88885fcdaf6048c7abfcb4488a7cd3bb9a17e567ea4be4be151a0",
+    "packages/crm/src/monitor.ts": "d5a31b13881ed86d66d5770706004d3e94ea9114cb8f55c3975364ef88d8b0a6",
+    "packages/crm/src/operations.ts": "cfff18dae68b377418a200f8900d92f9d4d6c3a69a23b0678c575af34f10a201",
+    "packages/crm/src/operations.types.ts": "0912e2dd3e24010232e3c8c43676b2f795fb734c9db8429acc14a3cd648ba1e9",
+    "packages/crm/src/teams.ts": "b8589bb58bb11d93eb1d3ef508095dfd8a20b8ec6912d3b3dd5dfa5e6aaedf3f",
+    "packages/crm/src/types.ts": "468d410fc747208bb52d3fd5a9335274f309e7cbbbb9c09551fa908154029ecc"
   },
   "capability_review_sha256": "960e955229cfc2979d5035b9b7ff6fd25dfcec40e47ba6fe3a1157fa9583bc08",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 92,
-    "sha256": "f3afe8b42d0e1e2a27680e411eb3f5e84f6005e36b3f2f0588f2cbadf772ec69"
+    "operation_count": 129,
+    "sha256": "cf5eedcf57a6fa5cb680cb372bf62a681a5a0663d6486e453d9061b3abbe685a"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

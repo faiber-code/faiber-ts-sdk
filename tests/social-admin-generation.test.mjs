@@ -18,7 +18,7 @@ test('Social admin regeneration preserves reviewed queries, permission contracts
   const manifest=join(work,'manifest.json');writeFileSync(manifest,JSON.stringify({social:selected}));
   const run=()=>execFileSync(process.execPath,[join(work,'scripts/generate-service-operations.mjs'),manifest,'social'],{env:{...process.env,FAIBER_SERVICES_ROOT:serviceRoot(root)},stdio:'pipe'});
   run();const source=readFileSync(join(work,'packages/social/src/operations.ts'),'utf8'),types=readFileSync(join(work,'packages/social/src/operations.types.ts'),'utf8');
-  assert.equal(selected.length,37);
+  assert.equal(selected.length,38);
   assert.match(source,/adminReplayIntegrationPost/);assert.match(source,/queued, not delivered/);
   assert.match(types,/SocialAdminPostDetail/);assert.match(types,/SocialAdminPostsQuery/);
   assert.doesNotMatch(types,/ApiEnvelope<JsonValue>|extends JsonObject|BackendJson</);

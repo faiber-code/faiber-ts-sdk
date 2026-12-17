@@ -142,6 +142,107 @@ export class FlowOperations extends ServiceApi {
     return this.client.request<T.RouterIntegrationFlowGetResponse>({ ...options, method: "GET", url: `/api/v1/integration/flow` });
   }
   /**
+   * Performs the catalog operation for the operations capability.
+   * Calls `GET /api/v1/operations/catalog` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow:read, flow:create, flow:update.
+   */
+  operationsCatalogGet(options?: RequestOptions) {
+    return this.client.request<T.OperationsCatalogGetResponse>({ ...options, method: "GET", url: `/api/v1/operations/catalog` });
+  }
+  /**
+   * Performs the create operation for the operations capability.
+   * Calls `POST /api/v1/operations/flows` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow:create.
+   */
+  operationsCreatePost(data: T.OperationsCreatePostInput, options?: RequestOptions<T.OperationsCreatePostInput>) {
+    return this.client.request<T.OperationsCreatePostResponse, T.OperationsCreatePostInput>({ ...options, method: "POST", url: `/api/v1/operations/flows`, data: data });
+  }
+  /**
+   * Performs the remove operation for the operations capability.
+   * Calls `DELETE /api/v1/operations/flows/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow:delete.
+   */
+  operationsRemoveDelete(id: Identifier, data: T.OperationsRemoveDeleteInput, options?: RequestOptions<T.OperationsRemoveDeleteInput>) {
+    return this.client.request<T.OperationsRemoveDeleteResponse, T.OperationsRemoveDeleteInput>({ ...options, method: "DELETE", url: `/api/v1/operations/flows/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the detail operation for the operations capability.
+   * Calls `GET /api/v1/operations/flows/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow:read.
+   */
+  operationsDetailGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.OperationsDetailGetResponse>({ ...options, method: "GET", url: `/api/v1/operations/flows/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the edit operation for the operations capability.
+   * Calls `PUT /api/v1/operations/flows/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow:update.
+   */
+  operationsEditPut(id: Identifier, data: T.OperationsEditPutInput, options?: RequestOptions<T.OperationsEditPutInput>) {
+    return this.client.request<T.OperationsEditPutResponse, T.OperationsEditPutInput>({ ...options, method: "PUT", url: `/api/v1/operations/flows/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the status operation for the operations capability.
+   * Calls `PATCH /api/v1/operations/flows/{id}/status` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow:update.
+   */
+  operationsStatusPatch(id: Identifier, data: T.OperationsStatusPatchInput, options?: RequestOptions<T.OperationsStatusPatchInput>) {
+    return this.client.request<T.OperationsStatusPatchResponse, T.OperationsStatusPatchInput>({ ...options, method: "PATCH", url: `/api/v1/operations/flows/${encodeURIComponent(id)}/status`, data: data });
+  }
+  /**
+   * Performs the search operation for the operations capability.
+   * Calls `POST /api/v1/operations/flows/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow:list, flow:read.
+   */
+  operationsSearchPost(data: T.OperationsSearchPostInput, options?: RequestOptions<T.OperationsSearchPostInput>) {
+    return this.client.request<T.OperationsSearchPostResponse, T.OperationsSearchPostInput>({ ...options, method: "POST", url: `/api/v1/operations/flows/search`, data: data });
+  }
+  /**
+   * Performs the runs operation for the operations capability.
+   * Calls `GET /api/v1/operations/runs` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow_run:list, flow_run:read.
+   */
+  operationsRunsGet(params?: T.OperationsRunsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.OperationsRunsGetResponse>({ ...options, method: "GET", url: `/api/v1/operations/runs`, params });
+  }
+  /**
+   * Performs the run operation for the operations capability.
+   * Calls `GET /api/v1/operations/runs/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow_run:read.
+   */
+  operationsRunGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.OperationsRunGetResponse>({ ...options, method: "GET", url: `/api/v1/operations/runs/${encodeURIComponent(id)}` });
+  }
+  /**
    * Read {version,triggers}; enabled flows grouped by trigger key and unioned capture_fields, unordered. Optional service matches endpoint.{service}. prefix; generic event triggers excluded with service filter. No handler-local permission or tenant check. Success envelope is {status:"success",message:"ok",data}; AppError uses {error:string}, database/broker failures500 and malformed extractors use Axum rejection responses.
    * Calls `GET /api/v1/registry/active-triggers` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -173,6 +274,17 @@ export class FlowOperations extends ServiceApi {
    */
   runShowGet(id: Identifier, options?: RequestOptions) {
     return this.client.request<T.RunShowGetResponse>({ ...options, method: "GET", url: `/api/v1/runs/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the report operation for the router capability.
+   * Calls `GET /api/v1/statistics/activity` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: flow_run:statistics.
+   */
+  routerReportGet(params?: T.RouterReportGetQuery, options?: RequestOptions) {
+    return this.client.request<T.RouterReportGetResponse>({ ...options, method: "GET", url: `/api/v1/statistics/activity`, params });
   }
   /**
    * Read package version liveness; no dependency checks. Success envelope is {status:"success",message:"ok",data}; AppError uses {error:string}, database/broker failures500 and malformed extractors use Axum rejection responses.

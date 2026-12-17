@@ -3,12 +3,12 @@
  * JSON metadata/criteria retain the backend's explicitly extensible JSON contract.
  */
 import type * as O from "./operations.types.js";
-export type Asset = O.CatalogAssetsShowGetResponseData;
+export type Asset = O.CatalogAssetsShowGetResponseData & {revision?:string};
 export type CreateAssetInput = O.CatalogAssetsCreatePostInput;
 export type UpdateAssetInput = O.CatalogAssetsUpdatePatchInput;
 export type AssetListResponse = O.CatalogAssetsIndexGetResponse;
 export type AssetResponse = O.CatalogAssetsShowGetResponse;
-export type Rank = O.RankRanksShowGetResponseData;
+export type Rank = O.RankRanksShowGetResponseData & {revision?:string};
 export type CreateRankInput = O.RankRanksCreatePostInput;
 export type UpdateRankInput = O.RankRanksUpdatePatchInput;
 export type RankListResponse = O.RankRanksIndexGetResponse;
@@ -18,8 +18,17 @@ export type CreateAssetActionInput = O.ActionActionsCreatePostInput;
 export type UpdateAssetActionInput = O.ActionActionsUpdatePatchInput;
 export type AssetActionListResponse = O.ActionActionsIndexGetResponse;
 export type AssetActionResponse = O.ActionActionsShowGetResponse;
-export type AssetDashboard = O.DashboardDashboardShowGetResponseData;
-export type AssetDashboardResponse = O.DashboardDashboardShowGetResponse;
+export type AssetDashboard = O.DashboardDashboardShowGetResponseData & {configured?: boolean};
+export type AssetDashboardResponse = O.DashboardDashboardShowGetResponse & {data: AssetDashboard};
+export type AssetLedgerBucket = {
+    bucket: number;
+    kind: "Deposit" | "Withdraw" | "Refund";
+    count: number;
+    /** Unsigned decimal magnitude. Both withdrawals and refunds reduce the bank balance. */
+    amount: string;
+};
+export type AssetLedgerReport = {basis:"created_at";intervals:number;buckets:AssetLedgerBucket[]};
+export type AssetLedgerResponse = import("@faiber/sdk-core").ApiEnvelope<AssetLedgerReport>;
 export type Wallet = O.WalletBillingWalletShowGetResponseData;
 export type WalletResponse = O.WalletBillingWalletShowGetResponse;
 export type WalletTopUpInput = O.WalletBillingWalletTopupPostInput;

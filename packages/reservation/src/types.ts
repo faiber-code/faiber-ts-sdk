@@ -10,13 +10,17 @@ export type UpdateBookableServiceInput = O.ReservationServiceUpdatePatchInput;
 export type Provider = O.ProviderShowGetResponseData;
 export type CreateProviderInput = O.ProviderStorePostInput;
 export type UpdateProviderInput = O.ProviderUpdatePatchInput;
-/** A retained booking. Read its slot separately for interval details on show/list. */
-export type Reservation = O.ReservationShowGetResponseData;
+/** A retained booking. Older hosts may return null starts_at and omit ends_at. */
+export type Reservation = O.ReservationShowGetResponseData & { ends_at?: string | null };
 /** Book an existing slot for an IDP user UUID; provider/service come from the slot. */
 export type CreateReservationInput = O.ReservationStorePostInput;
 /** Status/notes only; cancelled and completed states cannot be reopened. */
 export type UpdateReservationInput = O.ReservationUpdatePatchInput;
-export type ReservationListQuery = O.ReservationIndexGetQuery;
+/** UTC instant range over the joined slot. The upper bound is exclusive. */
+export type ReservationListQuery = O.ReservationIndexGetQuery & {
+    starts_from?: string;
+    starts_before?: string;
+};
 export type ServiceListQuery = O.ReservationServiceIndexGetQuery;
 export type ProviderListQuery = O.ProviderIndexGetQuery;
 export type AvailableSlotsQuery = O.TimeSlotAvailableGetQuery;
@@ -34,8 +38,10 @@ export type ServiceListResponse = O.ReservationServiceIndexGetResponse;
 export type ServiceResponse = O.ReservationServiceShowGetResponse;
 export type ProviderListResponse = O.ProviderIndexGetResponse;
 export type ProviderResponse = O.ProviderShowGetResponse;
-export type ReservationListResponse = O.ReservationIndexGetResponse;
-export type ReservationResponse = O.ReservationShowGetResponse;
+export type ReservationListResponse = O.ReservationIndexGetResponse & {
+    data: { data: (O.ReservationIndexGetResponseItem & { ends_at?: string | null })[] };
+};
+export type ReservationResponse = O.ReservationShowGetResponse & { data: Reservation };
 export type AvailableSlotsResponse = O.TimeSlotAvailableGetResponse;
 /** Numeric count of newly generated rows, not slot objects. */
 export type GenerateSlotsResponse = O.TimeSlotGeneratePostResponse;

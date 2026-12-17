@@ -1,3 +1,5 @@
+import {AssetStatementApi} from "./statement.js";
+import {AssetClubApi} from "./club.js";
 import {DoxLedgerApi} from './dox.js';
 import { DoEconomyApi } from "./do-dox.js";
 import type * as E from "./economy.types.js";
@@ -6,6 +8,8 @@ import type * as T from "./types.js";
 import type * as O from "./operations.types.js";
 import { AssetOperations } from "./operations.js";
 export class AssetApi extends ServiceApi {
+    readonly statement = new AssetStatementApi(this.client);
+    readonly club=new AssetClubApi(this.client);
     readonly dox=new DoxLedgerApi(this.client);
     readonly doEconomy = new DoEconomyApi(this.client);
     /** Reads versioned scoped-reward policy. Requires admin:coin_settings:read. */
@@ -38,7 +42,15 @@ export class AssetApi extends ServiceApi {
     readonly assets = new RestResource<T.Asset, T.CreateAssetInput, T.UpdateAssetInput, T.AssetListResponse, T.AssetResponse, O.CatalogAssetsIndexGetQuery, O.CatalogAssetsDeleteDeleteResponse>(this.client, "/api/v1/assets", { supported: ["list", "show", "create", "update", "delete"] });
     readonly ranks = new RestResource<T.Rank, T.CreateRankInput, T.UpdateRankInput, T.RankListResponse, T.RankResponse, O.RankRanksIndexGetQuery, O.RankRanksDeleteDeleteResponse>(this.client, "/api/v1/ranks", { supported: ["list", "show", "create", "update", "delete"] });
     readonly actions = new RestResource<T.AssetAction, T.CreateAssetActionInput, T.UpdateAssetActionInput, T.AssetActionListResponse, T.AssetActionResponse, O.ActionActionsIndexGetQuery, O.ActionActionsDeleteDeleteResponse>(this.client, "/api/v1/actions", { supported: ["list", "show", "create", "update", "delete"] });
-    /** Reads global monthly legacy economy totals; month defaults to server local current month. Declared gateway permission: admin:dashboard:read. */
+    /** Returns only aggregate, posted entries. Requires asset:dashboard:statistics. */
+    ledgerReport(edges: readonly string[], options?: RequestOptions) {
+        const times = edges.map(value => typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value) ? Date.parse(value) : NaN);
+        if (times.length < 3 || times.length > 65 || times.length%2===0 ||
+            times.some((value, i) => !Number.isFinite(value) || i>0 && (value<=times[i-1]! || value-times[i-1]!>32*86400000)) ||
+            times[times.length-1]!-times[0]!>750*86400000) throw new RangeError("Invalid calendar boundaries.");
+        return this.client.get<T.AssetLedgerResponse>("/api/v1/dashboard/ledger", {edges:edges.join(",")}, options);
+    }
+    /** Returns the current balance and signed monthly totals on updated servers. Requires asset:dashboard:read. */
     dashboard(params?: O.DashboardDashboardShowGetQuery, options?: RequestOptions) {
         return this.client.get<T.AssetDashboardResponse>("/api/v1/dashboard", params, options);
     }
@@ -119,3 +131,7 @@ export * from './dox.js';
 export * from "./ledger-contracts.js";
 
 export * from "./marketplace.js";
+
+export * from "./club.js";
+
+export * from "./statement.js";

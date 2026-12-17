@@ -13,9 +13,24 @@ export interface UpdateWorldInput { name?:string|null; components?:ComponentSche
 export type RoomStatus = "waiting"|"running"|"paused"|"closed";
 export interface Player { id:string; user_id:string; joined_at:string; last_input:number }
 export interface Entity { id:string; owner_id:string|null; components:Record<string,JsonObject>; revision:number }
-export interface Room { id:string; world_id:string; organization_id:string; name:string; capacity:number; status:RoomStatus; tick:number; players:Record<string,Player>; entities:Record<string,Entity>; created_at:string }
-export interface CreateRoomInput { name:string; capacity?:number }
-export interface JoinTicket { room_id:string; player_id:string; ticket:string; websocket_url:string; udp_address:string; expires_at:string }
+export type InstanceKind = "public_city"|"residential"|"commercial"|"venue"|"race"|"mini_game"|"story"|"private_city"|"event";
+export type Vector3 = [number,number,number];
+export interface StateInstance {
+  key: string;
+  kind: InstanceKind;
+  spawn: Vector3;
+  portal?: {room_id:string;at:Vector3;radius:number} | null;
+  interest_radius?: number | null;
+  vertical_bounds?: [number,number] | null;
+}
+export interface Room { visibility?:"public"|"invite_only"; instance?:StateInstance; id:string; world_id:string; organization_id:string; name:string; capacity:number; status:RoomStatus; tick:number; players:Record<string,Player>; entities:Record<string,Entity>; created_at:string }
+export interface CreateRoomInput {
+  name:string;
+  capacity?:number;
+  access?: {mode:"public"} | {mode:"invite_only";allowed_users:string[]};
+  instance?:StateInstance;
+}
+export interface JoinTicket { resumed?:boolean;position?:Vector3;instance?:StateInstance; room_id:string; player_id:string; ticket:string; websocket_url:string; udp_address:string; expires_at:string }
 export type Delivery = "reliable"|"unreliable"|"acked";
 export interface InputFrame { room_id:string; player_id:string; ticket?:string|null; sequence:number; delivery?:Delivery|null; values:JsonObject }
 export interface StatePatch { room_id:string; tick:number; sequence:number; entity_id:string; component:string; values:JsonObject; reliable:boolean }
@@ -31,8 +46,8 @@ export type WorldListResponse=StateResponse<World[]>; export type WorldResponse=
 /** Static process advertisement; does not check persistence, matches, gateways or realtime readiness. */
 export type StateHealthData = import("./contracts.types.js").StateProcessHealthResponse["data"];
 export type StateHealthResponse = import("./contracts.types.js").StateProcessHealthResponse;
-export interface JoinRoomInput { user_id: string }
-export interface UpdateRoomInput { name?: string | null; capacity?: number | null; status?: RoomStatus | null }
+export interface JoinRoomInput { user_id: string; resume?: boolean }
+export interface UpdateRoomInput { name?: string | null; capacity?: number | null; status?: RoomStatus | null; guest?: {user_id: string; expires_at: string | null}; allowed_users?: string[]; instance?:StateInstance }
 export type StateBooleanResponse = StateResponse<boolean>;
 export type WasmModuleListResponse = StateResponse<WasmModuleInfo[]>;
 export type WasmModuleResponse = StateResponse<WasmModuleInfo>;

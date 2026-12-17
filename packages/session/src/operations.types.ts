@@ -4,6 +4,42 @@ import type { ApiEnvelope, BackendJson, JsonObject, JsonValue, QueryParams, Quer
 /** Backend response type: api. */
 export type RouterStatusRouteGetResponse = import("@faiber/sdk-core").ServiceHealthResponse;
 
+/** Backend request type: Grant. */
+export interface TeacherWalletGrantPostInput extends JsonObject {
+  "request_id": string;
+  "amount_toman": number;
+  "description": string;
+}
+/** Backend response type: serde_json::Value. */
+export type TeacherWalletGrantPostResponse = ApiEnvelope<{credited:true}>;
+
+/** Backend response type: serde_json::Value. */
+export type TeacherWalletSummaryGetResponse = ApiEnvelope<{deposits_toman:number;usage_toman:number;grants_toman:number}>;
+
+/** Backend response type: Price. */
+export interface AttendancePricingReadGetResponseData extends JsonObject {
+  "minute_rate_toman": number;
+  "welcome_credit_toman": number | null;
+  "version": number;
+}
+export interface AttendancePricingReadGetResponse extends ApiEnvelope<AttendancePricingReadGetResponseData> {
+}
+
+/** Backend request type: Price. */
+export interface AttendancePricingUpdatePutInput extends JsonObject {
+  "minute_rate_toman": number;
+  "welcome_credit_toman"?: number | null;
+  "version": number;
+}
+/** Backend response type: Price. */
+export interface AttendancePricingUpdatePutResponseData extends JsonObject {
+  "minute_rate_toman": number;
+  "welcome_credit_toman": number | null;
+  "version": number;
+}
+export interface AttendancePricingUpdatePutResponse extends ApiEnvelope<AttendancePricingUpdatePutResponseData> {
+}
+
 /** Backend response type: Branding. */
 export type BrandingShowGetResponseData = import("./branding.types.js").SessionBranding;
 export type BrandingShowGetResponse = import("@faiber/sdk-core").ApiEnvelope<import("./branding.types.js").SessionBranding>;
@@ -29,6 +65,7 @@ export interface ConfigurationLivekitConfigShowGetResponseData extends JsonObjec
   "egress_layout": string;
   "recording_prefix": string;
   "s3_endpoint": string;
+  "audio_fetch_endpoint"?: string | null;
   "s3_region": string;
   "s3_bucket": string;
   "s3_access_key": string;
@@ -43,8 +80,12 @@ export interface ConfigurationLivekitConfigShowGetResponseData extends JsonObjec
   "chat_assistant_id": string | null;
   "task_validation_model_ref": string | null;
   "archive_delay_minutes": number;
+  "keep_recording_sources_with_gaps": boolean;
   "processing_window_start": string;
   "processing_window_end": string;
+  "processing_concurrency": number;
+  "processing_analysis_concurrency": number;
+  "processing_catchup_after_hours": number;
 }
 export interface ConfigurationLivekitConfigShowGetResponse extends ApiEnvelope<ConfigurationLivekitConfigShowGetResponseData> {
 }
@@ -59,6 +100,7 @@ export interface ConfigurationLivekitConfigUpdatePutInput extends JsonObject {
   "egress_layout": string;
   "recording_prefix": string;
   "s3_endpoint": string;
+  "audio_fetch_endpoint"?: string | null;
   "s3_region": string;
   "s3_bucket": string;
   "s3_access_key": string;
@@ -72,8 +114,12 @@ export interface ConfigurationLivekitConfigUpdatePutInput extends JsonObject {
   "chat_assistant_id"?: string | null;
   "task_validation_model_ref"?: string | null;
   "archive_delay_minutes": number;
+  "keep_recording_sources_with_gaps"?: boolean | null;
   "processing_window_start": string;
   "processing_window_end": string;
+  "processing_concurrency"?: number | null;
+  "processing_analysis_concurrency"?: number | null;
+  "processing_catchup_after_hours"?: number | null;
 }
 /** Backend response type: LiveKitConfigResponse. */
 export interface ConfigurationLivekitConfigUpdatePutResponseData extends JsonObject {
@@ -85,6 +131,7 @@ export interface ConfigurationLivekitConfigUpdatePutResponseData extends JsonObj
   "egress_layout": string;
   "recording_prefix": string;
   "s3_endpoint": string;
+  "audio_fetch_endpoint"?: string | null;
   "s3_region": string;
   "s3_bucket": string;
   "s3_access_key": string;
@@ -99,11 +146,18 @@ export interface ConfigurationLivekitConfigUpdatePutResponseData extends JsonObj
   "chat_assistant_id": string | null;
   "task_validation_model_ref": string | null;
   "archive_delay_minutes": number;
+  "keep_recording_sources_with_gaps": boolean;
   "processing_window_start": string;
   "processing_window_end": string;
+  "processing_concurrency": number;
+  "processing_analysis_concurrency": number;
+  "processing_catchup_after_hours": number;
 }
 export interface ConfigurationLivekitConfigUpdatePutResponse extends ApiEnvelope<ConfigurationLivekitConfigUpdatePutResponseData> {
 }
+
+/** Backend response type: serde_json::Value. */
+export type ConfigurationLivekitCheckPostResponse = Awaited<ReturnType<import("./room-control.js").RoomControl["inspectConnection"]>>["data"];
 
 /** Backend response type: crate::integration::models::IntegrationDocsResponse. */
 export interface IntegrationIntegrationDocsShowGetResponseDataSteps extends JsonObject {
@@ -140,8 +194,23 @@ export type AssistantToolsListUserSessionsGetResponse = import("./reviewed-wire.
 /** Backend response type: Value. */
 export type AssistantToolsUserSessionDetailGetResponse = import("./reviewed-wire.js").SessionAssistantDetailResponse;
 
+/** Backend request type: Usage. */
+export type VideoUsageSettlePostInputKind = "video_storage" | "video_transcript";
+export interface VideoUsageSettlePostInput extends JsonObject {
+  "id": string;
+  "media_id": string;
+  "owner_id": string;
+  "kind": VideoUsageSettlePostInputKind;
+  "units": string;
+}
+/** Backend response type: no-content. */
+export type VideoUsageSettlePostResponse = void;
+
 /** Backend response type: NotificationState. */
 export type NotificationStateSnapshotGetResponse = import("./contracts.types.js").SessionNotificationStateResponse;
+
+/** Backend response type: serde_json::Value. */
+export type AttendancePricingPublicPolicyGetResponse = ApiEnvelope<{minute_rate_toman:number;welcome_credit_toman:number;bill_quick_session_host:boolean;video_rates:Record<string,number>}>;
 
 /** Backend response type: PublicBranding. */
 export type BrandingPublicShowGetResponseData = import("./branding.types.js").SessionPublicBranding;
@@ -149,6 +218,29 @@ export type BrandingPublicShowGetResponse = import("@faiber/sdk-core").ApiEnvelo
 
 /** Backend response type: raw-response. */
 export type BrandingAssetGetResponse = import("./reviewed-wire.js").SessionBrandingAssetBytes;
+
+/** Backend response type: serde_json::Value. */
+export type StandaloneSessionsPublicShowGetResponse = ApiEnvelope<{name:string;starts_at:string|null;ends_at:string|null;ended:boolean;server_time:string;brand:import("./live-types.js").PublicRoomBrand}>;
+
+/** Backend request type: binary byte stream. */
+export type StandaloneSessionsGuestJoinPostInput = {display_name:string};
+/** Backend response type: raw-response. */
+export type StandaloneSessionsGuestJoinPostResponse = ApiEnvelope<{token:string;url:string;room_id:string;guest_id:string;display_name:string}>;
+
+/** Backend query type: ReadQuery. */
+export interface PresentationGuestStateGetQuery extends QueryParams {
+  "since"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type PresentationGuestStateGetResponse = ApiEnvelope<import("./live-types.js").PresentationState>;
+
+/** Backend request type: binary byte stream. */
+export type PresentationGuestActionPostInput = import("./live-types.js").PresentationAction;
+/** Backend response type: raw-response. */
+export type PresentationGuestActionPostResponse = ApiEnvelope<{revision:number}>;
+
+/** Backend response type: raw-response. */
+export type PresentationGuestFileGetResponse = ArrayBuffer;
 
 /** Backend query type: RecordingQueueQuery. */
 export interface RecordingRecordingsIndexGetQuery extends QueryParams {
@@ -166,6 +258,7 @@ export interface RecordingRecordingsIndexGetResponseDataRecordings extends JsonO
   "status": string;
   "process_at": string | null;
   "processing_started_at": string | null;
+  "processing_phase": string | null;
   "completed_at": string | null;
   "processing_error": string | null;
   "audio_processing": boolean;
@@ -185,10 +278,19 @@ export interface RecordingRecordingsIndexGetResponseData extends JsonObject {
 export interface RecordingRecordingsIndexGetResponse extends ApiEnvelope<RecordingRecordingsIndexGetResponseData> {
 }
 
+/** Backend request type: multipart/form-data. */
+export type RecordingRecordingCompositionReviewPostInput = import("./live-types.js").CompositionReview;
+/** Backend response type: Value. */
+export type RecordingRecordingCompositionReviewPostResponse = ApiEnvelope<{review_id:string;recording_id:string;previous_egress_id:string;status:"scheduled"}>;
+
+/** Backend response type: no-content. */
+export type RecordingDeleteEmptyRecordingDeleteResponse = void;
+
 /** Backend response type: RecordingManifestResponse. */
 export interface RecordingRecordingManifestGetResponseDataTracks extends JsonObject {
   "id": string;
   "participant_identity": string;
+  "display_name": string | null;
   "profile_id": string | null;
   "track_sid": string;
   "kind": string;
@@ -209,6 +311,36 @@ export interface RecordingRecordingManifestGetResponseDataAudioAnalyses extends 
   "transcript": string;
   "analysis": JsonValue;
 }
+export interface RecordingRecordingManifestGetResponseDataRepairedTracksRepairCaptureReview extends JsonObject {
+  "original_status": string;
+  "full_source_scan_completed": boolean;
+  "decoded_frame_count": number;
+  "first_pts_ms": number;
+  "last_pts_ms": number;
+  "capture_failure_acknowledged": boolean;
+  "outside_capture_interval_acknowledged": boolean;
+  "description": string;
+}
+export interface RecordingRecordingManifestGetResponseDataRepairedTracksRepair extends JsonObject {
+  "storage_profile_id": string;
+  "object_key": string;
+  "object_sha256": string;
+  "object_bytes": number;
+  "original_backup_key": string;
+  "original_sha256": string;
+  "original_bytes": number;
+  "provenance_key": string;
+  "provenance_sha256": string;
+  "timeline_offset_ms": number;
+  "source_decode_error_observed": boolean;
+  "acknowledged_decode_loss": boolean;
+  "loss_description": string;
+  "capture_review"?: RecordingRecordingManifestGetResponseDataRepairedTracksRepairCaptureReview | null;
+}
+export interface RecordingRecordingManifestGetResponseDataRepairedTracks extends JsonObject {
+  "track_id": string;
+  "repair": RecordingRecordingManifestGetResponseDataRepairedTracksRepair;
+}
 export interface RecordingRecordingManifestGetResponseData extends JsonObject {
   "schema_version": number;
   "recording_id": string;
@@ -220,6 +352,8 @@ export interface RecordingRecordingManifestGetResponseData extends JsonObject {
   "manifest_key": string | null;
   "tracks": RecordingRecordingManifestGetResponseDataTracks[];
   "audio_analyses": RecordingRecordingManifestGetResponseDataAudioAnalyses[];
+  "repaired_tracks"?: RecordingRecordingManifestGetResponseDataRepairedTracks[];
+  "composition_reviews"?: JsonValue[];
 }
 export interface RecordingRecordingManifestGetResponse extends ApiEnvelope<RecordingRecordingManifestGetResponseData> {
 }
@@ -234,6 +368,7 @@ export interface RecordingRecordingSchedulePostInput extends JsonObject {
 export interface RecordingRecordingSchedulePostResponseDataTracks extends JsonObject {
   "id": string;
   "participant_identity": string;
+  "display_name": string | null;
   "profile_id": string | null;
   "track_sid": string;
   "kind": string;
@@ -254,6 +389,36 @@ export interface RecordingRecordingSchedulePostResponseDataAudioAnalyses extends
   "transcript": string;
   "analysis": JsonValue;
 }
+export interface RecordingRecordingSchedulePostResponseDataRepairedTracksRepairCaptureReview extends JsonObject {
+  "original_status": string;
+  "full_source_scan_completed": boolean;
+  "decoded_frame_count": number;
+  "first_pts_ms": number;
+  "last_pts_ms": number;
+  "capture_failure_acknowledged": boolean;
+  "outside_capture_interval_acknowledged": boolean;
+  "description": string;
+}
+export interface RecordingRecordingSchedulePostResponseDataRepairedTracksRepair extends JsonObject {
+  "storage_profile_id": string;
+  "object_key": string;
+  "object_sha256": string;
+  "object_bytes": number;
+  "original_backup_key": string;
+  "original_sha256": string;
+  "original_bytes": number;
+  "provenance_key": string;
+  "provenance_sha256": string;
+  "timeline_offset_ms": number;
+  "source_decode_error_observed": boolean;
+  "acknowledged_decode_loss": boolean;
+  "loss_description": string;
+  "capture_review"?: RecordingRecordingSchedulePostResponseDataRepairedTracksRepairCaptureReview | null;
+}
+export interface RecordingRecordingSchedulePostResponseDataRepairedTracks extends JsonObject {
+  "track_id": string;
+  "repair": RecordingRecordingSchedulePostResponseDataRepairedTracksRepair;
+}
 export interface RecordingRecordingSchedulePostResponseData extends JsonObject {
   "schema_version": number;
   "recording_id": string;
@@ -265,8 +430,124 @@ export interface RecordingRecordingSchedulePostResponseData extends JsonObject {
   "manifest_key": string | null;
   "tracks": RecordingRecordingSchedulePostResponseDataTracks[];
   "audio_analyses": RecordingRecordingSchedulePostResponseDataAudioAnalyses[];
+  "repaired_tracks"?: RecordingRecordingSchedulePostResponseDataRepairedTracks[];
+  "composition_reviews"?: JsonValue[];
 }
 export interface RecordingRecordingSchedulePostResponse extends ApiEnvelope<RecordingRecordingSchedulePostResponseData> {
+}
+
+/** Backend request type: RecordingTrackRepair. */
+export interface RecordingRecordingCaptureReviewPostInputCaptureReview extends JsonObject {
+  "original_status": string;
+  "full_source_scan_completed": boolean;
+  "decoded_frame_count": number;
+  "first_pts_ms": number;
+  "last_pts_ms": number;
+  "capture_failure_acknowledged": boolean;
+  "outside_capture_interval_acknowledged": boolean;
+  "description": string;
+}
+export interface RecordingRecordingCaptureReviewPostInput extends JsonObject {
+  "storage_profile_id": string;
+  "object_key": string;
+  "object_sha256": string;
+  "object_bytes": number;
+  "original_backup_key": string;
+  "original_sha256": string;
+  "original_bytes": number;
+  "provenance_key": string;
+  "provenance_sha256": string;
+  "timeline_offset_ms": number;
+  "source_decode_error_observed": boolean;
+  "acknowledged_decode_loss": boolean;
+  "loss_description": string;
+  "capture_review"?: RecordingRecordingCaptureReviewPostInputCaptureReview | null;
+}
+/** Backend response type: RecordingTrackRepair. */
+export interface RecordingRecordingCaptureReviewPostResponseDataCaptureReview extends JsonObject {
+  "original_status": string;
+  "full_source_scan_completed": boolean;
+  "decoded_frame_count": number;
+  "first_pts_ms": number;
+  "last_pts_ms": number;
+  "capture_failure_acknowledged": boolean;
+  "outside_capture_interval_acknowledged": boolean;
+  "description": string;
+}
+export interface RecordingRecordingCaptureReviewPostResponseData extends JsonObject {
+  "storage_profile_id": string;
+  "object_key": string;
+  "object_sha256": string;
+  "object_bytes": number;
+  "original_backup_key": string;
+  "original_sha256": string;
+  "original_bytes": number;
+  "provenance_key": string;
+  "provenance_sha256": string;
+  "timeline_offset_ms": number;
+  "source_decode_error_observed": boolean;
+  "acknowledged_decode_loss": boolean;
+  "loss_description": string;
+  "capture_review"?: RecordingRecordingCaptureReviewPostResponseDataCaptureReview | null;
+}
+export interface RecordingRecordingCaptureReviewPostResponse extends ApiEnvelope<RecordingRecordingCaptureReviewPostResponseData> {
+}
+
+/** Backend request type: RecordingTrackRepair. */
+export interface RecordingRecordingRepairPostInputCaptureReview extends JsonObject {
+  "original_status": string;
+  "full_source_scan_completed": boolean;
+  "decoded_frame_count": number;
+  "first_pts_ms": number;
+  "last_pts_ms": number;
+  "capture_failure_acknowledged": boolean;
+  "outside_capture_interval_acknowledged": boolean;
+  "description": string;
+}
+export interface RecordingRecordingRepairPostInput extends JsonObject {
+  "storage_profile_id": string;
+  "object_key": string;
+  "object_sha256": string;
+  "object_bytes": number;
+  "original_backup_key": string;
+  "original_sha256": string;
+  "original_bytes": number;
+  "provenance_key": string;
+  "provenance_sha256": string;
+  "timeline_offset_ms": number;
+  "source_decode_error_observed": boolean;
+  "acknowledged_decode_loss": boolean;
+  "loss_description": string;
+  "capture_review"?: RecordingRecordingRepairPostInputCaptureReview | null;
+}
+/** Backend response type: RecordingTrackRepair. */
+export interface RecordingRecordingRepairPostResponseDataCaptureReview extends JsonObject {
+  "original_status": string;
+  "full_source_scan_completed": boolean;
+  "decoded_frame_count": number;
+  "first_pts_ms": number;
+  "last_pts_ms": number;
+  "capture_failure_acknowledged": boolean;
+  "outside_capture_interval_acknowledged": boolean;
+  "description": string;
+}
+export interface RecordingRecordingRepairPostResponseData extends JsonObject {
+  "storage_profile_id": string;
+  "object_key": string;
+  "object_sha256": string;
+  "object_bytes": number;
+  "original_backup_key": string;
+  "original_sha256": string;
+  "original_bytes": number;
+  "provenance_key": string;
+  "provenance_sha256": string;
+  "timeline_offset_ms": number;
+  "source_decode_error_observed": boolean;
+  "acknowledged_decode_loss": boolean;
+  "loss_description": string;
+  "capture_review"?: RecordingRecordingRepairPostResponseDataCaptureReview | null;
+}
+export interface RecordingRecordingRepairPostResponse extends ApiEnvelope<RecordingRecordingRepairPostResponseData> {
 }
 
 /** Backend response type: Vec<AudioModel>. */
@@ -1288,6 +1569,13 @@ export interface RoomRoomsUpdatePutResponseData extends JsonObject {
 export interface RoomRoomsUpdatePutResponse extends ApiEnvelope<RoomRoomsUpdatePutResponseData> {
 }
 
+/** Backend query type: Range. */
+export interface RoomRoomGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type RoomRoomGetResponse = Awaited<ReturnType<import("./room-control.js").RoomControl["roomActivity"]>>["data"];
+
 /** Backend response type: APIEmptyResponse. */
 export interface RoomRoomsEndPostResponseData extends JsonObject {
   "status": string;
@@ -1317,6 +1605,7 @@ export interface RoomRoomsJoinGetResponseData extends JsonObject {
   "url": string;
   "room_name": string;
   "can_end": boolean;
+  "dynacast": boolean;
   "ai_chat_enabled": boolean;
   "chat_model_ref"?: string | null;
   "chat_assistant_id"?: string | null;
@@ -1355,6 +1644,41 @@ export interface RoomRoomsSelfModerationGetResponseData extends JsonObject {
 export interface RoomRoomsSelfModerationGetResponse extends ApiEnvelope<RoomRoomsSelfModerationGetResponseData> {
 }
 
+/** Backend query type: Remove. */
+export interface RoomRemoveDeleteQuery extends QueryParams {
+  "request_id": string;
+}
+/** Backend response type: api. */
+export type RoomRemoveDeleteResponse = Awaited<ReturnType<import("./room-control.js").RoomControl["remove"]>>["data"];
+
+/** Backend query type: Filter. */
+export interface RoomDetailGetQuery extends QueryParams {
+  "page_number"?: number | null;
+  "page_size"?: number | null;
+  "search"?: string | null;
+  "custom_only"?: boolean | null;
+  "stage"?: string | null;
+  "starts_from"?: string | null;
+  "starts_before"?: string | null;
+  "participant_page"?: number | null;
+  "participant_size"?: number | null;
+  "participant_search"?: string | null;
+}
+/** Backend response type: Value. */
+export type RoomDetailGetResponse = Awaited<ReturnType<import("./room-control.js").RoomControl["detail"]>>["data"];
+
+/** Backend request type: Change. */
+export interface RoomChangePatchInput extends JsonObject {
+  "request_id": string;
+  "name": string;
+  "capacity": number;
+  "starts_at": string;
+  "add_users"?: string[];
+  "remove_users"?: string[];
+}
+/** Backend response type: api. */
+export type RoomChangePatchResponse = Awaited<ReturnType<import("./room-control.js").RoomControl["revise"]>>["data"];
+
 /** Backend request type: ParticipantMuteUpdate. */
 export interface RoomRoomsParticipantMutePutInput extends JsonObject {
   "muted": boolean;
@@ -1367,7 +1691,7 @@ export interface RoomRoomsParticipantMutePutResponseData extends JsonObject {
 export interface RoomRoomsParticipantMutePutResponse extends ApiEnvelope<RoomRoomsParticipantMutePutResponseData> {
 }
 
-/** Backend response type: RoomSingleFullResponse. */
+/** Backend response type: super::playback_attendance::PlaybackResponse. */
 export interface RoomRoomsPlaybackShowGetResponseDataRoomClients extends JsonObject {
   "id": string;
   "profile_id": string;
@@ -1498,8 +1822,19 @@ export interface RoomRoomsPlaybackShowGetResponseDataRoom extends JsonObject {
 }
 export interface RoomRoomsPlaybackShowGetResponseData extends JsonObject {
   "room": RoomRoomsPlaybackShowGetResponseDataRoom;
+  "tracks_attendance": boolean;
 }
 export interface RoomRoomsPlaybackShowGetResponse extends ApiEnvelope<RoomRoomsPlaybackShowGetResponseData> {
+}
+
+/** Backend request type: super::playback_attendance::Checkpoint. */
+export interface RoomRoomsPlaybackAttendancePostInput extends JsonObject {
+  "chapter_id": string;
+  "position_ms": number;
+  "reset"?: boolean;
+}
+/** Backend response type: bool. */
+export interface RoomRoomsPlaybackAttendancePostResponse extends ApiEnvelope<boolean> {
 }
 
 /** Backend response type: Vec<RoomPresenceEvent>. */
@@ -1514,6 +1849,7 @@ export interface RoomRoomsRecordingsGetResponseDataRoom extends JsonObject {
 export interface RoomRoomsRecordingsGetResponseDataRecordingsAudioAnalyses extends JsonObject {
   "profile_id": string | null;
   "participant_identity": string;
+  "display_name": string | null;
   "transcript": string;
   "analysis": JsonValue;
 }
@@ -1675,6 +2011,38 @@ export interface RoomRoomsStopGetResponseData extends JsonObject {
 export interface RoomRoomsStopGetResponse extends ApiEnvelope<RoomRoomsStopGetResponseData> {
 }
 
+/** Backend response type: serde_json::Value. */
+export type TeacherBrandingRoomBrandGetResponse = ApiEnvelope<import("./live-types.js").PublicRoomBrand>;
+
+/** Backend query type: ReadQuery. */
+export interface PresentationMemberStateGetQuery extends QueryParams {
+  "since"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type PresentationMemberStateGetResponse = ApiEnvelope<import("./live-types.js").PresentationState>;
+
+/** Backend request type: binary byte stream. */
+export type PresentationMemberActionPostInput = import("./live-types.js").PresentationAction;
+/** Backend response type: raw-response. */
+export type PresentationMemberActionPostResponse = ApiEnvelope<{revision:number}>;
+
+/** Backend request type: binary byte stream. */
+export type PresentationMemberControlPostInput = import("./live-types.js").PresentationAction;
+/** Backend response type: raw-response. */
+export type PresentationMemberControlPostResponse = ApiEnvelope<{revision:number}>;
+
+/** Backend response type: raw-response. */
+export type PresentationMemberFileGetResponse = ArrayBuffer;
+
+/** Backend request type: multipart/form-data. */
+export type PresentationUploadPutInput = Blob | ArrayBuffer | Uint8Array;
+/** Backend query type: UploadQuery. */
+export interface PresentationUploadPutQuery extends QueryParams {
+  "name": string;
+}
+/** Backend response type: raw-response. */
+export type PresentationUploadPutResponse = ApiEnvelope<import("./live-types.js").PresentationFile>;
+
 /** Backend response type: RoomAnalyticsResponse. */
 export interface RoomRoomsAnalyticsGetResponseData extends JsonObject {
   "ongoing_sessions": number;
@@ -1685,6 +2053,13 @@ export interface RoomRoomsAnalyticsGetResponseData extends JsonObject {
 export interface RoomRoomsAnalyticsGetResponse extends ApiEnvelope<RoomRoomsAnalyticsGetResponseData> {
 }
 
+/** Backend query type: Range. */
+export interface RoomProjectGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type RoomProjectGetResponse = Awaited<ReturnType<import("./room-control.js").RoomControl["activity"]>>["data"];
+
 /** Backend request type: binary byte stream. */
 export type RoomLivekitWebhookPostInput = Blob | ArrayBuffer | ArrayBufferView;
 /** Backend response type: APIEmptyResponse. */
@@ -1693,6 +2068,73 @@ export interface RoomLivekitWebhookPostResponseData extends JsonObject {
   "message": string;
 }
 export type RoomLivekitWebhookPostResponse = RoomLivekitWebhookPostResponseData;
+
+/** Backend query type: Filter. */
+export interface RoomIndexGetQuery extends QueryParams {
+  "page_number"?: number | null;
+  "page_size"?: number | null;
+  "search"?: string | null;
+  "custom_only"?: boolean | null;
+  "stage"?: string | null;
+  "starts_from"?: string | null;
+  "starts_before"?: string | null;
+  "participant_page"?: number | null;
+  "participant_size"?: number | null;
+  "participant_search"?: string | null;
+}
+/** Backend response type: Value. */
+export type RoomIndexGetResponse = Awaited<ReturnType<import("./room-control.js").RoomControl["list"]>>["data"];
+
+/** Backend request type: Create. */
+export interface RoomCreatePostInput extends JsonObject {
+  "request_id": string;
+  "name": string;
+  "capacity": number;
+  "starts_at": string;
+  "duration_seconds"?: number | null;
+  "drm_mixed_media_id"?: string | null;
+  "manifest_version"?: number | null;
+  "users"?: string[];
+}
+/** Backend response type: api. */
+export type RoomCreatePostResponse = Awaited<ReturnType<import("./room-control.js").RoomControl["schedule"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type StandaloneSessionsAdmitAccountPostResponse = ApiEnvelope<{room_id:string}>;
+
+/** Backend query type: Page. */
+export interface StandaloneSessionsListGetQuery extends QueryParams {
+  "page"?: number | null;
+  "room_id"?: string | null;
+  "page_size"?: number | null;
+  "open_only"?: boolean | null;
+}
+/** Backend response type: serde_json::Value. */
+export type StandaloneSessionsListGetResponse = ApiEnvelope<{items:import("./live-types.js").StandaloneSession[];has_more:boolean;open_only?:boolean}>;
+
+/** Backend request type: Create. */
+export interface StandaloneSessionsCreatePostInput extends JsonObject {
+  "request_id": string;
+  "name": string;
+  "starts_at"?: string | null;
+  "duration_minutes": number;
+}
+/** Backend response type: SessionSummary. */
+export interface StandaloneSessionsCreatePostResponseData extends JsonObject {
+  "id": string;
+  "name": string;
+  "starts_at": string | null;
+  "ends_at": string | null;
+  "ended_at": string | null;
+  "ended": boolean;
+  "invite_token": string;
+  "ready": boolean;
+}
+export interface StandaloneSessionsCreatePostResponse extends ApiEnvelope<StandaloneSessionsCreatePostResponseData> {
+}
+
+/** Backend response type: serde_json::Value. */
+export type StandaloneSessionsRemoveDeleteResponse = ApiEnvelope<{id:string}>;
 
 /** Backend response type: Value. */
 export type NativeAccessGetStatusGetResponse = import("@faiber/sdk-core").NativeSummaryAccessResponse;
@@ -1712,12 +2154,114 @@ export type NativeAccessRestoreDeleteInput = import("@faiber/sdk-core").NativeSu
 /** Backend response type: Value. */
 export type NativeAccessRestoreDeleteResponse = import("@faiber/sdk-core").NativeSummaryAccessResponse;
 
+/** Backend response type: Brand. */
+export interface TeacherBrandingReadGetResponseData extends JsonObject {
+  "display_name": string;
+  "theme": string;
+  "default_locale": string | null;
+  "default_theme": string | null;
+  "icon_asset_key": string | null;
+  "version": number;
+}
+export interface TeacherBrandingReadGetResponse extends ApiEnvelope<TeacherBrandingReadGetResponseData> {
+}
+
+/** Backend request type: Brand. */
+export interface TeacherBrandingUpdatePutInput extends JsonObject {
+  "display_name": string;
+  "theme": string;
+  "default_locale"?: string | null;
+  "default_theme"?: string | null;
+  "icon_asset_key"?: string | null;
+  "version": number;
+}
+/** Backend response type: Brand. */
+export interface TeacherBrandingUpdatePutResponseData extends JsonObject {
+  "display_name": string;
+  "theme": string;
+  "default_locale": string | null;
+  "default_theme": string | null;
+  "icon_asset_key": string | null;
+  "version": number;
+}
+export interface TeacherBrandingUpdatePutResponse extends ApiEnvelope<TeacherBrandingUpdatePutResponseData> {
+}
+
+/** Backend request type: multipart/form-data. */
+export type TeacherBrandingUploadPostInput = FormData;
+/** Backend response type: serde_json::Value. */
+export type TeacherBrandingUploadPostResponse = ApiEnvelope<{asset_key:string;url:string}>;
+
+/** Backend response type: Value. */
+export type VideoTutoringStatusGetResponse = ApiEnvelope<import("./live-types.js").TutoringState>;
+
+/** Backend request type: Question. */
+export interface VideoTutoringAskPostInput extends JsonObject {
+  "request_id": string;
+  "question": string;
+  "language": string;
+}
+/** Backend response type: Value. */
+export type VideoTutoringAskPostResponse = ApiEnvelope<{answer:string}|{pending:true}>;
+
+/** Backend request type: Configure. */
+export interface VideoTutoringConfigurePutInput extends JsonObject {
+  "question_limit": number;
+  "tariff_revision"?: string | null;
+}
+/** Backend response type: (). */
+export interface VideoTutoringConfigurePutResponse extends ApiEnvelope<null> {
+}
+
 /** Backend request type: OpaqueProxyBody. */
 export type RouterProxyViewServiceAnyInput = import("./contracts.types.js").SessionPeerProxyBody;
 /** Backend query type: OpaqueProxyQuery. */
 export type RouterProxyViewServiceAnyQuery = import("./contracts.types.js").SessionPeerProxyQuery;
 /** Backend response type: no-content. */
 export type RouterProxyViewServiceAnyResponse = import("./contracts.types.js").SessionPeerProxyResponse;
+
+/** Backend response type: Balance. */
+export interface TeacherWalletBalanceGetResponseDataVideoRates extends JsonObject {
+  "storage_toman_per_gb_day": number;
+  "persian_transcript_toman_per_minute": number;
+}
+export interface TeacherWalletBalanceGetResponseData extends JsonObject {
+  "balance_toman": number;
+  "disabled": boolean;
+  "minute_rate_toman": number | null;
+  "bill_quick_session_host": boolean;
+  "video_rates": TeacherWalletBalanceGetResponseDataVideoRates | null;
+}
+export interface TeacherWalletBalanceGetResponse extends ApiEnvelope<TeacherWalletBalanceGetResponseData> {
+}
+
+/** Backend response type: no-content. */
+export type TeacherWalletActivatePostResponse = void;
+
+/** Backend query type: Page. */
+export interface TeacherWalletSessionBillsGetQuery extends QueryParams {
+  "page"?: number | null;
+}
+/** Backend response type: serde_json::Value. */
+export type TeacherWalletSessionBillsGetResponse = ApiEnvelope<import("./live-types.js").WalletPage<import("./live-types.js").ClassBill>>;
+
+/** Backend request type: TopupInput. */
+export interface TeacherWalletCreateTopupPostInput extends JsonObject {
+  "request_id": string;
+  "amount_toman": number;
+}
+/** Backend response type: serde_json::Value. */
+export type TeacherWalletCreateTopupPostResponse = ApiEnvelope<{order_id:string;redirect_url:string}>;
+
+/** Backend response type: serde_json::Value. */
+export type TeacherWalletVerifyPostResponse = ApiEnvelope<{status:string}>;
+
+/** Backend query type: Page. */
+export interface TeacherWalletTransactionsGetQuery extends QueryParams {
+  "page"?: number | null;
+}
+/** Backend response type: serde_json::Value. */
+export type TeacherWalletTransactionsGetResponse = ApiEnvelope<import("./live-types.js").WalletPage<import("./live-types.js").WalletMovement>>;
 
 /** Backend response type: api. */
 export type RouterStatusRouteGetHealthResponse = import("@faiber/sdk-core").ServiceHealthResponse;

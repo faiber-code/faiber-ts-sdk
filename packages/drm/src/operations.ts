@@ -618,6 +618,16 @@ export class DrmOperations extends ServiceApi {
     return this.client.request<T.RouterDrmStatusesGetResponse>({ ...options, method: "GET", url: `/api/v1/media/drm-statuses`, params });
   }
   /**
+   * Performs the organization operation for the router capability.
+   * Calls `GET /api/v1/media/organization` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: drm:media:read.
+   */
+  routerOrganizationGet(options?: RequestOptions) {
+    return this.client.request<T.RouterOrganizationGetResponse>({ ...options, method: "GET", url: `/api/v1/media/organization` });
+  }
+  /**
    * Archive package. Returns the bare JSON payload with full Axios status/headers; missing records404 and validation400.
    * Calls `DELETE /api/v1/media/packages/{id}` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
@@ -991,6 +1001,17 @@ export class DrmOperations extends ServiceApi {
     return this.client.request<T.RouterPackageFileGetResponse>({ ...options, method: "GET", url: `/api/v1/packages/${encodeURIComponent(packageId)}/files/${wildcardPath(path)}`, responseType: "arraybuffer" });
   }
   /**
+   * Performs the report operation for the router capability.
+   * Calls `GET /api/v1/statistics/activity` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: drm:read.
+   */
+  routerReportGet(params?: T.RouterReportGetQuery, options?: RequestOptions) {
+    return this.client.request<T.RouterReportGetResponse>({ ...options, method: "GET", url: `/api/v1/statistics/activity`, params });
+  }
+  /**
    * Read public liveness marker; this does not inspect database or object storage.
    * Calls `GET /api/v1/status` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -1031,6 +1052,18 @@ export class DrmOperations extends ServiceApi {
    */
   routerDeleteTagDelete(id: Identifier, options?: RequestOptions) {
     return this.client.request<T.RouterDeleteTagDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/tags/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the update tag operation for the router capability.
+   * Calls `PATCH /api/v1/tags/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: drm:media:write.
+   */
+  routerUpdateTagPatch(id: Identifier, data: T.RouterUpdateTagPatchInput, options?: RequestOptions<T.RouterUpdateTagPatchInput>) {
+    return this.client.request<T.RouterUpdateTagPatchResponse, T.RouterUpdateTagPatchInput>({ ...options, method: "PATCH", url: `/api/v1/tags/${encodeURIComponent(id)}`, data: data });
   }
   /**
    * Create24-hour resumable session for audio/video/image; total_bytes positive; default part10MiB clamped5..64MiB; existing media_id409; returns201 with sorted parts.

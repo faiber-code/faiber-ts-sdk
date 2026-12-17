@@ -1,11 +1,31 @@
+import {CrmAutomationMonitor} from "./monitor.js";
+import {CrmAcquisition} from "./acquisition.js";
+import {CrmActivityJournal} from "./journal.js";
+import {CrmPipelineDesign} from "./design.js";
+import {CrmTeamManagement} from "./teams.js";
 import { ServiceApi, type Identifier, type RequestOptions } from "@faiber/sdk-core";
 import { CrmOperations } from "./operations.js";
+import {CustomerDirectoryApi,type CrmCompanyUpdateInput} from "./directory.js";
+import type {SalesInsightsResponse,SalesReportScope} from "./insights.js";
+import type {CrmReportPeriod, CrmReportHistoryQuery, CrmReportHistoryResponse} from "./types.js";
 import type * as O from "./operations.types.js";
 
 /** Current production CRM API mounted by `infera-crm` under `/api/v1`. */
 export class CrmApi extends ServiceApi {
+  readonly monitor = new CrmAutomationMonitor(this.client);
+  readonly acquisition = new CrmAcquisition(this.client);
+  readonly journal = new CrmActivityJournal(this.client);
+  readonly design = new CrmPipelineDesign(this.client);
+  readonly teams = new CrmTeamManagement(this.client);
+  readonly directory = new CustomerDirectoryApi(this.client);
   readonly operations = new CrmOperations(this.client);
 
+  /** Requires crm:report:read. Boundaries are ascending RFC3339 timestamps.
+   * Each interval includes its start and excludes its end. Forecast is a
+   * current snapshot. Stage IDs require crm:pipeline:read as well. */
+  salesInsights(edges: readonly string[], scope: SalesReportScope = "workspace", options?: RequestOptions) {
+    return this.client.get<SalesInsightsResponse>("/api/v1/sales-insights", {edges:edges.join(","),scope}, options);
+  }
   context(options?: RequestOptions) { return this.operations.apiContextGet(options); }
   listPipelines(options?: RequestOptions) { return this.operations.apiPipelinesGet(options); }
   /** Returns workflows visible through membership or explicit admin/read-all permission, ordered by priority. */
@@ -88,7 +108,7 @@ export class CrmApi extends ServiceApi {
   listCompanies(params?: O.ApiCompaniesGetQuery, options?: RequestOptions) { return this.operations.apiCompaniesGet(params, options); }
   createCompany(data: O.ApiCreateCompanyPostInput, options?: RequestOptions<O.ApiCreateCompanyPostInput>) { return this.operations.apiCreateCompanyPost(data, options); }
   getCompany(id: Identifier, options?: RequestOptions) { return this.operations.apiCompanyGet(id, options); }
-  updateCompany(id: Identifier, data: O.ApiUpdateCompanyPatchInput, options?: RequestOptions<O.ApiUpdateCompanyPatchInput>) { return this.operations.apiUpdateCompanyPatch(id, data, options); }
+  updateCompany(id: Identifier, data: CrmCompanyUpdateInput, options?: RequestOptions<O.ApiUpdateCompanyPatchInput>) { return this.operations.apiUpdateCompanyPatch(id, data, options); }
 
   listContacts(params?: O.ApiContactsGetQuery, options?: RequestOptions) { return this.operations.apiContactsGet(params, options); }
   createContact(data: O.ApiCreateContactPostInput, options?: RequestOptions<O.ApiCreateContactPostInput>) { return this.operations.apiCreateContactPost(data, options); }
@@ -132,9 +152,15 @@ export class CrmApi extends ServiceApi {
   createCampaign(data: O.ApiCreateCampaignPostInput, options?: RequestOptions<O.ApiCreateCampaignPostInput>) { return this.operations.apiCreateCampaignPost(data, options); }
   updateWorkspace(data: O.ApiUpdateWorkspacePatchInput, options?: RequestOptions<O.ApiUpdateWorkspacePatchInput>) { return this.operations.apiUpdateWorkspacePatch(data, options); }
 
-  getOverview(params?: O.ApiOverviewGetQuery, options?: RequestOptions) { return this.operations.apiOverviewGet(params, options); }
-  refreshReports(params?: O.ApiRefreshReportsPostQuery, options?: RequestOptions) { return this.operations.apiRefreshReportsPost(params, options); }
+  getOverview(params?: CrmReportPeriod, options?: RequestOptions) { return this.operations.apiOverviewGet(params, options); }
+  refreshReports(params?: CrmReportPeriod, options?: RequestOptions) { return this.operations.apiRefreshReportsPost(params, options); }
   getReportCatalog(options?: RequestOptions) { return this.operations.apiReportCatalogGet(options); }
+  /** Requires crm:report:list. Result entries carry no metric values or account identifiers. */
+  listReportRuns(params: CrmReportHistoryQuery = {}, options?: RequestOptions) {
+    const {cursor,limit,status} = params;
+    if(limit!=null && (!Number.isInteger(limit)||limit<1||limit>100))throw new RangeError("Invalid report page size");
+    return this.client.get<CrmReportHistoryResponse>("/api/v1/reports/runs",{cursor,limit,status},options);
+  }
   getReportRun(id: Identifier, options?: RequestOptions) { return this.operations.apiReportRunGet(id, options); }
   requestAgenticInsight(id: Identifier, options?: RequestOptions) { return this.operations.apiRequestAgenticInsightPost(id, options); }
   listAutomationJobs(params?: O.ApiAutomationJobsGetQuery, options?: RequestOptions) { return this.operations.apiAutomationJobsGet(params, options); }
@@ -147,3 +173,13 @@ export * from "./operations.types.js";
 export * from "@faiber/sdk-core";
 
 export * from "./contracts.types.js";
+
+export * from "./insights.js";
+
+export * from "./directory.js";
+export * from "./teams.js";
+export * from "./design.js";
+
+export * from "./journal.js";
+export * from "./acquisition.js";
+export * from "./monitor.js";

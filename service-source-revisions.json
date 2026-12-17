@@ -1,75 +1,75 @@
 {
   "asset": {
     "directory": "infera-asset",
-    "revision": "1e7cc58d63e4a6a8b45fc65ea9b1719bb72ff56c"
+    "revision": "169432ecf0f73ad4fee539d0c8b480b7bc0b6753"
   },
   "chat": {
     "directory": "infera-chat",
-    "revision": "bb61d3b85e43307df8b011481280400c97c81d5d"
+    "revision": "15da06993c3feeec3226d049a328f61778b49e78"
   },
   "crm": {
     "directory": "infera-crm",
-    "revision": "05df60696dfcb2a214abf6cd9184f80c1642f1a1"
+    "revision": "09aadd02cd5cfcfbb5b3ed657950474640776713"
   },
   "drm": {
     "directory": "infera-drm",
-    "revision": "31d8ace56b1f65c789415bb4bfb9f6da6678b1a2"
+    "revision": "155e1c72b4361ea1b1613a5b2f85e9eccbabd759"
   },
   "flow": {
     "directory": "infera-flow",
-    "revision": "a9a0f523379733ecbdec07d4ebf43dda67fee767"
+    "revision": "e7fdb5e3cfec75488af3c944e56fbca0740b44bd"
   },
   "idp": {
     "directory": "infera-idp",
-    "revision": "5e96d1057c6939a53c306d3efd328e13d7603902"
+    "revision": "2b2393ce9dfa1e731be3f0caf6ae756ce2cc89a6"
   },
   "knowledge": {
     "directory": "infera-knowledge",
-    "revision": "1e6b40ca89500a122afe11a0d03c3395502c18e1"
+    "revision": "554f71789e787966ebbb51f1a211d7f24484eb04"
   },
   "lms": {
     "directory": "infera-lms",
-    "revision": "850511b8ce9f8dac7cf51c883c4f6dbcf2335574"
+    "revision": "54669a0d49ab785216afb50bcf9070b3adc1d6a6"
   },
   "messenger": {
     "directory": "infera-messenger",
-    "revision": "5e6963aa2ffab0ad4f5e18161544143229af08be"
+    "revision": "094d973f16aebef46e528ab5472d54d0e67b2440"
   },
   "modules": {
     "directory": "infera-modules",
-    "revision": "2a1063315b85c4c222763b88a463b489b2e6d521"
+    "revision": "f403b98085996180cf5031a233e61e6937cef5f7"
   },
   "payment": {
     "directory": "infera-payment",
-    "revision": "9b24401b49b8a0337c7c37b79bbb12d7860f1a53"
+    "revision": "b31dd964497c7b7d8960491fd6705c6071a9f5a2"
   },
   "profile": {
     "directory": "infera-profile",
-    "revision": "8d4af53bddae5fcfdb0df79dd6e785912090e8f1"
+    "revision": "b8ed19a70c422207bd193b7f4e1b77b4a128895e"
   },
   "reservation": {
     "directory": "infera-reservation",
-    "revision": "80aef6037cec20bb808903f15737160cef5f6a66"
+    "revision": "9e35ab0a0c5f479eb71a40bc39dc0096a66b0779"
   },
   "session": {
     "directory": "infera-session",
-    "revision": "7a395d7149a2d4c03d3e1d4746b69919a52cbb05"
+    "revision": "96eb1e09cae05555dddb8cf823628a88caded7b4"
   },
   "social": {
     "directory": "infera-social",
-    "revision": "b2f9cedfe6a117bd2dd027e44bdecce3a4f97408"
+    "revision": "199ee6e29b8740d48e1559279208b39b7712b435"
   },
   "state": {
     "directory": "infera-state",
-    "revision": "b8d3bfa828878a979a8c8765285bfd3899965bd4"
+    "revision": "0c3007603c41e060b6de17276b1ef2cbbe0ce22d"
   },
   "task": {
     "directory": "infera-task",
-    "revision": "ca6d9ab92f57922f3690bccce5973d6aa72457e8"
+    "revision": "b910c7ebd6ed6a5c8e07efdfcce8c59cf3e72ee8"
   },
   "version": {
     "directory": "infera_version",
-    "revision": "b5fb6904e9ac005c9437012bf19e9bc3587ef65e"
+    "revision": "e9f97f169d27833fc04e22dab67adcae3e9c322f"
   },
   "gis": {
     "directory": "infera-gis",

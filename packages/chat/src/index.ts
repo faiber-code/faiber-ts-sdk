@@ -89,7 +89,7 @@ export class ChatApi extends ServiceApi {
    * @throws AxiosError on validation, current authority, access, conflict or transport failure; Authenticated IDP session; chat:manage.
    */
   addMember(conversationId: Identifier, data: T.MemberInput, options?: RequestOptions<T.MemberInput>) { return this.client.post<T.MemberResponse, T.MemberInput>(`/api/v1/conversations/${id(conversationId)}/members`, data, options); }
-  /** Mark an active member left; self-removal is allowed, other removals require owner/admin. The conversation owner cannot be removed; returns 409 until ownership is transferred. Returns 204.
+  /** Mark an active member left; self-removal is allowed, other removals require ownership or an explicit membership capability. The conversation owner cannot be removed; returns 409 until ownership is transferred. Returns 204.
    * @returns Complete Axios response with backend status and headers.
    * @throws AxiosError on validation, current authority, access, conflict or transport failure; Authenticated IDP session; chat:manage.
    */
@@ -124,6 +124,29 @@ export class ChatApi extends ServiceApi {
    * @throws AxiosError on validation, current authority, access, conflict or transport failure; Authenticated IDP session; chat:write.
    */
   editMessage(messageId: Identifier, data: T.EditMessageInput, options?: RequestOptions<T.EditMessageInput>) { return this.client.put<T.MessageResponse, T.EditMessageInput>(`/api/v1/messages/${id(messageId)}`, data, options); }
+  /**
+   * Replace your own message only while its reviewed revision is current.
+   * @param messageId Chat message UUID.
+   * @param revision Unquoted revision from messages().
+   * @param data Replacement content in its original shape.
+   * @param options Additional options, cancellation and timeout.
+   * @returns Updated message (chat:write). Concurrent edits return 409.
+   */
+  editReviewedMessage(messageId:Identifier,revision:string,data:T.EditMessageInput,options?:RequestOptions<T.EditMessageInput>){
+    if (!/^[a-f0-9]{64}$/.test(revision)) throw new RangeError("Invalid message revision");
+    return this.editMessage(messageId,data,{...options,headers:{...options?.headers,"If-Match":'"'+revision+'"'}});
+  }
+  /**
+   * Remove your own reviewed message and its attachments (chat:delete_own).
+   * @param messageId Chat message UUID.
+   * @param revision Unquoted revision from messages().
+   * @param options Additional options, cancellation and timeout.
+   * @returns Full 204 response. Concurrent edits return 409.
+   */
+  deleteReviewedOwnMessage(messageId:Identifier,revision:string,options?:RequestOptions){
+    if (!/^[a-f0-9]{64}$/.test(revision)) throw new RangeError("Invalid message revision");
+    return this.deleteOwnMessage(messageId,{...options,headers:{...options?.headers,"If-Match":'"'+revision+'"'}});
+  }
   /** Delete only your own message by ID. Requires chat:delete_own.
    * Returns the full 204 response. Axios rejects inaccessible or non-owned messages.
    * Pass Axios options for cancellation or timeouts.

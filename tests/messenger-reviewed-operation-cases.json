@@ -423,9 +423,9 @@
     "name": "serviceSetupCheckPost",
     "method": "POST",
     "path": "/api/v1/services/setup-check",
-    "args": [],
+    "args": [{"id":7}],
     "body": null,
-    "query": null,
+    "query": {"id":7},
     "response": {
       "status": "success",
       "message": "ok",

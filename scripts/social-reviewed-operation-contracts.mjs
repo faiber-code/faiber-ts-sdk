@@ -648,3 +648,6 @@ export const socialReviewedOperationContracts = {
     "response": "import(\"./types.js\").SocialHealthResponse"
   }
 };
+
+import workspaceContracts from "./workspace-social-contracts.mjs";
+Object.assign(socialReviewedOperationContracts,workspaceContracts);

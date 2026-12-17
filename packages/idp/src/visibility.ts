@@ -7,6 +7,11 @@ import {
 /** YAML-defined actions supported by dynamic target grants. */
 export type VisibilityAction =
   | "profile:list"
+  | "profile:address:list"
+  | "profile:address:read"
+  | "profile:address:create"
+  | "profile:address:update"
+  | "profile:address:delete"
   | "profile:read"
   | "profile:read_admin"
   | "profile:update"
@@ -17,6 +22,9 @@ export type VisibilityAction =
   | "profile:restore"
   | "profile:force_delete"
   | "idp:user:read"
+  | "idp:user:list"
+  | "idp:user:directory"
+  | "idp:user:statistics"
   | "idp:user:update"
   | "idp:user:change_password"
   | "idp:user:delete"

@@ -282,22 +282,24 @@ export class TaskOperations extends ServiceApi {
   /**
    * Community analyze. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
    * Calls `POST /api/v1/community/me/analyze` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityAnalyzePost(options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityMeAnalyzeResponse>({ ...options, method: "POST", url: `/api/v1/community/me/analyze` });
+  communityAnalyzePost(data: T.CommunityProxyPostApiV1CommunityMeAnalyzeInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityMeAnalyzeInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityMeAnalyzeResponse, T.CommunityProxyPostApiV1CommunityMeAnalyzeInput>({ ...options, method: "POST", url: `/api/v1/community/me/analyze`, data: data });
   }
   /**
    * Community publish. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
    * Calls `POST /api/v1/community/me/publish` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityPublishPost(options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityMePublishResponse>({ ...options, method: "POST", url: `/api/v1/community/me/publish` });
+  communityPublishPost(data: T.CommunityProxyPostApiV1CommunityMePublishInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityMePublishInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityMePublishResponse, T.CommunityProxyPostApiV1CommunityMePublishInput>({ ...options, method: "POST", url: `/api/v1/community/me/publish`, data: data });
   }
   /**
    * Community inbox. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
@@ -335,45 +337,49 @@ export class TaskOperations extends ServiceApi {
    * Community ask. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
    * Calls `POST /api/v1/community/people/{id}/ask` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityAskPost(id: Identifier, options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdAskResponse>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/ask` });
+  communityAskPost(id: Identifier, data: T.CommunityProxyPostApiV1CommunityPeopleIdAskInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityPeopleIdAskInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdAskResponse, T.CommunityProxyPostApiV1CommunityPeopleIdAskInput>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/ask`, data: data });
   }
   /**
    * Community block. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
    * Calls `POST /api/v1/community/people/{id}/block` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityBlockPost(id: Identifier, options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdBlockResponse>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/block` });
+  communityBlockPost(id: Identifier, data: T.CommunityProxyPostApiV1CommunityPeopleIdBlockInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityPeopleIdBlockInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdBlockResponse, T.CommunityProxyPostApiV1CommunityPeopleIdBlockInput>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/block`, data: data });
   }
   /**
    * Community gift. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
    * Calls `POST /api/v1/community/people/{id}/gifts` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityGiftPost(id: Identifier, options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdGiftsResponse>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/gifts` });
+  communityGiftPost(id: Identifier, data: T.CommunityProxyPostApiV1CommunityPeopleIdGiftsInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityPeopleIdGiftsInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdGiftsResponse, T.CommunityProxyPostApiV1CommunityPeopleIdGiftsInput>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/gifts`, data: data });
   }
   /**
    * Community interest. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
    * Calls `POST /api/v1/community/people/{id}/interest` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityInterestPost(id: Identifier, options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdInterestResponse>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/interest` });
+  communityInterestPost(id: Identifier, data: T.CommunityProxyPostApiV1CommunityPeopleIdInterestInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityPeopleIdInterestInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdInterestResponse, T.CommunityProxyPostApiV1CommunityPeopleIdInterestInput>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/interest`, data: data });
   }
   /**
    * Community messages. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
@@ -391,48 +397,52 @@ export class TaskOperations extends ServiceApi {
    * Community send. Authenticated organization/profile scope; public discovery and messages require both profiles public; assistant questions and gifts additionally require mutual interest. Does not grant task or note access. Reuse request_id for retries when present; stale versions or unavailable configuration return 409.
    * Calls `POST /api/v1/community/people/{id}/messages` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communitySendPost(id: Identifier, options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesResponse>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/messages` });
+  communitySendPost(id: Identifier, data: T.CommunityProxyPostApiV1CommunityPeopleIdMessagesInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesResponse, T.CommunityProxyPostApiV1CommunityPeopleIdMessagesInput>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/messages`, data: data });
   }
   /**
    * delete a message within the authenticated conversation. Edit/delete require sender ownership and current version. Reactions set an absolute enabled state. Privacy and blocks are enforced; stale versions return 409. Preserve request IDs on retry.
    * Calls `POST /api/v1/community/people/{id}/messages/{message_id}/delete` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param messageId Backend path identifier `message_id`.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDelete(id: Identifier, messageId: Identifier, options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDeleteResponse>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/messages/${encodeURIComponent(messageId)}/delete` });
+  communityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDelete(id: Identifier, messageId: Identifier, data: T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDeleteInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDeleteInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDeleteResponse, T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDeleteInput>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/messages/${encodeURIComponent(messageId)}/delete`, data: data });
   }
   /**
    * edit a message within the authenticated conversation. Edit/delete require sender ownership and current version. Reactions set an absolute enabled state. Privacy and blocks are enforced; stale versions return 409. Preserve request IDs on retry.
    * Calls `POST /api/v1/community/people/{id}/messages/{message_id}/edit` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param messageId Backend path identifier `message_id`.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEdit(id: Identifier, messageId: Identifier, options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEditResponse>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/messages/${encodeURIComponent(messageId)}/edit` });
+  communityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEdit(id: Identifier, messageId: Identifier, data: T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEditInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEditInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEditResponse, T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEditInput>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/messages/${encodeURIComponent(messageId)}/edit`, data: data });
   }
   /**
    * reaction a message within the authenticated conversation. Edit/delete require sender ownership and current version. Reactions set an absolute enabled state. Privacy and blocks are enforced; stale versions return 409. Preserve request IDs on retry.
    * Calls `POST /api/v1/community/people/{id}/messages/{message_id}/reaction` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param messageId Backend path identifier `message_id`.
+   * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: task:access:use; Task global admission and TASK_COMMUNITY_ENABLED; Social enforces caller scope and consent.
    */
-  communityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReaction(id: Identifier, messageId: Identifier, options?: RequestOptions) {
-    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReactionResponse>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/messages/${encodeURIComponent(messageId)}/reaction` });
+  communityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReaction(id: Identifier, messageId: Identifier, data: T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReactionInput, options?: RequestOptions<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReactionInput>) {
+    return this.client.request<T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReactionResponse, T.CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReactionInput>({ ...options, method: "POST", url: `/api/v1/community/people/${encodeURIComponent(id)}/messages/${encodeURIComponent(messageId)}/reaction`, data: data });
   }
   /**
    * Events. Raw SSE invalidate/changed frames, no JSON envelope; permission rechecked per event and keepalive every 15 seconds. Reconnect and refetch current snapshots; no replay cursor.
@@ -1177,6 +1187,17 @@ export class TaskOperations extends ServiceApi {
     return this.client.request<T.RoutesGiftPostResponse>({ ...options, method: "POST", url: `/api/v1/plans/gift-tokens` });
   }
   /**
+   * Performs the activate operation for the routes capability.
+   * Calls `POST /api/v1/plans/marketplace/orders/{id}/activate` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session-derived or public bootstrap route.
+   */
+  routesActivatePost(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.RoutesActivatePostResponse>({ ...options, method: "POST", url: `/api/v1/plans/marketplace/orders/${encodeURIComponent(id)}/activate` });
+  }
+  /**
    * Catalog. Returns the Task status/message/data envelope with the full Axios status and headers.
    * Calls `GET /api/v1/plans/memory-limits` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -1252,6 +1273,17 @@ export class TaskOperations extends ServiceApi {
    */
   routesUpdateProjectPatch(id: Identifier, data: T.RoutesUpdateProjectPatchInput, options?: RequestOptions<T.RoutesUpdateProjectPatchInput>) {
     return this.client.request<T.RoutesUpdateProjectPatchResponse, T.RoutesUpdateProjectPatchInput>({ ...options, method: "PATCH", url: `/api/v1/projects/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the options operation for the routes capability.
+   * Calls `GET /api/v1/projects/{id}/access-options` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: access:use.
+   */
+  routesOptionsGet(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.RoutesOptionsGetResponse>({ ...options, method: "GET", url: `/api/v1/projects/${encodeURIComponent(id)}/access-options` });
   }
   /**
    * Get. Returns the Task status/message/data envelope with the full Axios status and headers.
@@ -1729,6 +1761,29 @@ export class TaskOperations extends ServiceApi {
     return this.client.request<T.RoutesUpdateTeamPatchResponse, T.RoutesUpdateTeamPatchInput>({ ...options, method: "PATCH", url: `/api/v1/teams/${encodeURIComponent(id)}`, data: data });
   }
   /**
+   * Performs the metrics operation for the routes capability.
+   * Calls `GET /api/v1/work-board/{id}/statistics` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: access:use.
+   */
+  routesMetricsGetApiV1WorkBoardIdStatistics(id: Identifier, params?: T.RoutesMetricsGetApiV1WorkBoardIdStatisticsQuery, options?: RequestOptions) {
+    return this.client.request<T.RoutesMetricsGetApiV1WorkBoardIdStatisticsResponse>({ ...options, method: "GET", url: `/api/v1/work-board/${encodeURIComponent(id)}/statistics`, params });
+  }
+  /**
+   * Performs the search operation for the routes capability.
+   * Calls `POST /api/v1/work-board/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: access:use.
+   */
+  routesSearchPostApiV1WorkBoardSearch(data: T.RoutesSearchPostApiV1WorkBoardSearchInput, options?: RequestOptions<T.RoutesSearchPostApiV1WorkBoardSearchInput>) {
+    return this.client.request<T.RoutesSearchPostApiV1WorkBoardSearchResponse, T.RoutesSearchPostApiV1WorkBoardSearchInput>({ ...options, method: "POST", url: `/api/v1/work-board/search`, data: data });
+  }
+  /**
    * List work items. Returns the Task status/message/data envelope with the full Axios status and headers.
    * Calls `GET /api/v1/work-items` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -1765,12 +1820,13 @@ export class TaskOperations extends ServiceApi {
    * Get work item. Returns the Task status/message/data envelope with the full Axios status and headers.
    * Calls `GET /api/v1/work-items/{id}` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
+   * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Verified IDP Bearer/cookie identity through FaiberClient; configured task:access:use and current workspace/resource grants; source checks work_item.read.
    */
-  routesGetWorkItemGet(id: Identifier, options?: RequestOptions) {
-    return this.client.request<T.RoutesGetWorkItemGetResponse>({ ...options, method: "GET", url: `/api/v1/work-items/${encodeURIComponent(id)}` });
+  routesGetWorkItemGet(id: Identifier, params?: T.RoutesGetWorkItemGetQuery, options?: RequestOptions) {
+    return this.client.request<T.RoutesGetWorkItemGetResponse>({ ...options, method: "GET", url: `/api/v1/work-items/${encodeURIComponent(id)}`, params });
   }
   /**
    * Update work item. Supply the current integer If-Match; missing preconditions return 428 and stale versions return 409. Returns the Task status/message/data envelope with the full Axios status and headers.
@@ -1853,6 +1909,31 @@ export class TaskOperations extends ServiceApi {
    */
   routesCreateCommentPost(id: Identifier, data: T.RoutesCreateCommentPostInput, options?: RequestOptions<T.RoutesCreateCommentPostInput>) {
     return this.client.request<T.RoutesCreateCommentPostResponse, T.RoutesCreateCommentPostInput>({ ...options, method: "POST", url: `/api/v1/work-items/${encodeURIComponent(id)}/comments`, data: data });
+  }
+  /**
+   * Performs the remove comment operation for the routes capability.
+   * Calls `DELETE /api/v1/work-items/{id}/comments/{comment_id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param commentId Backend path identifier `comment_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: access:use.
+   */
+  routesRemoveCommentDelete(id: Identifier, commentId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.RoutesRemoveCommentDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/work-items/${encodeURIComponent(id)}/comments/${encodeURIComponent(commentId)}` });
+  }
+  /**
+   * Performs the update comment operation for the routes capability.
+   * Calls `PATCH /api/v1/work-items/{id}/comments/{comment_id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param commentId Backend path identifier `comment_id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: access:use.
+   */
+  routesUpdateCommentPatch(id: Identifier, commentId: Identifier, data: T.RoutesUpdateCommentPatchInput, options?: RequestOptions<T.RoutesUpdateCommentPatchInput>) {
+    return this.client.request<T.RoutesUpdateCommentPatchResponse, T.RoutesUpdateCommentPatchInput>({ ...options, method: "PATCH", url: `/api/v1/work-items/${encodeURIComponent(id)}/comments/${encodeURIComponent(commentId)}`, data: data });
   }
   /**
    * Comment page. Returns the Task status/message/data envelope with the full Axios status and headers.

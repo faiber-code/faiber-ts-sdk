@@ -14,7 +14,7 @@ export interface Conversation extends JsonObject {
  settings:JsonValue; last_sequence:number; last_message_at:string|null; status:string; version:number;
  created_at:string; updated_at:string; deleted_at:string|null; legacy_source:string|null; legacy_id:string|null;
 }
-export interface ConversationMember extends JsonObject { id:string; conversation_id:string; user_id:string; role:string; state:string; notification_level:string; last_read_sequence:number; joined_at:string; updated_at:string; left_at:string|null; }
+export interface ConversationMember extends JsonObject { id:string; conversation_id:string; user_id:string; role:string; can_manage?:boolean; state:string; notification_level:string; last_read_sequence:number; joined_at:string; updated_at:string; left_at:string|null; }
 export interface ChatAttachment extends JsonObject {
   id: string;
   organization_id: string;
@@ -65,7 +65,8 @@ export interface ChatMessage extends JsonObject {
 }
 export interface CreateConversationInput extends JsonObject { kind?: import('./reviewed-wire.js').ChatConversationKind; slug?: string | null; title?: JsonValue; description?: JsonValue; member_ids?: string[]; agent_slug?: string | null; settings?: JsonValue; }
 export interface UpdateConversationInput extends JsonObject { title?: JsonValue; description?: JsonValue; settings?: JsonValue; status?: string | null; expected_version?: number | null; }
-export interface MemberInput extends JsonObject { user_id: string; role?: string; }
+/** Labels never grant authority. Only the owner may set can_manage on addition. */
+export interface MemberInput extends JsonObject { user_id: string; role?: string; can_manage?:boolean; }
 /** content and metadata are arbitrary user/application JSON stored unchanged by Chat. */
 export interface ForwardMessageInput {
   recipient_id: string;

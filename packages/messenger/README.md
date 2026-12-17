@@ -149,3 +149,13 @@ Background workers can acknowledge using the unpredictable per-delivery receipt
 capability without storing the user's session. Keep receipt tokens private, bind
 background display to the current account, and never put a Firebase server key
 in client code. Receive/display permission prompts must follow a user action.
+
+## Delivery review
+
+Use `messenger.prepareDelivery(draft, correlationId)` to trim and deduplicate recipients locally. Review the returned payload, then call `messenger.send(payload)` only after approval. Reuse an unchanged payload and stable correlation ID when retrying that delivery. Administrative list, queue, and update actions have distinct `notification:read`, `notification:create` and `notification:update` permissions on the upgraded host.
+
+### Delivery troubleshooting
+
+Use `notificationStatistics` with `message:notification:statistics` to compare intervals. Use `history.list` with `message:notification:list` for timestamped labels without recipient data. Use `history.search` or `history.show` with `message:notification:read` for recipient lookup. A campaign filter also needs `message:campaign:read`. Keep recipient search in the POST body. IDs are decimal strings.
+
+The sent bucket includes completed submissions. The delivered flag reflects the recorded transport acknowledgment. SMTP acceptance alone does not establish that the email reached an inbox. An unknown provider result may have delivered the message. Check the receipt before considering another send. Updated Messenger deployments return null for legacy administrative `params`, `options`, `description` and `delivery_attempts` fields to keep login codes and raw provider data private.

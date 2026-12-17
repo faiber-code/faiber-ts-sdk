@@ -564,7 +564,16 @@ export interface PublicCertificateResponse extends ApiEnvelope<PublicCertificate
 export type CertificateSvgResponse = string;
 export interface DashboardResponse extends ApiEnvelope<LmsDashboard> {
 }
+/** Include the complete original order and the desired permutation. A concurrent change is HTTP 409. */
+export interface ReorderCourseSessionsInput extends JsonObject {
+    expected_ids: string[];
+    ordered_ids: string[];
+}
+export interface CourseSessionOrder extends JsonObject { ordered_ids: string[] }
+export type ReorderCourseSessionsResponse = ApiEnvelope<CourseSessionOrder>;
 export interface CourseSessionPage extends JsonObject {
+    /** Present when the host supports transactional course-session reordering. */
+    atomic_reorder?: boolean;
     data: CourseSession[];
     meta: {
         page: number;

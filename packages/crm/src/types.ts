@@ -1,4 +1,4 @@
-import type { ApiEnvelope, JsonObject, JsonValue } from "@faiber/sdk-core";
+import type { ApiEnvelope, JsonObject, JsonValue, QueryParams } from "@faiber/sdk-core";
 import type * as O from "./operations.types.js";
 
 export type CrmWorkspace = O.ApiContextGetResponseData;
@@ -27,6 +27,11 @@ export type CrmWorkflowAssignment = O.ApiCreateWorkflowAssignmentPostResponseDat
 export type CrmDeletionResult = O.ApiDeleteTeamDeleteResponseData;
 export type CrmReportRun = O.ApiReportRunGetResponseData;
 export interface CrmMetricValue extends JsonObject {
+  /** Decimal wire value without JS floating-point conversion. */
+  value_exact?: string;
+  /** True for current balances and false for metrics over the requested period. */
+  current?: boolean;
+  sample_size?: number;
   key: string;
   value: number;
   unit: string;
@@ -38,6 +43,9 @@ export interface CrmMetricValue extends JsonObject {
 }
 
 export interface CrmOverview extends JsonObject {
+  currency?: string;
+  currencies?: string[];
+  unavailable_metrics?: string[];
   period_start: string;
   period_end: string;
   metrics: CrmMetricValue[];
@@ -289,3 +297,27 @@ export interface CrmTaskView extends CrmTask {
   creator: CrmProfileSummary | null;
   assignee: CrmProfileSummary | null;
 }
+
+export type CrmReportStatus = "queued" | "computing" | "ready" | "ready_without_ai" | "failed";
+/** Currency applies to monetary measures and their underlying records. Counts
+ * of new leads and closed deals still cover the whole report scope. */
+export interface CrmReportPeriod extends QueryParams {
+  currency?: string | null;
+  period_start?: string | null;
+  period_end?: string | null;
+}
+export interface CrmReportHistoryQuery extends QueryParams {
+  cursor?: string;
+  limit?: number;
+  status?: CrmReportStatus;
+}
+/** Listing is separate from permission to read the saved summary. */
+export interface CrmReportHistoryEntry extends JsonObject {
+  id: string;
+  currency: string | null;
+  period_start: string;
+  period_end: string;
+  created_at: string;
+  status: CrmReportStatus;
+}
+export type CrmReportHistoryResponse = CrmApiResponse<CrmListData<CrmReportHistoryEntry>>;

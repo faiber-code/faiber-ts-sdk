@@ -604,6 +604,18 @@ export class ChatOperations extends ServiceApi {
     return this.client.request<T.RoutesRealtimeConfigGetResponse>({ ...options, method: "GET", url: `/api/v1/conversations/${encodeURIComponent(id)}/realtime-config` });
   }
   /**
+   * Create a prompt and an assistant audio plan in an accessible AI conversation. This does not submit the render.
+   * Calls `POST /api/v1/conversations/{id}/studio/audio-message` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:write, chat:ai, chat:studio:generate and access to the assistant.
+   */
+  studioPlanAudioMessage(id: Identifier, data: T.ChatStudioPlanAudioMessageInput, options?: RequestOptions<T.ChatStudioPlanAudioMessageInput>) {
+    return this.client.request<T.ChatStudioPlanAudioMessageResponse, T.ChatStudioPlanAudioMessageInput>({ ...options, method: "POST", url: `/api/v1/conversations/${encodeURIComponent(id)}/studio/audio-message`, data: data });
+  }
+  /**
    * Search own AI conversation history in SQL. Cursor is bound to q; changed search requires clearing cursor.
    * Calls `GET /api/v1/conversations/history` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -733,6 +745,17 @@ export class ChatOperations extends ServiceApi {
     return this.client.request<T.MemoryImportSourcePostResponse, T.MemoryImportSourcePostInput>({ ...options, method: "POST", url: `/api/v1/internal/memory/source`, data: data });
   }
   /**
+   * Server-only cleanup of archived session conversations. A 202 response means cleanup remains pending, while 204 confirms completion.
+   * Calls `DELETE /api/v1/internal/session-artifacts/{room}` through the shared IDP-aware Faiber client.
+   * @param room Backend path identifier `room`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Trusted Session service signature in x-infera-session-cleanup-signature. Never send this header from a browser.
+   */
+  cleanupSessionArtifacts(room: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ChatCleanupSessionArtifactsResponse>({ ...options, method: "DELETE", url: `/api/v1/internal/session-artifacts/${encodeURIComponent(room)}` });
+  }
+  /**
    * Read at most 40 current learner messages in chronological order after current LMS teacher-context authorization; returns id, role and extracted text only.
    * Calls `GET /api/v1/learning/runs/{id}/messages` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
@@ -778,6 +801,39 @@ export class ChatOperations extends ServiceApi {
     return this.client.request<T.HumanChatEventsGetResponse>({ timeout: 35000, ...options, method: "GET", url: `/api/v1/me/events`, params });
   }
   /**
+   * Performs the list operation for the inbox capability.
+   * Calls `GET /api/v1/me/inbox` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:inbox:list.
+   */
+  inboxListGet(params?: T.InboxListGetQuery, options?: RequestOptions) {
+    return this.client.request<T.InboxListGetResponse>({ ...options, method: "GET", url: `/api/v1/me/inbox`, params });
+  }
+  /**
+   * Performs the insights operation for the inbox capability.
+   * Calls `GET /api/v1/me/inbox/insights` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:inbox:statistics.
+   */
+  inboxInsightsGet(params?: T.InboxInsightsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.InboxInsightsGetResponse>({ ...options, method: "GET", url: `/api/v1/me/inbox/insights`, params });
+  }
+  /**
+   * Performs the search operation for the inbox capability.
+   * Calls `POST /api/v1/me/inbox/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:read.
+   */
+  inboxSearchPost(data: T.InboxSearchPostInput, options?: RequestOptions<T.InboxSearchPostInput>) {
+    return this.client.request<T.InboxSearchPostResponse, T.InboxSearchPostInput>({ ...options, method: "POST", url: `/api/v1/me/inbox/search`, data: data });
+  }
+  /**
    * Authorize only the current organization/user private channel using JSON socket_id and channel_name; another channel returns 403.
    * Calls `POST /api/v1/me/realtime/auth` through the shared IDP-aware Faiber client.
    * @param data Typed JSON request body.
@@ -809,30 +865,7 @@ export class ChatOperations extends ServiceApi {
     return this.client.request<T.HumanChatUnreadGetResponse>({ ...options, method: "GET", url: `/api/v1/me/unread-count` });
   }
   /**
-   * Delete only your own message with chat:delete_own.
-   * Calls `DELETE /api/v1/messages/{id}/own` through the shared IDP-aware Faiber client.
-   * @param messageId Original message identifier.
-   * @param options Axios request options, including cancellation and timeouts.
-   * @returns The complete Axios response with status 204 and no body.
-   * @throws AxiosError when the message is unavailable or belongs to someone else.
-   */
-  routesDeleteOwnMessageDelete(messageId: Identifier, options?: RequestOptions) {
-    return this.client.request<T.RoutesDeleteOwnMessageDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/messages/${encodeURIComponent(messageId)}/own` });
-  }
-  /**
-   * Forward a readable message with chat:forward, chat:read and chat:write.
-   * Calls `POST /api/v1/messages/{id}/forward` through the shared IDP-aware Faiber client.
-   * @param messageId Original message identifier.
-   * @param data Direct recipient and optional retry identifier.
-   * @param options Axios request options, including cancellation and timeouts.
-   * @returns The complete Axios response with status 201 and the new message.
-   * @throws AxiosError for invalid recipients, denied contacts or unavailable messages.
-   */
-  routesForwardMessagePost(messageId: Identifier, data: T.RoutesForwardMessagePostInput, options?: RequestOptions<T.RoutesForwardMessagePostInput>) {
-    return this.client.request<T.RoutesForwardMessagePostResponse, T.RoutesForwardMessagePostInput>({ ...options, method: "POST", url: `/api/v1/messages/${encodeURIComponent(messageId)}/forward`, data });
-  }
-  /**
-   * Soft-delete an accessible message with chat:delete and, for another sender, chat:delete_any; returns 204.
+   * Soft-delete an accessible message with chat:delete and chat:delete_any for another sender; returns 204.
    * Calls `DELETE /api/v1/messages/{id}` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -853,6 +886,41 @@ export class ChatOperations extends ServiceApi {
    */
   routesEditPut(id: Identifier, data: T.RoutesEditPutInput, options?: RequestOptions<T.RoutesEditPutInput>) {
     return this.client.request<T.RoutesEditPutResponse, T.RoutesEditPutInput>({ ...options, method: "PUT", url: `/api/v1/messages/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Attach 1–20 distinct, completed uploads to an active assistant reply in its original conversation. Audio plans require matching owned renders.
+   * Calls `POST /api/v1/messages/{id}/attachments` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:write, conversation membership and session upload access.
+   */
+  attachAssistantFiles(id: Identifier, data: T.ChatAttachAssistantFilesInput, options?: RequestOptions<T.ChatAttachAssistantFilesInput>) {
+    return this.client.request<T.ChatAttachAssistantFilesResponse, T.ChatAttachAssistantFilesInput>({ ...options, method: "POST", url: `/api/v1/messages/${encodeURIComponent(id)}/attachments`, data: data });
+  }
+  /**
+   * Forward to an allowed direct recipient and return the new message (201).
+   * Calls `POST /api/v1/messages/{id}/forward` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Authenticated IDP session; chat:forward, chat:read and chat:write.
+   */
+  routesForwardMessagePost(id: Identifier, data: T.RoutesForwardMessagePostInput, options?: RequestOptions<T.RoutesForwardMessagePostInput>) {
+    return this.client.request<T.RoutesForwardMessagePostResponse, T.RoutesForwardMessagePostInput>({ ...options, method: "POST", url: `/api/v1/messages/${encodeURIComponent(id)}/forward`, data: data });
+  }
+  /**
+   * Delete your own message and return 204.
+   * Calls `DELETE /api/v1/messages/{id}/own` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Authenticated IDP session; chat:delete_own.
+   */
+  routesDeleteOwnMessageDelete(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.RoutesDeleteOwnMessageDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/messages/${encodeURIComponent(id)}/own` });
   }
   /**
    * Insert a reaction and return its own reaction record (201), rather than the message. Emoji is at most 16 characters; duplicate reaction returns 409.
@@ -931,6 +999,206 @@ export class ChatOperations extends ServiceApi {
    */
   routesStreamPost(data: T.RoutesStreamPostInput, options?: RequestOptions<T.RoutesStreamPostInput>) {
     return this.client.request<T.RoutesStreamPostResponse, T.RoutesStreamPostInput>({ ...options, method: "POST", url: `/api/v1/speech/voice/stream`, data: data, responseType: "stream", adapter: options?.adapter ?? "fetch" });
+  }
+  /**
+   * Submit the confirmed quote with a stable request UUID. Insufficient credit or a changed price rejects the request.
+   * Calls `POST /api/v1/studio/audio` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:generate.
+   */
+  studioCreateAudio(data: T.ChatStudioCreateAudioInput, options?: RequestOptions<T.ChatStudioCreateAudioInput>) {
+    return this.client.request<T.ChatStudioCreateAudioResponse, T.ChatStudioCreateAudioInput>({ ...options, method: "POST", url: `/api/v1/studio/audio`, data: data });
+  }
+  /**
+   * Check progress and output format for an owned audio or dubbing request.
+   * Calls `GET /api/v1/studio/audio/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:read.
+   */
+  studioAudioRun(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ChatStudioAudioRunResponse>({ ...options, method: "GET", url: `/api/v1/studio/audio/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Get completed audio or dubbed video bytes. Use the response Content-Type to select playback.
+   * Calls `GET /api/v1/studio/audio/{id}/content` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:read.
+   */
+  studioAudioContent(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ChatStudioAudioContentResponse>({ timeout: 180000, ...options, method: "GET", url: `/api/v1/studio/audio/${encodeURIComponent(id)}/content`, responseType: "arraybuffer" });
+  }
+  /**
+   * Price voice, music, effects or dubbing before reserving credits. Dubbing requires an enabled project and an HTTPS source.
+   * Calls `POST /api/v1/studio/audio/quote` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:generate.
+   */
+  studioAudioQuote(data: T.ChatStudioAudioQuoteInput, options?: RequestOptions<T.ChatStudioAudioQuoteInput>) {
+    return this.client.request<T.ChatStudioAudioQuoteResponse, T.ChatStudioAudioQuoteInput>({ ...options, method: "POST", url: `/api/v1/studio/audio/quote`, data: data });
+  }
+  /**
+   * List allowed models and current pricing. An unavailable model cannot be used.
+   * Calls `GET /api/v1/studio/image-models` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:read.
+   */
+  studioImageModels(options?: RequestOptions) {
+    return this.client.request<T.ChatStudioImageModelsResponse>({ ...options, method: "GET", url: `/api/v1/studio/image-models` });
+  }
+  /**
+   * Reserve the confirmed price for one image. Preserve request_id and references for transport retries. A stale price or ambiguous request may return 409.
+   * Calls `POST /api/v1/studio/images` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:generate.
+   */
+  studioCreateImage(data: T.ChatStudioCreateImageInput, options?: RequestOptions<T.ChatStudioCreateImageInput>) {
+    return this.client.request<T.ChatStudioCreateImageResponse, T.ChatStudioCreateImageInput>({ timeout: 180000, ...options, method: "POST", url: `/api/v1/studio/images`, data: data });
+  }
+  /**
+   * Check an owned image job. Only a completed job has downloadable content.
+   * Calls `GET /api/v1/studio/images/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:read.
+   */
+  studioImageRun(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ChatStudioImageRunResponse>({ ...options, method: "GET", url: `/api/v1/studio/images/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Request cancellation of an image job. A concurrent completion can win.
+   * Calls `POST /api/v1/studio/images/{id}/cancel` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:cancel.
+   */
+  studioCancelImage(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ChatStudioCancelImageResponse>({ ...options, method: "POST", url: `/api/v1/studio/images/${encodeURIComponent(id)}/cancel` });
+  }
+  /**
+   * Load the completed image and its MIME type as a base64 JSON result.
+   * Calls `GET /api/v1/studio/images/{id}/content` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:read.
+   */
+  studioImageContent(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ChatStudioImageContentResponse>({ ...options, method: "GET", url: `/api/v1/studio/images/${encodeURIComponent(id)}/content` });
+  }
+  /**
+   * Performs the entry operation for the studio library capability.
+   * Calls `GET /api/v1/studio/library/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:studio:read.
+   */
+  studioLibraryEntryGet(kind: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.StudioLibraryEntryGetResponse>({ ...options, method: "GET", url: `/api/v1/studio/library/${encodeURIComponent(kind)}/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the revise operation for the studio library capability.
+   * Calls `PATCH /api/v1/studio/library/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:studio:organize.
+   */
+  studioLibraryRevisePatch(kind: Identifier, id: Identifier, data: T.StudioLibraryRevisePatchInput, options?: RequestOptions<T.StudioLibraryRevisePatchInput>) {
+    return this.client.request<T.StudioLibraryRevisePatchResponse, T.StudioLibraryRevisePatchInput>({ ...options, method: "PATCH", url: `/api/v1/studio/library/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Performs the remember operation for the studio library capability.
+   * Calls `POST /api/v1/studio/library/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:studio:organize.
+   */
+  studioLibraryRememberPost(kind: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.StudioLibraryRememberPostResponse>({ ...options, method: "POST", url: `/api/v1/studio/library/${encodeURIComponent(kind)}/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Performs the search operation for the studio library capability.
+   * Calls `POST /api/v1/studio/library/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:studio:list.
+   */
+  studioLibrarySearchPost(data: T.StudioLibrarySearchPostInput, options?: RequestOptions<T.StudioLibrarySearchPostInput>) {
+    return this.client.request<T.StudioLibrarySearchPostResponse, T.StudioLibrarySearchPostInput>({ ...options, method: "POST", url: `/api/v1/studio/library/search`, data: data });
+  }
+  /**
+   * Performs the statistics operation for the studio library capability.
+   * Calls `GET /api/v1/studio/library/statistics` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: chat:studio:statistics.
+   */
+  studioLibraryStatisticsGet(params?: T.StudioLibraryStatisticsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.StudioLibraryStatisticsGetResponse>({ ...options, method: "GET", url: `/api/v1/studio/library/statistics`, params });
+  }
+  /**
+   * List available video choices, allowed durations, reference requirements and unit prices.
+   * Calls `GET /api/v1/studio/video-models` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:read.
+   */
+  studioVideoModels(options?: RequestOptions) {
+    return this.client.request<T.ChatStudioVideoModelsResponse>({ ...options, method: "GET", url: `/api/v1/studio/video-models` });
+  }
+  /**
+   * Start a metered video request after reviewing the model price. Pass confirmed_cost for current catalog validation on supported Chat deployments. Reuse an identical request_id only for the same request.
+   * Calls `POST /api/v1/studio/videos` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:generate.
+   */
+  studioCreateVideo(data: T.ChatStudioCreateVideoInput, options?: RequestOptions<T.ChatStudioCreateVideoInput>) {
+    return this.client.request<T.ChatStudioCreateVideoResponse, T.ChatStudioCreateVideoInput>({ ...options, method: "POST", url: `/api/v1/studio/videos`, data: data });
+  }
+  /**
+   * Inspect an owned video job and its settlement status.
+   * Calls `GET /api/v1/studio/videos/{id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:read.
+   */
+  studioVideoRun(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ChatStudioVideoRunResponse>({ ...options, method: "GET", url: `/api/v1/studio/videos/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Download the completed MP4 as bytes. Failures reject with the original Axios error.
+   * Calls `GET /api/v1/studio/videos/{id}/content` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Signed-in member with Studio enabled, chat:ai and chat:studio:read.
+   */
+  studioVideoContent(id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ChatStudioVideoContentResponse>({ timeout: 180000, ...options, method: "GET", url: `/api/v1/studio/videos/${encodeURIComponent(id)}/content`, responseType: "arraybuffer" });
   }
   /**
    * Read or mutate current native observer policy with current IDP authority; Bearer-only authorization, exact revision and reason rules apply. See source summary observation policy.

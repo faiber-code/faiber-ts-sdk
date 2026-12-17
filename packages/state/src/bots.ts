@@ -34,6 +34,8 @@ export interface BotPopulationSettings {
   label: BotPopulationLabel;
   modes: BotPopulationMode[];
   profile_count: number;
+  /** Only present in an editable detail. Names retain profile order. */
+  names?:string[];
   active: Record<string, number>;
   revision: number;
   editable: boolean;
@@ -72,7 +74,7 @@ export class StateBotApi extends ServiceApi {
     return this.client.get<BotPopulationResponse>(populationPath(key), undefined, options);
   }
 
-  /** Register a population and its name pool. Requires state:write. Repeating registration preserves saved settings. */
+  /** Register a population and its name pool. Requires state:write. Repeating registration preserves saved settings. Use If-None-Match: * to reject existing keys on upgraded services. */
   register(key: string, input: RegisterBotPopulationInput, options?: RequestOptions<RegisterBotPopulationInput>) {
     return this.client.post<BotPopulationResponse, RegisterBotPopulationInput>(populationPath(key), input, options);
   }

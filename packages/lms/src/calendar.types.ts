@@ -91,7 +91,7 @@ export interface ClassroomCalendarSession {
   session_lifecycle_status: string | null;
   session_room_id: string | null;
   session_archive_ready: boolean;
-  session_access_mode: "locked" | "scheduled" | "created" | "live" | "playback" | "playback_pending" | "recording" | "recording_pending" | "cancelled";
+  session_access_mode: "locked" | "scheduled" | "created" | "live" | "playback" | "playback_pending" | "recording" | "recording_pending" | "cancelled" | "solo_video";
   locked: boolean;
   auto_unlock: boolean;
   auto_present: boolean;

@@ -43,6 +43,10 @@ export class IdpRoleFilterError extends Error {
 export interface RoleGrantedPermission { id: string; name: string }
 /** An atomic observation of one role. Revision is a conflict token, not authority. */
 export interface RoleGrantSnapshot {
+  /** Present on IDP revisions supporting safe deletion. These describe the target; the caller must still have explicit permissions. */
+  builtin?:boolean;
+  editable?:boolean;
+  delete_revision?:string;
   role_id: string;
   role_name: string;
   revision: string;

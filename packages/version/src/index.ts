@@ -1,10 +1,17 @@
-import { ServiceApi, type RequestOptions } from "@faiber/sdk-core";
+import { ReleaseCatalog } from "./catalog.js";
+import type { VersionActivityResponse } from "./types.js";
+import { activityEdges, ServiceApi, type RequestOptions } from "@faiber/sdk-core";
 import type * as T from "./types.js";
 
 import { VersionOperations } from "./operations.js";
 
 /** Typed public release catalog client. Gateway authorization follows the shared Faiber client configuration. */
 export class VersionApi extends ServiceApi {
+  /** New registered applications and releases by channel. Requires version:catalog:statistics. Returns aggregate counts without individual records. */
+  activity(edges: readonly (string | Date)[], options?: RequestOptions) {
+    return this.client.get<VersionActivityResponse>("/api/v1/statistics/activity", { edges: activityEdges(edges) }, options);
+  }
+  readonly catalog = new ReleaseCatalog(this.client);
   readonly operations = new VersionOperations(this.client);
   /**
    * Reads the public Version process status, without checking dependency readiness, through `GET /health`.
@@ -53,6 +60,7 @@ export class VersionApi extends ServiceApi {
   version(id: string, options?: RequestOptions) { return this.client.get<T.VersionResponse>(`/api/v1/versions/${encodeURIComponent(id)}`, undefined, options); }
 }
 export * from "./types.js";
+export * from "./catalog.js";
 export * from "@faiber/sdk-core";
 export * from "./operations.js";
 export * from "./operations.types.js";

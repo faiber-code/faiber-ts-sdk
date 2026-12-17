@@ -235,7 +235,7 @@ export const crmReviewedOperationContracts = {
   "crm:GET /api/v1/activities": {
     "purpose": "List workspace activities ordered by occurred_at DESC,id DESC, with id < cursor; enrich nullable owner profiles. Only cursor/limit are consumed. Limit defaults 50, clamped 1..100.",
     "auth": "crm:admin or any one of crm:activity:read",
-    "query": "import(\"./contracts.types.js\").CrmCursorQuery"
+    "query": "import(\"./contracts.types.js\").CrmActivityListQuery"
   },
   "crm:POST /api/v1/activities": {
     "purpose": "Create note/call/email/meeting/demo/message activity, default occurred_at to now and owner to caller; return nullable owner profile and HTTP 201. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.",
@@ -298,7 +298,7 @@ export const crmReviewedOperationContracts = {
   "crm:GET /api/v1/contacts": {
     "purpose": "Search nondeleted workspace contacts by first/last name/email with q and ascending UUID cursor. Only cursor/limit/q are consumed; limit defaults 50, clamped 1..100.",
     "auth": "crm:admin or any one of crm:contact:read, crm:contact:read_all",
-    "query": "import(\"./contracts.types.js\").CrmSearchQuery"
+    "query": "import(\"./contracts.types.js\").CrmContactListQuery"
   },
   "crm:POST /api/v1/contacts": {
     "purpose": "Create a contact with trimmed nonempty first_name and optional profile/consent/custom data; validate selected active team and owner membership. Returns 201. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.",
@@ -382,25 +382,29 @@ export const crmReviewedOperationContracts = {
     "purpose": "Read a lead or deal board with concrete pipeline/stage/record columns and summed value. Invalid entity_type 400, missing workspace pipeline 404. At most 1000 recently updated records; board permission does not apply per-record owner filtering.",
     "auth": "crm:admin or any one of crm:board:read"
   },
+  // The Manage reporting extension keeps the existing routes while adding
+  // a currency selector and checking each action before decoding the request.
   "crm:GET /api/v1/reports/overview": {
-    "purpose": "Calculate provisional metrics and data-quality warnings for period_start/period_end query. Default start is the first UTC day of end month and default end now; financial totals depend on ingested actuals.",
-    "auth": "crm:admin or any one of crm:report:read"
+    "purpose": "Read project metrics for a half-open date range. The currency selects a single set of amounts. Use value_exact for arithmetic and keep current balances out of period comparisons. Older releases omit those fields.",
+    "query": "import(\"./types.js\").CrmReportPeriod",
+    "auth": "crm:report:read"
   },
   "crm:POST /api/v1/reports/refresh": {
-    "purpose": "Calculate and persist certified metric snapshots/report run; period bounds are query parameters and no JSON body is read. Returns 201 with ready status, overview and agentic_started:false. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.",
-    "auth": "crm:admin or any one of crm:report:refresh"
+    "purpose": "Save a deterministic version of a report using query parameters without a JSON body. On success the response has status 201 and agentic_started is false. Use an Idempotency-Key up to 128 characters. Repeated keys return 409.",
+    "query": "import(\"./types.js\").CrmReportPeriod",
+    "auth": "both crm:report:refresh and crm:report:read"
   },
   "crm:POST /api/v1/reports/{id}/agentic": {
-    "purpose": "Queue report insight for a ready/ready_without_ai report, charge to configured project owner only when execution starts. Disabled AI or missing owner returns 422; missing ready run 404. Return queued job/project-owner UUIDs with HTTP 202. Requires a nonempty Idempotency-Key header up to 128 characters; duplicate submissions return 409 instead of replaying a response.",
-    "auth": "crm:admin or any one of crm:agent:run"
+    "purpose": "Start an AI summary of a ready report after explicit approval. The project owner pays when execution starts. Supply an Idempotency-Key. Disabled AI or a missing owner returns 422. Duplicate or ineligible requests return 409.",
+    "auth": "both crm:agent:run and crm:report:read"
   },
   "crm:GET /api/v1/reports/{id}": {
-    "purpose": "Read a workspace report run by UUID, including nullable deterministic summary, AI result/error and completion timestamp; missing or foreign run returns 404.",
-    "auth": "crm:admin or any one of crm:report:read"
+    "purpose": "Read one saved report with its deterministic summary and optional AI interpretation. Missing and foreign report IDs return 404.",
+    "auth": "crm:report:read"
   },
   "crm:GET /api/v1/reports/catalog": {
-    "purpose": "Read workspace report definitions and global metric definitions as concrete reports/metrics arrays, ordered by report name/UUID and metric key.",
-    "auth": "crm:admin or any one of crm:report:read"
+    "purpose": "Read workspace report definitions ordered by name and global metric definitions ordered by key.",
+    "auth": "crm:report:read"
   },
   "crm:ANY /api": {
     "purpose": "Reach the legacy API not-found boundary with the chosen method. The handler returns structured 404; HEAD has no body and production CORS answers OPTIONS with empty 200. Axios rejects 404 by default; intentional diagnostics should check empty bodies. Registered paths are rejected locally by wildcard diagnostics. Does not mutate CRM records.",

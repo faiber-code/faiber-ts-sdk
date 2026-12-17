@@ -1,5 +1,27 @@
 import type { Identifier, JsonValue, QueryParams } from "@faiber/sdk-core";
 import type * as O from "./operations.types.js";
+
+export interface EmallsPreviewQuery extends QueryParams { page?: number }
+export interface EmallsPreviewProduct {
+  variant_id: string;
+  product_id: string;
+  page_url: string;
+  title: string;
+  description: string | null;
+  image_url: string | null;
+  price_rial: string;
+  in_stock: boolean;
+  issues: ("missing_title" | "missing_public_image" | "invalid_rial_price")[];
+}
+export interface EmallsCatalogPreview {
+  shop_domain: string;
+  merchant_status: "provider_confirmation_required";
+  registration_url: string;
+  page: number;
+  total: number;
+  max_pages: number;
+  products: EmallsPreviewProduct[];
+}
 /** Concrete aliases share the audited handler wire contracts with operations. Arbitrary JSON fields (SKU, editor content, SEO, metadata, form data and agent context) are backend serde_json::Value, not placeholder models. */
 export type Product = O.ProductShowProductGetResponseData;
 export type ProductVariant = O.ProductShowVariantGetResponseData;
@@ -100,7 +122,99 @@ export interface UpdateModulesSettingsInput {
 export type ContentDocumentKind = "page" | "post" | "reusable" | "podcast" | "episode" | "student_project" | "parent_review";
 export type ContentDocumentStatus = "draft" | "review" | "scheduled" | "published" | "archived";
 
-export type ContentDocument = O.ManagementApiListContentGetResponseItem;
+export type ContentDocument = O.ManagementApiListContentGetResponseItem & {
+    /** Present on editorial deployments with isolated public snapshots. */
+    /** Original post ID for an article managed through the revision workflow. */
+    blog_post_id?: string | null;
+    live_revision?: number | null;
+    open_reviews?: number;
+};
+
+export interface EditorialQuery extends QueryParams {
+    kind?: ContentDocumentKind;
+    locale?: string;
+    status?: ContentDocumentStatus;
+    search?: string;
+    page?: number;
+    page_size?: number;
+    unresolved?: boolean;
+    mine?: boolean;
+}
+
+export type EditorialDocument = Pick<ContentDocument, "id" | "kind" | "locale" | "slug" | "title" | "status" |
+    "current_revision" | "created_by" | "updated_by" | "updated_at" | "published_at"> & {
+    live_revision: number | null;
+    open_reviews: number;
+};
+export interface EditorialIndex { items: EditorialDocument[]; total: number }
+export interface BlogIndexQuery extends EditorialQuery {
+    /** Also requires modules:content:list_drafts. Each connected article is listed once. */
+    include_documents?: boolean;
+    collection?: "blog" | "editorial" | "all";
+}
+export interface BlogHeading {
+    source: "blog";
+    id: string;
+    title: string;
+    kind: "post";
+    status: "draft" | "published";
+    updated_at: string;
+    blog_post_id: string;
+    blocked: boolean;
+    connected: boolean;
+    post_tag: string | null;
+}
+export interface BlogIndex {
+    items: Array<BlogHeading | (EditorialDocument & {source:"document"; blog_post_id: string | null})>;
+    total: number;
+}
+export interface ManagedBlogPost {
+    id: string;
+    title: string;
+    description: string | null;
+    content: string | null;
+    image_url: string | null;
+    author_id: string | null;
+    active: boolean;
+    blocked: boolean;
+    updated_at: string;
+    etag: string;
+    connected: boolean;
+    document_id?: string;
+}
+export type BlogDraftRoute = { slug:string; locale:string };
+
+export interface EditorialHistoryQuery extends QueryParams {
+    /** Strictly older than this immutable revision. */
+    before?: number;
+    /** 1 to 50. Defaults to 20. */
+    limit?: number;
+}
+export type EditorialRevisionSummary = Pick<ContentRevision,"id"|"document_id"|"revision"|"title"|"actor_user_id"|"created_at"> & {
+    source: "manual" | "restore" | "external-import";
+};
+export interface EditorialHistory {
+    document_id: string;
+    current_revision: number;
+    total: number;
+    contributors: number;
+    before: number | null;
+    items: EditorialRevisionSummary[];
+}
+
+export interface ReviewNoteInput { request_id: string; revision: number; body: string; reply_to?: string | null }
+export interface ReviewNote {
+    id: string;
+    document_id: string;
+    revision: number;
+    actor_user_id: string;
+    body: string;
+    reply_to: string | null;
+    created_at: string;
+    resolved_at: string | null;
+    resolved_by: string | null;
+}
+
 
 export interface WriteContentDocumentInput {
     kind: ContentDocumentKind;
@@ -112,6 +226,9 @@ export interface WriteContentDocumentInput {
 }
 
 export interface ContentDocumentQuery extends QueryParams {
+    search?: string;
+    limit?: number;
+    offset?: number;
     kind?: ContentDocumentKind;
     locale?: string;
     status?: ContentDocumentStatus;
@@ -239,3 +356,83 @@ export type CategoryListResponse = import("./operations.types.js").CategoryListC
 export type TagListResponse = import("./operations.types.js").TagListTagsGetResponse;
 /** SEO title or URL matches; response data.search is the normalized string or null. */
 export type SeoContentListResponse = import("./operations.types.js").SeoContentListSeoContentsGetResponse;
+
+/** The receipt fields appear on sandboxes with reviewed commerce operations enabled. */
+export interface OrderTrackingStep {
+  order_id: string;
+  stage: "packed" | "dispatched" | "delivered";
+  carrier: string | null;
+  tracking: string | null;
+  created_at: string;
+}
+export type FulfillmentInput = {request_id:string} & (
+ | {stage:"packed"|"delivered"; carrier?:never; tracking?:never}
+ | {stage:"dispatched";carrier:string;tracking:string}
+);
+export interface ReviewedStock { id:string;quantity:number;reserved:number }
+export interface StockTransferInput {
+  request_id:string;
+  source:ReviewedStock;
+  destination:ReviewedStock;
+  quantity:number;
+  reason:string;
+}
+export interface StockTransferReceipt {
+  request_id:string;
+  movement_ids:[string,string];
+  source_quantity:number;
+  destination_quantity:number;
+}
+export interface StockAdjustmentInput {
+  request_id:string;
+  reviewed:ReviewedStock;
+  warehouse_id:string;
+  variant_id:string;
+  type:"IN"|"OUT"|"ADJUST";
+  quantity:number;
+  reason:string;
+}
+
+export type SubmissionState=0|1|2;
+export interface SubmissionFilters extends QueryParams {
+  page_number?:number;
+  page_size?:number;
+  request_id?:string;
+  status?:SubmissionState;
+  search?:string;
+  include_contacts?:boolean;
+}
+export interface SubmissionHeader {
+  id:string;
+  request_id:string;
+  form_name:string;
+  status:SubmissionState;
+  created_at:string;
+  sender:string|null;
+  subject:string|null;
+}
+export interface SubmissionIndex {
+  items: SubmissionHeader[];
+  total_items:number;
+  page_number:number;
+  page_size:number;
+}
+export interface SubmissionReview {
+  revision:number;
+  status:SubmissionState;
+  actor_id:string;
+  created_at:string;
+  note:string;
+}
+export interface SubmissionDetail extends Omit<SubmissionHeader,"sender"|"subject"> {
+  user_id:string|null;
+  data:JsonValue;
+  revision:number;
+  history:SubmissionReview[];
+}
+export interface SubmissionDecision {
+  request_id:string;
+  expected_revision:number;
+  status:SubmissionState;
+  note:string;
+}

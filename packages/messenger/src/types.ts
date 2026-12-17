@@ -2,7 +2,14 @@ import type { ApiEnvelope, JsonValue, QueryParams } from "@faiber/sdk-core";
 /** Native validated channel values (distinct from numeric channel grouping IDs). */
 export type MessengerChannel = 'sms' | 'sms-otp' | 'email' | 'push_notification';
 export type MessengerNotificationStatus = 'waiting' | 'scheduled' | 'started' | 'ended' | 'failed';
-export type MessengerProvider = 'ghasedak' | 'armaghan' | 'pusher' | 'firebase' | 'smtp';
+export type IranianSmsProvider = 'kavenegar' | 'melipayamak' | 'smsir' | 'ippanel';
+export type MessengerProvider = 'ghasedak' | 'armaghan' | 'pusher' | 'firebase' | 'smtp' | IranianSmsProvider;
+export interface SmsDeliveryReport {
+  provider: IranianSmsProvider;
+  outcome: 'accepted' | 'delivered' | 'undelivered' | 'rejected' | 'unknown';
+  provider_code: number | null;
+}
+export type SmsDeliveryReportResponse = ApiEnvelope<SmsDeliveryReport>;
 /** Raw template params/options are serde_json::Value and may contain legacy JSON shapes. */
 export interface MessageTemplate { id: number; name: string; fa_name: string; params: JsonValue; channel_id: number | null }
 export interface CreateMessageTemplateInput { name: string; fa_name: string; params?: string[] | null; channel_id?: number | null }
@@ -12,11 +19,11 @@ export interface Channel { id: number; name: string }
 export interface CreateChannelInput { name: string }
 export interface UpdateChannelInput { name: string }
 /** Provider options are write-only; all native read/create/update responses serialize null. */
-export interface DeliveryProvider { id: number; name: string; provider: MessengerProvider; channel: MessengerChannel; options: null; priority: number }
+export interface DeliveryProvider { id: number; name: string; provider: MessengerProvider; channel: MessengerChannel; options: null; priority: number; enabled?: boolean; revision?: string; credentials_present?: boolean }
 /** options is provider-specific dynamic JSON, encrypted by the backend. priority is an i16. */
-export interface CreateDeliveryProviderInput { name: string; provider: MessengerProvider; channel: MessengerChannel; options: JsonValue; priority?: number | null }
+export interface CreateDeliveryProviderInput { name: string; provider: MessengerProvider; channel: MessengerChannel; options: JsonValue; priority?: number | null; enabled?: boolean }
 /** Null options preserves credentials. Invalid channel strings preserve the previous channel in native update behavior. */
-export interface UpdateDeliveryProviderInput { name?: string | null; provider?: MessengerProvider | null; channel?: MessengerChannel | null; options?: JsonValue; priority?: number | null }
+export interface UpdateDeliveryProviderInput { name?: string | null; provider?: MessengerProvider | null; channel?: MessengerChannel | null; options?: JsonValue; priority?: number | null; enabled?: boolean }
 /** Administrative record: description and delivery_attempts can contain provider diagnostics. */
 export interface Notification { id: number; service_name: string; template_id: number; channel: MessengerChannel; correlation_id: string | null; recipient: string; status: MessengerNotificationStatus; description: string | null; params: JsonValue; options: JsonValue; delivery_attempts: JsonValue; delivered: boolean; read: boolean; read_at: string | null; scheduled_at: string | null; sent_at: string | null; failed_at: string | null; created_at: string }
 /** Nonempty recipients takes precedence over recipient. params/options are deliberately native dynamic JSON. */
@@ -73,3 +80,18 @@ export interface MessengerIntegrationEvent { event_name: string; payload_fields:
 /** Concrete model from locked infera-flow-sdk 291c81a67bc302d667fb807da2af3240598bee52. */
 export interface MessengerFlowIntegration { queue: string; events: MessengerIntegrationEvent[] }
 export type MessengerFlowIntegrationResponse = ApiEnvelope<MessengerFlowIntegration>;
+
+/** A multi-recipient request with structured options and one reusable correlation ID. */
+export type DeliveryInput = Omit<SendNotificationInput, "recipient" | "options" | "recipients"> & {
+    recipients: readonly string[];
+    options?: Record<string, JsonValue>;
+};
+export type PreparedDelivery = SendNotificationInput & {
+    recipients: string[];
+    options: Record<string, JsonValue> & { correlation_id: string };
+};
+
+/** Zero-based time window. Sent, delivered and opened refer to the sent_at cohort. Failures use failed_at. */
+export interface NotificationStatistics {
+    bucket: number; channel: MessengerChannel; sent: number; delivered: number; opened: number; failed: number;
+}

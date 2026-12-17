@@ -3,7 +3,7 @@ import type { ChatMessage, Conversation, ConversationMember, ManagedAssistantRec
 /** Chat's concrete success envelope. Nonpaginated operations serialize meta:null. */
 export interface ChatEnvelope<T, M = null> { status:'success'; data:T; meta:M }
 export interface ChatMessagePageMeta { limit:number; has_more:boolean }
-export interface ChatHistoryMessage extends ChatMessage { attachments:ChatAttachment[] }
+export interface ChatHistoryMessage extends ChatMessage { attachments:ChatAttachment[]; revision?:string }
 export type ChatConversationResponse = ChatEnvelope<Conversation>;
 export type ChatConversationsResponse = ChatEnvelope<Conversation[]>;
 export type ChatMemberResponse = ChatEnvelope<ConversationMember>;

@@ -1,8 +1,10 @@
+import {PaymentManagementApi} from "./management.js";
 import {RewardCheckoutApi} from "./reward-checkout.js";
 import {RewardRefundsApi} from "./reward-refunds.js";
 import { ServiceApi, type RequestOptions } from "@faiber/sdk-core";
 import type { CreateGatewayInput, CreatePaymentInput, CreatePaymentResponse, GatewayListResponse, GatewayOptionsResponse, GatewayResponse, TransactionListResponse, TransactionResponse, UpdateGatewayInput, GatewayListQuery, TransactionListQuery, DailyIncomeQuery, UpdatePaymentSettingsInput } from "./types.js";
 import { PaymentOperations } from "./operations.js";
+import type { CheckoutGatewayQuery, CheckoutGatewaysResponse, PaymentInquiryResponse } from "./types.js";
 /** Gateway CRUD retains the deleted record envelope returned by Payment. All methods retain Axios metadata/cancellation and reject with AxiosError. */
 export class PaymentGatewaysApi extends ServiceApi {
     /** List by status with bracketed pagination; requires admin:gateway:read. */
@@ -22,13 +24,22 @@ export class PaymentTransactionsApi extends ServiceApi {
     list(params?: TransactionListQuery, options?: RequestOptions) { return this.client.get<TransactionListResponse>("/api/v1/transactions", params, options); }
     /** Read status only by transaction UUID; no local permission gate. Missing UUID returns 404; errors use AxiosError. */
     show(uuid: string, options?: RequestOptions) { return this.client.get<TransactionResponse>(`/api/v1/transactions/${encodeURIComponent(uuid)}`, undefined, options); }
+    /** Requires transaction:read and transaction:inquire. Reads provider state without verifying or finalizing payment. */
+    inquire(uuid: string, options?: RequestOptions) {
+        return this.client.get<PaymentInquiryResponse>(`/api/v1/transactions/${encodeURIComponent(uuid)}/inquiry`, undefined, options);
+    }
 }
 export class PaymentApi extends ServiceApi {
+  readonly management = new PaymentManagementApi(this.client);
   readonly rewardCheckouts = new RewardCheckoutApi(this.client);
   readonly rewardRefunds = new RewardRefundsApi(this.client);
     readonly operations = new PaymentOperations(this.client);
     readonly gateways = new PaymentGatewaysApi(this.client);
     readonly transactions = new PaymentTransactionsApi(this.client);
+    /** Discover explicitly selectable gateways for an allowed return origin. Requires payment:gateway:list. */
+    checkoutGateways(query: CheckoutGatewayQuery, options?: RequestOptions) {
+        return this.client.get<CheckoutGatewaysResponse>("/api/v1/payment/gateways", query, options);
+    }
     /** Create a positive-amount payment link with optional body idempotency_key; returns transaction UUID and redirect URL. Product reservations use their trusted checkout routes. Errors include 409 conflict, 422 validation and 502 provider failure; Asset may require x-asset-payment-token. */
     createPayment(data: CreatePaymentInput, options?: RequestOptions<CreatePaymentInput>) { return this.client.post<CreatePaymentResponse, CreatePaymentInput>("/api/v1/payment", data, options); }
     /** Read provider/status label arrays; requires admin:gateway:read. Returns full Axios response; permission failures reject with AxiosError. */
@@ -45,9 +56,9 @@ export class PaymentApi extends ServiceApi {
     transactionStatus(id: string, options?: RequestOptions) { return this.operations.routerShowStatusGet(id, options); }
     /** Read newest-first verification records by UUID; requires admin:transaction:read. Missing transaction returns 404; errors use AxiosError. */
     verificationLogs(id: string, options?: RequestOptions) { return this.operations.transactionVerificationLogsGet(id, options); }
-    /** Verify stored transaction UUID with its provider and record verifier; requires authenticated admin:transaction:verify. HTTP 200 may report successful:false. Returns full Axios response; missing records return 404. */
+    /** Verify stored transaction UUID with its provider and record verifier; requires transaction:read and transaction:verify. HTTP 200 may report successful:false. Returns full Axios response; missing records return 404. */
     verifyTransaction(id: string, options?: RequestOptions) { return this.operations.transactionVerifyPaymentPost(id, options); }
-    /** Reject pending transaction UUID and emit result with verifier; requires authenticated admin:transaction:verify. Other states return 409; returns full Axios response and errors use AxiosError. */
+    /** Reject pending transaction UUID and emit result with verifier; requires transaction:read and transaction:reject on current services. Other states return 409; returns full Axios response and errors use AxiosError. */
     rejectTransaction(id: string, options?: RequestOptions) { return this.operations.transactionRejectPaymentPost(id, options); }
     /** Read HTTP integration metadata and SDK snippets; declared IDP permission admin:integration:read, with ingress enforcement required. Returns full Axios response; errors use AxiosError. */
     integrationDocs(options?: RequestOptions) { return this.operations.integrationIntegrationDocsShowGet(options); }
@@ -62,3 +73,5 @@ export * from "./contracts.types.js";
 export * from "./reward-checkout.js";
 export * from "./reward-refunds.js";
 export * from "./virtual-property.js";
+
+export * from "./management.js";

@@ -413,6 +413,7 @@ export interface CatalogAssetsIndexGetQuery extends QueryParams {
 /** Backend response type: PagedResult<AssetResponse>. */
 export type CatalogAssetsIndexGetResponseItemAssetType = "coin" | "badge" | "xp" | "charge" | "gem";
 export interface CatalogAssetsIndexGetResponseItem extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "title": string | null;
@@ -451,6 +452,7 @@ export interface CatalogAssetsCreatePostInput extends JsonObject {
 /** Backend response type: AssetResponse. */
 export type CatalogAssetsCreatePostResponseDataAssetType = "coin" | "badge" | "xp" | "charge" | "gem";
 export interface CatalogAssetsCreatePostResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "title": string | null;
@@ -470,6 +472,7 @@ export type CatalogAssetsDeleteDeleteResponse = import("./contracts.types.js").A
 /** Backend response type: AssetResponse. */
 export type CatalogAssetsShowGetResponseDataAssetType = "coin" | "badge" | "xp" | "charge" | "gem";
 export interface CatalogAssetsShowGetResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "title": string | null;
@@ -496,6 +499,7 @@ export interface CatalogAssetsUpdatePatchInput extends JsonObject {
 /** Backend response type: AssetResponse. */
 export type CatalogAssetsUpdatePatchResponseDataAssetType = "coin" | "badge" | "xp" | "charge" | "gem";
 export interface CatalogAssetsUpdatePatchResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "title": string | null;
@@ -574,6 +578,41 @@ export interface BankBankTransactionsCreatePostResponseData extends JsonObject {
 export interface BankBankTransactionsCreatePostResponse extends ApiEnvelope<BankBankTransactionsCreatePostResponseData> {
 }
 
+/** Backend response type: api. */
+export type BankShowGetResponse = Awaited<ReturnType<import("./statement.js").AssetStatementApi["show"]>>["data"];
+
+/** Backend request type: Filters. */
+export type BankListPostInputKind = "Deposit" | "Withdraw" | "Refund";
+export interface BankListPostInput extends JsonObject {
+  "page"?: number | null;
+  "size"?: number | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "kind"?: BankListPostInputKind | null;
+  "profile_id"?: string | null;
+  "bank_id"?: string | null;
+  "posted"?: boolean | null;
+  "q"?: string | null;
+}
+/** Backend response type: api. */
+export type BankListPostResponse = Awaited<ReturnType<import("./statement.js").AssetStatementApi["list"]>>["data"];
+
+/** Backend request type: Filters. */
+export type BankSearchPostInputKind = "Deposit" | "Withdraw" | "Refund";
+export interface BankSearchPostInput extends JsonObject {
+  "page"?: number | null;
+  "size"?: number | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "kind"?: BankSearchPostInputKind | null;
+  "profile_id"?: string | null;
+  "bank_id"?: string | null;
+  "posted"?: boolean | null;
+  "q"?: string | null;
+}
+/** Backend response type: api. */
+export type BankSearchPostResponse = Awaited<ReturnType<import("./statement.js").AssetStatementApi["search"]>>["data"];
+
 /** Backend response type: crate::charge::models::ChargeSettingsResponse. */
 export type ChargeChargeSettingsShowGetResponse = import("./contracts.types.js").AssetChargeSettingsResponse;
 
@@ -582,8 +621,81 @@ export type ChargeChargeSettingsUpdatePatchInput = import("./contracts.types.js"
 /** Backend response type: crate::charge::models::ChargeSettingsResponse. */
 export type ChargeChargeSettingsUpdatePatchResponse = import("./contracts.types.js").AssetChargeSettingsResponse;
 
+/** Backend response type: api. */
+export type ClubOptionsGetResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["giftOptions"]>>["data"];
+
+/** Backend query type: Filters. */
+export interface ClubListGetQuery extends QueryParams {
+  "page_number"?: number | null;
+  "limit"?: number | null;
+  "q"?: string | null;
+}
+/** Backend response type: api. */
+export type ClubListGetResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["gifts"]>>["data"];
+
+/** Backend request type: New. */
+export interface ClubCreatePostInput extends JsonObject {
+  "request_id": string;
+  "action_id": string;
+  "fingerprint": string;
+  "label": string;
+  "capacity": number;
+  "expires_at": string;
+}
+/** Backend response type: api. */
+export type ClubCreatePostResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["createGift"]>>["data"];
+
+/** Backend response type: api. */
+export type ClubDetailGetResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["gift"]>>["data"];
+
+/** Backend request type: Edit. */
+export interface ClubUpdatePatchInput extends JsonObject {
+  "expected_revision": number;
+  "label": string;
+  "active": boolean;
+  "capacity": number;
+  "expires_at": string;
+}
+/** Backend response type: api. */
+export type ClubUpdatePatchResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["editGift"]>>["data"];
+
+/** Backend request type: Rotate. */
+export interface ClubRotatePostInput extends JsonObject {
+  "expected_revision": number;
+}
+/** Backend response type: api. */
+export type ClubRotatePostResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["rotateGift"]>>["data"];
+
+/** Backend query type: Members. */
+export interface ClubMembersGetQuery extends QueryParams {
+  "page_number"?: number | null;
+  "limit"?: number | null;
+  "min_xp"?: string | number | null;
+  "max_xp"?: string | number | null;
+  "asset_id"?: string | null;
+  "profile_id"?: string | null;
+}
+/** Backend response type: api. */
+export type ClubMembersGetResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["members"]>>["data"];
+
+/** Backend response type: api. */
+export type ClubMemberGetResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["member"]>>["data"];
+
+/** Backend request type: Example. */
+export type ClubPreviewPostInput = import("./types.js").EconomyPreviewInput;
+/** Backend response type: api. */
+export type ClubPreviewPostResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["preview"]>>["data"];
+
+/** Backend query type: Range. */
+export interface ClubStatisticsGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: api. */
+export type ClubStatisticsGetResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["statistics"]>>["data"];
+
 /** Backend response type: CoinSettingsResponse. */
 export interface BankCoinSettingsShowGetResponseData extends JsonObject {
+  "configured": boolean;
   "id": string;
   "total_coins": string;
   "coins_remaining": string;
@@ -602,6 +714,7 @@ export interface BankCoinSettingsUpdatePatchInput extends JsonObject {
 }
 /** Backend response type: CoinSettingsResponse. */
 export interface BankCoinSettingsUpdatePatchResponseData extends JsonObject {
+  "configured": boolean;
   "id": string;
   "total_coins": string;
   "coins_remaining": string;
@@ -619,6 +732,7 @@ export interface DashboardDashboardShowGetQuery extends QueryParams {
 }
 /** Backend response type: DashboardResponse. */
 export interface DashboardDashboardShowGetResponseData extends JsonObject {
+  "configured": boolean;
   "month": string;
   "coins_available": string;
   "coins_owned_by_users": string;
@@ -631,6 +745,13 @@ export interface DashboardDashboardShowGetResponseData extends JsonObject {
 }
 export interface DashboardDashboardShowGetResponse extends ApiEnvelope<DashboardDashboardShowGetResponseData> {
 }
+
+/** Backend query type: super::models::LedgerRange. */
+export interface DashboardLedgerGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: serde_json::Value. */
+export type DashboardLedgerGetResponse = Awaited<ReturnType<import("./index.js").AssetApi["ledgerReport"]>>["data"];
 
 /** Backend response type: Value. */
 export type DoDoxAuditGetResponse = Awaited<ReturnType<import("./do-dox.js").DoEconomyApi["audit"]>>["data"];
@@ -822,6 +943,16 @@ export type ProfileAiCreditsGrantRoutePostInput = import("./ledger-contracts.js"
 /** Backend response type: Value. */
 export type ProfileAiCreditsGrantRoutePostResponse = import("./ledger-contracts.js").AssetCreditResponse<import("./ledger-contracts.js").AssetAiCreditBalance>;
 
+/** Backend request type: Reconcile. */
+export interface ProfileAiCreditsReconcileRoutePostInput extends JsonObject {
+  "source": string;
+  "revision": number;
+  "profile_id": string;
+  "target_rial": string | number;
+}
+/** Backend response type: Value. */
+export type ProfileAiCreditsReconcileRoutePostResponse = {data:{plan_rial:string;topup_rial:string;reserved_rial:string;debt_rial:string;next_expiry:string|null;used_rial:string}};
+
 /** Backend request type: Reserve. */
 export type ProfileAiCreditsReserveRoutePostInput = import("./ledger-contracts.js").AssetAiCreditReserve;
 /** Backend response type: Value. */
@@ -860,6 +991,9 @@ export type DoDoxReadGetResponse = Awaited<ReturnType<import("./do-dox.js").DoRe
 export type FitnessPublishPutInput = import("./contracts.types.js").FitnessAssetProductInput;
 /** Backend response type: PlanProduct. */
 export type FitnessPublishPutResponse = import("./contracts.types.js").FitnessAssetProductResponse;
+
+/** Backend response type: Value. */
+export type WalletBillingEntitlementGetResponse = ApiEnvelope<{tier:string;duration_days:number;amount_rial:number;receipt:import("./marketplace.js").MarketplaceReceipt}>;
 
 /** Backend query type: LeaderboardQuery. */
 export interface LeaderboardLeaderboardIndexGetQuery extends QueryParams {
@@ -1123,6 +1257,13 @@ export interface WalletMeBadgeTodosShowGetResponseData extends JsonObject {
 export interface WalletMeBadgeTodosShowGetResponse extends ApiEnvelope<WalletMeBadgeTodosShowGetResponseData> {
 }
 
+/** Backend request type: Claim. */
+export interface ClubRedeemPostInput extends JsonObject {
+  "code": string;
+}
+/** Backend response type: api. */
+export type ClubRedeemPostResponse = Awaited<ReturnType<import("./club.js").AssetClubApi["redeem"]>>["data"];
+
 /** Backend query type: UsageQuery. */
 export interface WalletMeLlmUsageGetQuery extends QueryParams {
   "range"?: string | null;
@@ -1297,6 +1438,34 @@ export interface WalletBillingCurrentPlanGetResponseData extends JsonObject {
 export interface WalletBillingCurrentPlanGetResponse extends ApiEnvelope<WalletBillingCurrentPlanGetResponseData> {
 }
 
+/** Backend response type: Value. */
+export type WalletBillingOffersGetResponse = Awaited<ReturnType<import("./marketplace.js").MarketplaceAssetOperations["offers"]>>["data"];
+
+/** Backend request type: Start. */
+export interface WalletBillingStartPostInputStore extends JsonObject {
+  "db": BackendJson<"&'a DatabaseTransaction">;
+  "changes": BackendJson<"BTreeMap<(String, String), Value>">;
+}
+export interface WalletBillingStartPostInput extends JsonObject {
+  "request_id": string;
+  "tier": string;
+  "store": WalletBillingStartPostInputStore;
+}
+/** Backend response type: Value. */
+export type WalletBillingStartPostResponse = Awaited<ReturnType<import("./marketplace.js").MarketplaceAssetOperations["createOrder"]>>["data"];
+
+/** Backend response type: Value. */
+export type WalletBillingStatusGetResponse = Awaited<ReturnType<import("./marketplace.js").MarketplaceAssetOperations["order"]>>["data"];
+
+/** Backend request type: Proof. */
+export interface WalletBillingVerifyPostInput extends JsonObject {
+  "purchase_token": string;
+  "signed_data"?: string | null;
+  "signature"?: string | null;
+}
+/** Backend response type: Value. */
+export type WalletBillingVerifyPostResponse = Awaited<ReturnType<import("./marketplace.js").MarketplaceAssetOperations["verify"]>>["data"];
+
 /** Backend request type: PlanPurchaseBody. */
 export interface WalletBillingPlansPurchasePostInput extends JsonObject {
   "tier": string;
@@ -1339,6 +1508,7 @@ export interface RankRanksIndexGetQuery extends QueryParams {
 }
 /** Backend response type: PagedResult<RankResponse>. */
 export interface RankRanksIndexGetResponseItem extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "title": string | null;
@@ -1369,6 +1539,7 @@ export interface RankRanksCreatePostInput extends JsonObject {
 }
 /** Backend response type: RankResponse. */
 export interface RankRanksCreatePostResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "title": string | null;
@@ -1384,6 +1555,7 @@ export type RankRanksDeleteDeleteResponse = import("./contracts.types.js").Asset
 
 /** Backend response type: RankResponse. */
 export interface RankRanksShowGetResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "title": string | null;
@@ -1404,6 +1576,7 @@ export interface RankRanksUpdatePatchInput extends JsonObject {
 }
 /** Backend response type: RankResponse. */
 export interface RankRanksUpdatePatchResponseData extends JsonObject {
+  "revision": string;
   "id": string;
   "name": string;
   "title": string | null;

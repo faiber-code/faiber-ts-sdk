@@ -10,8 +10,30 @@ export type RouterApiNotFoundAnyResponse = import("./types.js").CrmApiFallbackRe
 /** Backend response type: api. */
 export type RouterApiPathNotFoundAnyResponse = import("./types.js").CrmApiFallbackResponse;
 
+/** Backend response type: raw-response. */
+export type ApiCatalogueGetResponse = Awaited<ReturnType<import("./acquisition.js").CrmAcquisition["catalogue"]>>["data"];
+
+/** Backend request type: Input. */
+export type ApiCreatePostApiV1AcquisitionInput = import("./acquisition.js").AcquisitionInput;
+/** Backend response type: raw-response. */
+export type ApiCreatePostApiV1AcquisitionResponse = Awaited<ReturnType<import("./acquisition.js").CrmAcquisition["create"]>>["data"];
+
+/** Backend request type: Input. */
+export type ApiUpdatePatchInput = import("./acquisition.js").AcquisitionInput;
+/** Backend response type: raw-response. */
+export type ApiUpdatePatchResponse = Awaited<ReturnType<import("./acquisition.js").CrmAcquisition["revise"]>>["data"];
+
+/** Backend query type: Window. */
+export interface ApiStatisticsGetApiV1AcquisitionStatisticsQuery extends QueryParams {
+  "edges": string;
+  "source_id"?: string | null;
+  "campaign_id"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ApiStatisticsGetApiV1AcquisitionStatisticsResponse = Awaited<ReturnType<import("./acquisition.js").CrmAcquisition["statistics"]>>["data"];
+
 /** Backend query type: ListQuery. */
-export type ApiActivitiesGetQuery = import("./contracts.types.js").CrmCursorQuery;
+export type ApiActivitiesGetQuery = import("./contracts.types.js").CrmActivityListQuery;
 /** Backend response type: ListData<ActivityResponse>. */
 export type ApiActivitiesGetResponse = import("./types.js").CrmActivityListResponse;
 
@@ -49,6 +71,65 @@ export interface ApiCreateActivityPostResponseData extends JsonObject {
   "profile": ApiCreateActivityPostResponseDataProfile | null;
 }
 export type ApiCreateActivityPostResponse = import("./types.js").CrmApiResponse<ApiCreateActivityPostResponseData>;
+
+/** Backend response type: raw-response. */
+export type ApiDetailGetApiV1ActivitiesIdResponse = Awaited<ReturnType<import("./journal.js").CrmActivityJournal["read"]>>["data"];
+
+/** Backend request type: Search. */
+export interface ApiListPostInputFilters extends JsonObject {
+  "from"?: string | null;
+  "before"?: string | null;
+  "kind"?: string | null;
+  "direction"?: string | null;
+  "mine"?: boolean;
+  "link"?: string | null;
+  "record_id"?: string | null;
+  "query"?: string | null;
+}
+export interface ApiListPostInput extends JsonObject {
+  "filters"?: ApiListPostInputFilters;
+  "cursor"?: string | null;
+  "limit"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ApiListPostResponse = Awaited<ReturnType<import("./journal.js").CrmActivityJournal["list"]>>["data"];
+
+/** Backend request type: Search. */
+export interface ApiSearchPostInputFilters extends JsonObject {
+  "from"?: string | null;
+  "before"?: string | null;
+  "kind"?: string | null;
+  "direction"?: string | null;
+  "mine"?: boolean;
+  "link"?: string | null;
+  "record_id"?: string | null;
+  "query"?: string | null;
+}
+export interface ApiSearchPostInput extends JsonObject {
+  "filters"?: ApiSearchPostInputFilters;
+  "cursor"?: string | null;
+  "limit"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ApiSearchPostResponse = Awaited<ReturnType<import("./journal.js").CrmActivityJournal["search"]>>["data"];
+
+/** Backend request type: Statistics. */
+export interface ApiStatisticsPostInputFilters extends JsonObject {
+  "from"?: string | null;
+  "before"?: string | null;
+  "kind"?: string | null;
+  "direction"?: string | null;
+  "mine"?: boolean;
+  "link"?: string | null;
+  "record_id"?: string | null;
+  "query"?: string | null;
+}
+export interface ApiStatisticsPostInput extends JsonObject {
+  "filters"?: ApiStatisticsPostInputFilters;
+  "edges": string[];
+}
+/** Backend response type: raw-response. */
+export type ApiStatisticsPostResponse = Awaited<ReturnType<import("./journal.js").CrmActivityJournal["statistics"]>>["data"];
 
 /** Backend request type: CreateActivityWithReminder. */
 export type ApiCreateActivityWithReminderPostInput = import("./contracts.types.js").CrmActivityReminderCreateInput;
@@ -113,6 +194,66 @@ export type ApiCreateActivityWithReminderPostResponse = import("./types.js").Crm
 export type ApiAutomationJobsGetQuery = import("./contracts.types.js").CrmJobListQuery;
 /** Backend response type: ListData<DurableJob>. */
 export type ApiAutomationJobsGetResponse = import("./types.js").CrmAutomationJobListResponse;
+
+/** Backend request type: Cancel. */
+export interface ApiCancelPostInput extends JsonObject {
+  "revision": string;
+}
+/** Backend response type: raw-response. */
+export type ApiCancelPostResponse = Awaited<ReturnType<import("./monitor.js").CrmAutomationMonitor["cancel"]>>["data"];
+
+/** Backend query type: Filters. */
+export interface ApiListGetApiV1AutomationMonitorListQuery extends QueryParams {
+  "kind": QueryValue;
+  "subscription_id"?: string | null;
+  "outcome"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "cursor"?: string | null;
+  "limit"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ApiListGetApiV1AutomationMonitorListResponse = Awaited<ReturnType<import("./monitor.js").CrmAutomationMonitor["list"]>>["data"];
+
+/** Backend query type: Filters. */
+export interface ApiRecordsGetQuery extends QueryParams {
+  "kind": QueryValue;
+  "subscription_id"?: string | null;
+  "outcome"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "cursor"?: string | null;
+  "limit"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ApiRecordsGetResponse = Awaited<ReturnType<import("./monitor.js").CrmAutomationMonitor["records"]>>["data"];
+
+/** Backend query type: RecordQuery. */
+export interface ApiDetailGetApiV1AutomationMonitorRecordsIdQuery extends QueryParams {
+  "kind": QueryValue;
+}
+/** Backend response type: raw-response. */
+export type ApiDetailGetApiV1AutomationMonitorRecordsIdResponse = Awaited<ReturnType<import("./monitor.js").CrmAutomationMonitor["detail"]>>["data"];
+
+/** Backend query type: Counts. */
+export interface ApiStatisticsGetApiV1AutomationMonitorStatisticsQuery extends QueryParams {
+  "kind": QueryValue;
+  "edges": string;
+  "subscription_id"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ApiStatisticsGetApiV1AutomationMonitorStatisticsResponse = Awaited<ReturnType<import("./monitor.js").CrmAutomationMonitor["statistics"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ApiSubscriptionsGetResponse = Awaited<ReturnType<import("./monitor.js").CrmAutomationMonitor["subscriptions"]>>["data"];
+
+/** Backend request type: Switch. */
+export interface ApiChangePatchInput extends JsonObject {
+  "is_active": boolean;
+  "revision": string;
+}
+/** Backend response type: raw-response. */
+export type ApiChangePatchResponse = Awaited<ReturnType<import("./monitor.js").CrmAutomationMonitor["setActive"]>>["data"];
 
 /** Backend response type: Vec<WebhookSubscription>. */
 export interface ApiAutomationWebhooksGetResponseItem extends JsonObject {
@@ -195,6 +336,7 @@ export interface ApiCreateCompanyPostInput extends JsonObject {
 }
 /** Backend response type: Company. */
 export interface ApiCreateCompanyPostResponseData extends JsonObject {
+  "archived_at": string | null;
   "id": string;
   "owner_user_id": string | null;
   "team_id": string | null;
@@ -218,6 +360,7 @@ export type ApiCreateCompanyPostResponse = import("./types.js").CrmApiResponse<A
 
 /** Backend response type: Company. */
 export interface ApiCompanyGetResponseData extends JsonObject {
+  "archived_at": string | null;
   "id": string;
   "owner_user_id": string | null;
   "team_id": string | null;
@@ -241,6 +384,7 @@ export type ApiCompanyGetResponse = import("./types.js").CrmApiResponse<ApiCompa
 
 /** Backend request type: UpdateCompany. */
 export interface ApiUpdateCompanyPatchInput extends JsonObject {
+  "clear_fields"?: string[];
   "version": number;
   "name"?: string | null;
   "legal_name"?: string | null;
@@ -254,6 +398,7 @@ export interface ApiUpdateCompanyPatchInput extends JsonObject {
 }
 /** Backend response type: Company. */
 export interface ApiUpdateCompanyPatchResponseData extends JsonObject {
+  "archived_at": string | null;
   "id": string;
   "owner_user_id": string | null;
   "team_id": string | null;
@@ -276,7 +421,7 @@ export interface ApiUpdateCompanyPatchResponseData extends JsonObject {
 export type ApiUpdateCompanyPatchResponse = import("./types.js").CrmApiResponse<ApiUpdateCompanyPatchResponseData>;
 
 /** Backend query type: ListQuery. */
-export type ApiContactsGetQuery = import("./contracts.types.js").CrmSearchQuery;
+export type ApiContactsGetQuery = import("./contracts.types.js").CrmContactListQuery;
 /** Backend response type: ListData<Contact>. */
 export type ApiContactsGetResponse = import("./types.js").CrmContactListResponse;
 
@@ -297,6 +442,7 @@ export interface ApiCreateContactPostInput extends JsonObject {
 }
 /** Backend response type: Contact. */
 export interface ApiCreateContactPostResponseData extends JsonObject {
+  "archived_at": string | null;
   "id": string;
   "company_id": string | null;
   "owner_user_id": string | null;
@@ -320,6 +466,7 @@ export type ApiCreateContactPostResponse = import("./types.js").CrmApiResponse<A
 
 /** Backend response type: Contact. */
 export interface ApiContactGetResponseData extends JsonObject {
+  "archived_at": string | null;
   "id": string;
   "company_id": string | null;
   "owner_user_id": string | null;
@@ -345,6 +492,7 @@ export type ApiContactGetResponse = import("./types.js").CrmApiResponse<ApiConta
 export type ApiUpdateContactPatchInput = import("./contracts.types.js").CrmContactUpdateInput;
 /** Backend response type: Contact. */
 export interface ApiUpdateContactPatchResponseData extends JsonObject {
+  "archived_at": string | null;
   "id": string;
   "company_id": string | null;
   "owner_user_id": string | null;
@@ -567,6 +715,78 @@ export interface ApiMoveDealStagePatchResponseData extends JsonObject {
   "updated_at": string;
 }
 export type ApiMoveDealStagePatchResponse = import("./types.js").CrmApiResponse<ApiMoveDealStagePatchResponseData>;
+
+/** Backend request type: Browse. */
+export interface ApiIndexPostApiV1DirectoryCompaniesInput extends JsonObject {
+  "q"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+  "mine": boolean;
+  "archived": boolean;
+  "status"?: string | null;
+  "company_id"?: string | null;
+  "profile_id"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ApiIndexPostApiV1DirectoryCompaniesResponse = Awaited<ReturnType<import("./directory.js").CustomerDirectoryApi["companies"]>>["data"];
+
+/** Backend request type: Archive. */
+export interface ApiArchivePostApiV1DirectoryCompaniesIdArchiveInput extends JsonObject {
+  "version": number;
+  "archived": boolean;
+}
+/** Backend response type: raw-response. */
+export type ApiArchivePostApiV1DirectoryCompaniesIdArchiveResponse = Awaited<ReturnType<import("./directory.js").CustomerDirectoryApi["archive"]>>["data"];
+
+/** Backend request type: Browse. */
+export interface ApiIndexPostApiV1DirectoryCompaniesLabelsInput extends JsonObject {
+  "q"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+  "mine": boolean;
+  "archived": boolean;
+  "status"?: string | null;
+  "company_id"?: string | null;
+  "profile_id"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ApiIndexPostApiV1DirectoryCompaniesLabelsResponse = Awaited<ReturnType<import("./directory.js").CustomerDirectoryApi["labels"]>>["data"];
+
+/** Backend request type: Browse. */
+export interface ApiIndexPostApiV1DirectoryContactsInput extends JsonObject {
+  "q"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+  "mine": boolean;
+  "archived": boolean;
+  "status"?: string | null;
+  "company_id"?: string | null;
+  "profile_id"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ApiIndexPostApiV1DirectoryContactsResponse = Awaited<ReturnType<import("./directory.js").CustomerDirectoryApi["contacts"]>>["data"];
+
+/** Backend request type: Archive. */
+export interface ApiArchivePostApiV1DirectoryContactsIdArchiveInput extends JsonObject {
+  "version": number;
+  "archived": boolean;
+}
+/** Backend response type: raw-response. */
+export type ApiArchivePostApiV1DirectoryContactsIdArchiveResponse = Awaited<ReturnType<import("./directory.js").CustomerDirectoryApi["archive"]>>["data"];
+
+/** Backend request type: Browse. */
+export interface ApiIndexPostApiV1DirectoryContactsLabelsInput extends JsonObject {
+  "q"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+  "mine": boolean;
+  "archived": boolean;
+  "status"?: string | null;
+  "company_id"?: string | null;
+  "profile_id"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type ApiIndexPostApiV1DirectoryContactsLabelsResponse = Awaited<ReturnType<import("./directory.js").CustomerDirectoryApi["labels"]>>["data"];
 
 /** Backend query type: FindOfficeLeadQuery. */
 export type ApiFindOfficeLeadGetQuery = import("./contracts.types.js").CrmOfficeLeadQuery;
@@ -797,6 +1017,16 @@ export interface ApiAssignLeadPatchResponseData extends JsonObject {
 }
 export type ApiAssignLeadPatchResponse = import("./types.js").CrmApiResponse<ApiAssignLeadPatchResponseData>;
 
+/** Backend request type: Link. */
+export interface ApiAssignPatchInput extends JsonObject {
+  "version": number;
+  "source_id"?: string | null;
+  "campaign_id"?: string | null;
+  "clear": boolean;
+}
+/** Backend response type: raw-response. */
+export type ApiAssignPatchResponse = Awaited<ReturnType<import("./acquisition.js").CrmAcquisition["assign"]>>["data"];
+
 /** Backend response type: Vec<LeadHistoryEvent>. */
 export interface ApiLeadHistoryGetResponseItemProfile extends JsonObject {
   "id": string;
@@ -920,6 +1150,75 @@ export interface ApiUpdatePipelinePatchResponseData extends JsonObject {
 }
 export type ApiUpdatePipelinePatchResponse = import("./types.js").CrmApiResponse<ApiUpdatePipelinePatchResponseData>;
 
+/** Backend response type: api. */
+export type ApiArchiveDeleteResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["archive"]>>["data"];
+
+/** Backend response type: api. */
+export type ApiReadGetResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["read"]>>["data"];
+
+/** Backend request type: Settings. */
+export interface ApiEditPatchInput extends JsonObject {
+  "name": string;
+  "hint"?: string | null;
+  "daily_quota": number;
+  "is_active": boolean;
+}
+/** Backend response type: api. */
+export type ApiEditPatchResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["revise"]>>["data"];
+
+/** Backend request type: Order. */
+export interface ApiOrderPatchInput extends JsonObject {
+  "stages": string[];
+}
+/** Backend response type: api. */
+export type ApiOrderPatchResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["order"]>>["data"];
+
+/** Backend request type: StageInput. */
+export interface ApiAddStagePostInput extends JsonObject {
+  "name": string;
+  "stage_type": string;
+  "probability": number;
+  "sla_minutes"?: number | null;
+  "is_active": boolean;
+}
+/** Backend response type: api. */
+export type ApiAddStagePostResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["add"]>>["data"];
+
+/** Backend response type: api. */
+export type ApiRemoveStageDeleteResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["remove"]>>["data"];
+
+/** Backend request type: StageInput. */
+export interface ApiEditStagePatchInput extends JsonObject {
+  "name": string;
+  "stage_type": string;
+  "probability": number;
+  "sla_minutes"?: number | null;
+  "is_active": boolean;
+}
+/** Backend response type: api. */
+export type ApiEditStagePatchResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["edit"]>>["data"];
+
+/** Backend response type: api. */
+export type ApiListGetApiV1PipelinesDesignResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["list"]>>["data"];
+
+/** Backend request type: NewPipeline. */
+export interface ApiCreatePostApiV1PipelinesDesignInputStages extends JsonObject {
+  "name": string;
+  "stage_type": string;
+  "probability": number;
+  "sla_minutes"?: number | null;
+  "is_active": boolean;
+}
+export interface ApiCreatePostApiV1PipelinesDesignInput extends JsonObject {
+  "name": string;
+  "entity_type": string;
+  "hint"?: string | null;
+  "daily_quota": number;
+  "stages": ApiCreatePostApiV1PipelinesDesignInputStages[];
+}
+/** Backend response type: api. */
+export type ApiCreatePostApiV1PipelinesDesignResponse = Awaited<ReturnType<import("./design.js").CrmPipelineDesign["create"]>>["data"];
+
 /** Backend response type: ReportRun. */
 export interface ApiReportRunGetResponseData extends JsonObject {
   "id": string;
@@ -944,20 +1243,31 @@ export type ApiRequestAgenticInsightPostResponse = import("./types.js").CrmAgent
 export type ApiReportCatalogGetResponse = import("./types.js").CrmReportCatalogResponse;
 
 /** Backend query type: ReportQuery. */
-export interface ApiOverviewGetQuery extends QueryParams {
-  "period_start"?: string | null;
-  "period_end"?: string | null;
-}
+export type ApiOverviewGetQuery = import("./types.js").CrmReportPeriod;
 /** Backend response type: super::types::Overview. */
 export type ApiOverviewGetResponse = import("./types.js").CrmOverviewResponse;
 
 /** Backend query type: ReportQuery. */
-export interface ApiRefreshReportsPostQuery extends QueryParams {
-  "period_start"?: string | null;
-  "period_end"?: string | null;
-}
+export type ApiRefreshReportsPostQuery = import("./types.js").CrmReportPeriod;
 /** Backend response type: JsonValue. */
 export type ApiRefreshReportsPostResponse = import("./types.js").CrmReportRefreshResponse;
+
+/** Backend query type: RunQuery. */
+export interface ApiListGetApiV1ReportsRunsQuery extends QueryParams {
+  "cursor"?: string | null;
+  "status"?: string | null;
+  "limit"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type ApiListGetApiV1ReportsRunsResponse = Awaited<ReturnType<import("./index.js").CrmApi["listReportRuns"]>>["data"];
+
+/** Backend query type: Window. */
+export interface ApiInsightsGetQuery extends QueryParams {
+  "edges": string;
+  "scope"?: QueryValue | null;
+}
+/** Backend response type: raw-response. */
+export type ApiInsightsGetResponse = Awaited<ReturnType<import("./index.js").CrmApi["salesInsights"]>>["data"];
 
 /** Backend response type: Vec<SosLead>. */
 export interface ApiListSosLeadsGetResponseItem extends JsonObject {
@@ -1114,6 +1424,15 @@ export type ApiDeleteTeamDeleteResponse = import("./types.js").CrmApiResponse<Ap
 /** Backend response type: serde_json::Value. */
 export type ApiTeamGetResponse = import("./types.js").CrmTeamDetailResponse;
 
+/** Backend request type: TeamDetails. */
+export interface ApiRevisePatchInput extends JsonObject {
+  "name": string;
+  "description": string;
+  "manager_user_id"?: string | null;
+}
+/** Backend response type: Team. */
+export type ApiRevisePatchResponse = Awaited<ReturnType<import("./teams.js").CrmTeamManagement["revise"]>>["data"];
+
 /** Backend request type: AddTeamMember. */
 export interface ApiAddTeamMemberPostInput extends JsonObject {
   "user_id": string;
@@ -1132,6 +1451,22 @@ export interface ApiAddTeamMemberPostResponseData extends JsonObject {
   "updated_at": string;
 }
 export type ApiAddTeamMemberPostResponse = import("./types.js").CrmApiResponse<ApiAddTeamMemberPostResponseData>;
+
+/** Backend response type: raw-response. */
+export type ApiReviewGetResponse = Awaited<ReturnType<import("./teams.js").CrmTeamManagement["review"]>>["data"];
+
+/** Backend request type: Changes. */
+export interface ApiRosterPatchInputUpsert extends JsonObject {
+  "user_id": string;
+  "title": string;
+  "capacity": number;
+}
+export interface ApiRosterPatchInput extends JsonObject {
+  "upsert": ApiRosterPatchInputUpsert[];
+  "remove": string[];
+}
+/** Backend response type: Team. */
+export type ApiRosterPatchResponse = Awaited<ReturnType<import("./teams.js").CrmTeamManagement["roster"]>>["data"];
 
 /** Backend response type: TeamMember. */
 export interface ApiRemoveTeamMemberDeleteResponseData extends JsonObject {
@@ -1717,6 +2052,9 @@ export interface ApiWorklogsGetResponseItem extends JsonObject {
   "updated_at": string;
 }
 export type ApiWorklogsGetResponse = import("./types.js").CrmApiResponse<ApiWorklogsGetResponseItem[]>;
+
+/** Backend response type: raw-response. */
+export type ApiSettingsGetResponse = Awaited<ReturnType<import("./monitor.js").CrmAutomationMonitor["settings"]>>["data"];
 
 /** Backend request type: UpdateWorkspace. */
 export type ApiUpdateWorkspacePatchInput = import("./contracts.types.js").CrmWorkspaceUpdateInput;

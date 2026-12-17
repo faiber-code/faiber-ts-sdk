@@ -16,19 +16,19 @@ export const modulesReviewedOperationContracts = {
   },
   "modules:GET /api/v1/access/{host}/{target_id}": {
     "purpose": "List on target using the mounted access handler. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires access:read for the supplied resource. Updates and revocations match both the target and grant identifiers."
   },
   "modules:POST /api/v1/access/{host}/{target_id}": {
     "purpose": "Grant on target using the mounted access handler. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires access:grant for the supplied resource. Updates and revocations match both the target and grant identifiers."
   },
   "modules:DELETE /api/v1/access/{host}/{target_id}/{access_id}": {
-    "purpose": "Revoke on target using the mounted access handler. Returns HTTP 200 with status/message and no data member. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400. Junction deletion scopes by junction ID and resolved host table; the target path ID is not a second repository predicate.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "purpose": "Revoke on target using the mounted access handler. Returns HTTP 200 with status/message and no data member. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400. Junction deletion also checks the target ID.",
+    "auth": "Requires access:revoke for the supplied resource. Updates and revocations match both the target and grant identifiers."
   },
   "modules:PUT /api/v1/access/{host}/{target_id}/{access_id}": {
     "purpose": "Update on target using the mounted access handler. Optional null fields generally preserve existing values; PUT and PATCH share the same partial-update handler where both are mounted. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires access:update for the supplied resource. Updates and revocations match both the target and grant identifiers."
   },
   "modules:GET /api/v1/audit-logs/{host}/{target_id}": {
     "purpose": "List on target using the mounted audit log handler. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400.",
@@ -156,39 +156,39 @@ export const modulesReviewedOperationContracts = {
   },
   "modules:GET /api/v1/contents": {
     "purpose": "List contents using the mounted content handler. Pagination starts at 1, defaults to size 10 and clamps size to 1\u2013100; list data retains its named collection key.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires content:read. Public readers see published placements only. The content:read_private grant also allows unassigned text and autosaves."
   },
   "modules:POST /api/v1/contents": {
     "purpose": "Create content using the mounted content handler.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires content:create."
   },
   "modules:DELETE /api/v1/contents/{host}/{target_id}": {
-    "purpose": "Detach from target using the mounted content handler. Returns HTTP 200 with status/message and no data member. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400. Junction deletion scopes by junction ID and resolved host table; the target path ID is not a second repository predicate.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "purpose": "Detach from target using the mounted content handler. Returns HTTP 200 with status/message and no data member. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400. Junction deletion also checks the target ID.",
+    "auth": "Requires content:detach. Requires host read and update. The placement is scoped to the supplied host and target."
   },
   "modules:GET /api/v1/contents/{host}/{target_id}": {
     "purpose": "List on target using the mounted content handler. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires content:read. Public readers see published placements only. The content:read_private grant also allows unassigned text and autosaves."
   },
   "modules:POST /api/v1/contents/{host}/{target_id}": {
     "purpose": "Attach to target using the mounted content handler. Host must resolve to a supported Modules junction; unsupported host/agent combinations return 400.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires content:attach. Requires host read and update. The placement is scoped to the supplied host and target."
   },
   "modules:DELETE /api/v1/contents/{id}": {
     "purpose": "Delete content using the mounted content handler. Returns HTTP 200 with status/message and no data member.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires content:delete. Only unattached text may be deleted by its creator or with content:delete_all."
   },
   "modules:GET /api/v1/contents/{id}": {
     "purpose": "Show content using the mounted content handler.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires content:read. Public readers see published placements only. The content:read_private grant also allows unassigned text and autosaves."
   },
   "modules:PATCH /api/v1/contents/{id}": {
     "purpose": "Update content using the mounted content handler. Optional null fields generally preserve existing values; PUT and PATCH share the same partial-update handler where both are mounted. autosave=true writes only auto_saved_content; otherwise content is written. When both host and target_id are supplied, non-autosave updates require Editor/Maintainer junction access; omitting either skips that local access check.",
-    "auth": "IDP/gateway deployment policy; non-autosave update with both host and target_id additionally requires Editor/Maintainer access on that target"
+    "auth": "Requires content:update. Requires a creator, explicit editor or content:update_all scope. A linked block needs a matching page and host grants. Shared text requires a separate copy."
   },
   "modules:PUT /api/v1/contents/{id}": {
     "purpose": "Update content using the mounted content handler. Optional null fields generally preserve existing values; PUT and PATCH share the same partial-update handler where both are mounted. autosave=true writes only auto_saved_content; otherwise content is written. When both host and target_id are supplied, non-autosave updates require Editor/Maintainer junction access; omitting either skips that local access check.",
-    "auth": "IDP/gateway deployment policy; non-autosave update with both host and target_id additionally requires Editor/Maintainer access on that target"
+    "auth": "Requires content:update. Requires a creator, explicit editor or content:update_all scope. A linked block needs a matching page and host grants. Shared text requires a separate copy."
   },
   "modules:GET /api/v1/inventory/inventories": {
     "purpose": "List inventories using the mounted inventory handler. Pagination starts at 1, defaults to size 10 and clamps size to 1\u2013100; list data retains its named collection key.",
@@ -654,55 +654,55 @@ export const modulesReviewedOperationContracts = {
   },
   "modules:GET /api/v1/shop/products": {
     "purpose": "List products using the mounted product handler. Pagination starts at 1, defaults to size 10 and clamps size to 1\u2013100; list data retains its named collection key. Filters support category UUID/slug, scope, search and country/province/city IDs; these product filters are separate from hosted literal search.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product:read. On current services, paused products and private SKU fields additionally require modules:product:read_private."
   },
   "modules:POST /api/v1/shop/products": {
     "purpose": "Create product using the mounted product handler.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product:create."
   },
   "modules:DELETE /api/v1/shop/products/{id}": {
     "purpose": "Delete product using the mounted product handler. Returns HTTP 200 with status/message and no data member.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product:delete. Use a quoted If-Match header on services with detail revisions."
   },
   "modules:GET /api/v1/shop/products/{id}": {
     "purpose": "Show product using the mounted product handler.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product:read. On current services, paused products and private SKU fields additionally require modules:product:read_private."
   },
   "modules:PATCH /api/v1/shop/products/{id}": {
-    "purpose": "Update product using the mounted product handler. Optional null fields generally preserve existing values; PUT and PATCH share the same partial-update handler where both are mounted.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "purpose": "Update product details. On current services, explicit null clears the description, cover or a location restriction. Omit unchanged values.",
+    "auth": "Requires modules:product:update. Use a quoted If-Match header on services with detail revisions."
   },
   "modules:PUT /api/v1/shop/products/{id}": {
-    "purpose": "Update product using the mounted product handler. Optional null fields generally preserve existing values; PUT and PATCH share the same partial-update handler where both are mounted.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "purpose": "Update product details. On current services, explicit null clears the description, cover or a location restriction. Omit unchanged values.",
+    "auth": "Requires modules:product:update. Use a quoted If-Match header on services with detail revisions."
   },
   "modules:GET /api/v1/shop/products/{product_id}/variants": {
     "purpose": "List product variants using the mounted product handler. Pagination starts at 1, defaults to size 10 and clamps size to 1\u2013100; list data retains its named collection key.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product:read or modules:product_variant:manage. Only variant managers receive costs and edit revisions on current services."
   },
   "modules:POST /api/v1/shop/products/{product_id}/variants": {
     "purpose": "Create variant using the mounted product handler.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product_variant:manage."
   },
   "modules:GET /api/v1/shop/variants": {
     "purpose": "List variants using the mounted product handler. Pagination starts at 1, defaults to size 10 and clamps size to 1\u2013100; list data retains its named collection key.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product:read or modules:product_variant:manage. Only variant managers receive costs and edit revisions on current services."
   },
   "modules:DELETE /api/v1/shop/variants/{id}": {
     "purpose": "Delete variant using the mounted product handler. Returns HTTP 200 with status/message and no data member.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product_variant:manage. Use a quoted If-Match header on services with detail revisions."
   },
   "modules:GET /api/v1/shop/variants/{id}": {
     "purpose": "Show variant using the mounted product handler.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product:read or modules:product_variant:manage. Only variant managers receive costs and edit revisions on current services."
   },
   "modules:PATCH /api/v1/shop/variants/{id}": {
     "purpose": "Update variant using the mounted product handler. Optional null fields generally preserve existing values; PUT and PATCH share the same partial-update handler where both are mounted.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product_variant:manage. Use a quoted If-Match header on services with detail revisions."
   },
   "modules:PUT /api/v1/shop/variants/{id}": {
     "purpose": "Update variant using the mounted product handler. Optional null fields generally preserve existing values; PUT and PATCH share the same partial-update handler where both are mounted.",
-    "auth": "No local handler capability check; IDP/gateway deployment policy is separate. Configured Bearer/cookie identity is always forwarded by the shared client"
+    "auth": "Requires modules:product_variant:manage. Use a quoted If-Match header on services with detail revisions."
   },
   "modules:GET /api/v1/tags": {
     "purpose": "List tags using the mounted tag handler. Pagination starts at 1, defaults to size 10 and clamps size to 1\u2013100; list data retains its named collection key. Search trims a literal case-insensitive substring, allows at most 128 Unicode characters and no NUL, and returns normalized search or null.",

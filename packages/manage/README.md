@@ -135,10 +135,33 @@ cookie and follows the panel redirect by default; a server consumer must apply S
 to its own cookie jar. SSO is a browser navigation to `/sso`, not a JSON SDK login API.
 
 `getAgentMessagesPage(threadId, { limit: 10, before: timestamp })` supports the existing
-message history query. Its exclusive cursor is RFC3339 and its limit is clamped to1..100;
-it returns no pagination headers. Message `created_at` uses BSON extended JSON (`$date`),
-while thread creation/list timestamps use RFC3339 strings. Chat supports ephemeral `images`
-with `mime_type`, `data_base64` and optional `name`, plus `model_strategy`; backend validation
-and model access remain authoritative. AbortSignal stops the HTTP stream request, and
-`cancelAgentChat` requests cancellation of the chat run. Neither cancels a claimed durable
-service action; reconcile that action through its durable receipt.
+message history query. Its exclusive cursor is RFC3339 and the limit must be 1 through 100.
+Message `created_at` uses BSON extended JSON (`$date`). Thread timestamps use RFC3339.
+Chat accepts ephemeral `images` with `mime_type`, `data_base64` and an optional `name`.
+The Manage bridge accepts a cloud `model_ref`, limits the complete request to 2 MiB and
+binds the project, enabled services, agent and surface from the current session.
+`AbortSignal` stops the stream request. `cancelAgentChat` asks the server to cancel the run.
+A claimed service action still requires reconciliation through its durable receipt.
+
+### Recovering a dropped connection
+
+Choose a fresh UUID for `client_message_id` before sending a turn. Save that UUID and
+the thread ID if the conversation must survive tab refresh. An interrupted or incomplete
+stream does not confirm success. Use a read-only status check with current project access
+and `agents.run`. Keep the cursor and the last matching update together across pages.
+
+```ts
+let after = 0
+let turn: ManageTurnUpdate | undefined
+for (;;) {
+  const { data } = await sdk.manage.getAgentProgress(threadId, after)
+  turn = data.turns.filter(item => item.client_message_id === clientId).at(-1) ?? turn
+  after = data.after
+  if (!data.more) break
+}
+```
+
+Import `ManageTurnUpdate` from `@faiber/faiber-manage`. Fetch the conversation history
+after completion. Render pending questions only for the matching run and thread. Unknown
+status and missing events are inconclusive. Never resubmit the prompt or a proposal
+automatically. Older servers can reject the progress endpoint until upgraded.

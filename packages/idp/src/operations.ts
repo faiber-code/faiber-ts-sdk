@@ -430,6 +430,18 @@ export class IdpOperations extends ServiceApi {
     return this.client.request<T.AuthIssueHandoffTokenPostResponse, T.AuthIssueHandoffTokenPostInput>({ ...options, method: "POST", url: `/api/v1/auth/secure/handoff/${encodeURIComponent(userId)}`, data: data });
   }
   /**
+   * Resolve the project membership for a Faiber subject and issue a one-use identity grant. Pass optional member metadata in options.data.
+   * Calls `POST /api/v1/auth/secure/manage-identity/{subject}` through the shared IDP-aware Faiber client.
+   * @param subject Backend path identifier `subject`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Trusted server identity launch only. Requires the internal service guard..
+   */
+  manageIdentity(subject: Identifier, options?: RequestOptions<T.IdpManageIdentityInput> & { data?: T.IdpManageIdentityInput }) {
+    return this.client.request<T.IdpManageIdentityResponse, T.IdpManageIdentityInput>({ ...options, method: "POST", url: `/api/v1/auth/secure/manage-identity/${encodeURIComponent(subject)}` });
+  }
+  /**
    * List active sessions for the current user, including client and device metadata and is_current. Nullable metadata fields remain present as null.
    * Calls `GET /api/v1/auth/sessions` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -449,6 +461,17 @@ export class IdpOperations extends ServiceApi {
    */
   authDeleteSessionDelete(sessionId: Identifier, options?: RequestOptions) {
     return this.client.request<T.AuthDeleteSessionDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/auth/sessions/${encodeURIComponent(sessionId)}` });
+  }
+  /**
+   * Issue a short-lived access-only credential. Ineligible targets, chained sessions and insufficient authority return 403.
+   * Calls `POST /api/v1/auth/support/{user_id}` through the shared IDP-aware Faiber client.
+   * @param userId Backend path identifier `user_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Server-only support gateway key plus an eligible signed-in operator with idp:user:impersonate and target visibility. The target must allow support..
+   */
+  issueSupportSession(userId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.IdpSupportSessionResponse>({ ...options, method: "POST", url: `/api/v1/auth/support/${encodeURIComponent(userId)}` });
   }
   /**
    * Consume a durable single-use token, set session cookies and return a 303 redirect within the same sandbox realm. handoff_ codes are rejected; returns no JSON envelope.
@@ -949,6 +972,17 @@ export class IdpOperations extends ServiceApi {
     return this.client.request<T.UserRoleMembershipsPostResponse, T.UserRoleMembershipsPostInput>({ ...options, method: "POST", url: `/api/v1/users/${encodeURIComponent(userId)}/role-memberships`, data: data });
   }
   /**
+   * Performs the role options operation for the user capability.
+   * Calls `GET /api/v1/users/{user_id}/role-options` through the shared IDP-aware Faiber client.
+   * @param userId Backend path identifier `user_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: user:assign_roles.
+   */
+  userRoleOptionsGet(userId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.UserRoleOptionsGetResponse>({ ...options, method: "GET", url: `/api/v1/users/${encodeURIComponent(userId)}/role-options` });
+  }
+  /**
    * Enable or disable a target account. Cannot disable self (406); disabling revokes current tokens/sessions before external publication and re-enabling does not restore credentials. Returns data.user.
    * Calls `PATCH /api/v1/users/{user_id}/status` through the shared IDP-aware Faiber client.
    * @param userId Backend path identifier `user_id`.
@@ -982,6 +1016,28 @@ export class IdpOperations extends ServiceApi {
    */
   userUsersDirectoryGet(params: T.UserUsersDirectoryGetQuery, options?: RequestOptions) {
     return this.client.request<T.UserUsersDirectoryGetResponse>({ ...options, method: "GET", url: `/api/v1/users/directory`, params });
+  }
+  /**
+   * Performs the statistics operation for the user capability.
+   * Calls `GET /api/v1/users/insights` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: user:statistics.
+   */
+  userStatisticsGet(params?: T.UserStatisticsGetQuery, options?: RequestOptions) {
+    return this.client.request<T.UserStatisticsGetResponse>({ ...options, method: "GET", url: `/api/v1/users/insights`, params });
+  }
+  /**
+   * Performs the read operation for the user capability.
+   * Calls `GET /api/v1/users/labels` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: user:read.
+   */
+  userReadGetApiV1UsersLabels(params?: T.UserReadGetApiV1UsersLabelsQuery, options?: RequestOptions) {
+    return this.client.request<T.UserReadGetApiV1UsersLabelsResponse>({ ...options, method: "GET", url: `/api/v1/users/labels`, params });
   }
   /**
    * Resolve or create an identity by supplied identifiers. Public role/roles assignment is forbidden (403); returns data.user containing only user_id and created, not a managed user resource.
@@ -1028,6 +1084,17 @@ export class IdpOperations extends ServiceApi {
     return this.client.request<T.UserUsersRegistrationStatsGetResponse>({ ...options, method: "GET", url: `/api/v1/users/registration-stats`, params });
   }
   /**
+   * Performs the roster operation for the user capability.
+   * Calls `GET /api/v1/users/roster` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: user:list.
+   */
+  userRosterGet(params?: T.UserRosterGetQuery, options?: RequestOptions) {
+    return this.client.request<T.UserRosterGetResponse>({ ...options, method: "GET", url: `/api/v1/users/roster`, params });
+  }
+  /**
    * Read the authenticated identity and current roles/permissions directly in data; no data.user wrapper.
    * Calls `GET /api/v1/users/self` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -1068,6 +1135,38 @@ export class IdpOperations extends ServiceApi {
    */
   userSavePut(data: T.UserSavePutInput, options?: RequestOptions<T.UserSavePutInput>) {
     return this.client.request<T.UserSavePutResponse, T.UserSavePutInput>({ ...options, method: "PUT", url: `/api/v1/users/self/password`, data: data });
+  }
+  /**
+   * Check whether this account has a verified phone before offering to link one.
+   * Calls `GET /api/v1/users/self/phone-link` through the shared IDP-aware Faiber client.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Current signed-in account and valid session.
+   */
+  phoneLinkStatus(options?: RequestOptions) {
+    return this.client.request<T.IdpPhoneLinkStatusResponse>({ ...options, method: "GET", url: `/api/v1/users/self/phone-link` });
+  }
+  /**
+   * Request a one-time phone-link code. Sends an SMS and is rate limited. A conflicting phone can return 409.
+   * Calls `POST /api/v1/users/self/phone-link` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Current signed-in account and valid session.
+   */
+  requestPhoneLink(data: T.IdpPhoneLinkSendInput, options?: RequestOptions<T.IdpPhoneLinkSendInput>) {
+    return this.client.request<T.IdpPhoneLinkSendResponse, T.IdpPhoneLinkSendInput>({ ...options, method: "POST", url: `/api/v1/users/self/phone-link`, data: data });
+  }
+  /**
+   * Verify the pending code, then link the phone. Invalid or expired codes fail and may consume a verification attempt.
+   * Calls `PUT /api/v1/users/self/phone-link` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: Same signed-in account and session as the request.
+   */
+  confirmPhoneLink(data: T.IdpPhoneLinkConfirmInput, options?: RequestOptions<T.IdpPhoneLinkConfirmInput>) {
+    return this.client.request<T.IdpPhoneLinkConfirmResponse, T.IdpPhoneLinkConfirmInput>({ ...options, method: "PUT", url: `/api/v1/users/self/phone-link`, data: data });
   }
   /**
    * Read counts of total users, enabled users and active sessions; returns the three counts in data.

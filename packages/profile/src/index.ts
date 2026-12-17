@@ -1,9 +1,36 @@
+import {AddressBook} from "./address-book.js";
 import {ProfileSummariesApi} from "./summaries.js";
 import { RestResource, ServiceApi, UnsupportedOperationError, multipart, type Identifier, type QueryParams, type RequestOptions } from "@faiber/sdk-core";
 import type * as T from "./types.js";
 type R<E extends T.ProfileRecord, C, U, L, S> = RestResource<E, C, U, L, S>;
 import { ProfileOperations } from "./operations.js";
+export interface RegionLookup {
+    level:"country"|"province"|"city";
+    q?:string;
+    ids?:readonly string[];
+    country_id?:string;
+    province_id?:string;
+    page?:number;
+    size?:number;
+}
+export interface RegionLabel{
+    id:string;
+    name:string;
+    country_id:string|null;
+    country_name:string|null;
+    province_id:string|null;
+    province_name:string|null;
+}
+export interface RegionPage{total:number;items:RegionLabel[]}
 export class ProfileApi extends ServiceApi {
+    /** Active location labels with their full parent path. Requires profile:region:list. */
+    regions(input:RegionLookup, options?:RequestOptions){
+        const {level,q,ids,page,size,country_id,province_id}=input;
+        if(ids && (!ids.length || ids.length>60 || ids.some(id=>!id.trim() || id.includes(","))))
+            throw new RangeError("Choose 1 to 60 location IDs");
+        return this.client.get<RegionPage>("/api/v1/regions",{level,q,ids:ids?.join(","),page,size,country_id,province_id},options);
+    }
+    readonly addressBook=new AddressBook(this.client);
     readonly summaries = new ProfileSummariesApi(this.client);
     /** Resolves 1–200 authenticated sandbox user IDs to active profile names. Requires profile:lookup; invalid batches return 400. Scope eligible membership through Task before calling. */
     resolvePeople(data: T.ResolvePeopleInput, options?: RequestOptions<T.ResolvePeopleInput>) { return this.client.post<T.ResolvePeopleResponse, T.ResolvePeopleInput>("/api/v1/profile/people/resolve", data, options); }
@@ -47,6 +74,19 @@ export class ProfileApi extends ServiceApi {
     profileByUserId(userId: Identifier, options?: RequestOptions) { return this.client.get<T.ProfileResponse>(`/api/v1/profile/${encodeURIComponent(userId)}`, undefined, options); }
     full(userId: Identifier, options?: RequestOptions) { return this.client.get<T.FullProfileResponse>(`/api/v1/profile/${encodeURIComponent(userId)}/full`, undefined, options); }
     admin(userId: Identifier, options?: RequestOptions) { return this.client.get<T.AdminProfileResponse>(`/api/v1/profile/${encodeURIComponent(userId)}/admin`, undefined, options); }
+    /** Apply selected language fields and job after reviewing the linked profile.
+     * @param userId IDP user UUID, subject to profile:update and profile visibility.
+     * @param revision Unquoted name_job_revision from admin. Stale reviews return 412.
+     * @param changes Omitted fields survive. Null clears only the specified value.
+     * @param options Authentication and request overrides.
+     * @returns The updated profile in data.profile.
+     */
+    updateNames(userId:Identifier,revision:string,changes:T.ProfileNameChanges,options?:RequestOptions<T.ProfileNameChanges>){
+      if(!/^[a-f0-9]{64}$/.test(revision))throw new RangeError("Invalid name revision");
+      if(!Object.keys(changes).length||Object.keys(changes).some(key=>!["first_name","last_name","job"].includes(key)))throw new RangeError("Expected name or job fields");
+      return this.client.patch<T.ProfileResponse,T.ProfileNameChanges>("/api/v1/profile/"+encodeURIComponent(userId),changes,{...options,headers:{...options?.headers,"If-Match":'"'+revision+'"'}});
+    }
+
     /**
      * Fetch a profile avatar as binary image data.
      *
@@ -72,7 +112,9 @@ export class ProfileApi extends ServiceApi {
     /** Typed attendance options and active referral codes; requires profile:read. */
     educationDependencies(options?: RequestOptions) { return this.operations.educationDependenciesGet(options); }
     setProperties(id: Identifier, properties: T.ProfileProperties, options?: RequestOptions<T.ProfilePropertiesInput>) { return this.client.put<T.ProfilePropertiesResponse, T.ProfilePropertiesInput>(`/api/v1/profile/${encodeURIComponent(id)}/properties`, { properties }, options); }
+    /** Legacy full list. Requires profile:address:read. Use addressBook.list for labels only. */
     addresses(id: Identifier, options?: RequestOptions) { return this.client.get<T.ProfileAddressListResponse>(`/api/v1/profile/get/address/${encodeURIComponent(id)}`, undefined, options); }
+    /** Legacy title-based replacement requires both create and update. Prefer addressBook.update. */
     saveAddress(id: Identifier, data: T.SaveProfileAddressInput, options?: RequestOptions<T.SaveProfileAddressInput>) { return this.client.put<T.ProfileAddressMutationResponse, T.SaveProfileAddressInput>(`/api/v1/profile/add/address/${encodeURIComponent(id)}`, data, options); }
     deleteAddress(id: Identifier, title: string, options?: RequestOptions) { return this.client.delete<T.ProfileAddressMutationResponse>(`/api/v1/profile/${encodeURIComponent(id)}/delete/address/${encodeURIComponent(title)}`, options); }
     myAddresses(options?: RequestOptions) { return this.client.get<T.ProfileAddressListResponse>("/api/v1/profile/me/addresses", undefined, options); }
@@ -92,3 +134,5 @@ export * from "./summaries.js";
 export * from "./summaries.types.js";
 
 export * from "./wire.types.js";
+export * from "./address-book.js";
+export type { FitnessOrder as FitnessOrderSummary, FitnessCatalogItem as ManagedFitnessCatalogItem, FitnessOffer } from "./fitness-admin.js";

@@ -137,7 +137,10 @@ export { ProfileSummariesApi } from "@faiber/faiber-profile";
 export { GisApi };
 export * as GisService from "@faiber/faiber-gis";
 
-export type {ManageAgentActionCapabilities,ManageDurableActionEvent,ManageAgentActionPayload,ManageAgentActionState,ManageAgentActionOutcome,ManageAgentActionView,ManageAgentActionReply,ManageAgentActionSummary,ManageAgentActionReviewInput,ManageAgentActionExecuteInput,ManageDurableActionSseEvent} from "@faiber/faiber-manage";
+export {MANAGE_ACTION_WORKSPACES,readManageActionAdmission} from "@faiber/faiber-manage";
+export type {ManageActionAdmission,ManageActionWorkspace,ManageAgentActionCapabilities,ManageDurableActionEvent,ManageAgentActionPayload,ManageAgentActionState,ManageAgentActionOutcome,ManageAgentActionView,ManageAgentActionReply,ManageAgentActionSummary,ManageAgentActionReviewInput,ManageAgentActionExecuteInput,ManageDurableActionSseEvent} from "@faiber/faiber-manage";
 
 export {CommunityApi} from "@faiber/faiber-social";
 export {DoEconomyApi} from "@faiber/faiber-asset";
+export {readManageAgentProgress} from "@faiber/faiber-manage";
+export type {ManageTurnStatus,ManageTurnUpdate,ManageAgentProgress,ManagePendingQuestion} from "@faiber/faiber-manage";

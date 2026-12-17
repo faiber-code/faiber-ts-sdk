@@ -1,10 +1,55 @@
-import { ServiceApi, type Identifier, type RequestOptions } from "@faiber/sdk-core";
+import type { DrmActivityResponse } from "./types.js";
+import { activityEdges, ServiceApi, type Identifier, type RequestOptions } from "@faiber/sdk-core";
 import type * as T from "./types.js";
 import type * as O from "./operations.types.js";
 
 /** Complete typed client for the sandbox digital-rights media service. */
 import { DrmOperations } from "./operations.js";
+/** Conditional editor headers. Version checks need a server that enforces If-Match. */
+export function workflowCondition(revision: number) {
+  if (!Number.isSafeInteger(revision) || revision < 0) throw new RangeError("Invalid workflow revision");
+  return { "If-Match": '"' + revision + '"' };
+}
+export function mediaCondition(record: Pick<T.DrmMixedMedia, "updated_at">) {
+  return workflowCondition(Date.parse(record.updated_at));
+}
+export function publicationCondition(media: Pick<T.DrmMixedMedia, "id" | "manifest_version" | "updated_at">, workflow: Pick<T.DrmMixedMediaWorkflow, "mixed_media_id" | "revision">) {
+  if (!media.id || media.id !== workflow.mixed_media_id) throw new TypeError("Composition and workflow do not match");
+  const values = [workflow.revision, media.manifest_version, Date.parse(media.updated_at)];
+  if (values.some(n => !Number.isSafeInteger(n) || n < 0)) throw new RangeError("Invalid reviewed version");
+  return { "If-Match": '"' + values.join(":") + '"' };
+}
+/**
+ * Bind the write to one user intent and, for edits or deletes, to the reviewed record.
+ * Keep the same request ID when retrying the same payload. Omit revision only on creation.
+ */
+export function organizationHeaders(requestId:string, revision?:string) {
+  if(typeof requestId!=="string" || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(requestId) || !/[a-f1-9]/i.test(requestId)) {
+    throw new TypeError("Invalid media request ID");
+  }
+  if(revision!==undefined && (typeof revision!=="string" || !/^[a-f0-9]{64}$/.test(revision))) {
+    throw new TypeError("Invalid media revision");
+  }
+  return {"Idempotency-Key":requestId, ...(revision!==undefined?{"If-Match":'"'+revision+'"'}:{})};
+}
+export interface UploadRange { partNumber: number; start: number; end: number; uploaded: boolean }
+/** Plan byte ranges without reading file contents. A receipt is reusable only for this session and exact size. */
+export function uploadRanges(session: Pick<T.DrmUploadSessionResponse,"id"|"status"|"total_bytes"|"part_size"|"parts">, source: Pick<Blob,"size">): UploadRange[] {
+  const size=session.part_size;
+  if (session.status !== "uploading" || !session.id || source.size !== session.total_bytes || !Number.isSafeInteger(source.size) || source.size <= 0 ||
+    !Number.isSafeInteger(size) || size <= 0 || Math.ceil(source.size / size) > 10000) throw new RangeError("Invalid upload session or source size");
+  const done=new Map(session.parts.filter(part=>part.session_id===session.id).map(part=>[part.part_number,part.size_bytes]));
+  return Array.from({length:Math.ceil(source.size/size)},(_,index)=>{
+    const start=index*size;
+    const end=Math.min(source.size,start+size);
+    return {start,end,partNumber:index+1,uploaded:done.get(index+1)===end-start};
+  });
+}
 export class DrmApi extends ServiceApi {
+  /** New source media, compositions, playback snapshots and packaging jobs. Requires drm:library:statistics. Returns aggregate counts without individual records. */
+  activity(edges: readonly (string | Date)[], options?: RequestOptions) {
+    return this.client.get<DrmActivityResponse>("/api/v1/statistics/activity", { edges: activityEdges(edges) }, options);
+  }
     readonly operations = new DrmOperations(this.client);
   /**
    * Fetch the latest published preview manifest. Requires drm:composition:read.
@@ -27,6 +72,14 @@ export class DrmApi extends ServiceApi {
   }
   /** Checks public process liveness (dependency health is a separate operation); preserves Axios status/headers and cancellation. Calls `GET /api/v1/status`. */
   status(options?: RequestOptions) { return this.client.get<T.DrmStatus>("/api/v1/status", undefined, options); }
+  /** Direct usage, pending uploads and revisions in one media:read snapshot. */
+  organization(options?:RequestOptions) {
+    return this.client.get<T.DrmMediaOrganization>("/api/v1/media/organization",undefined,options);
+  }
+  /** Rename a tag without replacing its media associations. Requires drm:media:write. */
+  updateTag(id:Identifier, data:T.DrmTagInput, options?:RequestOptions<T.DrmTagInput>) {
+    return this.client.patch<T.DrmTag,T.DrmTagInput>("/api/v1/tags/"+encodeURIComponent(id),data,options);
+  }
   /** Lists media folders; requires drm:media:read. Calls `GET /api/v1/folders`. */
   folders(options?: RequestOptions) { return this.client.get<T.DrmFolder[]>("/api/v1/folders", undefined, options); }
   /** Creates a named media folder; requires drm:media:write; empty name returns400. Calls `POST /api/v1/folders`. */
@@ -42,7 +95,12 @@ export class DrmApi extends ServiceApi {
   /** Deletes a tag and returns the full204 Axios response; requires drm:media:write. Calls `DELETE /api/v1/tags/{id}`. */
   deleteTag(id: Identifier, options?: RequestOptions) { return this.client.delete<void>(`/api/v1/tags/${encodeURIComponent(id)}`, options); }
   /** Searches paginated audio/video/image media with tag/folder/type filters; defaults page1,size30 (clamps1..100); requires drm:media:read. Calls `GET /api/v1/media`. */
-  media(params?: T.DrmMediaListQuery, options?: RequestOptions) { return this.client.get<T.DrmMediaPage>("/api/v1/media", params, options); }
+  media(params?: T.DrmMediaListQuery, options?: RequestOptions) {
+    if ((params?.unfiled && params.folder_id != null) || (params?.untagged && params.tag_id != null)) {
+      throw new TypeError("Conflicting media filters");
+    }
+    return this.client.get<T.DrmMediaPage>("/api/v1/media", params, options);
+  }
   /** Gets flattened media metadata, tags and nullable transcription; requires drm:media:read; missing media404. Calls `GET /api/v1/media/{id}`. */
   medium(id: Identifier, options?: RequestOptions) { return this.client.get<T.DrmMediaRecord>(`/api/v1/media/${encodeURIComponent(id)}`, undefined, options); }
   /** Gets up to 50 media records in one ordered request. Calls `POST /api/v1/media/batch`; requires `drm:media:read`. */

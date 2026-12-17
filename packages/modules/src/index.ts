@@ -1,14 +1,73 @@
+import {PageBlocks} from "./blocks.js";
+export * from "./blocks.js";
+import {ProductCatalog} from "./catalog.js";
+export * from "./catalog.js";
+import {ModulesReportsApi} from "./reports.js";
+import {SearchAppearanceApi} from "./search-appearance.js";
+import {SiteApi} from "./site.js";
+import type { SubmissionFilters, SubmissionIndex, SubmissionDetail, SubmissionDecision } from "./types.js";
+import type { FulfillmentInput, StockTransferInput, StockTransferReceipt, StockAdjustmentInput, StockMovement } from "./types.js";
+import type { ModulesOrderResponse } from "./contracts.types.js";
+import type { ApiEnvelope } from "@faiber/sdk-core";
+import type { BlogIndexQuery, BlogIndex, ManagedBlogPost, BlogDraftRoute, EditorialQuery, EditorialIndex, EditorialHistory, EditorialHistoryQuery, ReviewNote, ReviewNoteInput } from "./types.js";
 import type { ModulesPublicRoutesResponse } from "./contracts.types.js";
+import type { EmallsCatalogPreview, EmallsPreviewQuery } from "./types.js";
 import type * as O from "./operations.types.js";
 import { RestResource, ServiceApi, type Identifier, type QueryParams, type RequestOptions, } from "@faiber/sdk-core";
 import type { HostedCatalogQuery, CategoryListResponse, TagListResponse, SeoContentListResponse, AttachCategoryInput, AttachTagInput, AuditLogListResponse, Author, BlogPost, CartResponse, Category, CategoryAttachmentListResponse, CategoryAttachmentResponse, Comment, Content, ContentAttachmentListResponse, CreateAuthorInput, CreateBlogPostInput, CreateCategoryInput, CreateCommentInput, CreateContentInput, CreateInventoryInput, CreateModuleRequestInput, CreateOrderInput, CreatePricingInput, CreateProductInput, CreateProductVariantInput, CreateSampleInput, CreateSeoContentInput, CreateTagInput, CreateWarehouseInput, Inventory, ModuleRequest, Order, Pricing, Product, ProductListResponse, ProductResponse, ProductVariant, ProductVariantListResponse, ProductVariantQuery, ProductVariantResponse, ReplaceCartInput, Sample, SeoAttachmentListResponse, SeoContent, StockMovementListResponse, Tag, TagAttachmentListResponse, TagAttachmentResponse, UpdateAuthorInput, UpdateBlogPostInput, UpdateCategoryInput, UpdateCommentInput, UpdateContentInput, UpdateInventoryInput, UpdateModuleRequestInput, UpdateOrderInput, UpdatePricingInput, UpdateProductInput, UpdateProductVariantInput, UpdateSampleInput, UpdateSeoContentInput, UpdateTagInput, UpdateWarehouseInput, Warehouse, } from "./types.js";
 import type { AgentProposal, AutocompleteQuery, AutocompleteResponse, ContentDocument, ContentDocumentQuery, ContentRevision, ImportContentCategoryInput, ImportContentDocumentInput, ModulesAuthSelf, ModulesMediaPurpose, ModulesMediaUploadResponse, ModulesRouteContract, ModulesSettings, PublicContentCategory, PublicContentListResponse, PublicContentQuery, RunModulesAgentInput, UpdateModulesSettingsInput, WriteContentDocumentInput } from "./types.js";
+function orderTag(tag: string) {
+    if (!/^(?:"[\w-]{1,128}"|[\w-]{1,128})$/.test(tag)) throw new TypeError("Review the current order before updating it.");
+    return tag.startsWith('"') ? tag : '"' + tag + '"';
+}
 function targetPath(base: string, host: string, id: Identifier): string {
     return `${base}/${encodeURIComponent(host)}/${encodeURIComponent(id)}`;
 }
 import { ModulesOperations } from "./operations.js";
 export class ModulesApi extends ServiceApi {
     readonly operations = new ModulesOperations(this.client);
+    readonly blocks=new PageBlocks(this.client);
+    readonly catalog=new ProductCatalog(this.client);
+    readonly reports = new ModulesReportsApi(this.client);
+    readonly site = new SiteApi(this.client);
+    readonly searchAppearance = new SearchAppearanceApi(this.client);
+    /** List metadata with modules:request_log:list. Contact previews additionally require modules:request_log:read. */
+    submissionIndex(params?:SubmissionFilters,options?:RequestOptions){
+        return this.client.get<SubmissionIndex>("/api/v1/manage/submissions",params,options);
+    }
+    /** Retrieve one entry and its decision history with modules:request_log:read. */
+    submission(id:Identifier,options?:RequestOptions){
+        return this.client.get<SubmissionDetail>("/api/v1/manage/submissions/"+encodeURIComponent(id),undefined,options);
+    }
+    /** Requires modules:request_log:review and modules:request_log:read. A stale revision yields HTTP 409. */
+    reviewSubmission(id:Identifier,input:SubmissionDecision,options?:RequestOptions<SubmissionDecision>){
+        return this.client.patch<SubmissionDetail,SubmissionDecision>("/api/v1/manage/submissions/"+encodeURIComponent(id),input,options);
+    }
+    /** Requires modules:order:read and modules:order:update. Stock changes with the order in one transaction. */
+    updateReviewedOrder(id:Identifier, status:1|2|3, etag:string, options?: RequestOptions<{status:number}>) {
+        return this.client.patch<ModulesOrderResponse,{status:number}>("/api/v1/shop/orders/"+encodeURIComponent(id),{status},
+            {...options,headers:{...options?.headers,"If-Match":orderTag(etag)}});
+    }
+    /** Requires modules:order:read and modules:order:fulfill. Keep request_id for retries. */
+    fulfillOrder(id:Identifier, input:FulfillmentInput, etag:string, options?:RequestOptions<FulfillmentInput>) {
+        if(input.stage==="dispatched" && (!input.tracking.trim()||!input.carrier.trim())) throw new TypeError("A carrier and tracking number are required.");
+        return this.client.post<ModulesOrderResponse,FulfillmentInput>("/api/v1/shop/orders/"+encodeURIComponent(id)+"/fulfillment",input,
+            {...options,headers:{...options?.headers,"If-Match":orderTag(etag)}});
+    }
+    /** Requires modules:inventory:read and modules:inventory:transfer. Reserved units cannot move. */
+    transferStock(input:StockTransferInput, options?:RequestOptions<StockTransferInput>) {
+        if (!Number.isSafeInteger(input.quantity)||input.quantity<1||input.source.id===input.destination.id||input.quantity>input.source.quantity-input.source.reserved) throw new RangeError("Invalid transfer quantity or destination.");
+        return this.client.post<ApiEnvelope<StockTransferReceipt>,StockTransferInput>("/api/v1/inventory/transfers",input,options);
+    }
+    /** Requires modules:stock_movement:create. ADJUST sets a physical count, including reserved units. */
+    adjustStock(input:StockAdjustmentInput, options?:RequestOptions<StockAdjustmentInput>) {
+        if (!Number.isSafeInteger(input.quantity)||input.quantity<0||(input.type!=="ADJUST"&&input.quantity===0)) throw new RangeError("Invalid stock quantity.");
+        return this.client.post<ApiEnvelope<StockMovement>,StockAdjustmentInput>("/api/v1/inventory/stock-movements",input,options);
+    }
+    /** Read catalog diagnostics with admin:catalog-index:read. The preview is local to Modules. */
+    emallsCatalogPreview(query?: EmallsPreviewQuery, options?: RequestOptions) {
+        return this.client.get<EmallsCatalogPreview>("/api/v1/catalog/emalls/preview", query, options);
+    }
     readonly products = new RestResource<O.ProductShowProductGetResponseData, O.ProductCreateProductPostInput, O.ProductUpdateProductPatchInput, O.ProductListProductsGetResponse, O.ProductShowProductGetResponse, O.ProductListProductsGetQuery, O.ProductDeleteProductDeleteResponse>(this.client, "/api/v1/shop/products", { supported: ["list", "show", "create", "update", "replace", "delete"] });
     readonly variants = new RestResource<O.ProductShowVariantGetResponseData, O.ProductCreateVariantPostInput, O.ProductUpdateVariantPatchInput, O.ProductListVariantsGetResponse, O.ProductShowVariantGetResponse, O.ProductListVariantsGetQuery, O.ProductDeleteVariantDeleteResponse>(this.client, "/api/v1/shop/variants", { supported: ["list", "show", "update", "replace", "delete"] });
     readonly orders = new RestResource<O.OrderShowOrderGetResponseData, O.OrderCreateOrderPostInput, O.OrderUpdateOrderPatchInput, O.OrderListOrdersGetResponse, O.OrderShowOrderGetResponse, O.OrderListOrdersGetQuery, O.OrderDeleteOrderDeleteResponse>(this.client, "/api/v1/shop/orders", { supported: ["list", "show", "create", "update", "replace", "delete"] });
@@ -144,6 +203,70 @@ export class ModulesApi extends ServiceApi {
     contentDocuments(params?: ContentDocumentQuery, options?: RequestOptions) {
         return this.client.get<ContentDocument[]>("/api/v1/manage/content", params, options);
     }
+    /** Metadata only. Requires modules:content:list_drafts, independent of draft detail access. */
+    editorialIndex(params?: EditorialQuery, options?: RequestOptions) {
+        return this.client.get<EditorialIndex>("/api/v1/manage/content-index", params, options);
+    }
+    /** Metadata only. Requires modules:blog:list. Fetch bodies separately with managedBlogPost. */
+    blogIndex(query: BlogIndexQuery = {}, options?: RequestOptions) {
+        const { include_documents, collection, kind, locale, status, search, page, page_size, mine, unresolved } = query;
+        if (page_size != null && (!Number.isInteger(page_size) || page_size < 1 || page_size > 100)) throw new RangeError("Invalid blog page size");
+        return this.client.get<BlogIndex>("/api/v1/manage/blog-index",
+            { include_documents, collection, kind, locale, status, search, page, page_size, mine, unresolved }, options);
+    }
+    /** Requires modules:blog:read_private, separately from listing and public feed access. */
+    managedBlogPost(id: Identifier, options?: RequestOptions) {
+        return this.client.get<ManagedBlogPost>("/api/v1/manage/blog-posts/" + encodeURIComponent(id), undefined, options);
+    }
+    /** Toggle an unconnected article after reviewing its current tag. */
+    setBlogVisibility(id: Identifier, tag: string, active: boolean, options?: RequestOptions<{active:boolean}>) {
+        return this.client.patch<ManagedBlogPost, {active:boolean}>("/api/v1/manage/blog-posts/" + encodeURIComponent(id) + "/visibility", { active },
+            { ...options, headers: { ...options?.headers, "If-Match": tag } });
+    }
+    /** Soft-delete an unconnected article with a current ETag. */
+    removeBlogPost(id: Identifier, tag: string, options?: RequestOptions) {
+        return this.client.delete<{id:string;deleted:true}>("/api/v1/manage/blog-posts/" + encodeURIComponent(id),
+            { ...options, headers: { ...options?.headers, "If-Match": tag } });
+    }
+    /** Start revision management without changing the existing public article. */
+    startBlogDraft(id: Identifier, tag: string, route: BlogDraftRoute, options?: RequestOptions<BlogDraftRoute>) {
+        return this.client.post<ContentDocument, BlogDraftRoute>("/api/v1/manage/blog-posts/" + encodeURIComponent(id) + "/draft",
+            { slug: route.slug, locale: route.locale }, { ...options, headers: { ...options?.headers, "If-Match": tag } });
+    }
+    /** Publish an unlinked post in both the blog feed and editorial site in one transaction. */
+    publishBlogDocument(id: Identifier, tag: string, options?: RequestOptions) {
+        return this.client.post<ContentDocument, undefined>("/api/v1/manage/content/" + encodeURIComponent(id) + "/publish-blog", undefined,
+            { ...options, headers: { ...options?.headers, "If-Match": tag } });
+    }
+    /** Archive an offline editorial copy, keep its history and return the blog to direct editing. */
+    detachBlogDocument(id: Identifier, tag: string, options?: RequestOptions) {
+        return this.client.post<ContentDocument, undefined>("/api/v1/manage/content/" + encodeURIComponent(id) + "/detach-blog", undefined,
+            { ...options, headers: { ...options?.headers, "If-Match": tag } });
+    }
+    /** List private review threads for one document. Requires modules:content:read_draft. */
+    reviewNotes(id: Identifier, offset = 0, options?: RequestOptions) {
+        return this.client.get<ReviewNote[]>("/api/v1/manage/content/" + encodeURIComponent(id) + "/notes", { offset }, options);
+    }
+    /** Attach a note to the reviewed revision. Reuse request_id only when retrying the same note. */
+    addReviewNote(id: Identifier, input: ReviewNoteInput, options?: RequestOptions<ReviewNoteInput>) {
+        return this.client.post<ReviewNote, ReviewNoteInput>("/api/v1/manage/content/" + encodeURIComponent(id) + "/notes", input, options);
+    }
+    /** Resolve or reopen a thread with modules:content:review and draft detail access. */
+    resolveReviewNote(id: Identifier, note: Identifier, resolved: boolean, options?: RequestOptions<{ resolved: boolean }>) {
+        return this.client.patch<ReviewNote, { resolved: boolean }>("/api/v1/manage/content/" + encodeURIComponent(id) + "/notes/" + encodeURIComponent(note), { resolved }, options);
+    }
+    /** Move a draft into review, or send a reviewed revision back to its authors. */
+    setContentReview(id: Identifier, etag: string, review: boolean, options?: RequestOptions<{ review: boolean }>) {
+        return this.client.post<ContentDocument, { review: boolean }>("/api/v1/manage/content/" + encodeURIComponent(id) + "/review", { review }, {
+            ...options, headers: { ...options?.headers, "If-Match": etag },
+        });
+    }
+    /** Remove the live version while preserving draft and revision history. Requires modules:content:publish. */
+    withdrawContent(id: Identifier, etag: string, options?: RequestOptions) {
+        return this.client.post<ContentDocument, undefined>("/api/v1/manage/content/" + encodeURIComponent(id) + "/withdraw", undefined, {
+            ...options, headers: { ...options?.headers, "If-Match": etag },
+        });
+    }
     /** Create content document. Parameters follow the named wire models; preserves Axios status, headers and cancellation. Uses configured Bearer/cookie authorization; see the matching operations method for permission and validation errors. */
     createContentDocument(data: WriteContentDocumentInput, options?: RequestOptions<WriteContentDocumentInput>) {
         return this.client.post<ContentDocument, WriteContentDocumentInput>("/api/v1/manage/content", data, options);
@@ -160,6 +283,19 @@ export class ModulesApi extends ServiceApi {
         });
     }
     /** Content revisions. Parameters follow the named wire models; preserves Axios status, headers and cancellation. Uses configured Bearer/cookie authorization; see the matching operations method for permission and validation errors. */
+    /** Private revision summaries in descending order. Fetch bodies on demand with contentRevision. */
+    editorialHistory(id: Identifier, query: EditorialHistoryQuery = {}, options?: RequestOptions) {
+        const {before,limit} = query;
+        if (before != null && (!Number.isSafeInteger(before) || before < 1 || before > 2147483647)) throw new RangeError("Invalid history cursor");
+        if (limit != null && (!Number.isSafeInteger(limit) || limit < 1 || limit > 50)) throw new RangeError("Invalid history limit");
+        return this.client.get<EditorialHistory>("/api/v1/manage/content/" + encodeURIComponent(id) + "/history", { before,limit }, options);
+    }
+
+    contentRevision(id: Identifier, revision: number, options?: RequestOptions) {
+        if (!Number.isSafeInteger(revision) || revision < 1 || revision > 2147483647) throw new RangeError("Invalid revision");
+        return this.client.get<ContentRevision>("/api/v1/manage/content/" + encodeURIComponent(id) + "/revisions/" + revision, undefined, options);
+    }
+
     contentRevisions(id: Identifier, options?: RequestOptions) {
         return this.client.get<ContentRevision[]>(`/api/v1/manage/content/${encodeURIComponent(id)}/revisions`, undefined, options);
     }
@@ -208,3 +344,8 @@ export * from "./operations.js";
 export * from "./operations.types.js";
 
 export * from "./contracts.types.js";
+
+export * from "./site.js";
+
+export * from "./search-appearance.js";
+export * from "./reports.js";

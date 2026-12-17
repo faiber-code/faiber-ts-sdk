@@ -131,3 +131,52 @@ Published content lookup returns a raw `ContentDocument`. Management content/set
 `runAgent` returns SSE text and accepts a stable idempotency key; the generated operation accepts the key in `options.headers`. Agent models/runs require `agent:run`, proposal reads `agent:audit`, and approvals/rejections `agent:apply` (risky approvals also require `agent:approve-risky`). Preserve error events as well as HTTP failures. Media downloads return bytes; uploads use multipart `kind` and `file`, with image/video limits enforced by the service.
 
 SKU, cart items, editor documents, SEO sections, audit metadata, request form data and agent context/diffs remain arbitrary JSON because the backend stores `serde_json::Value`. Their surrounding records and collection envelopes are concrete exported types. Orders require authenticated owners or an admin role; the service computes prices from active variants and enforces stock/payment transitions.
+
+### Reviewing older versions
+
+With the draft detail grant, use `editorialHistory(id, { limit: 20 })` for the revision timeline. Pass the returned `before` number on the next page and stop at null. Fetch only the versions being compared with `contentRevision(id, revision)`. Draft-body access is separate from the title index. Restoring a version still requires the current document ETag and write permission. It creates a new draft and keeps the live version unchanged.
+
+### Reviewed product catalog
+
+Use `catalog.list` for labels only. `catalog.review` requires both
+`modules:product:read` and `modules:product:read_private`. Narrow by date,
+category, status, stock level or pricing issue. Counts reflect the matching
+catalog before paging. Stock and category data depend on separate grants.
+Only variant managers receive private unit costs. Amounts are decimal text.
+
+Pass 1–100 reviewed IDs and batch revisions to `catalog.status` with a fresh
+request UUID and `modules:product:update`. Retry the identical batch if a
+response is lost. After a conflict refresh and review the selection again.
+Product and variant detail changes use a different revision from the
+individual record. `catalog.updateProduct`, `catalog.updateVariant`,
+`catalog.removeProduct` and `catalog.removeVariant` require that detail
+revision. An omitted field stays unchanged. Null clears a product location,
+description or photo on current services.
+
+`catalog.storefront({country,province,city})` accepts codes from the
+configured location directory. Omit a level to skip its search filter.
+
+The receipt-enabled catalog supports `catalog.createProduct(key, input)` and
+`catalog.createVariant(productId, key, input)`. Use a fresh opaque key per
+create. After a lost response, repeat only the original request with that same
+key. A changed input, deleted record or later edit produces a conflict. Read
+the current record before proceeding. Deploy the catalog receipt migration and
+service handlers before enabling retries. A variant SKU patch on that service
+merges object keys and removes explicitly null attributes.
+
+### Reusable page blocks
+
+PageBlocks is available on api.blocks for products, posts and categories.
+Read the ordered list and open a placement with get. Each response contains a
+revision covering the page, order and linked bodies. All writes require that
+revision and an opaque UUID request_id. Reuse an identical request on transport
+failure. After a conflict refresh the page and review the change again.
+
+Use library and source to choose a saved text for link. Use makeIndependent
+to edit a shared block on one page. detach preserves the underlying text.
+history returns saved metadata and version retrieves one previous text for
+review. The service requires content:read_private plus the corresponding host
+permissions. A text editor also needs content:update and a matching record
+scope. Linking, copying and detaching require distinct grants.
+
+You can write unplaced text with `blocks.createSource`. Call `impact` before editing, synchronizing or deleting a block. Use its `review` proof with a distinct `request_id`. Keep the same request ID only when recovering an uncertain result with the exact same inputs. `reviseSource` and `removeSource` require unplaced text. `syncSource` requires the confirmed placement count, `content:sync`, edit access to the text and update access on every host. Every affected page receives its own version. Use `sourceHistory` and `sourceVersion` for text saved through the library. `destinations` searches eligible pages that do not yet contain the block.

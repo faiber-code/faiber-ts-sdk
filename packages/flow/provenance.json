@@ -1,26 +1,27 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-flow",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "flow": {
       "directory": "infera-flow",
-      "revision": "a9a0f523379733ecbdec07d4ebf43dda67fee767"
+      "revision": "e7fdb5e3cfec75488af3c944e56fbca0740b44bd"
     }
   },
   "package_source_sha256": {
-    "packages/flow/src/index.ts": "0a16ef38f66c01b6c1dacf5d99545c5a4c16196ae3d27cc54e1a0897e7099892",
-    "packages/flow/src/operations.ts": "abe5f8236170b48da69187bc301432bce91131c5306c5bfe0386648166973367",
-    "packages/flow/src/operations.types.ts": "135caacafa7c1642f3436e9c059436b0c02a866dac87561641807d5bb9bb8846",
-    "packages/flow/src/types.ts": "166900d0963f35a50b926b4b50a8f5cb88bc22c24fb988db685bee34b50a7786"
+    "packages/flow/src/automations.ts": "154ad0cdf845cbf6f3456d252021b662d5c04a865a4987ad3bd4f90df7f6d06a",
+    "packages/flow/src/index.ts": "6c9636973372397b3c47e4f1a7f89132fe99265d74a1004b7491436c97cb6599",
+    "packages/flow/src/operations.ts": "1ffa0173f31596d8589b8edce9880aa960940aa8075f5f9a05fa7bab414d57f8",
+    "packages/flow/src/operations.types.ts": "3414d7b3153037d3d8892100e89e7b08df251e974efd75327e14b1e749efb480",
+    "packages/flow/src/types.ts": "fab82274611ffae0f75ddac832e815c5983b491f00e1e95b23857e3729951555"
   },
   "capability_review_sha256": "2c12bcd97ab289ee2d049f7b55845a54789f704084c9511ce59c15e7348548e2",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 18,
-    "sha256": "0299549642c7a2a0a1067a2f92118d0420bb00db73d1c199be80633189073878"
+    "operation_count": 28,
+    "sha256": "662fb237def4cb0777161d922c639a9fe5498c556a241dd1dfda860d49607c62"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

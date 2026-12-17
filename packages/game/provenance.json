@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-game-sdk",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "state": {
       "directory": "infera-state",
-      "revision": "b8d3bfa828878a979a8c8765285bfd3899965bd4"
+      "revision": "0c3007603c41e060b6de17276b1ef2cbbe0ce22d"
     }
   },
   "package_source_sha256": {
@@ -20,8 +20,8 @@
     "packages/game/src/wasm.ts": "bfc9a8733dcfd107c104a5162e4e7e1623fe07600b4cde11b8b2a72b1f5b8570"
   },
   "capability_review_sha256": null,
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "local-game-runtime-with-state-transport"
   },

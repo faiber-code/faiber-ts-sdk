@@ -2,11 +2,14 @@ import type { JsonObject, JsonValue, QueryParams } from "@faiber/sdk-core";
 
 /** Required Rust APIResponse fields; transport failures use AxiosError. */
 export interface PaymentEnvelope<T> { status: string; message: string; data: T; }
-export type GatewayProvider = "zarinpal" | "parsian" | "aqayepardakht" | "mock";
+export type GatewayProvider = "zarinpal" | "parsian" | "aqayepardakht" | "mock" | "vandar";
 export type GatewayStatus = "active" | "inactive";
 export type PaymentTransactionStatus = "pending" | "accepted" | "rejected" | "cancelled";
 /** Opaque encrypted/provider-defined options; never use this field as editable credentials. */
 export interface Gateway {
+  revision?: string;
+  configured?: boolean;
+  routing?: {services:string[];callback_origins:string[];strict_service:boolean}|null;
   id: number;
   name: string;
   provider: GatewayProvider;
@@ -42,8 +45,12 @@ export interface GatewayListQuery extends QueryParams {
 }
 export interface GatewayOption { id: number; name: string; provider: GatewayProvider; }
 export interface Transaction {
+  revision?: string;
+  can_verify?: boolean;
+  can_reject?: boolean;
   uuid: string;
   amount: number;
+  amount_unit?: "IRR" | null;
   gateway_id: number;
   gateway: GatewayOption | null;
   description: string | null;
@@ -81,18 +88,56 @@ export interface TransactionListData {
   gateways: GatewayOption[];
 }
 export interface TransactionStatusData { status: PaymentTransactionStatus; }
-/** Positive integer amount in configured service units; this contract declares no currency field. */
-export interface CreatePaymentInput {
+/** Legacy checkout uses configured service units. Selected checkout uses an explicit integer IRR amount. */
+export interface PaymentInput {
   amount: number;
   service_name: string;
   description?: string | null;
-  callback_url?: string | null;
   service_model: string;
   service_id: string;
   queue_name: string;
+}
+export interface LegacyPaymentInput extends PaymentInput {
+  gateway_id?: null;
+  amount_unit?: null;
+  callback_url?: string | null;
   idempotency_key?: string | null;
 }
-export interface PaymentResult { transaction: string; redirect_url: string; }
+export interface SelectedPaymentInput extends PaymentInput {
+  gateway_id: number;
+  amount_unit: "IRR";
+  callback_url: string;
+  idempotency_key: string;
+}
+export type CreatePaymentInput = LegacyPaymentInput | SelectedPaymentInput;
+export type CheckoutAction = { type: "redirect"; url: string };
+export interface PaymentResult {
+  transaction: string;
+  redirect_url: string;
+  /** Older servers return only redirect_url. */
+  next_action?: CheckoutAction;
+}
+export interface CheckoutGatewayQuery extends QueryParams {
+  service_name: string;
+  callback_origin: string;
+}
+export interface CheckoutGateway {
+  gateway_id: number;
+  name: string;
+  provider: "vandar";
+  channels: "online"[];
+  amount_unit: "IRR";
+  minimum_amount: number;
+  capabilities: ("redirect" | "inquire" | "verify")[];
+}
+export interface PaymentInquiry {
+  transaction: string;
+  provider: "vandar";
+  local_status: PaymentTransactionStatus | null;
+  provider_status: "awaiting_verification" | "verified" | "expired" | "failed";
+}
+export type CheckoutGatewaysResponse = PaymentEnvelope<CheckoutGateway[]>;
+export type PaymentInquiryResponse = PaymentEnvelope<PaymentInquiry>;
 export interface PaymentLabelValue { value: string; label: string; }
 export interface GatewayOptions { providers: PaymentLabelValue[]; statuses: PaymentLabelValue[]; }
 export interface DailyIncome { date: string; amount: number; }

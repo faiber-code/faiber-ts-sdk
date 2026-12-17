@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-drm",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "drm": {
       "directory": "infera-drm",
-      "revision": "31d8ace56b1f65c789415bb4bfb9f6da6678b1a2"
+      "revision": "155e1c72b4361ea1b1613a5b2f85e9eccbabd759"
     }
   },
   "package_source_sha256": {
-    "packages/drm/src/index.ts": "dfdb37fb188d148d8dcb97d9a943a7695ec75b8aecdfed4cc740e57dba2e4b95",
-    "packages/drm/src/operations.ts": "5ffb79aadebf85042bb5679a4d294013d0d4cc3f74c4982883c4ad12ba933eeb",
-    "packages/drm/src/operations.types.ts": "eee8afbc852d3b43cc4500af8aad3a22b52be90469a3572d364cd13793d58a92",
-    "packages/drm/src/types.ts": "c04fa061186c42ad5d12c161215cc7fcc8f192d7bca0435930dfe4eaaaafc5fe",
-    "packages/drm/src/wire.types.ts": "9c3984b2896d52fce3d21d77343fef1d5e86304b3758ea18bc0342f6dfcc739c"
+    "packages/drm/src/index.ts": "dd84b917375662bb7c235ee64ab07594ab5be13d51868976579ee85afdd117df",
+    "packages/drm/src/operations.ts": "d948e8c253311998314df91443db5924ed647bc9afcbe8afb4a1a24e75c0328e",
+    "packages/drm/src/operations.types.ts": "ce99e8b45dbdfbe8fc25c4fe9af5adeb3301163f4df384d8e7526ace2d35b52b",
+    "packages/drm/src/types.ts": "d98716af8e9d439e96c9c37aaf9095b7e877f5b339b84470e096abba47dc84bc",
+    "packages/drm/src/wire.types.ts": "04b1e3d7e9be00df265cd2d7e4a80cdb8c8047559c33c1661aacaccbe315a73e"
   },
   "capability_review_sha256": "e2e8fcfe2ddb596976f05d8e43e40f233909001db12147074df69575aa5bc4c9",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 96,
-    "sha256": "6ad0ad9c651c7ec1677f3f28ef4c14b156ab805b248e0f8d1c5793108700a62f"
+    "operation_count": 99,
+    "sha256": "2bc49a916395923269fa927174356f2f2b9acb5dd2eab343c1a8fffa7b6a7527"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

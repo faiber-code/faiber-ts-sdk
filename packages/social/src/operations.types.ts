@@ -154,8 +154,48 @@ export type AdminRevokeRestrictionPostInput = import("./admin.types.js").SocialA
 /** Backend response type: Value. */
 export type AdminRevokeRestrictionPostResponse = import("./admin.types.js").SocialAdminResponse<import("./admin.types.js").SocialAdminRestrictionRevoked>;
 
+/** Backend response type: api. */
+export type ReviewDetailGetApiV1AdminSocialReviewContentKindIdResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["detail"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ReviewMediaGetApiV1AdminSocialReviewContentPostIdMediaAssetIdResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["media"]>>["data"];
+
+/** Backend request type: Search. */
+export type ReviewSearchPostApiV1AdminSocialReviewContentSearchInput = import("./reviews.js").ReviewSearch;
+/** Backend response type: api. */
+export type ReviewSearchPostApiV1AdminSocialReviewContentSearchResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["search"]>>["data"];
+
+/** Backend request type: Decision. */
+export type ReviewDecidePostInput = import("./reviews.js").ReviewDecision;
+/** Backend response type: api. */
+export type ReviewDecidePostResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["decide"]>>["data"];
+
+/** Backend response type: api. */
+export type ReviewDetailGetApiV1AdminSocialReviewPendingKindIdResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["detail"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type ReviewMediaGetApiV1AdminSocialReviewPendingPostIdMediaAssetIdResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["media"]>>["data"];
+
+/** Backend request type: Search. */
+export type ReviewSearchPostApiV1AdminSocialReviewPendingSearchInput = import("./reviews.js").ReviewSearch;
+/** Backend response type: api. */
+export type ReviewSearchPostApiV1AdminSocialReviewPendingSearchResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["search"]>>["data"];
+
+/** Backend response type: api. */
+export type ReviewDetailGetApiV1AdminSocialReviewReportsKindIdResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["detail"]>>["data"];
+
+/** Backend request type: Search. */
+export type ReviewSearchPostApiV1AdminSocialReviewReportsSearchInput = import("./reviews.js").ReviewSearch;
+/** Backend response type: api. */
+export type ReviewSearchPostApiV1AdminSocialReviewReportsSearchResponse = Awaited<ReturnType<import("./reviews.js").SocialReviews["search"]>>["data"];
+
 /** Backend response type: Value. */
 export type AdminSettingsGetResponse = import("./admin.types.js").SocialAdminResponse<import("./admin.types.js").SocialAdminSettings>;
+
+/** Backend query type: Range. */
+export type AdminReportGetQuery = {edges: string};
+/** Backend response type: Value. */
+export type AdminReportGetResponse = Awaited<ReturnType<import("./index.js").SocialApi["activity"]>>["data"];
 
 /** Backend response type: SessionIdentity. */
 export type ApiSelfIdentityGetResponse = import("./types.js").SocialSessionIdentityResponse;

@@ -111,9 +111,13 @@ export type CommunityProxyGetApiV1CommunityGiftsResponse = import("./community.j
 /** Backend response type: raw-response. */
 export type CommunityProxyGetApiV1CommunityMeResponse = import("./community.js").CommunityResponse<import("./community.js").CommunitySelf>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityMeAnalyzeInput = import("./community.js").CommunityAnalysisInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityMeAnalyzeResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityAnalysis>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityMePublishInput = import("./community.js").CommunityVisibilityInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityMePublishResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityVisibility>;
 
@@ -128,15 +132,23 @@ export type CommunityProxyGetApiV1CommunityPeopleResponse = import("./community.
 /** Backend response type: raw-response. */
 export type CommunityProxyGetApiV1CommunityPeopleIdResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityPerson>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityPeopleIdAskInput = import("./community.js").CommunityQuestionInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityPeopleIdAskResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityAnswer>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityPeopleIdBlockInput = import("./community.js").CommunityToggleInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityPeopleIdBlockResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityBlock>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityPeopleIdGiftsInput = import("./community.js").CommunityGiftInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityPeopleIdGiftsResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityGiftReceipt>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityPeopleIdInterestInput = import("./community.js").CommunityToggleInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityPeopleIdInterestResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityInterest>;
 
@@ -145,15 +157,23 @@ export type CommunityProxyGetApiV1CommunityPeopleIdMessagesQuery = import("./com
 /** Backend response type: raw-response. */
 export type CommunityProxyGetApiV1CommunityPeopleIdMessagesResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityMessagePage>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityPeopleIdMessagesInput = import("./community.js").CommunityMessageInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityPeopleIdMessagesResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityMessage>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDeleteInput = import("./community.js").CommunityMessageDeleteInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdDeleteResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityMessage>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEditInput = import("./community.js").CommunityMessageEditInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdEditResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityMessage>;
 
+/** Backend request type: multipart/form-data. */
+export type CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReactionInput = import("./community.js").CommunityMessageReactionInput;
 /** Backend response type: raw-response. */
 export type CommunityProxyPostApiV1CommunityPeopleIdMessagesMessageIdReactionResponse = import("./community.js").CommunityResponse<import("./community.js").CommunityMessage>;
 
@@ -513,6 +533,8 @@ export type RoutesAdminAdjustPostResponse = Awaited<ReturnType<import("./integra
 export interface RoutesCheckoutPostInput extends JsonObject {
   "plan": string;
   "amount_toman"?: number | null;
+  "activate_reserved"?: string | null;
+  "expected_until"?: string | null;
   "request_id": string;
 }
 /** Backend response type: Value. */
@@ -527,6 +549,9 @@ export type RoutesRedeemPostResponse = import("./types.js").TaskResponse<import(
 
 /** Backend response type: Value. */
 export type RoutesGiftPostResponse = import("./types.js").TaskResponse<import("./wire.types.js").PlanGiftToken>;
+
+/** Backend response type: Value. */
+export type RoutesActivatePostResponse = import("./types.js").TaskResponse<{ status:string }>;
 
 /** Backend response type: MemoryLimits. */
 export type RoutesCatalogGetApiV1PlansMemoryLimitsResponse = import("./types.js").TaskResponse<import("./collaboration.js").PlanMemoryLimits>;
@@ -566,6 +591,9 @@ export type RoutesGetProjectGetResponse = import("./types.js").TaskResponse<impo
 export type RoutesUpdateProjectPatchInput = import("./types.js").UpdateProjectInput;
 /** Backend response type: raw-response. */
 export type RoutesUpdateProjectPatchResponse = import("./types.js").TaskResponse<import("./types.js").Project>;
+
+/** Backend response type: raw-response. */
+export type RoutesOptionsGetResponse = Awaited<ReturnType<import("./board.js").TaskBoard["accessOptions"]>>["data"];
 
 /** Backend response type: Workflow. */
 export type RoutesGetGetApiV1ProjectsIdBoardWorkflowResponse = import("./types.js").TaskResponse<import("./collaboration.js").BoardWorkflow>;
@@ -853,6 +881,34 @@ export interface RoutesUpdateTeamPatchInput extends JsonObject {
 /** Backend response type: raw-response. */
 export type RoutesUpdateTeamPatchResponse = import("./types.js").TaskResponse<import("./wire.types.js").Team>;
 
+/** Backend query type: Period. */
+export interface RoutesMetricsGetApiV1WorkBoardIdStatisticsQuery extends QueryParams {
+  "edges": string;
+  "mine"?: boolean;
+}
+/** Backend response type: raw-response. */
+export type RoutesMetricsGetApiV1WorkBoardIdStatisticsResponse = Awaited<ReturnType<import("./board.js").TaskBoard["statistics"]>>["data"];
+
+/** Backend request type: Search. */
+export interface RoutesSearchPostApiV1WorkBoardSearchInput extends JsonObject {
+  "project_id"?: string | null;
+  "parent_id"?: string | null;
+  "mine": boolean;
+  "q"?: string | null;
+  "priority"?: string | null;
+  "focus"?: string | null;
+  "page"?: number | null;
+  "size"?: number | null;
+  "board": boolean;
+  "sort"?: string | null;
+  "lane"?: string | null;
+  "basis"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type RoutesSearchPostApiV1WorkBoardSearchResponse = Awaited<ReturnType<import("./board.js").TaskBoard["search"]>>["data"];
+
 /** Backend query type: WorkItemListQuery. */
 export interface RoutesListWorkItemsGetQuery extends QueryParams {
   "cursor"?: string | null;
@@ -876,6 +932,10 @@ export type RoutesCreateWorkItemPostResponse = import("./types.js").TaskResponse
 /** Backend response type: no-content. */
 export type RoutesRemoveWorkItemDeleteResponse = import("./wire.types.js").DeletedWorkItemResponse;
 
+/** Backend query type: WorkItemDetailQuery. */
+export interface RoutesGetWorkItemGetQuery extends QueryParams {
+  "cursor"?: string | null;
+}
 /** Backend response type: raw-response. */
 export type RoutesGetWorkItemGetResponse = import("./types.js").TaskResponse<import("./types.js").WorkItem>;
 
@@ -918,11 +978,14 @@ export interface RoutesListCommentsGetResponseItemAttachments extends JsonObject
   "filename": string;
   "content_type": string;
   "size_bytes": number;
+  "source_page_path"?: string | null;
+  "source_page_url"?: string | null;
   "status": string;
   "purpose": string;
   "version": number;
 }
 export interface RoutesListCommentsGetResponseItem extends JsonObject {
+  "source_author_name"?: string | null;
   "id": string;
   "work_item_id": string;
   "author_id": string;
@@ -944,6 +1007,16 @@ export interface RoutesCreateCommentPostInput extends JsonObject {
 }
 /** Backend response type: raw-response. */
 export type RoutesCreateCommentPostResponse = import("./types.js").TaskResponse<import("./types.js").Comment>;
+
+/** Backend response type: no-content. */
+export type RoutesRemoveCommentDeleteResponse = void;
+
+/** Backend request type: UpdateComment. */
+export interface RoutesUpdateCommentPatchInput extends JsonObject {
+  "body": string;
+}
+/** Backend response type: raw-response. */
+export type RoutesUpdateCommentPatchResponse = Awaited<ReturnType<import("./index.js").TaskApi["updateComment"]>>["data"];
 
 /** Backend query type: CommentPageQuery. */
 export interface RoutesCommentPageGetQuery extends QueryParams {

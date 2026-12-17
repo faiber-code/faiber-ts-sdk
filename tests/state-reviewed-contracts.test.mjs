@@ -7,7 +7,7 @@ import { stateReviewedOperationContracts } from '../scripts/state-reviewed-opera
 
 test('State source review inventories every mounted operation, including two upgrades', () => {
   const routes = JSON.parse(readFileSync(new URL('../service-contracts.json', import.meta.url))).state;
-  assert.equal(routes.length, 45);
+  assert.equal(routes.length, 57);
   assert.deepEqual(Object.keys(stateReviewedOperationContracts).sort(), routes.map(route => `state:${route.method} ${route.path}`).sort());
   assert.equal(Object.values(stateReviewedOperationContracts).filter(value => value.websocket).length, 2);
   for (const contract of Object.values(stateReviewedOperationContracts)) {

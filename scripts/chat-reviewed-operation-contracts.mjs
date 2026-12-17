@@ -1,5 +1,9 @@
+import { studioOperationContracts } from "./chat-studio-contracts.mjs";
 // Direct immutable Chat source review at 03dd17ad3a1f6a36f5b6ad42e8e11729b44ebc55. Native verification pending.
 export const chatReviewedOperationContracts = {
+  ...studioOperationContracts,
+  // Adding a second cancel handler must not change the existing connector API.
+  "chat:POST /api/v1/connector-actions/{id}/cancel": {methodName:"routesCancelPost",typeBase:"RoutesCancelPost"},
   "chat:GET /health": {
     "purpose": "Read public process liveness/version/Agentic execution identity; this does not probe database readiness.",
     "auth": "public process liveness"

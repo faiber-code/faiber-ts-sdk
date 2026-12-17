@@ -1,3 +1,6 @@
+import {actionIdentifier} from "./durable.js";
+import {readManageAgentProgress, type ManageAgentProgress} from "./progress.js";
+import {readManageActionAdmission} from "./review.js";
 import {ManageActionOperations} from "./operations.js";
 import type * as D from "./durable.types.js";
 import {
@@ -82,7 +85,11 @@ export class ManageApi extends ServiceApi {
   /** Latest50 durable summaries for this thread; no invented cursor or payload history. */
   listAgentActions(threadId: string, options?: RequestOptions) { return this.operations.listAgentActions(threadId,options); }
   /** Loads the persisted record before review; see operations.getAgentAction for authority/errors. */
-  getAgentAction(threadId: string, actionId: string, options?: RequestOptions) { return this.operations.getAgentAction(threadId,actionId,options); }
+  getAgentAction(threadId: string, actionId: string, options?: RequestOptions) { return this.operations.getAgentAction(threadId,actionId,options).then(response => {
+    const admission = readManageActionAdmission(response.data.admission);
+    if (admission) response.data.admission = admission;
+    return response;
+  }); }
   /** Send the reviewed version/hash and caller-owned UUID.409 requires fresh review, never rebase. */
   reviewAgentAction(threadId: string, actionId: string, input: D.ManageAgentActionReviewInput, options?: RequestOptions<D.ManageAgentActionReviewInput>) { return this.operations.reviewAgentAction(threadId,actionId,input,options); }
   /** Server executes its saved payload. Preserve exact UUID/body after unknown outcome; never target retry. */
@@ -123,7 +130,7 @@ export class ManageApi extends ServiceApi {
     return this.client.get<T.ManageServiceHealthResponse>("/api/v1/health/services", undefined, options);
   }
 
-  /** Lists Agentic cloud model options and the user-configurable Ollama model contract. */
+  /** Lists selectable cloud models for the signed-in operator. */
   listAgentModels(options?: RequestOptions) {
     return this.client.get<T.ManageAgentModelsResponse>("/api/v1/agent/models", undefined, options);
   }
@@ -162,7 +169,22 @@ export class ManageApi extends ServiceApi {
     return this.client.get<T.ManageAgentThreadResponse[]>("/api/v1/agent/chat/threads", query, options);
   }
 
-  /** Gets durable messages for one Agentic thread, including snapshot change metadata when present. */
+  /** Read the status of an interrupted turn without replaying the prompt. Requires signed
+   * project access and agents.run. Use the same thread, advance after, and match the original
+   * client_message_id UUID. HTTP 403/404/502 or an absent event never proves a turn failed. */
+  getAgentProgress(threadId: string, after = 0, options?: RequestOptions) {
+    actionIdentifier(threadId);
+    if (!Number.isSafeInteger(after) || after < 0) throw new RangeError("Invalid Manage progress cursor");
+    return this.client.get<ManageAgentProgress>(
+      "/api/v1/agent/threads/" + encodeURIComponent(threadId) + "/progress",
+      {after}, options,
+    ).then(response => {
+      response.data = readManageAgentProgress(response.data, threadId, after);
+      return response;
+    });
+  }
+
+  /** Gets durable messages belonging to this user and project. */
   getAgentMessages(threadId: string, options?: RequestOptions) {
     return this.client.get<T.ManageAgentMessage[]>(
       `/api/v1/agent/ide/threads/${encode(threadId)}/messages`,
@@ -268,3 +290,7 @@ export * from "@faiber/sdk-core";
 
 export * from "./durable.types.js";
 export {ManageActionOperations} from "./operations.js";
+
+export * from "./review.js";
+
+export * from "./progress.js";

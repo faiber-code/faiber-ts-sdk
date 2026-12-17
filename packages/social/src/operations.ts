@@ -412,6 +412,112 @@ export class SocialOperations extends ServiceApi {
     return this.client.request<T.AdminRevokeRestrictionPostResponse, T.AdminRevokeRestrictionPostInput>({ ...options, method: "POST", url: `/api/v1/admin/social/restrictions/${encodeURIComponent(id)}/revoke`, data: data });
   }
   /**
+   * Use SocialReviews.detail through the authenticated social service and retain the complete response.
+   * Calls `GET /api/v1/admin/social/review/content/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:content:read.
+   */
+  reviewDetailGetApiV1AdminSocialReviewContentKindId(kind: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ReviewDetailGetApiV1AdminSocialReviewContentKindIdResponse>({ ...options, method: "GET", url: `/api/v1/admin/social/review/content/${encodeURIComponent(kind)}/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Use SocialReviews.media through the authenticated social service and retain the complete response.
+   * Calls `GET /api/v1/admin/social/review/content/post/{id}/media/{asset_id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param assetId Backend path identifier `asset_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:content:read.
+   */
+  reviewMediaGetApiV1AdminSocialReviewContentPostIdMediaAssetId(id: Identifier, assetId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ReviewMediaGetApiV1AdminSocialReviewContentPostIdMediaAssetIdResponse>({ ...options, method: "GET", url: `/api/v1/admin/social/review/content/post/${encodeURIComponent(id)}/media/${encodeURIComponent(assetId)}`, responseType: "arraybuffer" });
+  }
+  /**
+   * Use SocialReviews.search through the authenticated social service and retain the complete response.
+   * Calls `POST /api/v1/admin/social/review/content/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:content:read.
+   */
+  reviewSearchPostApiV1AdminSocialReviewContentSearch(data: T.ReviewSearchPostApiV1AdminSocialReviewContentSearchInput, options?: RequestOptions<T.ReviewSearchPostApiV1AdminSocialReviewContentSearchInput>) {
+    return this.client.request<T.ReviewSearchPostApiV1AdminSocialReviewContentSearchResponse, T.ReviewSearchPostApiV1AdminSocialReviewContentSearchInput>({ ...options, method: "POST", url: `/api/v1/admin/social/review/content/search`, data: data });
+  }
+  /**
+   * Use SocialReviews.decide through the authenticated social service and retain the complete response.
+   * Calls `POST /api/v1/admin/social/review/decisions/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:moderate.
+   */
+  reviewDecidePost(kind: Identifier, id: Identifier, data: T.ReviewDecidePostInput, options?: RequestOptions<T.ReviewDecidePostInput>) {
+    return this.client.request<T.ReviewDecidePostResponse, T.ReviewDecidePostInput>({ ...options, method: "POST", url: `/api/v1/admin/social/review/decisions/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`, data: data });
+  }
+  /**
+   * Use SocialReviews.detail through the authenticated social service and retain the complete response.
+   * Calls `GET /api/v1/admin/social/review/pending/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:moderation:review or social:moderate.
+   */
+  reviewDetailGetApiV1AdminSocialReviewPendingKindId(kind: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ReviewDetailGetApiV1AdminSocialReviewPendingKindIdResponse>({ ...options, method: "GET", url: `/api/v1/admin/social/review/pending/${encodeURIComponent(kind)}/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Use SocialReviews.media through the authenticated social service and retain the complete response.
+   * Calls `GET /api/v1/admin/social/review/pending/post/{id}/media/{asset_id}` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param assetId Backend path identifier `asset_id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:moderation:review or social:moderate.
+   */
+  reviewMediaGetApiV1AdminSocialReviewPendingPostIdMediaAssetId(id: Identifier, assetId: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ReviewMediaGetApiV1AdminSocialReviewPendingPostIdMediaAssetIdResponse>({ ...options, method: "GET", url: `/api/v1/admin/social/review/pending/post/${encodeURIComponent(id)}/media/${encodeURIComponent(assetId)}`, responseType: "arraybuffer" });
+  }
+  /**
+   * Use SocialReviews.search through the authenticated social service and retain the complete response.
+   * Calls `POST /api/v1/admin/social/review/pending/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:moderation:review or social:moderate.
+   */
+  reviewSearchPostApiV1AdminSocialReviewPendingSearch(data: T.ReviewSearchPostApiV1AdminSocialReviewPendingSearchInput, options?: RequestOptions<T.ReviewSearchPostApiV1AdminSocialReviewPendingSearchInput>) {
+    return this.client.request<T.ReviewSearchPostApiV1AdminSocialReviewPendingSearchResponse, T.ReviewSearchPostApiV1AdminSocialReviewPendingSearchInput>({ ...options, method: "POST", url: `/api/v1/admin/social/review/pending/search`, data: data });
+  }
+  /**
+   * Use SocialReviews.detail through the authenticated social service and retain the complete response.
+   * Calls `GET /api/v1/admin/social/review/reports/{kind}/{id}` through the shared IDP-aware Faiber client.
+   * @param kind Backend path identifier `kind`.
+   * @param id Backend path identifier `id`.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:reports:manage.
+   */
+  reviewDetailGetApiV1AdminSocialReviewReportsKindId(kind: Identifier, id: Identifier, options?: RequestOptions) {
+    return this.client.request<T.ReviewDetailGetApiV1AdminSocialReviewReportsKindIdResponse>({ ...options, method: "GET", url: `/api/v1/admin/social/review/reports/${encodeURIComponent(kind)}/${encodeURIComponent(id)}` });
+  }
+  /**
+   * Use SocialReviews.search through the authenticated social service and retain the complete response.
+   * Calls `POST /api/v1/admin/social/review/reports/search` through the shared IDP-aware Faiber client.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:reports:manage.
+   */
+  reviewSearchPostApiV1AdminSocialReviewReportsSearch(data: T.ReviewSearchPostApiV1AdminSocialReviewReportsSearchInput, options?: RequestOptions<T.ReviewSearchPostApiV1AdminSocialReviewReportsSearchInput>) {
+    return this.client.request<T.ReviewSearchPostApiV1AdminSocialReviewReportsSearchResponse, T.ReviewSearchPostApiV1AdminSocialReviewReportsSearchInput>({ ...options, method: "POST", url: `/api/v1/admin/social/review/reports/search`, data: data });
+  }
+  /**
    * Read configuration-presence flags and capability contract version. This does not disclose secrets or prove they are valid.
    * Calls `GET /api/v1/admin/social/settings` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -420,6 +526,17 @@ export class SocialOperations extends ServiceApi {
    */
   adminSettingsGet(options?: RequestOptions) {
     return this.client.request<T.AdminSettingsGetResponse>({ ...options, method: "GET", url: `/api/v1/admin/social/settings` });
+  }
+  /**
+   * Use SocialApi.activity through the authenticated social service and retain the complete response.
+   * Calls `GET /api/v1/admin/social/statistics/activity` through the shared IDP-aware Faiber client.
+   * @param params Typed query parameters; omitted members retain backend defaults.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: social:analytics:read.
+   */
+  adminReportGet(params?: T.AdminReportGetQuery, options?: RequestOptions) {
+    return this.client.request<T.AdminReportGetResponse>({ ...options, method: "GET", url: `/api/v1/admin/social/statistics/activity`, params });
   }
   /**
    * Read the middleware-derived current user UUID, roles and permissions.

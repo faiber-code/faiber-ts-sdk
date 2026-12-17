@@ -47,10 +47,11 @@ export function sourceIndex(original, path) {
   const source = productionRust(original), code = maskRust(source);
   const line = offset => source.slice(0, offset).split('\n').length;
   const functions = [], models = [];
+  const signatures = code.replace(/\[[^\[\]{};]*;\s*\d+\s*\]/g, s=>s.replace(';',' '));
   for (const match of code.matchAll(/\b(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)\s*(?:<[^{};]*?>)?\s*\(/g)) {
     const paramsStart = code.indexOf('(', match.index), paramsEnd = balancedEnd(code, paramsStart, '(', ')');
     if (paramsEnd < 0) continue;
-    const bodyStart = code.indexOf('{', paramsEnd), semicolon = code.indexOf(';', paramsEnd);
+    const bodyStart = code.indexOf('{', paramsEnd), semicolon = signatures.indexOf(';', paramsEnd);
     if (bodyStart < 0 || (semicolon >= 0 && semicolon < bodyStart)) continue;
     const end = balancedEnd(code, bodyStart);
     if (end < 0) throw new Error(`Unbalanced function ${path}:${line(match.index)}`);

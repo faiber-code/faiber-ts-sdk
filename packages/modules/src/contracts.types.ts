@@ -13,7 +13,7 @@ export interface WebsiteFormsReady { ready:true }
 
 /** JSON settings sections intentionally accept arbitrary backend JSON; locales is also stored and accepted as serde_json::Value. */
 export interface ModulesSettingsWire { id:number; title:string; locales:import('@faiber/sdk-core').JsonValue; timezone:string; currency:string; contact:import('@faiber/sdk-core').JsonValue; seo_defaults:import('@faiber/sdk-core').JsonValue; checkout_rules:import('@faiber/sdk-core').JsonValue; delivery:import('@faiber/sdk-core').JsonValue; etag:string; updated_at:string }
-export interface ModulesPublicRoutesResponse { service:string; tenancy:string; routes:import('./types.js').ModulesRouteContract[] }
+export interface ModulesPublicRoutesResponse { block_version?:number; catalog_version?:number; site_version?:number; appearance_version?:number; editorial_version?:number; service:string; tenancy:string; routes:import('./types.js').ModulesRouteContract[] }
 /** Forwarded model pricing is owned by Agentic and intentionally dynamic JSON. */
 export interface ModulesAgentModel { model_ref:string;model:string;provider_id:string;provider_label:string;source:string;available:boolean;pricing:import('@faiber/sdk-core').JsonValue|null }
 export interface ModulesAgentModelCatalog { models:ModulesAgentModel[];billing_authority:string;billing_policy:string|null }
@@ -23,10 +23,10 @@ export interface ModulesFlowIntegration { queue:string;events:ModulesFlowEvent[]
 export type ModulesFlowIntegrationResponse = ApiEnvelope<ModulesFlowIntegration>;
 /** Full SSE text with event/data records and keep-alive comments; caller may supply a streaming Axios adapter through options. */
 export type ModulesAgentRunResponse = string;
-/** Exact owner checkout summary projected by order::checkout::summary; omitted when no storefront checkout exists. */
+/** Checkout summary verified against order::checkout::summary and the local batched order projection; omitted when no storefront checkout exists. */
 export interface ModulesOrderCheckoutSummary { shipping:ShopShippingAddress;shipping_fee:number;total:number;state:string }
 export interface ModulesOrderItem { id:string;order_id:string;variant_id:string;quantity:number;unit_price:string;total_price:string;created_at:string }
-export interface ModulesOrderRecord { checkout?:ModulesOrderCheckoutSummary;id:string;user_id:string;status:number;total:string;items:ModulesOrderItem[];created_at:string;updated_at:string }
+export interface ModulesOrderRecord { etag?:string;fulfillment?:import("./types.js").OrderTrackingStep[];checkout?:ModulesOrderCheckoutSummary;id:string;user_id:string;status:number;total:string;items:ModulesOrderItem[];created_at:string;updated_at:string }
 export interface ModulesOrderPage { orders:ModulesOrderRecord[];page_number:number;page_size:number;total_items:number }
 export type ModulesOrderResponse = ApiEnvelope<ModulesOrderRecord>;
 export type ModulesOrderListResponse = ApiEnvelope<ModulesOrderPage>;

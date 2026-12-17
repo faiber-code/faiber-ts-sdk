@@ -1,3 +1,4 @@
+import { TaskBoard } from "./board.js";
 import {CommunityApi} from "./community.js";
 import {TaskIntegrationsApi} from './integrations.js';
 import {SpaceRewardsApi} from './space-rewards.js';
@@ -17,6 +18,7 @@ const versionOptions = <TData>(version: number, options?: RequestOptions<TData>)
 /** Typed client for every authenticated route mounted by Faiber Tasks. */
 import { TaskOperations } from "./operations.js";
 export class TaskApi extends ServiceApi {
+  readonly board = new TaskBoard(this.client);
   readonly community = new CommunityApi(this.client);
   readonly integrations=new TaskIntegrationsApi(this.client);
   readonly spaceRewards = new SpaceRewardsApi(this.client);
@@ -38,9 +40,9 @@ export class TaskApi extends ServiceApi {
   removeProjectMember(id: Identifier, userId: Identifier, options?: RequestOptions) { return this.client.delete<T.TaskResponse<T.RemovalResult>>(`/api/v1/projects/${encodeURIComponent(id)}/members/${encodeURIComponent(userId)}`, options); }
   /** Read only the authenticated user's reminder on an accessible task; null means never configured. */
   reminder(id: Identifier, options?: RequestOptions) { return this.client.get<T.TaskResponse<T.Reminder|null>>(`/api/v1/work-items/${encodeURIComponent(id)}/reminder`, undefined, options); }
-  /** Save a future user-owned reminder. Use version 0 for first creation, then the returned version; 409 indicates conflict. */
+  /** Save a personal reminder with work_item.read and reminder.save_own. Use version 0 for first creation, then the returned version; 409 indicates conflict. */
   saveReminder(id: Identifier, version: number, data: T.ReminderInput, options?: RequestOptions<T.ReminderInput>) { return this.client.put<T.TaskResponse<T.Reminder>,T.ReminderInput>(`/api/v1/work-items/${encodeURIComponent(id)}/reminder`, data, versionOptions(version, options)); }
-  /** Cancel future deliveries with the reminder's If-Match version. Previously queued notifications remain in Messenger. */
+  /** Cancel future deliveries with work_item.read, reminder.delete_own and the reminder's If-Match version. Previously queued notifications remain in Messenger. */
   removeReminder(id: Identifier, version: number, options?: RequestOptions) { return this.client.delete<T.TaskResponse<T.RemovalResult>>(`/api/v1/work-items/${encodeURIComponent(id)}/reminder`, versionOptions(version, options)); }
 
   /** Gets sandbox-local active plans and expiry dates for up to 100 comma-separated user IDs.
@@ -256,3 +258,5 @@ export * from "./bridge-contracts.js";
 export * from "./community.js";
 
 export * from "./marketplace.js";
+
+export * from "./board.js";

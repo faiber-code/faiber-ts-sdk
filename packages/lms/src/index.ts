@@ -1,3 +1,7 @@
+import { HomeworkLibraryApi } from "./library.js";
+import { TeachingApi } from "./teaching.js";
+import { ClassroomRegisters } from "./register.js";
+import type * as Activity from "./activity.js";
 import { LmsNotificationSettingsApi, LmsEligibleContactsApi } from "./notification-settings.js";
 import { LmsMediaApi } from "./media.js";
 import { InteractiveLearningApi } from "./interactive.js";
@@ -10,6 +14,8 @@ import { LmsOperations } from "./operations.js";
 
 export interface LmsReportResponses {
     teachers: O.ReportTeachersGetResponse;
+    consultants: O.ReportConsultantsGetResponse;
+    courses: O.ReportCoursesGetResponse;
     students: O.ReportStudentsGetResponse;
     classrooms: O.ReportClassroomsGetResponse;
 }
@@ -274,6 +280,35 @@ export class LmsApi extends ServiceApi {
      * The returned Axios response data is the raw SVG string; cache state is available in response headers.
      */
     certificateSvg(code: Identifier, options?: RequestOptions) { return this.operations.certificateRenderCertificateImageGet(code, options); }
+    readonly homeworkLibrary = new HomeworkLibraryApi(this.client);
+    readonly teaching = new TeachingApi(this.client);
+    readonly registers = new ClassroomRegisters(this.client);
+    /** Sparse work and attendance totals without a classroom directory or learner records. */
+    activity(edges: readonly string[], query: Activity.LearningActivityQuery = {}, options?: RequestOptions) {
+        const { mode, classroom_id } = query;
+        return this.client.get<Activity.LearningResponse<Activity.LearningActivityReport>>("/api/v1/reports/activity", { edges: edges.join(","), mode, classroom_id }, options);
+    }
+    /** Both classroom and reporting grants apply. Filters run before pagination. */
+    activityClassrooms(edges: readonly string[], query: Activity.LearningClassroomsQuery = {}, options?: RequestOptions) {
+        const { mode, search, unmarked, page, size } = query;
+        return this.client.get<Activity.LearningResponse<Activity.LearningClassrooms>>("/api/v1/reports/activity/classrooms", { edges: edges.join(","), mode, search, unmarked, page, size }, options);
+    }
+    /** Compare sessions in the selected period. Requires both report and classroom read access. */
+    participation(edges: readonly string[], query: Activity.ParticipationQuery, options?: RequestOptions) {
+        const { by, mode, within, within_id, attention, order, search, page, size } = query;
+        if (edges.length < 2 || edges.length > 101 || edges.some((e, i) => !Number.isFinite(Date.parse(e)) || (i > 0 && Date.parse(e) <= Date.parse(edges[i - 1]!)))) {
+            throw new RangeError("Expected two to 101 increasing calendar boundaries");
+        }
+        if (!!within !== !!within_id || within === by || (by === "student" || within === "student") && (attention === "unmarked" || order === "unmarked")) {
+            throw new RangeError("Invalid participation group or filter");
+        }
+        return this.client.get<Activity.LearningResponse<Activity.ParticipationReport>>("/api/v1/reports/participation", {
+            edges: edges.join(","), by, mode, within, within_id, attention, order, search, page, size
+        }, options);
+    }
+    dashboardFor(mode: Activity.LearningScope, options?: RequestOptions) {
+        return this.client.get<T.DashboardResponse>("/api/v1/dashboard", { mode }, options);
+    }
     dashboard(options?: RequestOptions) { return this.client.get<T.DashboardResponse>("/api/v1/dashboard", undefined, options); }
     /** Lists active classroom-session types in scheduler display order. */
     classroomSessionTypes(options?: RequestOptions) { return this.client.get<T.ClassroomSessionTypesResponse>("/api/v1/classrooms/session-types", undefined, options); }
@@ -323,6 +358,15 @@ export class LmsApi extends ServiceApi {
         };
     }
     courseSessions(id: Identifier, params?: O.CourseIndexSessionGetQuery, options?: RequestOptions) { return this.client.get<T.CourseSessionsResponse>(`/api/v1/courses/${encodeURIComponent(id)}/sessions`, params, options); }
+    /** Atomic PATCH for a host with data.atomic_reorder. Requires lms:course:update or update_own on this course. */
+    reorderCourseSessions(courseId: Identifier, data: T.ReorderCourseSessionsInput, options?: RequestOptions<T.ReorderCourseSessionsInput>) {
+        const ids = new Set(data.expected_ids);
+        if (!ids.size || ids.size !== data.expected_ids.length || ids.size !== data.ordered_ids.length
+            || new Set(data.ordered_ids).size !== ids.size || data.ordered_ids.some(id => !ids.has(id))) {
+            throw new RangeError("ordered_ids must be a permutation of the entire expected order");
+        }
+        return this.client.patch<T.ReorderCourseSessionsResponse, T.ReorderCourseSessionsInput>(`/api/v1/courses/${encodeURIComponent(courseId)}/sessions/reorder`, data, options);
+    }
     /** Returns one course session, including its configured external or DRM video source. */
     courseSession(courseId: Identifier, sessionId: Identifier, options?: RequestOptions) { return this.client.get<T.LmsResponse<T.CourseSession>>(`/api/v1/courses/${encodeURIComponent(courseId)}/sessions/${encodeURIComponent(sessionId)}`, undefined, options); }
     /** Creates a course session with an optional external or DRM video source. */
@@ -331,7 +375,7 @@ export class LmsApi extends ServiceApi {
     updateCourseSession(courseId: Identifier, sessionId: Identifier, data: T.UpdateCourseSessionInput, options?: RequestOptions<T.UpdateCourseSessionInput>) { return this.client.patch<T.LmsResponse<T.CourseSession>, T.UpdateCourseSessionInput>(`/api/v1/courses/${encodeURIComponent(courseId)}/sessions/${encodeURIComponent(sessionId)}`, data, options); }
     addClassroomUser(id: Identifier, data: T.ClassroomUserInput, options?: RequestOptions<T.ClassroomUserInput>) { return this.client.post<T.ClassroomUserResponse, T.ClassroomUserInput>(`/api/v1/classrooms/${encodeURIComponent(id)}/users`, data, options); }
     /** Read the selected aggregate report. Requires lms:report:read; invalid dates and access errors reject with AxiosError. */
-    report<K extends "teachers" | "students" | "classrooms">(kind: K, params?: O.ReportTeachersGetQuery, options?: RequestOptions) {
+    report<K extends keyof LmsReportResponses>(kind: K, params?: O.ReportTeachersGetQuery, options?: RequestOptions) {
         return this.client.get<LmsReportResponses[K]>(`/api/v1/reports/${kind}`, params, options);
     }
     /** Lists active learner academy categories for the authenticated IDP session. */
@@ -381,3 +425,9 @@ export * from "./wire.types.js";
 export * from "./calendar.types.js";
 
 export * from "./display.types.js";
+
+export * from "./activity.js";
+export * from "./register.js";
+
+export * from "./teaching.js";
+export * from "./library.js";

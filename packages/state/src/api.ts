@@ -1,3 +1,4 @@
+import { WorldControl } from "./world-control.js";
 import { StateOperations } from "./operations.js";
 import { StateBotApi } from "./bots.js";
 import { ServiceApi, type RequestOptions } from "@faiber/sdk-core";
@@ -5,6 +6,7 @@ import type * as T from "./types.js";
 
 /** REST control plane for authoritative realtime worlds. Every route requires the shared IDP-authorized organization context. */
 export class StateApi extends ServiceApi {
+  readonly control = new WorldControl(this.client);
   readonly bots = new StateBotApi(this.client);
   readonly operations = new StateOperations(this.client);
   /** Reads the static State process advertisement via `GET /health`. @returns Full Axios response with advertised transports, rulesets and WASM support; no downstream readiness guarantee. @throws AxiosError for unavailable or failed transport responses. */
@@ -15,7 +17,7 @@ export class StateApi extends ServiceApi {
   world(id: string, options?: RequestOptions) { return this.client.get<T.WorldResponse>(`/api/v1/worlds/${encodeURIComponent(id)}`, undefined, options); }
   /** Creates a world via `POST /api/v1/worlds`. @param data Typed world schema and optional runtime configuration. @returns Full typed Axios response. @throws AxiosError for validation, authorization, or transport failures. */
   createWorld(data: T.CreateWorldInput, options?: RequestOptions<T.CreateWorldInput>) { return this.client.post<T.WorldResponse, T.CreateWorldInput>("/api/v1/worlds", data, options); }
-  /** Updates mutable world configuration via `PUT /api/v1/worlds/{id}`. @param id World UUID. @param data Typed partial update. @returns Full typed Axios response. @throws AxiosError for validation, not-found, authorization, or transport failures. */
+  /** For conditional editing prefer control.reviseWorld. Updates mutable world configuration via `PUT /api/v1/worlds/{id}`. @param id World UUID. @param data Typed partial update. @returns Full typed Axios response. @throws AxiosError for validation, not-found, authorization, or transport failures. */
   updateWorld(id: string, data: T.UpdateWorldInput, options?: RequestOptions<T.UpdateWorldInput>) { return this.client.put<T.WorldResponse, T.UpdateWorldInput>(`/api/v1/worlds/${encodeURIComponent(id)}`, data, options); }
   /** Lists rooms via `GET /api/v1/worlds/{worldId}/rooms`. @param worldId World UUID. @returns Full Axios response with typed rooms. @throws AxiosError for authorization, not-found, or transport failures. */
   rooms(worldId: string, options?: RequestOptions) { return this.client.get<T.RoomListResponse>(`/api/v1/worlds/${encodeURIComponent(worldId)}/rooms`, undefined, options); }

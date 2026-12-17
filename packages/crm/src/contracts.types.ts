@@ -5,7 +5,7 @@ export type CrmTaskPriority = "low" | "normal" | "high" | "urgent";
 export type CrmTaskStatus = "open" | "in_progress" | "completed" | "cancelled";
 export type CrmActivityCreateType = "note" | "call" | "email" | "meeting" | "demo" | "message";
 export type CrmContactLifecycle = "active" | "inactive" | "do_not_contact";
-export type CrmLeadStatus = "new" | "working" | "qualified" | "disqualified" | "converted";
+export type CrmLeadStatus = "open" | "new" | "working" | "qualified" | "disqualified" | "converted";
 export type CrmCampaignStatus = "draft" | "active" | "paused" | "completed" | "archived";
 export type CrmAiMode = "off" | "advisory" | "approval_required" | "bounded_auto";
 export interface CrmTaskCreateInput extends JsonObject {
@@ -43,6 +43,8 @@ export interface CrmActivityCreateInput extends JsonObject {
 }
 
 export interface CrmContactUpdateInput extends JsonObject {
+  "clear_fields"?: ("company_id"|"last_name"|"job_title"|"phone"|"email"|"preferred_channel")[];
+  "company_id"?: string | null;
   "version": number;
   "first_name"?: string | null;
   "last_name"?: string | null;
@@ -99,15 +101,30 @@ export interface CrmActivityReminderCreateInput extends JsonObject {
 /** Plain scalar cursor query; limit defaults 50, clamped 1..100; a full page supplies a nullable UUID next_cursor. */
 export interface CrmCursorQuery extends QueryParams { cursor?: string | null; limit?: number | null }
 export interface CrmSearchQuery extends CrmCursorQuery { q?: string | null }
-export interface CrmDealListQuery extends CrmSearchQuery {
+export interface CrmOpportunityQuery extends CrmSearchQuery {
  pipeline_id?: string | null; stage_id?: string | null; status?: string | null; team_id?: string | null; owner_user_id?: string | null;
+ company_id?: string | null; contact_id?: string | null; created_from?: string | null; created_before?: string | null;
+}
+export interface CrmDealListQuery extends CrmOpportunityQuery {
+ lead_id?: string | null; closed_from?: string | null; closed_before?: string | null; currency?: string | null;
 }
 /** statuses is one comma-separated string. UUID cursor comparison remains id > cursor even for custom ordering. */
-export interface CrmLeadListQuery extends CrmDealListQuery {
+export interface CrmLeadListQuery extends CrmOpportunityQuery {
+ /** Both dimensions require crm:marketing:read and intersect any other filters. */
+ source_id?: string | null; campaign_id?: string | null; attribution?: "qualified" | "attributed" | null;
  statuses?: string | null; profile_id?: string | null; active_from?: string | null; active_to?: string | null;
  sort?: "task_priority" | "created_at" | "created_at_desc" | null;
 }
-export interface CrmTaskListQuery extends CrmCursorQuery {
+export interface CrmContactListQuery extends CrmSearchQuery {
+ company_id?: string | null; status?: CrmContactLifecycle | null;
+}
+/** Limit returned activity to the requested parent record. Both filters narrow the result. */
+export interface CrmActivityListQuery extends CrmCursorQuery {
+ lead_id?: string | null; deal_id?: string | null;
+}
+export interface CrmTaskListQuery extends CrmActivityListQuery {
+ owner_user_id?: string | null; completed_from?: string | null; completed_before?: string | null;
+ company_id?: string | null; contact_id?: string | null; q?: string | null; due?: "late" | "next_day" | "open" | "unscheduled" | null;
  status?: string | null; profile_id?: string | null; active_from?: string | null; active_to?: string | null;
 }
 export interface CrmJobListQuery extends CrmCursorQuery { status?: string | null }

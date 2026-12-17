@@ -60,3 +60,9 @@ Both methods require `drm:composition:read` and use the DRM client's authenticat
 They are independent of classroom type, start time, lock and room provisioning. No linked
 composition throws `TypeError` before HTTP; no published manifest returns 404. The manifest
 is player input, not a public MP4 URL. Media/package/license access retains its own DRM grants.
+
+## Editing and resuming uploads
+
+Pass `{ headers: workflowCondition(opened.revision) }` to `saveMixedMediaWorkflow` and `{ headers: publicationCondition(media, opened) }` to `publishMixedMedia`. For metadata edits use `mediaCondition(media)`. A conditional host rejects stale edits with HTTP 409. Confirm host support before relying on these checks. Fetch the new workflow after a save.
+
+For an interrupted transfer, reload `uploadSession(id)`, call `uploadRanges(session, originalBlob)`, and submit each missing range as `originalBlob.slice(start, end)` with its one-based part number. Resume only with the same source. Byte counts cannot establish file identity. Confirm completion with `completeUpload` before using the media. Video packaging completes asynchronously.

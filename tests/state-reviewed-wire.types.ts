@@ -4,7 +4,15 @@ export async function stateWireTypes(api: StateApi) {
   const page: GameOperationSessionsResponse = response.data;
   const session: GameOperationSession | undefined = page.data.items[0];
   const finish: string | null | undefined = session?.finishedAt;
-  const members: boolean | undefined = session?.members[0]?.ready;
+  const digest = (await api.control.sessions({page_size:25,from:"2026-03-01T00:00:00Z"})).data.data.items[0];
+  if (!digest) return;
+  // @ts-expect-error a match list never grants access to the roster
+  digest.members;
+  const detail = (await api.control.session(digest.id)).data.data;
+  const members: boolean | undefined = detail.members[0]?.ready;
+  const event = (await api.control.events(digest.id)).data.data.items[0];
+  // @ts-expect-error private game moves are excluded from the projection
+  event?.payload;
   const world: World = (await api.world('uuid')).data.data;
   const managed: boolean = world.managed;
   const health: StateHealthResponse = (await api.health()).data;

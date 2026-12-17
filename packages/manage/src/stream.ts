@@ -19,13 +19,15 @@ async function* streamChunks(body: ManageAgentStreamBody): AsyncGenerator<Uint8A
   }
   if (isReadableStream(body)) {
     const reader = body.getReader();
+    let ended = false;
     try {
       while (true) {
         const part = await reader.read();
-        if (part.done) break;
+        if (part.done) { ended = true; break; }
         yield part.value;
       }
     } finally {
+      if (!ended) void reader.cancel().catch(() => undefined);
       reader.releaseLock();
     }
     return;
@@ -72,31 +74,39 @@ function parseEventBlock(block: string): ManageAgentEvent | null {
 
 /** Incrementally parses standard SSE blocks from browser ReadableStreams, Node streams, or text. */
 export async function* parseManageAgentEvents(body: ManageAgentStreamBody): AsyncGenerator<ManageAgentEvent> {
-  const decoder = new TextDecoder();
-  let buffer = "";
-  for await (const chunk of streamChunks(body)) {
-    buffer += typeof chunk === "string" ? chunk : decoder.decode(chunk, { stream: true });
-    while (true) {
-      const lfBoundary = buffer.indexOf("\n\n");
-      const crlfBoundary = buffer.indexOf("\r\n\r\n");
-      const boundary = lfBoundary === -1
-        ? crlfBoundary
-        : crlfBoundary === -1
-          ? lfBoundary
-          : Math.min(lfBoundary, crlfBoundary);
-      if (boundary === -1) break;
-      const separatorLength = buffer.startsWith("\r\n\r\n", boundary) ? 4 : 2;
-      const block = buffer.slice(0, boundary);
-      buffer = buffer.slice(boundary + separatorLength);
-      const parsed = parseEventBlock(block);
-      if (parsed) yield parsed;
+  const decoder = new TextDecoder("utf-8", {fatal:true});
+  // A transport ending midway through an event cannot confirm a completed run.
+  // Read CR, LF and CRLF as line endings even across network chunks.
+  let line = "", size = 0, skipLf = false;
+  const lines: string[] = [];
+  function* consume(text: string) {
+    for (const char of text) {
+      if (skipLf) {
+        skipLf = false;
+        if (char === "\n") continue;
+      }
+      if (++size > 2 * 1024 * 1024) throw new RangeError("Manage stream event too large");
+      if (char !== "\r" && char !== "\n") {
+        line += char;
+        continue;
+      }
+      skipLf = char === "\r";
+      if (line) {
+        lines.push(line);
+        line = "";
+      } else {
+        const event = parseEventBlock(lines.join("\n"));
+        lines.length = 0;
+        size = 0;
+        if (event) yield event;
+      }
     }
   }
-  buffer += decoder.decode();
-  if (buffer.trim()) {
-    const parsed = parseEventBlock(buffer);
-    if (parsed) yield parsed;
+  for await (const chunk of streamChunks(body)) {
+    const text = typeof chunk === "string" ? decoder.decode() + chunk : decoder.decode(chunk, { stream: true });
+    yield* consume(text);
   }
+  yield* consume(decoder.decode());
 }
 
 function objectData(event: ManageAgentEvent): JsonObject | null {

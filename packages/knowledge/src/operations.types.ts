@@ -248,6 +248,9 @@ export type RoutesCreateItemPostInput = import("./types.js").CreateItemInput;
 export type RoutesCreateItemPostResponse = import("./types.js").KnowledgeItemResponse;
 
 /** Backend response type: Value. */
+export type RoutesMapGetResponse = Awaited<ReturnType<import("./index.js").KnowledgeApi["editorMap"]>>["data"];
+
+/** Backend response type: Value. */
 export type RoutesPublishPostResponse = import("./types.js").KnowledgeReleaseResponse;
 
 /** Backend response type: Value. */
@@ -431,6 +434,8 @@ export interface PlatformEvaluateAssistantPostInput extends JsonObject {
   "force_full_context"?: boolean;
   "evaluation_case_id"?: string | null;
   "query_embedding"?: number[];
+  "query_embedding_model"?: string | null;
+  "query_embedding_revision"?: string | null;
   "limit"?: number;
 }
 /** Backend response type: AssistantRuntimeResult. */
@@ -470,6 +475,8 @@ export interface PlatformPreviewAssistantPostInput extends JsonObject {
   "force_full_context"?: boolean;
   "evaluation_case_id"?: string | null;
   "query_embedding"?: number[];
+  "query_embedding_model"?: string | null;
+  "query_embedding_revision"?: string | null;
   "limit"?: number;
 }
 /** Backend response type: AssistantRuntimeResult. */
@@ -493,6 +500,8 @@ export interface PlatformQueryAssistantPostInput extends JsonObject {
   "force_full_context"?: boolean;
   "evaluation_case_id"?: string | null;
   "query_embedding"?: number[];
+  "query_embedding_model"?: string | null;
+  "query_embedding_revision"?: string | null;
   "limit"?: number;
 }
 /** Backend response type: AssistantRuntimeResult. */
@@ -577,6 +586,13 @@ export type PlatformPauseSourcePostResponse = import("./types.js").KnowledgeSour
 
 /** Backend response type: Value. */
 export type PlatformSyncSourcePostResponse = import("./types.js").KnowledgeQueuedJobResponse;
+
+/** Backend query type: Range. */
+export interface RoutesReportGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type RoutesReportGetResponse = Awaited<ReturnType<import("./index.js").KnowledgeApi["activity"]>>["data"];
 
 /** Backend response type: serde_json::Value. */
 export type MainReadinessGetHealthResponse = import("./types.js").KnowledgeReadinessResponse;

@@ -282,8 +282,8 @@
     "name": "gatewaySetupCheckPost",
     "method": "POST",
     "path": "/api/v1/gateways/setup-check",
-    "args": [],
-    "query": null,
+    "args": [{"id":7}],
+    "query": {"id":7},
     "body": null,
     "response": {
       "status": "success",

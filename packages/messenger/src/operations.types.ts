@@ -4,6 +4,69 @@ import type { ApiEnvelope, BackendJson, JsonObject, JsonValue, QueryParams, Quer
 /** Backend response type: api. */
 export type RouterOpenapiJsonGetResponse = import("@faiber/sdk-core").ServiceOpenApiDocument;
 
+/** Backend query type: Window. */
+export interface NotificationListGetApiV1CampaignsQuery extends QueryParams {
+  "page"?: number | null;
+  "size"?: number | null;
+  "channel"?: string | null;
+}
+/** Backend response type: Value. */
+export type NotificationListGetApiV1CampaignsResponse = Awaited<ReturnType<import("./campaigns.js").CampaignsApi["list"]>>["data"];
+
+/** Backend request type: Confirmed. */
+export interface NotificationSendPostInputDraftRecipients extends JsonObject {
+  "target": string;
+  "account_id"?: string | null;
+}
+export interface NotificationSendPostInputDraft extends JsonObject {
+  "name": string;
+  "channel": string;
+  "template_id"?: number | null;
+  "topic_id"?: number | null;
+  "subject"?: string;
+  "body"?: string;
+  "params"?: Record<string, string>;
+  "recipients": NotificationSendPostInputDraftRecipients[];
+  "scheduled_at"?: string | null;
+}
+export interface NotificationSendPostInput extends JsonObject {
+  "draft": NotificationSendPostInputDraft;
+  "review": string;
+  "request_id": string;
+  "recipient_consent_confirmed": boolean;
+}
+/** Backend response type: Value. */
+export type NotificationSendPostResponse = Awaited<ReturnType<import("./campaigns.js").CampaignsApi["send"]>>["data"];
+
+/** Backend response type: Value. */
+export type NotificationShowGetApiV1CampaignsIdResponse = Awaited<ReturnType<import("./campaigns.js").CampaignsApi["show"]>>["data"];
+
+/** Backend request type: Cancellation. */
+export interface NotificationCancelPostInput extends JsonObject {
+  "expected_recipients": number;
+}
+/** Backend response type: Value. */
+export type NotificationCancelPostResponse = Awaited<ReturnType<import("./campaigns.js").CampaignsApi["cancel"]>>["data"];
+
+/** Backend request type: Draft. */
+export interface NotificationReviewPostInputRecipients extends JsonObject {
+  "target": string;
+  "account_id"?: string | null;
+}
+export interface NotificationReviewPostInput extends JsonObject {
+  "name": string;
+  "channel": string;
+  "template_id"?: number | null;
+  "topic_id"?: number | null;
+  "subject"?: string;
+  "body"?: string;
+  "params"?: Record<string, string>;
+  "recipients": NotificationReviewPostInputRecipients[];
+  "scheduled_at"?: string | null;
+}
+/** Backend response type: preview::Preview. */
+export type NotificationReviewPostResponse = Awaited<ReturnType<import("./campaigns.js").CampaignsApi["preview"]>>["data"];
+
 /** Backend response type: Vec<ChannelResponse>. */
 export type ChannelChannelsIndexGetResponse = import("./types.js").ChannelListResponse;
 
@@ -30,6 +93,35 @@ export type ChannelChannelsSubscribePostResponse = import("./types.js").Subscrib
 
 /** Backend response type: DashboardResponse. */
 export type DashboardDashboardShowGetResponse = import("./types.js").DashboardResponse;
+
+/** Backend query type: Filters. */
+export interface NotificationListGetApiV1DeliveriesQuery extends QueryParams {
+  "channel"?: string | null;
+  "state"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "size"?: number | null;
+  "page"?: number | null;
+}
+/** Backend response type: raw-response. */
+export type NotificationListGetApiV1DeliveriesResponse = Awaited<ReturnType<import("./history.js").DeliveryHistoryApi["list"]>>["data"];
+
+/** Backend response type: raw-response. */
+export type NotificationShowGetApiV1DeliveriesIdResponse = Awaited<ReturnType<import("./history.js").DeliveryHistoryApi["show"]>>["data"];
+
+/** Backend request type: Search. */
+export interface NotificationSearchPostInput extends JsonObject {
+  "channel"?: string | null;
+  "state"?: string | null;
+  "from"?: string | null;
+  "before"?: string | null;
+  "size"?: number | null;
+  "page"?: number | null;
+  "q"?: string | null;
+  "campaign_id"?: string | null;
+}
+/** Backend response type: raw-response. */
+export type NotificationSearchPostResponse = Awaited<ReturnType<import("./history.js").DeliveryHistoryApi["search"]>>["data"];
 
 /** Backend response type: crate::integration::models::IntegrationDocsResponse. */
 export interface IntegrationIntegrationDocsShowGetResponseDataDirectEventsPayloadFields extends JsonObject {
@@ -103,6 +195,9 @@ export type NotificationNotificationsShowGetResponse = import("./types.js").Noti
 export type NotificationNotificationsMarkReadPatchQuery = import("./types.js").MessengerRecipientQuery;
 /** Backend response type: NotificationResponse. */
 export type NotificationNotificationsMarkReadPatchResponse = import("./types.js").NotificationResponse;
+
+/** Backend response type: super::channels::iranian_sms::DeliveryReport. */
+export type NotificationNotificationsSmsDeliveryGetResponse = Awaited<ReturnType<import("./index.js").MessengerApi["smsDelivery"]>>["data"];
 
 /** Backend query type: PaginationQuery. */
 export type NotificationNotificationsMyInboxGetQuery = import("./types.js").MessengerInboxQuery;
@@ -181,11 +276,40 @@ export type ServiceServicesUpdatePatchInput = import("./types.js").UpdateDeliver
 /** Backend response type: ServiceResponse. */
 export type ServiceServicesUpdatePatchResponse = import("./types.js").ProviderResponse;
 
+/** Backend request type: CreateServiceRequest. */
+export interface ServiceCreatePausedPostInput extends JsonObject {
+  "name": string;
+  "provider": string;
+  "channel": string;
+  "options": JsonValue;
+  "priority"?: number | null;
+  "enabled"?: boolean | null;
+}
+/** Backend response type: ServiceResponse. */
+export type ServiceCreatePausedPostResponse = Awaited<ReturnType<import("./connections.js").DeliveryConnections["create"]>>["data"];
+
+/** Backend query type: super::models::ProviderFilter. */
+export interface ServiceSetupCheckPostQuery extends QueryParams {
+  "id"?: number | null;
+}
 /** Backend response type: serde_json::Value. */
 export type ServiceSetupCheckPostResponse = import("./contracts.types.js").MessengerSetupResponse;
 
 /** Backend response type: Value. */
 export type ServiceReadinessPostResponse = import("./contracts.types.js").WebsiteOtpReadiness;
+
+/** Backend query type: ReportQuery. */
+export interface NotificationStatisticsGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: raw-response. */
+export type NotificationStatisticsGetResponse = Awaited<ReturnType<import("./index.js").MessengerApi["notificationStatistics"]>>["data"];
+
+/** Backend response type: Vec<serde_json::Value>. */
+export type TemplateDirectoryGetResponse = Awaited<ReturnType<import("./library.js").TemplateLibraryApi["list"]>>["data"];
+
+/** Backend response type: Vec<serde_json::Value>. */
+export type TemplateDirectoryPostResponse = Awaited<ReturnType<import("./library.js").TemplateLibraryApi["catalog"]>>["data"];
 
 /** Backend response type: Vec<TemplateResponse>. */
 export type TemplateTemplatesIndexGetResponse = import("./types.js").TemplateListResponse;
@@ -214,10 +338,35 @@ export type TemplateTemplateContentsCreatePostInput = import("./types.js").Creat
 /** Backend response type: TemplateContentResponse. */
 export type TemplateTemplateContentsCreatePostResponse = import("./types.js").TemplateContentResponse;
 
+/** Backend response type: serde_json::Value. */
+export type TemplateReviewGetResponse = Awaited<ReturnType<import("./library.js").TemplateLibraryApi["review"]>>["data"];
+
+/** Backend response type: serde_json::Value. */
+export type TemplateRemoveContentDeleteResponse = Awaited<ReturnType<import("./library.js").TemplateLibraryApi["removeVariant"]>>["data"];
+
 /** Backend request type: UpdateTemplateContentRequest. */
 export type TemplateTemplateContentsUpdatePatchInput = import("./types.js").UpdateTemplateContentInput;
 /** Backend response type: TemplateContentResponse. */
 export type TemplateTemplateContentsUpdatePatchResponse = import("./types.js").TemplateContentResponse;
+
+/** Backend request type: Initial. */
+export interface TemplateCreateWithContentPostInputTemplate extends JsonObject {
+  "name": string;
+  "fa_name": string;
+  "params"?: string[] | null;
+  "channel_id"?: number | null;
+}
+export interface TemplateCreateWithContentPostInputContent extends JsonObject {
+  "channel": string;
+  "text": string;
+  "options"?: JsonValue | null;
+}
+export interface TemplateCreateWithContentPostInput extends JsonObject {
+  "template": TemplateCreateWithContentPostInputTemplate;
+  "content": TemplateCreateWithContentPostInputContent;
+}
+/** Backend response type: TemplateResponse. */
+export type TemplateCreateWithContentPostResponse = Awaited<ReturnType<import("./library.js").TemplateLibraryApi["create"]>>["data"];
 
 /** Backend response type: Value. */
 export type WebPushConfigGetResponse = import("@faiber/sdk-core").ApiEnvelope<import("./delivery.js").WebPushConfig>;

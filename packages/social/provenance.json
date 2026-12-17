@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-social",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "social": {
       "directory": "infera-social",
-      "revision": "b2f9cedfe6a117bd2dd027e44bdecce3a4f97408"
+      "revision": "199ee6e29b8740d48e1559279208b39b7712b435"
     }
   },
   "package_source_sha256": {
@@ -14,18 +14,19 @@
     "packages/social/src/community.ts": "2deadc67954f431074e59b8712ad5a7019aa4b887129cb5c62e8b6999c7cb023",
     "packages/social/src/contracts.types.ts": "2ca85b932c7202502b4e50939f8421d4d5501e2f9e352dfcace80541e51ee4b3",
     "packages/social/src/discovery.types.ts": "aa4fe6cad0618957a196cdba17a6ee7abdbbca26146803661af27c4d6c690cfd",
-    "packages/social/src/index.ts": "43798de386dfab54a5885f8ffd4cff28ad185251725f60f48d5f11060784b41f",
-    "packages/social/src/operations.ts": "e828e3b209249145818a050e0edc8e95e0bcf64a05c8cac4247f9e6c23aa6add",
-    "packages/social/src/operations.types.ts": "c97b6ad327a777b65f69baca70786ef9653c6f1ba939de0a90324caa7fa67de2",
-    "packages/social/src/types.ts": "51cdc3cd25ded88f5e064fbf2dbd4a7a7a2339865a873cb84b10492e0cb837b0"
+    "packages/social/src/index.ts": "071b34c5fa067d585fe543910d69c2687257127adba6f05df818f6ae4036ec75",
+    "packages/social/src/operations.ts": "06218e1f54bf16a636689a61c5c871c446770a0fbfca3d32dac4f3c6f546afc1",
+    "packages/social/src/operations.types.ts": "9d38a06004681fce22dcd042fb4a2172e0836fd8005a1967831ae585dbc8febe",
+    "packages/social/src/reviews.ts": "eb3d1c270737de144a00df6f2d4682a0ba0fe4479980da059ef1df15a49460d9",
+    "packages/social/src/types.ts": "ca4ec207e3f89ff7f5119104ab9d7731316bc0dd168892dfa2cf0e060dea994d"
   },
   "capability_review_sha256": "49c52ee46b6d613494636eecd4740674ca23080a166882c40523fb2d08bd2d13",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 142,
-    "sha256": "507953cee4bae9d1d6fc74a2ab1996e0c37a571c889d47b955c217d210562178"
+    "operation_count": 152,
+    "sha256": "4984dcb150b2ce8576f45b46e186773a112b02a7bdce95ff580489d62738d5a9"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

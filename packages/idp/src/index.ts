@@ -297,6 +297,18 @@ export class IdpApi extends ServiceApi {
         return this.client.patch<UserResponse, SetUserStatusInput>(`/api/v1/users/${encodeURIComponent(userId)}/status`, data, options);
     }
     /**
+     * Change status only if the reviewed contact and status are current.
+     * @param userId Account UUID within the caller's idp:user:update scope.
+     * @param revision Unquoted contact_revision from users.show.
+     * @param data Set enabled to false to revoke credentials.
+     * @param options Additional request headers and transport options.
+     * @returns Updated data.user or 412 on concurrent changes.
+     */
+    setStatusReviewed(userId:Identifier,revision:string,data:SetUserStatusInput,options?:RequestOptions<SetUserStatusInput>){
+        if (!/^[a-f0-9]{64}$/.test(revision)) throw new RangeError("Invalid account revision");
+        return this.setStatus(userId,data,{...options,headers:{...options?.headers,"If-Match":'"'+revision+'"'}});
+    }
+    /**
      * Force-revoke all target user sessions and attempt back-channel logout propagation; returns the updated data.user with active-session count.
      * Authorization: current idp:user:logout through the native active principal/session.
      * @param userId Native identity user UUID.
@@ -324,3 +336,5 @@ export * from "./resources.js";
 export * from "./visibility.js";
 
 export * from "./verification.js";
+
+export * from "./phone-link.js";

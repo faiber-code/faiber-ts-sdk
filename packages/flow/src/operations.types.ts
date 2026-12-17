@@ -48,6 +48,84 @@ export type FlowImportPostResponse = import("./types.js").ImportFlowsResponse;
 /** Backend response type: infera_flow_sdk::FlowIntegrationResponse. */
 export type RouterIntegrationFlowGetResponse = import("./types.js").FlowIntegrationResponse;
 
+/** Backend response type: api. */
+export type OperationsCatalogGetResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["catalog"]>>["data"];
+
+/** Backend request type: Save. */
+export type OperationsCreatePostInputPlanWhen = "success" | "failure" | "always";
+export interface OperationsCreatePostInputPlan extends JsonObject {
+  "trigger_key": string;
+  "when": OperationsCreatePostInputPlanWhen;
+  "push_template_id"?: number | null;
+  "club_action"?: string | null;
+}
+export interface OperationsCreatePostInput extends JsonObject {
+  "request_id": string;
+  "name": string;
+  "plan": OperationsCreatePostInputPlan;
+}
+/** Backend response type: api. */
+export type OperationsCreatePostResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["create"]>>["data"];
+
+/** Backend request type: Removal. */
+export interface OperationsRemoveDeleteInput extends JsonObject {
+  "request_id": string;
+}
+/** Backend response type: api. */
+export type OperationsRemoveDeleteResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["remove"]>>["data"];
+
+/** Backend response type: api. */
+export type OperationsDetailGetResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["detail"]>>["data"];
+
+/** Backend request type: Save. */
+export type OperationsEditPutInputPlanWhen = "success" | "failure" | "always";
+export interface OperationsEditPutInputPlan extends JsonObject {
+  "trigger_key": string;
+  "when": OperationsEditPutInputPlanWhen;
+  "push_template_id"?: number | null;
+  "club_action"?: string | null;
+}
+export interface OperationsEditPutInput extends JsonObject {
+  "request_id": string;
+  "name": string;
+  "plan": OperationsEditPutInputPlan;
+}
+/** Backend response type: api. */
+export type OperationsEditPutResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["edit"]>>["data"];
+
+/** Backend request type: Switch. */
+export interface OperationsStatusPatchInput extends JsonObject {
+  "request_id": string;
+  "enabled": boolean;
+}
+/** Backend response type: api. */
+export type OperationsStatusPatchResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["setEnabled"]>>["data"];
+
+/** Backend request type: Filters. */
+export interface OperationsSearchPostInput extends JsonObject {
+  "q"?: string | null;
+  "page"?: number | null;
+  "page_size"?: number | null;
+  "enabled"?: boolean | null;
+}
+/** Backend response type: api. */
+export type OperationsSearchPostResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["search"]>>["data"];
+
+/** Backend query type: RunFilters. */
+export interface OperationsRunsGetQuery extends QueryParams {
+  "flow_id"?: string | null;
+  "before"?: string | null;
+  "status"?: string | null;
+  "limit"?: number | null;
+  "from"?: string | null;
+  "until"?: string | null;
+}
+/** Backend response type: api. */
+export type OperationsRunsGetResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["history"]>>["data"];
+
+/** Backend response type: api. */
+export type OperationsRunGetResponse = Awaited<ReturnType<import("./automations.js").AutomationApi["run"]>>["data"];
+
 /** Backend query type: RegistryQuery. */
 export type RegistryActiveTriggersGetQuery = import("./types.js").ActiveTriggersQuery;
 /** Backend response type: ActiveTriggersResponse. */
@@ -60,6 +138,13 @@ export type RunIndexGetResponse = import("./types.js").FlowRunListResponse;
 
 /** Backend response type: crate::run::methods::FlowRunDetailView. */
 export type RunShowGetResponse = import("./types.js").FlowRunResponse;
+
+/** Backend query type: Range. */
+export interface RouterReportGetQuery extends QueryParams {
+  "edges": string;
+}
+/** Backend response type: Value. */
+export type RouterReportGetResponse = Awaited<ReturnType<import("./index.js").FlowApi["activity"]>>["data"];
 
 /** Backend response type: HealthResponse. */
 export type RouterStatusRouteGetHealthResponse = import("./types.js").FlowHealthResponse;

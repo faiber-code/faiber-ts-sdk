@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-manage",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "manage": {
-      "revision": "5ac22d1145c68693717ff4dedcaff74a74746197"
+      "revision": "6d0c616212bad4a81f7d685882363ecfe4aaf66e",
+      "actions_revision": "5ac22d1145c68693717ff4dedcaff74a74746197"
     },
     "agentic": {
       "revision": "e6c2a00fc4418604a99bf84b365e0db13fc8f5e6"
@@ -13,14 +14,16 @@
   "package_source_sha256": {
     "packages/manage/src/durable.ts": "24001c54e2a942fa9f7d9d74fd8710270456966b5c5d654abc2b6e7324ccb8cf",
     "packages/manage/src/durable.types.ts": "6caeb9167882809ea5b6cce6bdfd3d85039c9a4172b031e7364134bb9fd7750d",
-    "packages/manage/src/index.ts": "d3a0ab9190d11972c60ea1d2870186bfbd1ff7f69b42cb74693373dd15cfca64",
+    "packages/manage/src/index.ts": "8a76f9638ea8ec23c301d2487e87ee52bd4cc59813fd356caf9d85660489e997",
     "packages/manage/src/operations.ts": "f2e84ecd13c1b1b4d5b812ac764204ffaa278031def77180b9d86792b8a7ece4",
-    "packages/manage/src/stream.ts": "6803c133f1ae377115f95004e5c35ef3854c8837e63f23f442912b4a96752af4",
-    "packages/manage/src/types.ts": "fe8e4f5c090d950011035f6b99dadb7f481bf1ca79ef2f3e75f8134ad6ff5708"
+    "packages/manage/src/progress.ts": "8b27926009133951e10d5bab22c7980b65858548d1a666c1e87d8da09ca07d8c",
+    "packages/manage/src/review.ts": "a9e61af1e5129011ef6f51fd58a0b2c4b21aa60350866909d6f5088ddb7ceea1",
+    "packages/manage/src/stream.ts": "88c64249b838391279c3e7b9b721d1a93f00aaa1ee280654d30323b09f98d4c5",
+    "packages/manage/src/types.ts": "5f2dcd6618fffa237a37bf4ad16b16ff1c1ddf3ad4d6a86355ac57a15ca16dcf"
   },
   "capability_review_sha256": "7d54e63b39d10af9b39524caf7a4b37da107102a334c04d958d41bf0bd7428f1",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "reviewed-durable-actions",
     "operation_count": 5,

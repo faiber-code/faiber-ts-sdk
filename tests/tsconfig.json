@@ -6,6 +6,7 @@
   },
   "include": [
     "type-consumer.ts",
+    "studio-contracts.types.ts",
     "release-type-consumer.ts",
     "transport-options.types.ts",
     "lms-classroom-counts.types.ts",

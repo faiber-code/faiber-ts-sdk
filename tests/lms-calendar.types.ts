@@ -24,3 +24,5 @@ api.classroomCalendar({ from: '2026-10-25T00:00:00Z', timezone: 'UTC' });
 api.classroomCalendar({ ...daily, page_size: 100 });
 // @ts-expect-error wire query must be supplied
 api.operations.classroomCalendarGet();
+const solo: ClassroomCalendarData["sessions"][number]["session_access_mode"] = "solo_video";
+void solo;

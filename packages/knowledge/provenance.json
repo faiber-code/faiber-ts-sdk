@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-knowledge",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "source_revisions": {
     "knowledge": {
       "directory": "infera-knowledge",
-      "revision": "1e6b40ca89500a122afe11a0d03c3395502c18e1"
+      "revision": "554f71789e787966ebbb51f1a211d7f24484eb04"
     }
   },
   "package_source_sha256": {
-    "packages/knowledge/src/index.ts": "d252878056143b1fd7eecaab2d849d1568643a0d416a10e5f0b024bd90bb5ec5",
-    "packages/knowledge/src/operations.ts": "dacc9fb7063b78aa71c9d39ea30599d6915509dd920f36585352145a5544a78c",
-    "packages/knowledge/src/operations.types.ts": "42546f80a588d075be31245a9725e968a840655dea91b196c3c8c81f1804e9f4",
-    "packages/knowledge/src/types.ts": "22826a730f9c11b5fc2d7500b2f21b48e4a04ec8b7a8d68423af144f2bceb2c3"
+    "packages/knowledge/src/index.ts": "bfc085d25ed2aa0310610103e6b2ce47f9fe218c3ced27040db870692549c980",
+    "packages/knowledge/src/operations.ts": "6b8d7e3a7d13a567e71ad263bb4c7d812f6104c355eb6b5b327976c2e594cb80",
+    "packages/knowledge/src/operations.types.ts": "10216204aa73c1dac8c1930401c62781c1b288f2a4cf013c0cd7afb24da1ebbb",
+    "packages/knowledge/src/types.ts": "ce41a54acb372370886d0db7f97df6cf5a85f064b2b52878c5a6cae42965994b"
   },
   "capability_review_sha256": "ca0e61e77470bc3948b150b3d01a9997a7d40618c44e1681591095cfc582b3f4",
-  "source_pin_file_sha256": "b4691aed5f0279b29a0bf09780a000ab6a094edf9368a260f768936553c65fa7",
-  "http_contract_file_sha256": "29b246f5faae82df7fffc55a6047ca73633e078368c0501b3d887bbe134a2077",
+  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
+  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 84,
-    "sha256": "ddf87642c8116e4a21a748694080a5962013c7340476bc8312d637d5bdbd8561"
+    "operation_count": 86,
+    "sha256": "9dce0e9ecd567c1a50041a09179836a37bb65e7436eec5abdfb5c7c13b0ffaf2"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

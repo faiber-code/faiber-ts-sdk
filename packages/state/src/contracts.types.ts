@@ -38,13 +38,19 @@ export interface StateProcessHealthResponse {
 }
 
 export interface GameEconomyInput { entryCoins: number; burnPercent: number; enabled: boolean }
-export interface GameEconomy extends GameEconomyInput { gameId: string; rulesetRevision: number }
+export interface GameEconomy extends GameEconomyInput { gameId: string; rulesetRevision: number; revision?: string; titleEn?: string | null; titleFa?: string | null; mode?: string | null }
 export interface GameOperationsBreakdown { gameId: string; status: string; paid: boolean; settlementStatus: string; count: number }
 export interface GameOperationsSummary { sessions: number; active: number; finished: number; paid: number; pendingSettlements: number; breakdown: GameOperationsBreakdown[] }
 export interface GameOperationMember { userId: string; score: number; ready: boolean; forfeited: boolean; joinedAt: string }
-export interface GameOperationSession { id: string; gameId: string; ownerId: string; difficulty: string; status: string; paid: boolean; entryCoins: number; burnPercent: number; round: number; totalRounds: number; score: number; attempts: number; hints: number; version: number; sequence: number; metrics: GamePayload; settlementStatus: string; eventCount: number; members: GameOperationMember[]; createdAt: string; finishedAt: string | null }
-/** payload is stored, game-authored event JSON; the enclosing event record is stable. */
-export interface GameOperationEvent { id: string; userId: string; sequence: number; kind: string; payload: GamePayload; createdAt: string }
+/** Older servers include private details. Use control.session with the separate read grant. */
+export interface GameOperationSession {
+  id:string;gameId:string;difficulty:string;status:string;paid:boolean;round:number;totalRounds:number;
+  score:number;settlementStatus:string;eventCount:number;createdAt:string;finishedAt:string|null;memberCount?:number;
+  ownerId?:string;entryCoins?:number;burnPercent?:number;attempts?:number;hints?:number;version?:number;
+  sequence?:number;metrics?:GamePayload;members?:GameOperationMember[];
+}
+/** Upgraded services intentionally omit payloads, including submitted answers. */
+export interface GameOperationEvent { id: string; userId: string; sequence: number; kind: string; payload?: GamePayload; createdAt: string }
 export interface GameOperationPage<T> { items: T[]; page: number; pageSize: number; total: number; pages: number }
 export type GameOperationSessionsResponse = GameResult<GameOperationPage<GameOperationSession>>;
 export type GameOperationEventsResponse = GameResult<GameOperationPage<GameOperationEvent>>;
