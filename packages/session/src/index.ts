@@ -222,3 +222,4 @@ export * from "./reviewed-wire.js";
 
 export * from "./room-control.js";
 export * from "./live-types.js";
+export * from "./presentation.types.js";

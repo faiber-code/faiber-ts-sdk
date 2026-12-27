@@ -234,7 +234,7 @@ export interface PresentationGuestStateGetQuery extends QueryParams {
 /** Backend response type: raw-response. */
 export type PresentationGuestStateGetResponse = ApiEnvelope<import("./live-types.js").PresentationState>;
 
-/** Backend request type: binary byte stream. */
+/** Backend request type: JSON action. */
 export type PresentationGuestActionPostInput = import("./live-types.js").PresentationAction;
 /** Backend response type: raw-response. */
 export type PresentationGuestActionPostResponse = ApiEnvelope<{revision:number}>;
@@ -2016,17 +2016,19 @@ export type TeacherBrandingRoomBrandGetResponse = ApiEnvelope<import("./live-typ
 
 /** Backend query type: ReadQuery. */
 export interface PresentationMemberStateGetQuery extends QueryParams {
+  /** Inspect a sheet without changing the audience view. Teachers only. */
+  sheet?: number;
   "since"?: number | null;
 }
 /** Backend response type: raw-response. */
 export type PresentationMemberStateGetResponse = ApiEnvelope<import("./live-types.js").PresentationState>;
 
-/** Backend request type: binary byte stream. */
+/** Backend request type: JSON action. */
 export type PresentationMemberActionPostInput = import("./live-types.js").PresentationAction;
 /** Backend response type: raw-response. */
 export type PresentationMemberActionPostResponse = ApiEnvelope<{revision:number}>;
 
-/** Backend request type: binary byte stream. */
+/** Backend request type: JSON action. */
 export type PresentationMemberControlPostInput = import("./live-types.js").PresentationAction;
 /** Backend response type: raw-response. */
 export type PresentationMemberControlPostResponse = ApiEnvelope<{revision:number}>;
@@ -2034,7 +2036,7 @@ export type PresentationMemberControlPostResponse = ApiEnvelope<{revision:number
 /** Backend response type: raw-response. */
 export type PresentationMemberFileGetResponse = ArrayBuffer;
 
-/** Backend request type: multipart/form-data. */
+/** Backend request type: raw bytes. */
 export type PresentationUploadPutInput = Blob | ArrayBuffer | Uint8Array;
 /** Backend query type: UploadQuery. */
 export interface PresentationUploadPutQuery extends QueryParams {

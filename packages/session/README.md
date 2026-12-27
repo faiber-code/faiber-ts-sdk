@@ -1,6 +1,14 @@
 # @faiber/faiber-session
 
-Rooms, room lifecycle, LiveKit tokens and webhooks, recordings, playback, analytics, interactive starts, and room-state responses.
+Rooms, room lifecycle, LiveKit tokens and webhooks, recordings, playback, analytics, interactive starts, room-state responses and live teaching boards.
+
+## Live presentations
+
+Use `session.operations.presentationMemberStateGet(roomId, { since }, options)` to read the live surface. The data in a full response contains the stage, marks and server clock. When the revision is unchanged, only the revision and server clock are returned. Teachers can inspect a different board sheet with `{ sheet: 2 }` without changing the page students see.
+
+`presentationMemberControlPost` opens a board, manages editing privileges and sheets, presents room files and updates objects. `presentationMemberActionPost` posts normalized drawings, owned undo requests and permitted game moves. Use the exact prior mark in `before` when submitting a change. Refresh on a 409 conflict before retrying. Members need an active room seat and a room read or LiveKit token grant. Teacher controls and uploads additionally require moderation permission and verified host status.
+
+Upload with `presentationUploadPut(roomId, fileId, file, { name: file.name }, options)` using a fresh UUID and the original Blob or ArrayBuffer. Session accepts a raw body up to 40 MiB. `presentationMemberFileGet` accepts a single byte range through Axios headers. Admitted guests use `presentationGuestStateGet`, `presentationGuestActionPost` and `presentationGuestFileGet` with the invitation ID and same-origin guest cookie. They receive only shared content. All methods accept normal Axios options, including cancellation signals, and return full Axios responses.
 
 ## Install
 

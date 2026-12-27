@@ -265,7 +265,7 @@ export class SessionOperations extends ServiceApi {
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: session-derived or public bootstrap route.
    */
   presentationGuestActionPost(room: Identifier, data: T.PresentationGuestActionPostInput, options?: RequestOptions<T.PresentationGuestActionPostInput>) {
-    return this.client.request<T.PresentationGuestActionPostResponse, T.PresentationGuestActionPostInput>({ ...options, method: "POST", url: `/api/v1/public/live-sessions/${encodeURIComponent(room)}/presentation`, data: data, headers: { "Content-Type": "application/octet-stream", ...options?.headers } });
+    return this.client.request<T.PresentationGuestActionPostResponse, T.PresentationGuestActionPostInput>({ ...options, method: "POST", url: `/api/v1/public/live-sessions/${encodeURIComponent(room)}/presentation`, data: data });
   }
   /**
    * Performs the guest file operation for the presentation capability.
@@ -680,7 +680,7 @@ export class SessionOperations extends ServiceApi {
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: room:read_own.
    */
   presentationMemberActionPost(room: Identifier, data: T.PresentationMemberActionPostInput, options?: RequestOptions<T.PresentationMemberActionPostInput>) {
-    return this.client.request<T.PresentationMemberActionPostResponse, T.PresentationMemberActionPostInput>({ ...options, method: "POST", url: `/api/v1/rooms/${encodeURIComponent(room)}/presentation`, data: data, headers: { "Content-Type": "application/octet-stream", ...options?.headers } });
+    return this.client.request<T.PresentationMemberActionPostResponse, T.PresentationMemberActionPostInput>({ ...options, method: "POST", url: `/api/v1/rooms/${encodeURIComponent(room)}/presentation`, data: data });
   }
   /**
    * Performs the member control operation for the presentation capability.
@@ -692,7 +692,7 @@ export class SessionOperations extends ServiceApi {
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: room:moderate_own.
    */
   presentationMemberControlPost(room: Identifier, data: T.PresentationMemberControlPostInput, options?: RequestOptions<T.PresentationMemberControlPostInput>) {
-    return this.client.request<T.PresentationMemberControlPostResponse, T.PresentationMemberControlPostInput>({ ...options, method: "POST", url: `/api/v1/rooms/${encodeURIComponent(room)}/presentation/control`, data: data, headers: { "Content-Type": "application/octet-stream", ...options?.headers } });
+    return this.client.request<T.PresentationMemberControlPostResponse, T.PresentationMemberControlPostInput>({ ...options, method: "POST", url: `/api/v1/rooms/${encodeURIComponent(room)}/presentation/control`, data: data });
   }
   /**
    * Performs the member file operation for the presentation capability.
@@ -711,14 +711,14 @@ export class SessionOperations extends ServiceApi {
    * Calls `PUT /api/v1/rooms/{room}/presentation/files/{file}` through the shared IDP-aware Faiber client.
    * @param room Backend path identifier `room`.
    * @param file Backend path identifier `file`.
-   * @param data Typed JSON request body.
+   * @param data Original file bytes without multipart encoding.
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
    * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: room:moderate_own.
    */
   presentationUploadPut(room: Identifier, file: Identifier, data: T.PresentationUploadPutInput, params?: T.PresentationUploadPutQuery, options?: RequestOptions<T.PresentationUploadPutInput>) {
-    return this.client.request<T.PresentationUploadPutResponse, T.PresentationUploadPutInput>({ ...options, method: "PUT", url: `/api/v1/rooms/${encodeURIComponent(room)}/presentation/files/${encodeURIComponent(file)}`, data: data, params });
+    return this.client.request<T.PresentationUploadPutResponse, T.PresentationUploadPutInput>({ ...options, method: "PUT", url: `/api/v1/rooms/${encodeURIComponent(room)}/presentation/files/${encodeURIComponent(file)}`, data, params, headers: { "Content-Type": "application/octet-stream", ...options?.headers } });
   }
   /**
    * Read ongoing sessions, today sessions and distinct ongoing/today connected users from repository activity and room records.

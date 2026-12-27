@@ -1,3 +1,4 @@
+import type { PresentationStage, PresentationMark, PresentationControlInput, PresentationEditInput } from "./presentation.types.js";
 export interface PresentationFile {id:string; name:string; media_type:string; size_bytes:number}
 export interface WhiteboardMark {
  id:string;
@@ -5,23 +6,13 @@ export interface WhiteboardMark {
  ink:"neutral"|"blue"|"red"|"green"|"amber"|"purple"|"teal"|"pink"|"orange"|"gray";
  points:[number,number][]; text?:string|null;
 }
-export type PresentationStage =
- | {mode:"idle"} | {mode:"board";public:boolean}
- | {mode:"file";file:string;page:number;seconds:number;playing:boolean;changed_at_ms:number};
 export interface PresentationState {
  revision:number; server_time_ms:number;
  /** Unchanged revisions return the two counters alone. */
  stage?:PresentationStage; surface?:string|null; active_file?:PresentationFile|null;
- files?:PresentationFile[]; marks?:{mark:WhiteboardMark;own:boolean}[]; host?:boolean;
+ files?:PresentationFile[]; marks?:{mark:PresentationMark;own:boolean}[]; host?:boolean;
 }
-export type PresentationAction =
- | {action:"board";public:boolean} | {action:"present";file:string}
- | {action:"page";file:string;page:number}
- | {action:"playback";file:string;seconds:number;playing:boolean}
- | {action:"stop"}
- | {action:"draw";surface:string;page:number;mark:WhiteboardMark}
- | {action:"undo";surface:string;page:number;id:string}
- | {action:"clear";surface:string;page:number};
+export type PresentationAction = PresentationControlInput | PresentationEditInput;
 export interface CompositionReview {
  egress_id:string; provider_started_at_ns:string;
  acknowledge_provider_still_reports_active:boolean;
