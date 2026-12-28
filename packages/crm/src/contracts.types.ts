@@ -98,7 +98,7 @@ export interface CrmWorkspaceUpdateInput extends JsonObject {
 export interface CrmActivityReminderCreateInput extends JsonObject {
   activity: CrmActivityCreateInput; reminder: CrmTaskCreateInput;
 }
-/** Plain scalar cursor query; limit defaults 50, clamped 1..100; a full page supplies a nullable UUID next_cursor. */
+/** Use a UUID cursor. The limit defaults to 50 and is clamped to 1–100. */
 export interface CrmCursorQuery extends QueryParams { cursor?: string | null; limit?: number | null }
 export interface CrmSearchQuery extends CrmCursorQuery { q?: string | null }
 export interface CrmOpportunityQuery extends CrmSearchQuery {
@@ -108,7 +108,7 @@ export interface CrmOpportunityQuery extends CrmSearchQuery {
 export interface CrmDealListQuery extends CrmOpportunityQuery {
  lead_id?: string | null; closed_from?: string | null; closed_before?: string | null; currency?: string | null;
 }
-/** statuses is one comma-separated string. UUID cursor comparison remains id > cursor even for custom ordering. */
+/** Pass statuses as one comma-separated string. Keep filters and sort unchanged when following next_cursor. */
 export interface CrmLeadListQuery extends CrmOpportunityQuery {
  /** Both dimensions require crm:marketing:read and intersect any other filters. */
  source_id?: string | null; campaign_id?: string | null; attribution?: "qualified" | "attributed" | null;

@@ -27,6 +27,7 @@ export class CrmApi extends ServiceApi {
     return this.client.get<SalesInsightsResponse>("/api/v1/sales-insights", {edges:edges.join(","),scope}, options);
   }
   context(options?: RequestOptions) { return this.operations.apiContextGet(options); }
+  /** Lead stages include lead_count for the caller across all statuses. */
   listPipelines(options?: RequestOptions) { return this.operations.apiPipelinesGet(options); }
   /** Returns workflows visible through membership or explicit admin/read-all permission, ordered by priority. */
   listMemberWorkflows(options?: RequestOptions) { return this.operations.apiMemberWorkflowsGet(options); }
@@ -46,11 +47,11 @@ export class CrmApi extends ServiceApi {
   updateWorkflow(id: Identifier, data: O.ApiUpdateWorkflowRoutePatchApiV1WorkflowIdInput, options?: RequestOptions<O.ApiUpdateWorkflowRoutePatchApiV1WorkflowIdInput>) { return this.operations.apiUpdateWorkflowRoutePatchApiV1WorkflowId(id, data, options); }
   /** Soft-deletes a workflow. Requires `workflow:delete`. */
   deleteWorkflow(id: Identifier, options?: RequestOptions) { return this.operations.apiDeleteWorkflowRouteDeleteApiV1WorkflowId(id, options); }
-  /** Lists every nondeleted workflow node through the CRM panel-compatible route. */
+  /** Lists workspace nodes and each node’s visible lead_count. */
   listAllWorkflowNodes(params?: O.ApiListWorkflowNodesCompatRouteGetQuery, options?: RequestOptions) { return this.operations.apiListWorkflowNodesCompatRouteGet(params, options); }
-  /** Lists the nondeleted nodes belonging to a workflow. */
+  /** Lists workflow nodes with the visible lead_count for each, including zero. */
   listWorkflowNodes(workflowId: Identifier, params?: O.ApiListWorkflowNodesRouteGetQuery, options?: RequestOptions) { return this.operations.apiListWorkflowNodesRouteGet(workflowId, params, options); }
-  /** Returns one workflow node, scoped to its parent workflow. */
+  /** Returns a workflow node and its visible lead_count. */
   getWorkflowNode(nodeId: Identifier, options?: RequestOptions): ReturnType<CrmOperations["apiShowWorkflowNodeCompatRouteGet"]>;
   getWorkflowNode(workflowId: Identifier, nodeId: Identifier, options?: RequestOptions): ReturnType<CrmOperations["apiShowWorkflowNodeRouteGet"]>;
   getWorkflowNode(workflowOrNodeId: Identifier, nodeIdOrOptions?: Identifier | RequestOptions, options?: RequestOptions) {
@@ -115,8 +116,9 @@ export class CrmApi extends ServiceApi {
   getContact(id: Identifier, options?: RequestOptions) { return this.operations.apiContactGet(id, options); }
   updateContact(id: Identifier, data: O.ApiUpdateContactPatchInput, options?: RequestOptions<O.ApiUpdateContactPatchInput>) { return this.operations.apiUpdateContactPatch(id, data, options); }
 
+  /** Returns a CrmLeadPage. total_count and total_pages apply to all visible matches. */
   listLeads(params?: O.ApiLeadsGetQuery, options?: RequestOptions) { return this.operations.apiLeadsGet(params, options); }
-  /** Lightweight cursor-paginated lead listing with profile, status-set, active-date, and priority sorting filters. */
+  /** Same filters, enrichment and totals as listLeads. Continue with next_cursor until null. */
   listLightLeads(params?: O.ApiLightLeadsGetQuery, options?: RequestOptions) { return this.operations.apiLightLeadsGet(params, options); }
   createLead(data: O.ApiCreateLeadPostInput, options?: RequestOptions<O.ApiCreateLeadPostInput>) { return this.operations.apiCreateLeadPost(data, options); }
   getLead(id: Identifier, options?: RequestOptions) { return this.operations.apiLeadGet(id, options); }

@@ -88,13 +88,22 @@ export interface CrmListData<T extends JsonObject> extends JsonObject {
 
 export type CrmCompanyListResponse = CrmApiResponse<CrmListData<CrmCompany>>;
 export type CrmContactListResponse = CrmApiResponse<CrmListData<CrmContact>>;
-export type CrmLeadListResponse = CrmApiResponse<CrmListData<CrmLead>>;
+/** Full and light lead reads share the same permission-scoped page. */
+export interface CrmLeadPage extends CrmListData<CrmLead> {
+  /** All visible leads matching the filters, including those before the cursor. */
+  total_count: number;
+  /** Rounded up using the effective limit. Zero when no leads match. */
+  total_pages: number;
+}
+export type CrmLeadListResponse = CrmApiResponse<CrmLeadPage>;
 export type CrmDealListResponse = CrmApiResponse<CrmListData<CrmDeal>>;
 export type CrmTaskListResponse = CrmApiResponse<CrmListData<CrmTaskView>>;
 export type CrmActivityListResponse = CrmApiResponse<CrmListData<CrmActivity>>;
 
 export interface CrmPipelineStage extends JsonObject {
   id: string;
+  /** All visible leads in a lead stage. Omitted on deal stages. */
+  lead_count?: number;
   pipeline_id: string;
   name: string;
   slug: string;
@@ -152,6 +161,7 @@ export type CrmTeamDetailResponse = CrmApiResponse<CrmTeamDetail>;
 export interface CrmBoardColumn<T extends JsonObject> extends JsonObject {
   stage: CrmPipelineStage;
   records: T[];
+  /** For lead boards this includes leads beyond the 1,000 returned cards. */
   count: number;
   total_value: number;
 }

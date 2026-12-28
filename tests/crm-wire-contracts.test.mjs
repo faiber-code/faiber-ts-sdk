@@ -90,3 +90,28 @@ test('enriched lead and task reads preserve nested data with one authenticated r
   replies.set('/api/v1/leads/lead', { data: missing, meta: page.meta });
   assert.deepEqual((await api.operations.apiLeadGet('lead')).data.data, missing);
 });
+
+test('CRM passes through scoped node counts and complete filtered page totals', async () => {
+  const { api, replies, seen } = fixture();
+  const meta = { request_id: 'lead-counts' };
+  const nodes = [{ id: 'active', lead_count: 51 }, { id: 'empty', lead_count: 0 }];
+  replies.set('/api/v1/workflows/w/nodes', { data: nodes, meta });
+  replies.set('/api/v1/workflow-node', { data: nodes, meta });
+  replies.set('/api/v1/workflow-node/empty', { data: nodes[1], meta });
+  replies.set('/api/v1/workflows/w/nodes/active', { data: nodes[0], meta });
+  replies.set('/api/v1/pipelines', { data: [{ id: 'w', stages: nodes }], meta });
+  assert.deepEqual((await api.listWorkflowNodes('w')).data.data, nodes);
+  assert.deepEqual((await api.listAllWorkflowNodes()).data.data, nodes);
+  assert.equal((await api.getWorkflowNode('empty')).data.data.lead_count, 0);
+  assert.equal((await api.getWorkflowNode('w','active')).data.data.lead_count, 51);
+  assert.deepEqual((await api.listPipelines()).data.data[0].stages, nodes);
+  const filters = { stage_id: 'active', sort: 'created_at_desc', limit: 25, cursor: 'last' };
+  const page = { data: { items: [{ id: 'final' }], next_cursor: null, total_count: 51, total_pages: 3 }, meta };
+  replies.set('/api/v1/leads', page);
+  replies.set('/api/v1/leads/light', page);
+  assert.deepEqual((await api.listLeads(filters)).data, page);
+  assert.deepEqual((await api.listLightLeads(filters)).data, page);
+  assert.equal(seen.length, 7);
+  for (const config of seen.slice(-2)) assert.deepEqual(config.params, filters);
+  assert.ok(seen.every(config => config.headers.get('Authorization') === 'Bearer crm-wire-token'));
+});

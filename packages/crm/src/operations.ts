@@ -272,13 +272,13 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiAutomationWebhooksGetResponse>({ ...options, method: "GET", url: `/api/v1/automation/webhooks` });
   }
   /**
-   * Read a lead or deal board with concrete pipeline/stage/record columns and summed value. Invalid entity_type 400, missing workspace pipeline 404. At most 1000 recently updated records; board permission does not apply per-record owner filtering.
+   * Read a lead or deal board with up to 1,000 recently updated cards. Lead columns include count and stage.lead_count across all visible leads, even if some cards are omitted. total_value sums returned cards. Invalid entity types return 400 and missing pipelines return 404.
    * Calls `GET /api/v1/boards/{entity_type}/{pipeline_id}` through the shared IDP-aware Faiber client.
    * @param entityType Backend path identifier `entity_type`.
    * @param pipelineId Backend path identifier `pipeline_id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:admin or any one of crm:board:read.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: crm:board:read or scoped workflow access, plus lead read permission for lead boards, or crm:admin.
    */
   apiBoardGet(entityType: Identifier, pipelineId: Identifier, options?: RequestOptions) {
     return this.client.request<T.ApiBoardGetResponse>({ ...options, method: "GET", url: `/api/v1/boards/${encodeURIComponent(entityType)}/${encodeURIComponent(pipelineId)}` });
@@ -553,7 +553,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiFindOfficeLeadGetResponse>({ ...options, method: "GET", url: `/api/v1/integration/office/leads/find`, params });
   }
   /**
-   * List nondeleted workspace lead records enriched with nullable profile/creator/owner/course/classroom/term summaries; LMS summaries require explicit lms:course:read/lms:classroom:read. Query with UUID cursor and q/pipeline/stage/status/team/owner/statuses/profile/active date filters. statuses is comma-separated. Caller-only unless crm:admin or crm:lead:read_all. Limit defaults 50, clamped 1..100; UUID cursor remains id > cursor even with task_priority/created_at/created_at_desc sorting.
+   * List visible leads with nullable profile, creator, owner, course, classroom and term. Only crm:lead:read_all or crm:admin permits other owners’ leads. LMS summaries require lms:course:read or lms:classroom:read. Use comma-separated statuses and the same sort and filters with each UUID cursor. The limit defaults to 50 and is clamped to 1–100. total_count and total_pages cover all matches before the cursor is applied. A null next_cursor ends the list.
    * Calls `GET /api/v1/leads` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -575,7 +575,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiCreateLeadPostResponse, T.ApiCreateLeadPostInput>({ ...options, method: "POST", url: `/api/v1/leads`, data: data });
   }
   /**
-   * Read a nondeleted workspace lead visible to the caller with nullable profile, creator, owner, course, classroom and term summaries; missing/invisible leads return 404.
+   * Read an owned lead with nullable profile, creator, owner, course, classroom and term. Reading other owners’ leads requires crm:lead:read_all or crm:admin. Missing or invisible leads return 404.
    * Calls `GET /api/v1/leads/{id}` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -678,7 +678,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiMoveLeadStagePatchResponse, T.ApiMoveLeadStagePatchInput>({ ...options, method: "PATCH", url: `/api/v1/leads/${encodeURIComponent(id)}/stage`, data: data });
   }
   /**
-   * Alias of the full lead list with exactly the same filters, ownership restrictions and enriched LeadResponse model, including profile, creator, owner, course, classroom and term. LMS summaries require lms:course:read/lms:classroom:read; missing links, permission or upstream data produce null.
+   * Return the same enriched lead page as listLeads, with total_count and total_pages across all matches before applying the cursor. Only crm:lead:read_all or crm:admin permits other owners’ leads. LMS summaries require the corresponding LMS grants.
    * Calls `GET /api/v1/leads/light` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -689,7 +689,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiLightLeadsGetResponse>({ ...options, method: "GET", url: `/api/v1/leads/light`, params });
   }
   /**
-   * List nondeleted workspace workflows with their nondeleted stages; includes inactive entries, ordered by entity type, priority, default flag and name.
+   * List nondeleted workflows and stages, including inactive entries. Lead stages include lead_count for the caller. Deal stages omit it.
    * Calls `GET /api/v1/pipelines` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
@@ -891,7 +891,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiInsightsGetResponse>({ ...options, method: "GET", url: `/api/v1/sales-insights`, params });
   }
   /**
-   * List SOS entries whose leads are nondeleted in this workspace, newest first; returns SOS records rather than enriched lead objects.
+   * List SOS entries for readable leads in this workspace, newest first. Other owners’ records require crm:lead:read_all or crm:admin.
    * Calls `GET /api/v1/sos` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
@@ -922,7 +922,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiCreateSourcePostResponse, T.ApiCreateSourcePostInput>({ ...options, method: "POST", url: `/api/v1/sources`, data: data });
   }
   /**
-   * Calculate caller-assigned workflow daily quotas from backlog and priority, completed-today counts and extra work in UTC. Default total allocation limit is 50; explicit crm:admin or crm:stats:read_all includes all workspace workflows; no visible/actionable workflows returns empty totals and all_tasks_done:true.
+   * Calculate daily quotas from actionable, visible leads. Workflow membership never expands ownership. Only crm:lead:read_all or crm:admin includes other owners’ leads.
    * Calls `GET /api/v1/stats/daily` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
@@ -932,7 +932,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiDailyStatsGetResponse>({ ...options, method: "GET", url: `/api/v1/stats/daily` });
   }
   /**
-   * Aggregate total/active/inactive leads for visible nondeleted lead workflows (all workspace workflows for explicit crm:admin or crm:stats:read_all); active status uses custom_data.is_active_status, default true.
+   * Count visible leads by workflow and active status. Only crm:lead:read_all or crm:admin includes other owners’ leads. The stats read-all grant controls which workflows are included.
    * Calls `GET /api/v1/stats/lead` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
@@ -1112,7 +1112,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiCreateWorkflowRoutePostApiV1WorkflowResponse, T.ApiCreateWorkflowRoutePostApiV1WorkflowInput>({ ...options, method: "POST", url: `/api/v1/workflow`, data: data });
   }
   /**
-   * List nondeleted nodes whose parent workflows are nondeleted; includes inactive nodes. The repository has no workspace predicate on this compatibility listing. Only sort is consumed.
+   * List nondeleted nodes in this workspace, including inactive nodes. Each lead_count covers all visible leads in that stage. Only sort is consumed.
    * Calls `GET /api/v1/workflow-node` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -1134,7 +1134,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiDeleteWorkflowNodeCompatRouteDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/workflow-node/${encodeURIComponent(id)}` });
   }
   /**
-   * Read a nondeleted node by UUID, then require its nondeleted parent in the configured workspace; missing parent or node returns 404.
+   * Read a workspace node and its visible lead_count. Missing nodes or parents return 404.
    * Calls `GET /api/v1/workflow-node/{id}` through the shared IDP-aware Faiber client.
    * @param id Backend path identifier `id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
@@ -1318,7 +1318,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiDeleteWorkflowAssignmentDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/workflows/${encodeURIComponent(workflowId)}/assignments/${encodeURIComponent(assignmentId)}` });
   }
   /**
-   * List nondeleted nodes after checking that the parent workflow belongs to this workspace; includes inactive nodes. Only sort is consumed; sort columns precede priority ordering.
+   * List nondeleted nodes of this workspace workflow, including inactive nodes. Each lead_count covers all visible leads across statuses. Sort columns precede priority ordering.
    * Calls `GET /api/v1/workflows/{workflow_id}/nodes` through the shared IDP-aware Faiber client.
    * @param workflowId Backend path identifier `workflow_id`.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -1354,7 +1354,7 @@ export class CrmOperations extends ServiceApi {
     return this.client.request<T.ApiDeleteWorkflowNodeRouteDeleteResponse>({ ...options, method: "DELETE", url: `/api/v1/workflows/${encodeURIComponent(workflowId)}/nodes/${encodeURIComponent(nodeId)}` });
   }
   /**
-   * Read a nondeleted node scoped to a nondeleted workspace parent workflow; missing parent or node returns 404.
+   * Read a node within its workspace workflow, including its visible lead_count. Missing parents or nodes return 404.
    * Calls `GET /api/v1/workflows/{workflow_id}/nodes/{node_id}` through the shared IDP-aware Faiber client.
    * @param workflowId Backend path identifier `workflow_id`.
    * @param nodeId Backend path identifier `node_id`.

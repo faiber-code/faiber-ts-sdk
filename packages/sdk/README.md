@@ -1,11 +1,10 @@
 # @faiber/faiber-ts-sdk
 
-## 3.0.0 — 2026-12-17
+## 3.1.0 — 2026-12-28
 
-- Game session lists now expose summaries. Use the authorized session detail request for members. Event history excludes private move payloads.
-- Check for optional local model capabilities before reading Ollama settings. Handle the expanded messaging provider union and solo video classroom mode.
-- Add typed workspace APIs for reviewed assistant actions, media, content, commerce, schedules, CRM, account and club management, and activity reports.
-- Keep list, detail, report and mutation permissions separate. The new workflows require matching service versions and IDP grants. Package installation does not activate server features.
+- CRM workflow node reads now expose `lead_count`. Both lead list methods expose `total_count` and `total_pages` for all visible matches in `response.data.data`.
+- Counts and ownership enforcement require the matching CRM server. Workflow membership alone does not grant access to other owners’ leads.
+- Session adds typed shared teaching board sheets, game moves and raw media support.
 
 The complete typed facade for all public Faiber services.
 

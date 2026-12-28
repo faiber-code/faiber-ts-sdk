@@ -795,7 +795,7 @@ export type ApiFindOfficeLeadGetResponse = import("./types.js").CrmOfficeLeadRes
 
 /** Backend query type: ListQuery. */
 export type ApiLeadsGetQuery = import("./contracts.types.js").CrmLeadListQuery;
-/** Backend response type: ListData<LeadResponse>. */
+/** Backend response type: LeadPage. */
 export type ApiLeadsGetResponse = import("./types.js").CrmLeadListResponse;
 
 /** Backend request type: CreateLead. */
@@ -1113,7 +1113,7 @@ export type ApiMoveLeadStagePatchResponse = import("./types.js").CrmApiResponse<
 
 /** Backend query type: ListQuery. */
 export type ApiLightLeadsGetQuery = import("./contracts.types.js").CrmLeadListQuery;
-/** Backend response type: ListData<LeadResponse>. */
+/** Backend response type: LeadPage. */
 export type ApiLightLeadsGetResponse = import("./types.js").CrmLeadListResponse;
 
 /** Backend response type: Vec<PipelineWithStages>. */
@@ -1548,6 +1548,7 @@ export type ApiListWorkflowNodesCompatRouteGetQuery = import("./contracts.types.
 /** Backend response type: Vec<WorkflowNodeResponse>. */
 export interface ApiListWorkflowNodesCompatRouteGetResponseItem extends JsonObject {
   "id": string;
+  "lead_count": number;
   "name": string;
   "slug": string;
   "priority": number;
@@ -1571,6 +1572,7 @@ export type ApiDeleteWorkflowNodeCompatRouteDeleteResponse = import("./types.js"
 /** Backend response type: WorkflowNodeResponse. */
 export interface ApiShowWorkflowNodeCompatRouteGetResponseData extends JsonObject {
   "id": string;
+  "lead_count": number;
   "name": string;
   "slug": string;
   "priority": number;
@@ -1920,6 +1922,7 @@ export type ApiListWorkflowNodesRouteGetQuery = import("./contracts.types.js").C
 /** Backend response type: Vec<WorkflowNodeResponse>. */
 export interface ApiListWorkflowNodesRouteGetResponseItem extends JsonObject {
   "id": string;
+  "lead_count": number;
   "name": string;
   "slug": string;
   "priority": number;
@@ -1969,6 +1972,7 @@ export type ApiDeleteWorkflowNodeRouteDeleteResponse = import("./types.js").CrmA
 /** Backend response type: WorkflowNodeResponse. */
 export interface ApiShowWorkflowNodeRouteGetResponseData extends JsonObject {
   "id": string;
+  "lead_count": number;
   "name": string;
   "slug": string;
   "priority": number;

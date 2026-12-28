@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-session",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "source_revisions": {
     "session": {
       "directory": "infera-session",
@@ -11,17 +11,18 @@
   "package_source_sha256": {
     "packages/session/src/branding.types.ts": "f9e5a893519e0536415eb7eb6c9f81d7f85676d7ce6bd4f8fd92e744e4cf25eb",
     "packages/session/src/contracts.types.ts": "74f6581755fbb1b3c81ed3fc3fed46c17092931db8629bc044c0dc822c867fb9",
-    "packages/session/src/index.ts": "61fa11ea32f48e676ba56c1092a08a59ec1127d1b0bf765e9297c9c71a40208c",
-    "packages/session/src/live-types.ts": "11aad8b1437627ac47ee1d734c5b1e364acd39fcc9edcdd14fee8c045a57019e",
-    "packages/session/src/operations.ts": "cc7eba92a1985cc7bdf877a034e1bf9cf3ff73b7ef24e11b7409e28f0493f89d",
-    "packages/session/src/operations.types.ts": "eef1b597540675947a7b95e74fb9e90e2fcbfadd8eac14190352335eb9f79503",
+    "packages/session/src/index.ts": "6d3e6912db4a2dde8fe4e22bdbd0461fa517e8c4b0394784a356494ebd1fbcb3",
+    "packages/session/src/live-types.ts": "ffc752872d3da29eb097964c1ecbc41a524ff53e0f8d9fe89f057ff4f9a88841",
+    "packages/session/src/operations.ts": "b04ec26fb7cdd47df9b8c41dc370c2fa87b7f93f4b954f3eea5f24d9c841d159",
+    "packages/session/src/operations.types.ts": "d70a0bcf85fb781e5b936e65391fa2c964651c45f3eaf585e5116a002741abf8",
+    "packages/session/src/presentation.types.ts": "1344cf31580daef9c9a822094f5fee651b0f68e8e0ad0c62eece7d61bc80d73b",
     "packages/session/src/reviewed-wire.ts": "5585a15b340d6667b5b5b2f1733e0e41545d483587d6dbaa9c09de931a25f533",
     "packages/session/src/room-control.ts": "50e960b91bd5a6a0b7aaf4d67d866d0f3602ae7cab3bd16b842ce70b0c138203",
     "packages/session/src/types.ts": "1d66388c362deba53bab68d12cb33f7d107e5612aed63766da7e14fee80f0f94"
   },
   "capability_review_sha256": "6d51b56107772902bf71e179352ba32a4b4fd29ced4ffc2b87ef83d94b5566d5",
-  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
-  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
+  "source_pin_file_sha256": "203d9a0c3ab2e78d4a4586fa7d24bcecbe5bac6773ac9aa65f0e6f6c162da0e6",
+  "http_contract_file_sha256": "81c5e7713835a1ae83326679367c67df40f82d779bd38b66b2befae7b10c9437",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 91,

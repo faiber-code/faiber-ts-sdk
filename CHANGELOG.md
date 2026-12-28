@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1.0 — 2026-12-28
+
+- CRM workflow node reads now expose `lead_count`. Both lead list methods expose `total_count` and `total_pages` for all visible matches in `response.data.data`.
+- Counts and ownership enforcement require the matching CRM server. Workflow membership alone does not grant access to other owners’ leads.
+- Session adds typed shared teaching board sheets, game moves and raw media support.
+
 ## 3.0.0 — 2026-12-17
 
 - Game session lists now expose summaries. Use the authorized session detail request for members. Event history excludes private move payloads.

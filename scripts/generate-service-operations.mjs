@@ -401,6 +401,12 @@ function renderedFields(files, module, raw, seen = new Set(), query = false, dec
   const fields = resolved.fields.flatMap(field => {
     if (input ? field.skipInput : field.skipOutput) return [];
     if (field.flatten) return renderedFields(files, module, field.rustType, nextSeen, query, declarations, base, declared, input);
+    // The node DTO is shared with mutations, but only GET handlers populate the count.
+    if (!input && name === "WorkflowNodeResponse" && field.name === "lead_count"
+        && resolved.file.path.endsWith("infera-crm/src/workflow_node/models.rs")) {
+      return /^Api(?:ListWorkflowNodes|ShowWorkflowNode)(?:Compat)?RouteGetResponse/.test(base)
+        ? [{ name: field.name, optional: false, type: "number" }] : [];
+    }
     const outer = unwrap(field.rustType, "Option");
     const optional = Boolean(outer);
     const valueRaw = outer ?? field.rustType;

@@ -4518,11 +4518,13 @@
       "module": "api",
       "handler": "leads",
       "permissions": [
-        "crm:lead:read"
+        "crm:lead:read",
+        "crm:lead:read_all",
+        "crm:lead:read_own"
       ],
       "source": "infera-crm/src/api/routes.rs",
       "query": "ListQuery",
-      "response": "ListData<LeadResponse>",
+      "response": "LeadPage",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false
@@ -4549,7 +4551,9 @@
       "module": "api",
       "handler": "lead",
       "permissions": [
-        "crm:lead:read"
+        "crm:lead:read",
+        "crm:lead:read_all",
+        "crm:lead:read_own"
       ],
       "source": "infera-crm/src/api/routes.rs",
       "pathParam": "Uuid",
@@ -4697,7 +4701,7 @@
       "permissions": [],
       "source": "infera-crm/src/api/routes.rs",
       "query": "ListQuery",
-      "response": "ListData<LeadResponse>",
+      "response": "LeadPage",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false

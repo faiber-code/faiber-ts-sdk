@@ -54,3 +54,25 @@ async function enrichedReads() {
   return { course, duration, term, session, owner, creator, sameCourse, assignee, invalid };
 }
 void enrichedReads;
+
+async function leadCounts() {
+  const full: import('@faiber/faiber-crm').CrmLeadPage = (await api.listLeads({ limit: 10 })).data.data;
+  const light: import('@faiber/faiber-ts-sdk').CrmService.CrmLeadPage = (await api.listLightLeads()).data.data;
+  const nodes = (await api.listWorkflowNodes('workflow')).data.data;
+  const counts: number[] = [
+    full.total_count, full.total_pages, light.total_count, light.total_pages,
+    (await api.operations.apiLeadsGet()).data.data.total_count,
+    (await api.operations.apiLightLeadsGet()).data.data.total_pages,
+    nodes[0]!.lead_count, (await api.listAllWorkflowNodes()).data.data[0]!.lead_count,
+    (await api.getWorkflowNode('node')).data.data.lead_count,
+    (await api.getWorkflowNode('workflow', 'node')).data.data.lead_count,
+  ];
+  const stageCount: number | undefined = (await api.listPipelines()).data.data[0]!.stages[0]!.lead_count;
+  const boardCount: number | undefined = (await api.getBoard('lead', 'workflow')).data.data.columns[0]!.stage.lead_count;
+  // @ts-expect-error Other cursor lists do not advertise lead totals.
+  const taskTotal: number = (await api.listTasks()).data.data.total_count;
+  // @ts-expect-error Node mutations do not return the lead count projection.
+  const mutationCount: number = (await api.updateWorkflowNode('node', { priority: 1 })).data.data.lead_count;
+  return { counts, stageCount, boardCount, taskTotal, mutationCount };
+}
+void leadCounts;

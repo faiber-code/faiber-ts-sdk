@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-state-sdk",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "source_revisions": {
     "state": {
       "directory": "infera-state",
@@ -23,8 +23,8 @@
     "packages/state/src/world-control.ts": "fde4150d7c74b040ba93c3e0b208f2a0e5769a20dd5c056607703aefb333c009"
   },
   "capability_review_sha256": "3cb618e2737f50aae358167b50bd1d3fa63fd85f9b046bd181718946f4e809be",
-  "source_pin_file_sha256": "0f50f6b4fb3cfdaaf7e31448a94834c83d9b9d023d672bfec34ad4cc9b6f0196",
-  "http_contract_file_sha256": "141f1cf536a3855a74e7c8e2fe330317d8dd88fd9a732cc73b0cccb60b520473",
+  "source_pin_file_sha256": "203d9a0c3ab2e78d4a4586fa7d24bcecbe5bac6773ac9aa65f0e6f6c162da0e6",
+  "http_contract_file_sha256": "81c5e7713835a1ae83326679367c67df40f82d779bd38b66b2befae7b10c9437",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 57,

@@ -1,4 +1,4 @@
-// Reviewed directly against CRM 05df60696dfcb2a214abf6cd9184f80c1642f1a1; native execution remains separately scoped.
+// Lead visibility and count contracts reviewed against CRM 659512b0ade489e02a5840f0f35b068363ba1c99.
 export const crmReviewedOperationContracts = {
   "crm:GET /": {
     "purpose": "Read process liveness and package version in the legacy status/message/data envelope; no dependency probe.",
@@ -58,12 +58,12 @@ export const crmReviewedOperationContracts = {
     "auth": "crm:admin or any one of workflow:delete"
   },
   "crm:GET /api/v1/workflow-node": {
-    "purpose": "List nondeleted nodes whose parent workflows are nondeleted; includes inactive nodes. The repository has no workspace predicate on this compatibility listing. Only sort is consumed.",
+    "purpose": "List nondeleted nodes in this workspace, including inactive nodes. Each lead_count covers all visible leads in that stage. Only sort is consumed.",
     "auth": "crm:admin or any one of workflow_node:read, workflow_node:read_all, workflow_node:read_own",
     "query": "import(\"./contracts.types.js\").CrmEntitySortQuery"
   },
   "crm:GET /api/v1/workflow-node/{id}": {
-    "purpose": "Read a nondeleted node by UUID, then require its nondeleted parent in the configured workspace; missing parent or node returns 404.",
+    "purpose": "Read a workspace node and its visible lead_count. Missing nodes or parents return 404.",
     "auth": "crm:admin or any one of workflow_node:read, workflow_node:read_all, workflow_node:read_own"
   },
   "crm:POST /api/v1/workflow-node/{id}": {
@@ -109,7 +109,7 @@ export const crmReviewedOperationContracts = {
     "auth": "crm:admin or any one of workflow:delete"
   },
   "crm:GET /api/v1/workflows/{workflow_id}/nodes": {
-    "purpose": "List nondeleted nodes after checking that the parent workflow belongs to this workspace; includes inactive nodes. Only sort is consumed; sort columns precede priority ordering.",
+    "purpose": "List nondeleted nodes of this workspace workflow, including inactive nodes. Each lead_count covers all visible leads across statuses. Sort columns precede priority ordering.",
     "auth": "crm:admin or any one of workflow_node:read, workflow_node:read_all, workflow_node:read_own",
     "query": "import(\"./contracts.types.js\").CrmEntitySortQuery"
   },
@@ -119,7 +119,7 @@ export const crmReviewedOperationContracts = {
     "input": "import(\"./contracts.types.js\").CrmWorkflowNodeCreateInput"
   },
   "crm:GET /api/v1/workflows/{workflow_id}/nodes/{node_id}": {
-    "purpose": "Read a nondeleted node scoped to a nondeleted workspace parent workflow; missing parent or node returns 404.",
+    "purpose": "Read a node within its workspace workflow, including its visible lead_count. Missing parents or nodes return 404.",
     "auth": "crm:admin or any one of workflow_node:read, workflow_node:read_all, workflow_node:read_own"
   },
   "crm:PATCH /api/v1/workflows/{workflow_id}/nodes/{node_id}": {
@@ -139,7 +139,7 @@ export const crmReviewedOperationContracts = {
     "requiredQuery": true
   },
   "crm:GET /api/v1/pipelines": {
-    "purpose": "List nondeleted workspace workflows with their nondeleted stages; includes inactive entries, ordered by entity type, priority, default flag and name.",
+    "purpose": "List nondeleted workflows and stages, including inactive entries. Lead stages include lead_count for the caller. Deal stages omit it.",
     "auth": "crm:admin or any one of crm:pipeline:read"
   },
   "crm:PATCH /api/v1/pipelines/{id}": {
@@ -151,12 +151,12 @@ export const crmReviewedOperationContracts = {
     "auth": "crm:admin or any one of crm:pipeline:read, workflow:read, workflow:read_all, workflow:read_own"
   },
   "crm:GET /api/v1/stats/daily": {
-    "purpose": "Calculate caller-assigned workflow daily quotas from backlog and priority, completed-today counts and extra work in UTC. Default total allocation limit is 50; explicit crm:admin or crm:stats:read_all includes all workspace workflows; no visible/actionable workflows returns empty totals and all_tasks_done:true.",
+    "purpose": "Calculate daily quotas from actionable, visible leads. Workflow membership never expands ownership. Only crm:lead:read_all or crm:admin includes other owners’ leads.",
     "auth": "crm:admin or any one of crm:stats:read, crm:stats:read_all, crm:stats:read_own",
     "response": "import(\"./types.js\").CrmDailyStatsResponse"
   },
   "crm:GET /api/v1/stats/lead": {
-    "purpose": "Aggregate total/active/inactive leads for visible nondeleted lead workflows (all workspace workflows for explicit crm:admin or crm:stats:read_all); active status uses custom_data.is_active_status, default true.",
+    "purpose": "Count visible leads by workflow and active status. Only crm:lead:read_all or crm:admin includes other owners’ leads. The stats read-all grant controls which workflows are included.",
     "auth": "crm:admin or any one of crm:stats:read, crm:stats:read_all, crm:stats:read_own",
     "response": "import(\"./types.js\").CrmLeadStatsResponse"
   },
@@ -185,7 +185,7 @@ export const crmReviewedOperationContracts = {
     "auth": "crm:admin or any one of crm:team:manage_members"
   },
   "crm:GET /api/v1/sos": {
-    "purpose": "List SOS entries whose leads are nondeleted in this workspace, newest first; returns SOS records rather than enriched lead objects.",
+    "purpose": "List SOS entries for readable leads in this workspace, newest first. Other owners’ records require crm:lead:read_all or crm:admin.",
     "auth": "crm:admin or any one of crm:sos:read"
   },
   "crm:POST /api/v1/leads/{id}/sos": {
@@ -314,12 +314,12 @@ export const crmReviewedOperationContracts = {
     "input": "import(\"./contracts.types.js\").CrmContactUpdateInput"
   },
   "crm:GET /api/v1/leads/light": {
-    "purpose": "Alias of the full lead list with exactly the same filters, ownership restrictions and enriched LeadResponse model, including profile, creator, owner, course, classroom and term. LMS summaries require lms:course:read/lms:classroom:read; missing links, permission or upstream data produce null.",
+    "purpose": "Return the same enriched lead page as listLeads, with total_count and total_pages across all matches before applying the cursor. Only crm:lead:read_all or crm:admin permits other owners’ leads. LMS summaries require the corresponding LMS grants.",
     "auth": "crm:admin or any one of crm:lead:read, crm:lead:read_all, crm:lead:read_own (delegates to the full lead-list handler)",
     "query": "import(\"./contracts.types.js\").CrmLeadListQuery"
   },
   "crm:GET /api/v1/leads": {
-    "purpose": "List nondeleted workspace lead records enriched with nullable profile/creator/owner/course/classroom/term summaries; LMS summaries require explicit lms:course:read/lms:classroom:read. Query with UUID cursor and q/pipeline/stage/status/team/owner/statuses/profile/active date filters. statuses is comma-separated. Caller-only unless crm:admin or crm:lead:read_all. Limit defaults 50, clamped 1..100; UUID cursor remains id > cursor even with task_priority/created_at/created_at_desc sorting.",
+    "purpose": "List visible leads with nullable profile, creator, owner, course, classroom and term. Only crm:lead:read_all or crm:admin permits other owners’ leads. LMS summaries require lms:course:read or lms:classroom:read. Use comma-separated statuses and the same sort and filters with each UUID cursor. The limit defaults to 50 and is clamped to 1–100. total_count and total_pages cover all matches before the cursor is applied. A null next_cursor ends the list.",
     "auth": "crm:admin or any one of crm:lead:read, crm:lead:read_all, crm:lead:read_own",
     "query": "import(\"./contracts.types.js\").CrmLeadListQuery"
   },
@@ -328,7 +328,7 @@ export const crmReviewedOperationContracts = {
     "auth": "crm:admin or any one of crm:lead:create"
   },
   "crm:GET /api/v1/leads/{id}": {
-    "purpose": "Read a nondeleted workspace lead visible to the caller with nullable profile, creator, owner, course, classroom and term summaries; missing/invisible leads return 404.",
+    "purpose": "Read an owned lead with nullable profile, creator, owner, course, classroom and term. Reading other owners’ leads requires crm:lead:read_all or crm:admin. Missing or invisible leads return 404.",
     "auth": "crm:admin or any one of crm:lead:read, crm:lead:read_all, crm:lead:read_own"
   },
   "crm:PATCH /api/v1/leads/{id}": {
@@ -379,8 +379,8 @@ export const crmReviewedOperationContracts = {
     "auth": "crm:admin or any one of crm:deal:assign"
   },
   "crm:GET /api/v1/boards/{entity_type}/{pipeline_id}": {
-    "purpose": "Read a lead or deal board with concrete pipeline/stage/record columns and summed value. Invalid entity_type 400, missing workspace pipeline 404. At most 1000 recently updated records; board permission does not apply per-record owner filtering.",
-    "auth": "crm:admin or any one of crm:board:read"
+    "purpose": "Read a lead or deal board with up to 1,000 recently updated cards. Lead columns include count and stage.lead_count across all visible leads, even if some cards are omitted. total_value sums returned cards. Invalid entity types return 400 and missing pipelines return 404.",
+    "auth": "crm:board:read or scoped workflow access, plus lead read permission for lead boards, or crm:admin"
   },
   // The Manage reporting extension keeps the existing routes while adding
   // a currency selector and checking each action before decoding the request.

@@ -31,11 +31,31 @@ await api.updateLead(created.data.data.id,
 );
 ```
 
-The configured IDP token provider forwards Bearer authorization; `withCredentials` enables secure HttpOnly cookie sessions where supported by the deployment. Keep browser tokens in memory. Each operation's JSDoc states the local permission rules; `crm:admin` bypasses modern CRM handler checks, and otherwise the listed permissions are alternatives. Roles alone do not grant data access. Deployment authentication and gateway isolation must be configured separately. The legacy Office lookup has no local authorization guard.
+The IDP token provider forwards Bearer authorization. Use `withCredentials` for secure HttpOnly cookie sessions where supported. Keep browser tokens in memory. Each operation documents its required permissions. The server checks grants independently of role names.
 
-The package exposes 92 mounted HTTP operations through `api.operations`, including singular/plural workflow compatibility routes, health/readiness and the two explicit API not-found boundaries. Concise methods on `api` cover common workflows. Source coverage does not certify native execution or gateway policy. The separate `/mcp` summary-evidence mount uses the RMCP protocol and signed summary-run grants; it is not a typed REST business operation in this package. Static dashboard assets use the server's frontend fallback.
+The package exposes 129 mounted HTTP operations through `api.operations`, including singular/plural workflow compatibility routes, health/readiness and the two explicit API not-found boundaries. Concise methods on `api` cover common workflows. Source coverage does not certify native execution or gateway policy. The separate `/mcp` summary-evidence mount uses the RMCP protocol and signed summary-run grants; it is not a typed REST business operation in this package. Static dashboard assets use the server's frontend fallback.
 
-Most business routes return `{ data, meta: { request_id } }`. Health, readiness and Office lookup use `{ status, message, data }`; readiness returns HTTP 503 when database or broker is unavailable. `listLeads`, `listLightLeads`, and `getLead` return nullable `profile`, `creator`, `owner`, `course`, `classroom`, and `term` summaries. `listTasks` returns nullable `profile`, `creator`, and `assignee`. Create/update and board responses retain their bare record contracts. Missing links, upstream data or LMS read permissions produce null summaries without removing CRM records. Lists return `{items,next_cursor}` inside data, with scalar `cursor` and `limit` (default 50, clamped 1–100). Lead `statuses` is comma-separated. Custom lead sort still compares UUID cursor using `id > cursor`, so it is not a chronological cursor guarantee. Workflow/node/worklog collections return arrays; workflow and node lists include inactive nondeleted rows.
+Most business routes return `{ data, meta: { request_id } }`. Health, readiness and Office lookup use `{ status, message, data }`; readiness returns HTTP 503 when database or broker is unavailable. `listLeads`, `listLightLeads`, and `getLead` return nullable `profile`, `creator`, `owner`, `course`, `classroom`, and `term` summaries. `listTasks` returns nullable `profile`, `creator`, and `assignee`. Create/update and board responses retain their bare record contracts. Missing links, upstream data or LMS read permissions produce null summaries without removing CRM records. Workflow and node lists return arrays and include inactive, nondeleted entries.
+
+## Lead counts and pagination
+
+`listWorkflowNodes`, `listAllWorkflowNodes` and both `getWorkflowNode` forms return `lead_count` for each node, including zero. The count includes all visible leads across statuses. `listPipelines` includes the same field on lead stages. Deal stages omit it. Lead boards return at most 1,000 cards, while `column.count` and `column.stage.lead_count` cover all visible leads in the stage.
+
+`listLeads` and `listLightLeads` return a `CrmLeadPage` inside `response.data.data`. Both totals cover the complete filtered result before applying the cursor. With 51 matches and a limit of 25, all three pages report `total_count = 51` and `total_pages = 3`. Both fields are zero for no matches. The limit defaults to 50 and is clamped to 1–100.
+
+```ts
+const filters = { stage_id: "8a65ec95-2ccb-49e4-afb5-48a5c125b935", statuses: "open,working", limit: 25 };
+const { data: { data: page } } = await api.listLightLeads(filters);
+console.log(page.total_count, page.total_pages);
+if (page.next_cursor !== null) {
+  const next = await api.listLightLeads({ ...filters, cursor: page.next_cursor });
+  console.log(next.data.data.items);
+}
+```
+
+Keep filters and sort unchanged when following the UUID cursor. Use a comma-separated string for `statuses`. The updated CRM service restricts `crm:lead:read` and `crm:lead:read_own` to the caller’s leads. Workflow membership never grants access to other owners’ leads. Only `crm:lead:read_all` or `crm:admin` grants that access within visible workflows. These counts and access rules require the matching CRM server revision. Older servers can omit the new fields.
+
+## Mutations
 
 Mutations that document `Idempotency-Key` require a nonempty header up to 128 characters. Keys identify submissions and duplicate submissions return 409; they do not replay successful responses. Company/contact/lead/deal updates, stage/assignment updates, task status, team deletion and pipeline/workspace patches use a version. Workflow updates accept version but do not enforce it, and node updates have no version field. Ordinary optional patch nulls preserve values. Workflow `team_id`, `hint`, `actions` and node `sla_minutes`, `actions` distinguish omitted values from explicit nulls, which clear fields. Record assignment replaces both owner/team; omitted IDs clear them.
 
