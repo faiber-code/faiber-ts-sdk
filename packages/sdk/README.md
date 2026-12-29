@@ -1,8 +1,8 @@
 # @faiber/faiber-ts-sdk
 
-## 3.2.0 candidate
+## 3.2.0
 
-ERP, Accounting and Camera add 85 typed operations. This version is prepared in source. Check the installed version and project service availability before using these APIs.
+ERP, Accounting and Camera add 85 typed operations. To use these APIs, install version 3.2.0 and verify that the services are available in your project.
 
 | Client | Package | Project domain | Operations |
 |---|---|---|---|
