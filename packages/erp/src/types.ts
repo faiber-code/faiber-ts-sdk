@@ -1,7 +1,7 @@
 /** ISO calendar dates and integer quantities. Monetary values are integer minor units. */
 export type ErpDate = string;
 export type ErpUuid = string;
-export type ErpPermission = "configure"|"list"|"read"|"master"|"create"|"update"|"approve"|"inspect"|"fulfill"|"cancel"|"plan"|"report"|"audit"|"export"|"acknowledge";
+export type ErpPermission = "configure"|"list"|"read"|"master"|"create"|"update"|"approve"|"inspect"|"fulfill"|"return"|"cancel"|"plan"|"report"|"audit"|"export"|"acknowledge";
 export type ErpModule = "procurement"|"sales"|"manufacturing"|"quality"|"planning"|"maintenance"|"projects";
 export type ErpCatalogKind = "warehouse"|"partner"|"item"|"project"|"center";
 export type ErpOrderKind = "purchase"|"sale"|"transfer"|"produce"|"forecast"|"maintenance"|"stocktake"|"scrap"|"receive"|"issue";
@@ -66,6 +66,10 @@ export interface ErpHold {sku:string;lot:string;quantity:number;expires:ErpDate|
 export interface ErpInspection {pass:boolean;note:string}
 export interface ErpCheck extends ErpRevision {inspection:ErpInspection}
 export interface ErpFulfillment extends ErpRevision {quantities?:number[]}
+/** Quantities follow original order-line order, including zeros. Omit for all remaining units on the invoice. */
+export interface ErpReturnInput extends ErpRevision {invoice_id:ErpUuid;date:ErpDate;note:string;quantities?:number[]}
+export interface ErpShipment {invoice_id:ErpUuid;quantities:number[]}
+export interface ErpReturn extends ErpShipment {credit_id:ErpUuid;date:ErpDate;note:string;gross:number;actor:ErpUuid}
 export interface ErpCancellation extends ErpRevision {note:string}
 export interface ErpOrder extends ErpOrderResult {
   creator: ErpUuid;
@@ -80,6 +84,9 @@ export interface ErpOrder extends ErpOrderResult {
   holds: ErpHold[];
   done: number[];
   cancellation: string|null;
+  shipments: ErpShipment[];
+  returns: ErpReturn[];
+  returned_gross: number;
 }
 export interface ErpBalance {
   available: number;
@@ -95,6 +102,7 @@ export interface ErpLocation {warehouse:string;sku:string;lot:string}
 export interface ErpBin extends ErpLocation {quantity:number;reserved:number;expires:ErpDate|null;available:number}
 export interface ErpEvent {seq:number;actor:ErpUuid;occurred_at:string}
 export interface ErpMove extends ErpLocation, ErpEvent {
+  credit_id?:ErpUuid|null;
   order_id:ErpUuid;
   delta:number;
   hold:number;
@@ -103,16 +111,20 @@ export interface ErpMove extends ErpLocation, ErpEvent {
 }
 export interface ErpSummary {open:number;overdue:number;awaiting:number;rejected:number;expiring:number;pending:number}
 export interface ErpReceipt {receipt:string}
+/** Immutable orders in earlier audit rows predate the returns module. */
+export type ErpOrderSnapshot = Omit<ErpOrder, "shipments"|"returns"|"returned_gross"> &
+  Partial<Pick<ErpOrder,"shipments"|"returns"|"returned_gross">>;
 export type ErpAuditEntry = ErpEvent & {record:string} & (
   {action:"master"|"toggle";snapshot:ErpMaster} |
   {action:"configure";snapshot:ErpSettings} |
   {action:"acknowledge";snapshot:ErpReceipt} |
-  {action:"create"|"update"|"approve"|"inspect"|"cancel"|"fulfill";snapshot:ErpOrder}
+  {action:"create"|"update"|"approve"|"inspect"|"cancel"|"fulfill"|"return";snapshot:ErpOrderSnapshot}
 );
-export interface ErpInvoiceLine {description:string;quantity:number;unit_price:number;tax_bps:number}
+export interface ErpInvoiceLine {description:string;quantity:number;unit_price:number;tax_bps:number;original_line?:number}
 export interface ErpInvoice {
   source:"erp";
   external_id:ErpUuid;
+  credit_for?:ErpUuid;
   direction:"purchase"|"sale";
   date:ErpDate;
   due:ErpDate;

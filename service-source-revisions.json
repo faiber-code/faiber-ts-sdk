@@ -77,14 +77,14 @@
   },
   "erp": {
     "directory": "infera-erp",
-    "revision": "57296081fcfb3d0fd9678fc28819cd613190a18c"
+    "revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae"
   },
   "accounting": {
     "directory": "infera-accounting",
-    "revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612"
+    "revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77"
   },
   "camera": {
     "directory": "infera-camera",
-    "revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5"
+    "revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b"
   }
 }

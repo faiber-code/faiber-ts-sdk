@@ -2,12 +2,12 @@
 
 ## 3.2.0 candidate
 
-ERP, Accounting and Camera add 82 typed operations. This version is prepared in source. Check the installed version and project service availability before using these APIs.
+ERP, Accounting and Camera add 85 typed operations. This version is prepared in source. Check the installed version and project service availability before using these APIs.
 
 | Client | Package | Project domain | Operations |
 |---|---|---|---|
-| `sdk.erp` | `@faiber/faiber-erp` | `FAIBER_ERP_URL` | 25 |
-| `sdk.accounting` | `@faiber/faiber-accounting` | `FAIBER_ACCOUNTING_URL` | 29 |
+| `sdk.erp` | `@faiber/faiber-erp` | `FAIBER_ERP_URL` | 26 |
+| `sdk.accounting` | `@faiber/faiber-accounting` | `FAIBER_ACCOUNTING_URL` | 31 |
 | `sdk.camera` | `@faiber/faiber-camera` | `FAIBER_CAMERA_URL` | 28 |
 
 Use the same project IDP and project-specific domains. The operator session needs explicit permissions in each service. Keep node credentials out of browser configuration. Camera configuration changes require a current revision. Preview reads return binary JPEG data. Flow discovery is available through the service operations.

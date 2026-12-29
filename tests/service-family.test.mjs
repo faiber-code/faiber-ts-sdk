@@ -1,3 +1,6 @@
+import '../packages/erp/wire.test.mjs';
+import '../packages/accounting/wire.test.mjs';
+import '../packages/camera/wire.test.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FaiberSDK, MemoryTokenProvider, transferErpInvoice } from '../packages/sdk/dist/index.js';

@@ -20,8 +20,8 @@
     "packages/game/src/wasm.ts": "bfc9a8733dcfd107c104a5162e4e7e1623fe07600b4cde11b8b2a72b1f5b8570"
   },
   "capability_review_sha256": null,
-  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
-  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
+  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
   "public_contract": {
     "kind": "local-game-runtime-with-state-transport"
   },

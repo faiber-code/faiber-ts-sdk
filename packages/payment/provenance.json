@@ -20,8 +20,8 @@
     "packages/payment/src/virtual-property.ts": "2fe2d67d6f2550929093e6150fa24f2722075fde06dbe6981544b5eb5fb1fd51"
   },
   "capability_review_sha256": "2e335010c118007dd92a4c2145fa96cde9025b1b43f8d8e43a9f26f9633fdce6",
-  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
-  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
+  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 59,

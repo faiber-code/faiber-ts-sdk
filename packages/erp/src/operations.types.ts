@@ -70,6 +70,11 @@ export type InspectInput = import("./types.js").ErpCheck;
 /** Backend response type: api. */
 export type InspectResponse = import("./types.js").ErpEnvelope<import("./types.js").ErpOrderResult>;
 
+/** Backend request type: ReturnInput. */
+export type ReturnGoodsInput = import("./types.js").ErpReturnInput;
+/** Backend response type: api. */
+export type ReturnGoodsResponse = import("./types.js").ErpEnvelope<import("./types.js").ErpOrderResult>;
+
 /** Backend query type: QueryParams. */
 export type OutboxQuery = import("./types.js").ErpInvoiceFilter;
 /** Backend response type: api. */

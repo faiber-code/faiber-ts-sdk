@@ -28,8 +28,8 @@
     "packages/lms/src/wire.types.ts": "097042cdc470246ae70be80f0fd55ce48d77e58c75c659b49636cf3dc8b3560c"
   },
   "capability_review_sha256": "7c7e8a13f29df9943d0381d80b19a70c64ddb0a761922f66143f1df35a11b60f",
-  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
-  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
+  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 226,

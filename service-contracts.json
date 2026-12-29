@@ -32289,6 +32289,22 @@
       "signature": "async fn inspect( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Check>, ) -> Reply"
     },
     {
+      "method": "POST",
+      "path": "/api/v1/erp/orders/{id}/returns",
+      "module": "operations::routes",
+      "handler": "return_goods",
+      "permissions": [
+        "erp:return"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "ReturnInput",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn return_goods( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<ReturnInput>, ) -> Reply"
+    },
+    {
       "method": "GET",
       "path": "/api/v1/erp/outbox",
       "module": "operations::routes",
@@ -32350,6 +32366,7 @@
         "erp:inspect",
         "erp:fulfill",
         "erp:cancel",
+        "erp:return",
         "erp:plan",
         "erp:report",
         "erp:audit",
@@ -32627,6 +32644,22 @@
     },
     {
       "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/credit-notes",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:credit"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Billing",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
       "path": "/api/v1/accounting/books/{book}/depreciate",
       "module": "lib",
       "handler": "handle",
@@ -32875,6 +32908,22 @@
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
       "query": "reports::Query",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/unreconcile",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:unreconcile"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Unmatch",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,

@@ -117,7 +117,7 @@ function accountingRoutes(sources, add) {
       if (action==="create") implementation=body;
       else {
         const operation=path.endsWith("/bounce")?"bounce":action;
-        const arm=apply.match(new RegExp('"'+operation+'"(?:\\s*\\|\\s*"\\w+")?\\s*=>\\s*([^]*?)(?=\\n\\s*"\\w+"\\s*(?:\\||=>)|$)'));
+        const arm=apply.match(new RegExp('"'+operation+'"(?:\\s*\\|\\s*"\\w+")*\\s*=>\\s*([^]*?)(?=\\n\\s*"\\w+"\\s*(?:\\||=>)|$)'));
         assert.ok(arm,"Missing accounting write "+operation);
         const delegated=arm[1].match(/self\.(invoice|payment)\(body/);
         implementation=delegated?declaration(methods,delegated[1]).body:arm[1];

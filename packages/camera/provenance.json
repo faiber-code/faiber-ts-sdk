@@ -5,7 +5,7 @@
   "source_revisions": {
     "camera": {
       "directory": "infera-camera",
-      "revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5"
+      "revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b"
     }
   },
   "package_source_sha256": {
@@ -14,9 +14,9 @@
     "packages/camera/src/operations.types.ts": "c82c9630c8a260d97445665efdd1bc98b99045d64882299a82f72c3fbcca84d2",
     "packages/camera/src/types.ts": "dbcd4f36cbe18c297436cce84afb38c93f038f573a9249ed2ea7b98892a885bc"
   },
-  "capability_review_sha256": "7858798e0290c774a020da0b17e48193361a7335098af3ebb5d07e847e0c2704",
-  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
-  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "capability_review_sha256": "313358c9fd80846650eb6d736ac4034043dd82954682498040f8bafbd37b5ca5",
+  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
+  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 28,

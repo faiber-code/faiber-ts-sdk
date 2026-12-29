@@ -16,8 +16,8 @@
     "src/flow.rs"
   ],
   "inventory_source": "sdk",
-  "inventory_revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5",
-  "sdk_source_revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5",
+  "inventory_revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b",
+  "sdk_source_revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b",
   "canonical_revision": null,
   "source_tree_checksum": "05d4c4a16cce6143203c79505a7050143c773b435dcc42bb2948ac810991bc3d",
   "source_files": [
@@ -72,7 +72,7 @@
   ],
   "source_decision": {
     "status": "pending",
-    "revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5",
+    "revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b",
     "source_tree_checksum": "05d4c4a16cce6143203c79505a7050143c773b435dcc42bb2948ac810991bc3d",
     "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
   },

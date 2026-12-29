@@ -81,25 +81,25 @@
     },
     "erp": {
       "directory": "infera-erp",
-      "revision": "57296081fcfb3d0fd9678fc28819cd613190a18c"
+      "revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae"
     },
     "accounting": {
       "directory": "infera-accounting",
-      "revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612"
+      "revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77"
     },
     "camera": {
       "directory": "infera-camera",
-      "revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5"
+      "revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b"
     }
   },
   "package_source_sha256": {
-    "packages/sdk/src/capabilities.ts": "6a5906a004b149ac452a4ad1fef196d5e1bd6d9e17ac4349cef11579d697e126",
-    "packages/sdk/src/erp-accounting.ts": "df906dc8a5aa1db602ea098686e4328ffb31761a4953f3ef6218064b362a5692",
+    "packages/sdk/src/capabilities.ts": "90ef5d54db3dcab9e2d5641f42d0a8c87b2bbdf088fca46dc50043be15d1c4f4",
+    "packages/sdk/src/erp-accounting.ts": "23560e4eaa83bd419d8d0b7652b1fd8ad93bb16b6e731e766755267ed26ec1dc",
     "packages/sdk/src/index.ts": "1603a0d50c7d5a29a7f6ecfe981271ec66d921c1486f699d2cebcf5e16e19719"
   },
   "capability_review_sha256": null,
-  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
-  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
+  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
   "public_contract": {
     "kind": "shared-client-or-facade"
   },

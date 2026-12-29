@@ -5,22 +5,22 @@
   "source_revisions": {
     "erp": {
       "directory": "infera-erp",
-      "revision": "57296081fcfb3d0fd9678fc28819cd613190a18c"
+      "revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae"
     }
   },
   "package_source_sha256": {
     "packages/erp/src/index.ts": "7a6aa6e642f19f2f12a508983b580b0cde505b8d3193c5abafefc8142eeb8a1a",
-    "packages/erp/src/operations.ts": "5bb5eac19262b7b97f6b3cb6aa702959d34d8afa6095f48bfb0582ed4a7c8a48",
-    "packages/erp/src/operations.types.ts": "262707be9bee42d9a1974e063ca36d65946f4705f55af43613120cee794f3524",
-    "packages/erp/src/types.ts": "2e8110fabfb11a5b0b7ce696f6c1409fe920e43eb1481333257edb2487b049ed"
+    "packages/erp/src/operations.ts": "25fc97b129065fb2e4f2d46037e295b5a48a609f30e3543bb4f0d9af80eed889",
+    "packages/erp/src/operations.types.ts": "6e5b037bf3b7482566cd3557b5c3c20af20b83c1d7b19607db318a3451f160a3",
+    "packages/erp/src/types.ts": "6f9a885cb205f376c20932fe9203e522e18f904a5b50d29e0155abd9c7c9ca49"
   },
-  "capability_review_sha256": "d62b087f9305beb1e580d84f1a20b238d7e13f3cae25e2e72628a7043053299a",
-  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
-  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "capability_review_sha256": "a23eea701090cf78347993bc5edcfcffb1057d7c63dc55420d5a2e6e44d90184",
+  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
+  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 25,
-    "sha256": "9e6415c957e6221bb328c4d48e5c6b8e032889dc4e0094d03412fd4d1fd226f6"
+    "operation_count": 26,
+    "sha256": "788091e93b9786d9a59c310484e264f4c5ceac12fdbb20d8c96601b4ad3d4b34"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

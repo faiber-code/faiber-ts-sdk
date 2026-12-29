@@ -47,6 +47,11 @@ export type ClosePeriodInput = import("./types.js").Target;
 /** Backend response type: api. */
 export type ClosePeriodResponse = import("./types.js").Success<import("./types.js").Mutation>;
 
+/** Backend request type: Billing. */
+export type IssueCreditInput = import("./types.js").ManualCredit;
+/** Backend response type: api. */
+export type IssueCreditResponse = import("./types.js").Success<import("./types.js").Mutation>;
+
 /** Backend request type: Target. */
 export type DepreciateAssetInput = import("./types.js").Target;
 /** Backend response type: api. */
@@ -124,6 +129,11 @@ export type RecordBankLineResponse = import("./types.js").Success<import("./type
 export type TaxRegisterQuery = import("./types.js").RegisterFilter;
 /** Backend response type: api. */
 export type TaxRegisterResponse = import("./types.js").Success<import("./types.js").TaxRow[]>;
+
+/** Backend request type: Unmatch. */
+export type UnreconcilePaymentInput = import("./types.js").Unreconcile;
+/** Backend response type: api. */
+export type UnreconcilePaymentResponse = import("./types.js").Success<import("./types.js").Mutation>;
 
 /** Backend response type: api. */
 export type FlowResponse = import("./types.js").FlowMetadata;

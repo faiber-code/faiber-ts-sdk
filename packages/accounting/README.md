@@ -49,3 +49,9 @@ Use ISO Gregorian dates and integer minor units in the book currency. IRR amount
 Every call returns the complete Axios response and supports request options, adapters, timeouts, headers and an AbortSignal. Calling `controller.abort()` cancels the HTTP wait. A submitted mutation may already have committed. Axios rejects HTTP errors with `AxiosError`. Inspect `error.response` for authentication (401), permission (403), unavailable record (404), period or duplicate conflict (409), invalid input (422) or dependency failure (503). Transport failures can lack a response.
 
 The [complete SDK](https://www.npmjs.com/package/@faiber/faiber-ts-sdk) also exposes `sdk.accounting.operations`.
+
+## Correct an invoice or bank match
+
+For a manual invoice, call `issueCredit(book, credit)` with the original account mapping, counterparty and direction. Set `credit.invoice.credit_for` to the original external invoice reference. Give the credit its own external reference and date. Each line needs an `original_line` starting at 1, the original description, tax rate and unit price, and the number of units to credit. The `accounting:credit` permission is required. ERP-originated credits use `importErpInvoice` in creation order after the original invoice. Refund the remaining credit balance with `recordPayment` using the credit record UUID.
+
+To correct an incorrect match, first review `report(book, { kind: "reconciliation" })`. With `accounting:unreconcile` and an open statement period, use `unreconcilePayment(book, { id: statementId, reason })`. Both sides become unmatched. The posted payment and invoice settlement stay intact.

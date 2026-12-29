@@ -15,10 +15,10 @@
     "src/flow.rs"
   ],
   "inventory_source": "sdk",
-  "inventory_revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612",
-  "sdk_source_revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612",
+  "inventory_revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77",
+  "sdk_source_revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77",
   "canonical_revision": null,
-  "source_tree_checksum": "a6773c0b8c5311a715b198971435f50cf84df3543885b2a7906d3bc05b423b15",
+  "source_tree_checksum": "aa44e4e17d854d9427e90572277099cc19afe9cd78c75ed00184b375f8581e0c",
   "source_files": [
     {
       "path": "infera-accounting/Cargo.lock",
@@ -30,11 +30,11 @@
     },
     {
       "path": "infera-accounting/docs/accounting_service.yaml",
-      "checksum": "4cfd6ce59e0d1085157e0ed5b72de1aa61c755a24b29af7fbfbd0efbe2f30593"
+      "checksum": "570c622d91cb0f6e26afc53888ff42938f2300f88625bccdccbe011b8c617cec"
     },
     {
       "path": "infera-accounting/src/flow.json",
-      "checksum": "90dec42a0dbd8ff160e49034f0ddada7aa744233588061723609d2d8e9814bcf"
+      "checksum": "a970152b48bef398f4612f33944a04319c74c73c58d409bfaa3f5cd425a3ecd7"
     },
     {
       "path": "infera-accounting/src/flow.rs",
@@ -50,23 +50,27 @@
     },
     {
       "path": "infera-accounting/src/methods.rs",
-      "checksum": "b817cece9edaac41d2f06eb11b72e8e4e5c1a5f82acf8f9e5c9f64dfa5e7812e"
+      "checksum": "54a3d05c58e66f97ff90f5b31ec48394f2a88764431d1180f77efd8961d11ee6"
     },
     {
       "path": "infera-accounting/src/models.rs",
-      "checksum": "737162e6adc0e13787a8d96fc8988da49c7b906663b7a689091a47087c8abd45"
+      "checksum": "3141924141f978dde3525b3d4675e91c47f3629c2344bc3ee47554c07d930ac7"
+    },
+    {
+      "path": "infera-accounting/src/refundable.sql",
+      "checksum": "68d2294ef184470f35c48673b547437dc1420c451780cfa0723cf768f37cbbda"
     },
     {
       "path": "infera-accounting/src/reports.rs",
-      "checksum": "28f02f330844c5588497a08febff2adaf3735763a0c1f0f6b27dc19f9adaf94d"
+      "checksum": "5407e6e2a72de9c337d2e2bed01ed25be79196ad1df2df9f10fb3965168d16f2"
     },
     {
       "path": "infera-accounting/src/routes.rs",
-      "checksum": "d8d3e701cc0feec89a5866a68be57c96bb08a5c2ff0364ef20030ece7c2ec63b"
+      "checksum": "fd05f1a44edb410e155137f3838158c4ddf78c34e8958c7b9f5ba52b1051a435"
     },
     {
       "path": "infera-accounting/src/schema.sql",
-      "checksum": "474fc56016172acf56f8e0a44bffd14e52f2da7a73804ab0b06647fe5121c3ed"
+      "checksum": "93340b61781b2b4a90ac39a0fd3e9a2a9d350c8a3f35e3a84d94777f24def68e"
     },
     {
       "path": "infera-accounting/src/trial.sql",
@@ -75,8 +79,8 @@
   ],
   "source_decision": {
     "status": "pending",
-    "revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612",
-    "source_tree_checksum": "a6773c0b8c5311a715b198971435f50cf84df3543885b2a7906d3bc05b423b15",
+    "revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77",
+    "source_tree_checksum": "aa44e4e17d854d9427e90572277099cc19afe9cd78c75ed00184b375f8581e0c",
     "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
   },
   "relationship_review": {
@@ -108,7 +112,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "9cede874d07299990aaf4ecfbb6daf66493f708a4ddcd2be312f8fa8b51cfa16",
+      "source_checksum": "e6e09b128cd35b77ce8f7d7596ba383350b1b2945d59a314963962192fdef606",
       "handler": {
         "path": "infera-accounting/src/flow.rs",
         "line": 60,
@@ -148,7 +152,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "a1887b562afd7066f399ec1debd0b7d740e1e53e50b88d94de77cf3d42b33f71",
+      "source_checksum": "9cb1a2c0304e1e225234e048bda85f57fcbb8136decb043282368833b9723324",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -189,7 +193,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "fb9233da3921701431fec98782a4396512dc5cf553caf615e908334d1dd1ccf3",
+      "source_checksum": "3b520486be2a4c8e71b5fcfac50aa8c731deb9c05710fd7ee1c8106bbe6d64c3",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -231,7 +235,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "5b3792e1ec3867451410f52b39a7f6e9e8b5330b2e87e06a41d73ea235d5e94f",
+      "source_checksum": "1bb8e958c5032e73ef3280319c01745e7d9d2398760adcc025c5446616454352",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -273,7 +277,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "80cde521f70aff6af8f7cadfcffcb497b406d900451694e4bd917021af31fe8e",
+      "source_checksum": "fcd81c53b7357c408c59ea40d3ae092ab717aa6d96491a56c18b0180c23bf5c7",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -315,7 +319,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "2d2abb489963c4a247b36f33df8cbf8d194b7a42d199cf6b90f490a7fce22402",
+      "source_checksum": "80bfbfe51a86170bbfee55694d4bd11b000ca1f83c6142b8baf74f1bed54c3b5",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -357,7 +361,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "898f71cb60c5053b25fe741e16d4f87201aa7526e814e2335db2c84d31bdf462",
+      "source_checksum": "edf57f807051aa134056dbb9b8d2cde33ea9360191ee68d80a3db2ec27047fbc",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -399,7 +403,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "39958ee6b83e331c31692f3be5c357ff799910dbd440c205261b2bbdbb8ad3f0",
+      "source_checksum": "e01ee63e4398428c46975ad34f507652158f49ba80fc4e803b23587c9f009797",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -441,7 +445,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "7246a7c3ef8ee92297db4cee9a439ed3897618cb4df0f5351d3c5af9ab2c82ed",
+      "source_checksum": "9b9f19eac1a7f37cf04f3546ab33ca182e894d45e6b11bd776f05e2ad117363e",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -483,7 +487,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "ef37d48bccd3930db55fbf53e4ee7ea7d465468562806d28fb49bd6bb1b26891",
+      "source_checksum": "c9e8a43508bc89e6406a52de5694b44f5899d85a7d1bb4088f186f0add57eb8b",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -508,6 +512,48 @@
       }
     },
     {
+      "id": "POST /api/v1/accounting/books/{book}/credit-notes",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/credit-notes",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:credit"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Billing",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "c50b7abd30698b6c5c1aaa9eea66ecb9478d7a42a177c699f8f5dc723124d2f4",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Credit one or more original invoice lines. A paid invoice can leave an outstanding refund.",
+        "authorization": "IDP accounting:credit and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.issueCredit",
+        "query": null,
+        "input": "import(\"./types.js\").ManualCredit",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
       "id": "POST /api/v1/accounting/books/{book}/depreciate",
       "registration": {
         "method": "POST",
@@ -525,7 +571,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "46cd795affad09fe33fe88bdcb88913b17292b7d11da714f34638a77cd7c06f4",
+      "source_checksum": "d94e2423162ca9e842501e0dff407826e67c340f48bd08c55aeefa487b34214e",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -567,7 +613,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "69f9f3a2f1e8b6ff2c0d20cac0a6f6460133c608dfa2c33cef3d56a4f4d6c4d6",
+      "source_checksum": "569c89532a1a55c7a57d4401cffde737f5d5862e849c15fc400939c5b6803791",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -609,7 +655,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "046d3f1c571f764cd97f94ad21d5f4897fd6634271086b3558f790f3ffe61641",
+      "source_checksum": "1cf35e1aac70ae4b10d5f83a7fcc98ed5eb57dc9787cce53422b4ba413a1867e",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -618,7 +664,7 @@
       },
       "review": {
         "status": "pending",
-        "meaning": "Import one ERP invoice. An identical external reference and body replay safely, while a changed body conflicts.",
+        "meaning": "Import one ERP invoice or a linked credit in creation order. An identical external reference and body replay safely, while a changed body conflicts.",
         "authorization": "IDP accounting:import and active membership in this book."
       },
       "sdk": {
@@ -651,7 +697,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "9bb3750ccd336e4210c6f7b297bb797c308ca2c332ce6f7761ad300f98097901",
+      "source_checksum": "4f960be8781c73f656395cd92f74336f501ab3531bbec62c65bf5776404071f4",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -693,7 +739,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "493994a3f4da81e9711013c0a2cc5bfeaf261673270c3dfe689028051f636e87",
+      "source_checksum": "f4ceb23e58a57a1ffdba838bd2a065924f4115f168669d6dc344388fec134bcd",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -735,7 +781,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "4958a93cb55380e43454a742619b689bc7bb2250b33f831c4d4157f1db411651",
+      "source_checksum": "adf14d15cd66aef7ea2dc9ee157fa6540c481263c83f020d4f48f22070cef5b6",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -777,7 +823,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "e0ab8ddfefcd8dba0a579e651e2c01ab634184ac7560e361d64d5b4f8a2722bd",
+      "source_checksum": "610bac54b8a75412ef4b611e532e0ad2b7e47286791c192525e3e0c56dfffff3",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -786,7 +832,7 @@
       },
       "review": {
         "status": "pending",
-        "meaning": "Apply a full or partial payment to one invoice. Clearing a cheque is atomic with settlement.",
+        "meaning": "Apply a payment to an invoice or a refund to a credit. Clearing a cheque is atomic with settlement.",
         "authorization": "IDP accounting:settle and active membership in this book."
       },
       "sdk": {
@@ -819,7 +865,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "fd25813899fd1e2d3645d12437355d3028d001feef3913a81e0f5fcfdffec446",
+      "source_checksum": "fc22a752964f65cb840d2f0a4432b28a0f0b1623b34fcf8482d279db944b9bef",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -861,7 +907,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "6691618c75d18843848144cddcd15b000df52d64bfd06cad777ba2fab4a04914",
+      "source_checksum": "8d721945e4144f19753cd5570e4ff7e1a80d5d5aa26fe249bb0d0e13d35a704e",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -903,7 +949,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "13604af2c9ea859f02a1bdc4992a2336284b542cca42fec49e2b2a2b04d3f223",
+      "source_checksum": "d30be1563e7fed1a6a73346372d4418492e6ad8ef3d23e7f15e64f49dc3da7a7",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -945,7 +991,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "50d6f31cbf043407fbac80d6947fd474b5cfcd1f27382c2d20c43812929b4c8f",
+      "source_checksum": "cc38fdb48e9f7113153438cf330156d9d59fcf4c916ff892ee720607b4bc23fe",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -986,7 +1032,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "531465e1ea2a86bcc7ee2c08baf4ed21e959e5e5f2fc952fe825055e203e4c05",
+      "source_checksum": "38bafcc85d245e04af12aea15ef94a860a0626633ea50f89fa4bcf284fbf2067",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -1028,7 +1074,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "5599498c854813653d37b2f0ef1ae3a9c6769190a94dc236116ae4377baa3fcd",
+      "source_checksum": "3139ff6297c30a7e68a544ed87498dcf499404192268e01fcb119fd2ae4bc920",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -1037,7 +1083,7 @@
       },
       "review": {
         "status": "pending",
-        "meaning": "Read trial balance, ledger movements, financial statements, aging or expense budgets. Monetary aggregates are decimal integer strings.",
+        "meaning": "Read trial balance, ledger movements, financial statements, aging, reconciliation or expense budgets. Monetary aggregates are decimal integer strings.",
         "authorization": "IDP accounting:report and active membership in this book."
       },
       "sdk": {
@@ -1070,7 +1116,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "526797a7477c9475219054d3a02104dc9b56244c7fb677f344f50b6b41f09515",
+      "source_checksum": "5421930038ee7e97ae8d18a252027a257681e0e26282ed2b05aa46af87e4384b",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -1112,7 +1158,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "52a16af004fe1d8c01bdc8f0348df9dfefcd819ce3d07e81e81d5fb796d1e24c",
+      "source_checksum": "53522cb17d8fdfb758a036a1b26641201700e6cd01dc368faaaea5e9575f327f",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -1154,7 +1200,7 @@
         "formUrlEncoded": false,
         "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "6f91cb31fddd967fe2ee13f00b227ab4756241f912d5e2998c51065dd6d0e3af",
+      "source_checksum": "78c6638308fd106c59600b6f2aca12c3918c32230a88de7aa158bb1c8fd96023",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 159,
@@ -1173,6 +1219,48 @@
         "query": "import(\"./types.js\").RegisterFilter",
         "input": null,
         "response": "import(\"./types.js\").Success<import(\"./types.js\").TaxRow[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/unreconcile",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/unreconcile",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:unreconcile"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Unmatch",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "321dc61357080bfe03caddedbb6374a9230023cb2e9ca311b3859c6066060c90",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Remove a bank match in an open period and record the reason. Existing payment postings are retained.",
+        "authorization": "IDP accounting:unreconcile and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.unreconcilePayment",
+        "query": null,
+        "input": "import(\"./types.js\").Unreconcile",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
       },
       "manage": {
         "status": "requires_workflow_verification"
@@ -1199,7 +1287,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "1172969204109ba604eac67f21c946f05f848288157c10f693d4395558ace349",
+      "source_checksum": "0d19b1c2a76ec28d7d2e8167413c949774ba7136f78bbc3c57283841a5132d1a",
       "handler": {
         "path": "infera-accounting/src/flow.rs",
         "line": 63,
@@ -1244,7 +1332,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "809bfd1a745e3d010206a0e53fc66d042c7bd15b650bbe5d2298eb81c414c281",
+      "source_checksum": "a3370e740233022a5371adf6b86dfff4b4685ef00a712c08ad9462177b012eff",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 54,
@@ -1289,7 +1377,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "41d8c4b2ab885d9860bf238a4eb55cab49162d6c791cf233a2ded0b6e6cb664f",
+      "source_checksum": "4a56776398c7a6e8f8a00508eb3f912b041da8892b9dfbc88dee9e48b47d694b",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 60,

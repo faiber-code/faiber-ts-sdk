@@ -26,7 +26,7 @@ read("","books","list","BookDirectory","List accessible books, the current user 
 read("records","records","list","Summary[]","List up to 100 newest references per page, without amounts, participants or journal lines.","RecordFilter");
 read("records/{id}","record","read","Detail","Inspect the source document, ledger postings and links.");
 read("members","members","members","Membership[]","List access grants for this book, including revoked access.","PageFilter");
-read("reports","report","report","ReportRow[]","Read trial balance, ledger movements, financial statements, aging or expense budgets. Monetary aggregates are decimal integer strings.","ReportFilter");
+read("reports","report","report","ReportRow[]","Read trial balance, ledger movements, financial statements, aging, reconciliation or expense budgets. Monetary aggregates are decimal integer strings.","ReportFilter");
 read("audit","audit","audit","AuditEntry[]","List successful actions in reverse sequence without raw request bodies.","PageFilter");
 read("tax-register","taxRegister","export","TaxRow[]","Export itemized invoice and tax data for review, in pages of 100. This does not submit a tax return.","RegisterFilter");
 write("","createBook","create","NewBook","Open an independent book and grant the initiating user access.");
@@ -38,8 +38,10 @@ write("drafts","createDraft","draft","Draft","Prepare a balanced journal draft i
 write("post","postJournal","post","Target","Post an existing draft exactly once. A second user is required in dual approval books.");
 write("reverse","reverseJournal","reverse","Reversal","Append a compensating journal for a posted manual entry in an open period.");
 write("invoices","issueInvoice","invoice","ManualBilling","Post a customer invoice or supplier bill and its tax lines using configured accounts.");
-write("imports/erp","importErpInvoice","import","ErpBilling","Import one ERP invoice. An identical external reference and body replay safely, while a changed body conflicts.");
-write("payments","recordPayment","settle","Payment","Apply a full or partial payment to one invoice. Clearing a cheque is atomic with settlement.");
+write("credit-notes","issueCredit","credit","ManualCredit","Credit one or more original invoice lines. A paid invoice can leave an outstanding refund.");
+write("unreconcile","unreconcilePayment","unreconcile","Unreconcile","Remove a bank match in an open period and record the reason. Existing payment postings are retained.");
+write("imports/erp","importErpInvoice","import","ErpBilling","Import one ERP invoice or a linked credit in creation order. An identical external reference and body replay safely, while a changed body conflicts.");
+write("payments","recordPayment","settle","Payment","Apply a payment to an invoice or a refund to a credit. Clearing a cheque is atomic with settlement.");
 write("cheques","registerCheque","cheque","Cheque","Register a pending cheque against an outstanding invoice.");
 write("bounce","bounceCheque","cheque","Target","Mark a pending cheque as bounced without changing the general ledger.");
 write("statements","recordBankLine","statement","BankLine","Register a signed statement row with a unique reference.");

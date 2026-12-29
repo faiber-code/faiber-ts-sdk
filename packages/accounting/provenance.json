@@ -5,22 +5,22 @@
   "source_revisions": {
     "accounting": {
       "directory": "infera-accounting",
-      "revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612"
+      "revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77"
     }
   },
   "package_source_sha256": {
     "packages/accounting/src/index.ts": "29c319c57fad6c4c50de247153860ae71f1e03bc88219d935d203b4dddaa8899",
-    "packages/accounting/src/operations.ts": "3ef4d77fcb82b3f87846126e0bbb75b07543660a63e65df4db00a90efe4894c6",
-    "packages/accounting/src/operations.types.ts": "63ef8670ff94e5136376d16c3592e2beff3d75775f0bffd698c3f74920391446",
-    "packages/accounting/src/types.ts": "b54854eed5237645a7a3689027b0260fecd532e7e42f2ddd79fd7449b9047f29"
+    "packages/accounting/src/operations.ts": "5edcd57f05a16017d3663815e8ee1bf3146356d87c6ad7973bebf4278d66d459",
+    "packages/accounting/src/operations.types.ts": "bb9458040838423df42b86c4b2ddcd6e2ceb4f4884f56b49d2bd1ed8a4670b72",
+    "packages/accounting/src/types.ts": "c9ca8e5a76047419de7248eb0e1be926705a7882815ab191bf352c7f720a533d"
   },
-  "capability_review_sha256": "cd29f32a2530eb21870d922ea715133fabe87549463c1c5e526c053287606f21",
-  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
-  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "capability_review_sha256": "c3a8d1b8182b727e22d5266a77746ec777e2632e71b31746e00677ec40b88af5",
+  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
+  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
   "public_contract": {
     "kind": "source-extracted-http",
-    "operation_count": 29,
-    "sha256": "222882a342d4c19731ea03a9a317151cea080a9757c11717f7f2a17e53251a34"
+    "operation_count": 31,
+    "sha256": "ab4a0b6b6ed0f02888a6f79c3a85d25b20826ee30d4e842f1be756ef4677a798"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

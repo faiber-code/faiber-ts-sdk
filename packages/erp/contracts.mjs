@@ -128,6 +128,17 @@ export const erpContract = {
     },
     "input": "import(\"./types.js\").ErpFulfillment"
   },
+  "erp:POST /api/v1/erp/orders/{id}/returns": {
+    "methodName": "returnGoods",
+    "typeBase": "ReturnGoods",
+    "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>",
+    "purpose": "Return a shipment in part or in full. Stock, return history and a linked credit are committed together.",
+    "auth": "erp:return or admin:erp:return in this organization",
+    "pathTypes": {
+      "id": "string"
+    },
+    "input": "import(\"./types.js\").ErpReturnInput"
+  },
   "erp:POST /api/v1/erp/orders/{id}/cancel": {
     "methodName": "cancel",
     "typeBase": "Cancel",

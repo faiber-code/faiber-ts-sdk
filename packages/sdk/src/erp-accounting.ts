@@ -22,6 +22,7 @@ export interface TransferOptions {
  * @returns Both Axios responses. Preserve the accounting invoice ID for audit.
  * @throws TypeError on mismatched routing. AxiosError on rejection, timeout or transport failure.
  * If acknowledgement fails, retry the same entry against the same book and accounts.
+ * Import a shipment before its credits, preserving creation order to reconcile tax rounding.
  * The accounting import deduplicates by ERP reference and checks the original content.
  */
 export async function transferErpInvoice(

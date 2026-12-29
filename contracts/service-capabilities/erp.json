@@ -15,10 +15,10 @@
     "src/flow.rs"
   ],
   "inventory_source": "sdk",
-  "inventory_revision": "57296081fcfb3d0fd9678fc28819cd613190a18c",
-  "sdk_source_revision": "57296081fcfb3d0fd9678fc28819cd613190a18c",
+  "inventory_revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae",
+  "sdk_source_revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae",
   "canonical_revision": null,
-  "source_tree_checksum": "a5163b845237393a25e60689c2aca06de41b8e1b0735a1927e10377362703afd",
+  "source_tree_checksum": "39ab287dca21864f8aef7fcd4d95e71ef8c6b3cc30c45b97619cdfb0d1c5c4f9",
   "source_files": [
     {
       "path": "infera-erp/Cargo.lock",
@@ -30,15 +30,15 @@
     },
     {
       "path": "infera-erp/docs/erp_service.yaml",
-      "checksum": "c8db4ae4b3cd77ac0fbd84609f45e746aceb2c560ebdc28b4b7e354caa15a569"
+      "checksum": "919245499b0195636431d2aae773ca720e94b1dc7d3b7b2d06e56861f95b9a1e"
     },
     {
       "path": "infera-erp/src/auth.rs",
-      "checksum": "cd30d80c6046bd3a155758a7f9c60c18de36d9453bb246382911910e7bd95fb8"
+      "checksum": "b5ae8c0c7edf88cf6108e200501c42607bca969b147e05a622a29f1de880fe16"
     },
     {
       "path": "infera-erp/src/flow.json",
-      "checksum": "210b74f2a555be40a7dad054476132833ebe6700ea2c72a259f2a3c93bd8ba77"
+      "checksum": "6616aca441742cc61622287ac9fdcdea1c3a35f220eae5927287736af467c56a"
     },
     {
       "path": "infera-erp/src/flow.rs",
@@ -62,29 +62,29 @@
     },
     {
       "path": "infera-erp/src/operations/models.rs",
-      "checksum": "91eaea02badddd289741b374481e9c7ae4914e1fcdfe73ba572820d1ea1aaa2a"
+      "checksum": "cd0ee223427a8c7d9f539a91acba6e243767e209fa9402cb1ac9f9b6a5555063"
     },
     {
       "path": "infera-erp/src/operations/routes.rs",
-      "checksum": "8f7903e16feae476b1e397d7ac24b664e78f292b627d576b243e38f11a3f3141"
+      "checksum": "d2ee1a61a1ba060e3e6aaa09a2e997b5e4c4df2baa44187b24f41f1887f7e70f"
     },
     {
       "path": "infera-erp/src/operations/schema.sql",
-      "checksum": "e52e7d573b4b75f4dfe03dab1ee7e3c8d10ffca4e7f1fe6491fe3e255ff98f86"
+      "checksum": "45fab56ddca1140563f6415f01b1e2fd2b138766e232d81b9642894548a8d252"
     },
     {
       "path": "infera-erp/src/operations/store.rs",
-      "checksum": "ba377f795cd2dd60493aabcfad7613e5e88e5f8d7ff3cb214eaa6eb1a082aac1"
+      "checksum": "18befcdaf0db11465e3699bf13dc5721ab02ab986ab3ba51d769c04dbbe23775"
     },
     {
       "path": "infera-erp/src/operations/transformers.rs",
-      "checksum": "ecb2978aa13db8ddab2e0e22233b21a3352fb79b1bab60676f4fdd7b8567c964"
+      "checksum": "6e7baac921a2d0bd81fca56c3dbed27cf99053bd776d5644bde133cab81eea34"
     }
   ],
   "source_decision": {
     "status": "pending",
-    "revision": "57296081fcfb3d0fd9678fc28819cd613190a18c",
-    "source_tree_checksum": "a5163b845237393a25e60689c2aca06de41b8e1b0735a1927e10377362703afd",
+    "revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae",
+    "source_tree_checksum": "39ab287dca21864f8aef7fcd4d95e71ef8c6b3cc30c45b97619cdfb0d1c5c4f9",
     "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
   },
   "relationship_review": {
@@ -116,7 +116,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "a340924796ede5aeb165f425bf3c9a59297d21cf470b766f2a82b28824bf1445",
+      "source_checksum": "c1db06ba7aecf223e05c4b00beb2e8fd6a90f26b1389d2f1bce8764e9af9fdad",
       "handler": {
         "path": "infera-erp/src/flow.rs",
         "line": 49,
@@ -157,10 +157,10 @@
         "formUrlEncoded": false,
         "signature": "async fn audit(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "ca860095c99cfe51090949d241bdb510487f5ae54b3379e46fdc2fddd404fac6",
+      "source_checksum": "242e2105a85d84dedaf81b5c70affc3876d7ab7d01fee142111078915a9eca93",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 272,
+        "line": 286,
         "name": "audit",
         "signature": "async fn audit(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
@@ -198,10 +198,10 @@
         "formUrlEncoded": false,
         "signature": "async fn catalog(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "d23ad0092c44a35e3e87e067a6aacd9ea18320d72c9939dd0a99c94b476678bc",
+      "source_checksum": "24af73652344e0491308c84fa97000f2553db8d6828581718bf9ccabcbe57399",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 60,
+        "line": 61,
         "name": "catalog",
         "signature": "async fn catalog(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
@@ -239,10 +239,10 @@
         "formUrlEncoded": false,
         "signature": "async fn get_catalog( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, ) -> Reply"
       },
-      "source_checksum": "f43ee128964320bc16eee7bd1d2c06512f0e0238a466f17d3eec0e833c65e98f",
+      "source_checksum": "c55975b4acb2bfad05e8e1cbaa58ffd407945d35cf6aeafd6804df54910c2b90",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 66,
+        "line": 67,
         "name": "get_catalog",
         "signature": "async fn get_catalog( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, ) -> Reply"
       },
@@ -281,10 +281,10 @@
         "formUrlEncoded": false,
         "signature": "async fn master( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(m): Json<Master>, ) -> Reply"
       },
-      "source_checksum": "a80605ada6f69ab7a5b069028dfbba3d2f741137b4065ddd4060f9eb8ddf36ac",
+      "source_checksum": "d2fd774661dc324d32abd3884cbe78a85382e6892def8aeb8f61d60effb65a4d",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 81,
+        "line": 82,
         "name": "master",
         "signature": "async fn master( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(m): Json<Master>, ) -> Reply"
       },
@@ -323,10 +323,10 @@
         "formUrlEncoded": false,
         "signature": "async fn toggle( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(rev): Json<Rev>, ) -> Reply"
       },
-      "source_checksum": "e0ca85141129dd6cc8c24f2eb4036049272830ec8cb57ced36301c15fde3729d",
+      "source_checksum": "ac3c607d1d0507ae7cabdd7d6b88cfa496b2353bc7218378e623bfa90501be63",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 94,
+        "line": 95,
         "name": "toggle",
         "signature": "async fn toggle( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(rev): Json<Rev>, ) -> Reply"
       },
@@ -364,10 +364,10 @@
         "formUrlEncoded": false,
         "signature": "async fn movements(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "d93678b329c051c41eb75679ab60dd32bb9652ebcfb2493dc739495c97d984e5",
+      "source_checksum": "0d4541efc864b0d53c84497ad014376db00f5063b5c6812c931ea06e26e4920b",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 254,
+        "line": 268,
         "name": "movements",
         "signature": "async fn movements(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
@@ -405,10 +405,10 @@
         "formUrlEncoded": false,
         "signature": "async fn orders(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "f296dd1e66ae6ddd7b8d3475a33d9cc602755f174ca872da383cdece0fa310cf",
+      "source_checksum": "ac40528acc5a38d523cefef78e6a7070e36014ec014f3c96ea42649e25af2d17",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 107,
+        "line": 108,
         "name": "orders",
         "signature": "async fn orders(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
@@ -446,10 +446,10 @@
         "formUrlEncoded": false,
         "signature": "async fn create(State(s): Service, Extension(w): Who, Json(draft): Json<Draft>) -> Reply"
       },
-      "source_checksum": "d42cb68fbcb164abd77a5ee0dff1b4b2c03452c854289f1bd8cde48a121ce329",
+      "source_checksum": "c5151965373a1cd6626c11a416a1830a46c3a186f314b87ec4b36ddd21cecc6f",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 116,
+        "line": 117,
         "name": "create",
         "signature": "async fn create(State(s): Service, Extension(w): Who, Json(draft): Json<Draft>) -> Reply"
       },
@@ -487,10 +487,10 @@
         "formUrlEncoded": false,
         "signature": "async fn get_orders(State(s): Service, Extension(w): Who, Path(id): Path<Uuid>) -> Reply"
       },
-      "source_checksum": "c728ad913e4c55e604d0c73f8aada91d85d97c6283e4a58269af1c87e3889918",
+      "source_checksum": "0e83a19919c53bc4f3aa69c9fe04efa4fd91d694c7da7df99446ea75360d45ce",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 113,
+        "line": 114,
         "name": "get_orders",
         "signature": "async fn get_orders(State(s): Service, Extension(w): Who, Path(id): Path<Uuid>) -> Reply"
       },
@@ -529,10 +529,10 @@
         "formUrlEncoded": false,
         "signature": "async fn update( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(edit): Json<Edit>, ) -> Reply"
       },
-      "source_checksum": "8bd2f05df4ed230ff33526ffcb34e40483ae9624f8c2a84f338dec785c66ef97",
+      "source_checksum": "21a4df40899988b79483a501ecacc84fd33cbd127422e392e7288dc7c0dd2338",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 145,
+        "line": 149,
         "name": "update",
         "signature": "async fn update( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(edit): Json<Edit>, ) -> Reply"
       },
@@ -571,10 +571,10 @@
         "formUrlEncoded": false,
         "signature": "async fn approve( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Rev>, ) -> Reply"
       },
-      "source_checksum": "8197d707af430e75f8611f0b2a1f598feac9d3321cf374f02207671bfd9f08f7",
+      "source_checksum": "b040d503a672231edeaf77757b4222543a725fe5d9983a410c7cec9c36201c34",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 164,
+        "line": 168,
         "name": "approve",
         "signature": "async fn approve( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Rev>, ) -> Reply"
       },
@@ -613,10 +613,10 @@
         "formUrlEncoded": false,
         "signature": "async fn cancel( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Cancel>, ) -> Reply"
       },
-      "source_checksum": "2e9db220b97cc39645c1c09a66392753907121555302da6d2c271c81feccc2f9",
+      "source_checksum": "a11008a869596b4d9f56bbca4764df9daa53951b5a2f9839765dd8f902ebe527",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 210,
+        "line": 224,
         "name": "cancel",
         "signature": "async fn cancel( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Cancel>, ) -> Reply"
       },
@@ -655,10 +655,10 @@
         "formUrlEncoded": false,
         "signature": "async fn fulfill( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Fulfill>, ) -> Reply"
       },
-      "source_checksum": "4754c137e94f1e2a07d34f7580a591d5578225fda919a00d52a6b87f509aab65",
+      "source_checksum": "95d7d71d2d2c5492b64c29026c412d5bd64e16b737b19eac76412bd28f59b3bb",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 200,
+        "line": 204,
         "name": "fulfill",
         "signature": "async fn fulfill( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Fulfill>, ) -> Reply"
       },
@@ -697,10 +697,10 @@
         "formUrlEncoded": false,
         "signature": "async fn inspect( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Check>, ) -> Reply"
       },
-      "source_checksum": "1a89444fb223a73578abb56aaea4fb0c2da09999eb86946bdecd8033d35c6a01",
+      "source_checksum": "510a7819d616e321c0aa732690ab6624a1892937d621a9365aac3504cc7d8c69",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 174,
+        "line": 178,
         "name": "inspect",
         "signature": "async fn inspect( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Check>, ) -> Reply"
       },
@@ -715,6 +715,48 @@
         "exported_operation": "ErpApi.operations.inspect",
         "query": null,
         "input": "import(\"./types.js\").ErpCheck",
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/erp/orders/{id}/returns",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/erp/orders/{id}/returns",
+        "module": "operations::routes",
+        "handler": "return_goods",
+        "permissions": [
+          "erp:return"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "ReturnInput",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn return_goods( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<ReturnInput>, ) -> Reply"
+      },
+      "source_checksum": "9ebab58de039e8b2d37e7f081d06bac31159ea7b969fa3ab59a9963f63eaacf3",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 214,
+        "name": "return_goods",
+        "signature": "async fn return_goods( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<ReturnInput>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Return a shipment in part or in full. Stock, return history and a linked credit are committed together.",
+        "authorization": "erp:return or admin:erp:return in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.returnGoods",
+        "query": null,
+        "input": "import(\"./types.js\").ErpReturnInput",
         "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>"
       },
       "manage": {
@@ -738,10 +780,10 @@
         "formUrlEncoded": false,
         "signature": "async fn outbox(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "9e94a5dffb5977ef0dd53e8609e18ddf5084eca13b2022883d609d8d1323fe81",
+      "source_checksum": "229db583dd2726a3ad242b402b735f8deff44c49bd1dbb42417206c5d7ee0e66",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 278,
+        "line": 292,
         "name": "outbox",
         "signature": "async fn outbox(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
@@ -780,10 +822,10 @@
         "formUrlEncoded": false,
         "signature": "async fn ack( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Receipt>, ) -> Reply"
       },
-      "source_checksum": "7a4ff76863bab99fc651432eb4431c4fdfba3c2a42f9bc74c070933223bc4e94",
+      "source_checksum": "8d631f960b3b954748cfb7c0f437ce4be7b9788f312dde4518b183fd5979b02e",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 284,
+        "line": 298,
         "name": "ack",
         "signature": "async fn ack( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Receipt>, ) -> Reply"
       },
@@ -821,10 +863,10 @@
         "formUrlEncoded": false,
         "signature": "async fn planning(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "57483f3459dc0e56d8627ae144f070179d79763c2afa16d2a5ab7e822c0d4602",
+      "source_checksum": "d4110359c042db197af0d47807b6b82519da047d2c9b9e736e4963d488e4ff17",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 221,
+        "line": 235,
         "name": "planning",
         "signature": "async fn planning(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
@@ -863,6 +905,7 @@
           "erp:inspect",
           "erp:fulfill",
           "erp:cancel",
+          "erp:return",
           "erp:plan",
           "erp:report",
           "erp:audit",
@@ -875,10 +918,10 @@
         "formUrlEncoded": false,
         "signature": "async fn session(State(s): Service, Extension(w): Who) -> Reply"
       },
-      "source_checksum": "96cc6b5bc03943329b63998cef6d2cbc93b656d981bb2f5877f13420a4247e7c",
+      "source_checksum": "0cdb3b36705626f85fc0b99eebe1b78ddf5466a43709f5fa0c08921f6ae2d3d3",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 47,
+        "line": 48,
         "name": "session",
         "signature": "async fn session(State(s): Service, Extension(w): Who) -> Reply"
       },
@@ -916,10 +959,10 @@
         "formUrlEncoded": false,
         "signature": "async fn settings(State(s): Service, Extension(w): Who, Json(input): Json<Settings>) -> Reply"
       },
-      "source_checksum": "c1a94dd0e48b4d1fe6c7d0d8f9819c4633703a294b8ff69c211f6003a6db5b76",
+      "source_checksum": "fc19b1801c32b05ad1868cb580ffd390d07377b12db5ede064ab7b486967bacb",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 53,
+        "line": 54,
         "name": "settings",
         "signature": "async fn settings(State(s): Service, Extension(w): Who, Json(input): Json<Settings>) -> Reply"
       },
@@ -957,10 +1000,10 @@
         "formUrlEncoded": false,
         "signature": "async fn stock(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "6f0e441e7fbe483f5f412a36f9274e39c4937e84f7bf5dd76bdf9b644c467e35",
+      "source_checksum": "590caeaa4ba49fd454f30bc9be8fd56131effbd0874055d55f67a0c633854819",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 248,
+        "line": 262,
         "name": "stock",
         "signature": "async fn stock(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
@@ -997,10 +1040,10 @@
         "formUrlEncoded": false,
         "signature": "async fn summary(State(s): Service, Extension(w): Who) -> Reply"
       },
-      "source_checksum": "c8a13201bb3215f23fc28a386b7bcc937ee223eb78ca9e062223e5c8ae4dbd75",
+      "source_checksum": "441e672840c4f1c93b270ca3f5863d963bf95d01ce64cf8cfcd8ac6be5b78609",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 260,
+        "line": 274,
         "name": "summary",
         "signature": "async fn summary(State(s): Service, Extension(w): Who) -> Reply"
       },
@@ -1042,7 +1085,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "d8481e39f616000408804dd60a7ab313b3c3c3d93db38772d8db2f3662efc842",
+      "source_checksum": "5e9b880ba7ac5903a118221bcac4195d1465589693469604aad106e4e3280852",
       "handler": {
         "path": "infera-erp/src/flow.rs",
         "line": 52,
@@ -1087,7 +1130,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "24aec0caf0f18da2040aa32dd02353706f4a248fb0610f512704930821e713a6",
+      "source_checksum": "1797ee953d7250299a70bfff0740b8b9e8fc9db0c2f8419e5b717cb00d37a1e9",
       "handler": {
         "path": "infera-erp/src/main.rs",
         "line": 48,
@@ -1132,7 +1175,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "04955fc007026983ffd6c93e5f4713a90b45bf5bb6638943d024b20ed3bb9774",
+      "source_checksum": "6040493508ee323f1ec7e17cc45afe4d6cefd4d6f2631cc0d94b311e9b3b3a58",
       "handler": {
         "path": "infera-erp/src/main.rs",
         "line": 52,

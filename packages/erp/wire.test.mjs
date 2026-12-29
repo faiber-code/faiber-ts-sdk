@@ -33,6 +33,6 @@ test("Every reviewed ERP operation preserves the method, encoded path, query, bo
     assert.equal(response.headers["x-request-id"],"erp-probe");
     names.add(spec.methodName);
   }
-  assert.equal(names.size,25);
+  assert.equal(names.size,26);
   assert.equal(calls.length,names.size);
 });

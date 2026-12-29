@@ -177,6 +177,18 @@ export class ErpOperations extends ServiceApi {
     return this.client.request<T.InspectResponse, T.InspectInput>({ ...options, method: "POST", url: `/api/v1/erp/orders/${encodeURIComponent(id)}/inspect`, data: data });
   }
   /**
+   * Return a shipment in part or in full. Stock, return history and a linked credit are committed together.
+   * Calls `POST /api/v1/erp/orders/{id}/returns` through the shared IDP-aware Faiber client.
+   * @param id Backend path identifier `id`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:return or admin:erp:return in this organization.
+   */
+  returnGoods(id: string, data: T.ReturnGoodsInput, options?: RequestOptions<T.ReturnGoodsInput>) {
+    return this.client.request<T.ReturnGoodsResponse, T.ReturnGoodsInput>({ ...options, method: "POST", url: `/api/v1/erp/orders/${encodeURIComponent(id)}/returns`, data: data });
+  }
+  /**
    * Read unacknowledged accounting invoices in creation order. Set status to all to include acknowledged invoices.
    * Calls `GET /api/v1/erp/outbox` through the shared IDP-aware Faiber client.
    * @param params Typed query parameters; omitted members retain backend defaults.

@@ -118,6 +118,18 @@ export class AccountingOperations extends ServiceApi {
     return this.client.request<T.ClosePeriodResponse, T.ClosePeriodInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/close`, data: data });
   }
   /**
+   * Credit one or more original invoice lines. A paid invoice can leave an outstanding refund.
+   * Calls `POST /api/v1/accounting/books/{book}/credit-notes` through the shared IDP-aware Faiber client.
+   * @param book Backend path identifier `book`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:credit and active membership in this book..
+   */
+  issueCredit(book: import("./types.js").UUID, data: T.IssueCreditInput, options?: RequestOptions<T.IssueCreditInput>) {
+    return this.client.request<T.IssueCreditResponse, T.IssueCreditInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/credit-notes`, data: data });
+  }
+  /**
    * Post the next monthly depreciation charge. Reuse an X-Idempotency-Key UUID on retries to avoid advancing twice.
    * Calls `POST /api/v1/accounting/books/{book}/depreciate` through the shared IDP-aware Faiber client.
    * @param book Backend path identifier `book`.
@@ -142,7 +154,7 @@ export class AccountingOperations extends ServiceApi {
     return this.client.request<T.CreateDraftResponse, T.CreateDraftInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/drafts`, data: data });
   }
   /**
-   * Import one ERP invoice. An identical external reference and body replay safely, while a changed body conflicts.
+   * Import one ERP invoice or a linked credit in creation order. An identical external reference and body replay safely, while a changed body conflicts.
    * Calls `POST /api/v1/accounting/books/{book}/imports/erp` through the shared IDP-aware Faiber client.
    * @param book Backend path identifier `book`.
    * @param data Typed JSON request body.
@@ -190,7 +202,7 @@ export class AccountingOperations extends ServiceApi {
     return this.client.request<T.SetMemberResponse, T.SetMemberInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/members`, data: data });
   }
   /**
-   * Apply a full or partial payment to one invoice. Clearing a cheque is atomic with settlement.
+   * Apply a payment to an invoice or a refund to a credit. Clearing a cheque is atomic with settlement.
    * Calls `POST /api/v1/accounting/books/{book}/payments` through the shared IDP-aware Faiber client.
    * @param book Backend path identifier `book`.
    * @param data Typed JSON request body.
@@ -262,7 +274,7 @@ export class AccountingOperations extends ServiceApi {
     return this.client.request<T.RecordResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/records/${encodeURIComponent(id)}` });
   }
   /**
-   * Read trial balance, ledger movements, financial statements, aging or expense budgets. Monetary aggregates are decimal integer strings.
+   * Read trial balance, ledger movements, financial statements, aging, reconciliation or expense budgets. Monetary aggregates are decimal integer strings.
    * Calls `GET /api/v1/accounting/books/{book}/reports` through the shared IDP-aware Faiber client.
    * @param book Backend path identifier `book`.
    * @param params Typed query parameters; omitted members retain backend defaults.
@@ -308,6 +320,18 @@ export class AccountingOperations extends ServiceApi {
    */
   taxRegister(book: import("./types.js").UUID, params?: T.TaxRegisterQuery, options?: RequestOptions) {
     return this.client.request<T.TaxRegisterResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/tax-register`, params });
+  }
+  /**
+   * Remove a bank match in an open period and record the reason. Existing payment postings are retained.
+   * Calls `POST /api/v1/accounting/books/{book}/unreconcile` through the shared IDP-aware Faiber client.
+   * @param book Backend path identifier `book`.
+   * @param data Typed JSON request body.
+   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
+   * @returns The complete Axios response, including the typed handler payload, status, and headers.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:unreconcile and active membership in this book..
+   */
+  unreconcilePayment(book: import("./types.js").UUID, data: T.UnreconcilePaymentInput, options?: RequestOptions<T.UnreconcilePaymentInput>) {
+    return this.client.request<T.UnreconcilePaymentResponse, T.UnreconcilePaymentInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/unreconcile`, data: data });
   }
   /**
    * Inspect the queue and supported event payloads.
