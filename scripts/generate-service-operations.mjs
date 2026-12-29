@@ -615,10 +615,13 @@ for (const [service, endpoints] of Object.entries(manifest)) {
     const inputOverride = inputOverrides[service]?.[endpoint.handler];
     const responseOverride = responseOverrides[service]?.[endpoint.handler];
     const optionalChatUpload = service === "chat" && endpoint.handler === "complete_attachment";
+    // A Rust Bytes extractor can carry JSON, and a Body can carry a raw upload.
+    // Reviewed encodings take precedence over the generic extractor inference.
+    const wireBinary = reviewed.binaryContentType !== undefined || (endpoint.binary && reviewed.actionEncoding !== "json");
     const binaryDownload = reviewed?.binaryDownload || (service === "chat" && ["download_attachment", "tts"].includes(endpoint.handler)) || (service === "task" && endpoint.handlerModule === "attachments" && endpoint.handler === "download");
     if (optionalChatUpload) typeLines.push("export type AttachmentUploadBody = Blob | ArrayBuffer | Uint8Array;");
     if (hasInput) {
-      typeLines.push(`/** Backend request type: ${endpoint.binary ? "binary byte stream" : endpoint.body ?? "multipart/form-data"}. */`);
+      typeLines.push(`/** Backend request type: ${wireBinary ? "binary byte stream" : reviewed.jsonBody && endpoint.binary ? "JSON action" : endpoint.body ?? "multipart/form-data"}. */`);
       if (reviewed?.input) {
         typeLines.push(`export type ${base}Input = ${reviewed.input};`);
       } else if (inputOverride) {
@@ -644,7 +647,11 @@ for (const [service, endpoints] of Object.entries(manifest)) {
         typeLines.push(`export interface ${base}Query extends importProfileListQuery {}`);
       } else {
         typeLines.push(`export interface ${base}Query extends QueryParams {`);
-        writeFields(typeLines, renderedFields(files, endpoint.handlerModule ?? endpoint.module, endpoint.query, new Set(), true));
+        const queryFields = renderedFields(files, endpoint.handlerModule ?? endpoint.module, endpoint.query, new Set(), true);
+        for (const [name, type] of Object.entries(reviewed.optionalQueryFields ?? {})) {
+          if (!queryFields.some(field => field.name === name)) queryFields.unshift({ name, type, optional: true });
+        }
+        writeFields(typeLines, queryFields);
         typeLines.push("}");
       }
     }
@@ -705,7 +712,7 @@ for (const [service, endpoints] of Object.entries(manifest)) {
     if (endpoint.method === "ANY") operationLines.push("   * @param method HTTP method accepted by the mounted ANY handler; CONNECT requires an explicit tunnel-capable Axios adapter. The SDK never sends an ANY verb.");
     if (reviewed?.membershipRevision) operationLines.push("   * @param membershipRevision Exact opaque revision from the reviewed membership snapshot; stale revisions return 409 without automatic refetch.");
     if (reviewed?.idempotencyKey) operationLines.push("   * @param idempotencyKey Stable printable ASCII key (1–128 characters, without spaces); reuse for identical retries.");
-    if (hasInput) operationLines.push(`   * @param data Typed ${endpoint.multipart ? "multipart form" : endpoint.binary ? "binary byte stream" : endpoint.formUrlEncoded ? "URL-encoded form" : "JSON request body"}.`);
+    if (hasInput) operationLines.push(`   * @param data Typed ${endpoint.multipart ? "multipart form" : wireBinary ? "binary byte stream" : endpoint.formUrlEncoded ? "URL-encoded form" : "JSON request body"}.`);
     if (hasQuery) operationLines.push("   * @param params Typed query parameters; omitted members retain backend defaults.");
     operationLines.push("   * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.");
     operationLines.push("   * @returns The complete Axios response, including the typed handler payload, status, and headers.");
@@ -726,7 +733,7 @@ for (const [service, endpoints] of Object.entries(manifest)) {
       ? `{ ...data, ${Object.entries(reviewed.pathFields).map(([field, arg]) => `${JSON.stringify(field)}: String(${arg})`).join(", ")} }` : "data";
     if (optionalChatUpload) {
       operationLines.push(`    return this.client.request<T.${base}Response, T.AttachmentUploadBody>({ ...options, method: "POST", url: ${escapedPath(endpoint.path)}, ...(data === undefined ? {} : { data, headers: { ...options?.headers, "Content-Type": "application/octet-stream" } }) });`);
-    } else operationLines.push(`    return this.client.request<T.${base}Response${hasInput ? `, ${endpoint.formUrlEncoded ? "URLSearchParams" : `T.${base}Input`}` : ""}>({ ${reviewed?.timeout ? `timeout: ${reviewed.timeout}, ` : ""}...options, method: ${endpoint.method === "ANY" ? "method" : `"${endpoint.method}"`}, url: ${escapedPath(endpoint.path,reviewed)}${reviewed?.idempotencyKey ? ", headers" : ""}${hasInput && !optionalInputInOptions ? `, data: ${requestData}` : ""}${hasQuery ? ", params" : ""}${reviewed?.textResponse ? ', responseType: "text"' : binaryDownload ? ', responseType: "arraybuffer"' : (endpoint.responseEnvelope === "stream" || reviewed?.fetchStream) ? ', responseType: "stream"' : ""}${reviewed?.fetchStream ? ', adapter: options?.adapter ?? "fetch"' : ""}${endpoint.formUrlEncoded ? ', headers: { ...options?.headers, "Content-Type": "application/x-www-form-urlencoded" }' : endpoint.binary ? `, headers: { "Content-Type": ${reviewed?.binaryContentType === "blob" ? '(typeof Blob !== "undefined" && data instanceof Blob && data.type ? data.type : "application/octet-stream")' : '"application/octet-stream"'}, ...options?.headers }` : reviewed?.jsonBody ? ', headers: { "Content-Type": "application/json", ...options?.headers }' : ""} });`);
+    } else operationLines.push(`    return this.client.request<T.${base}Response${hasInput ? `, ${endpoint.formUrlEncoded ? "URLSearchParams" : `T.${base}Input`}` : ""}>({ ${reviewed?.timeout ? `timeout: ${reviewed.timeout}, ` : ""}...options, method: ${endpoint.method === "ANY" ? "method" : `"${endpoint.method}"`}, url: ${escapedPath(endpoint.path,reviewed)}${reviewed?.idempotencyKey ? ", headers" : ""}${hasInput && !optionalInputInOptions ? `, data: ${requestData}` : ""}${hasQuery ? ", params" : ""}${reviewed?.textResponse ? ', responseType: "text"' : binaryDownload ? ', responseType: "arraybuffer"' : (endpoint.responseEnvelope === "stream" || reviewed?.fetchStream) ? ', responseType: "stream"' : ""}${reviewed?.fetchStream ? ', adapter: options?.adapter ?? "fetch"' : ""}${endpoint.formUrlEncoded ? ', headers: { ...options?.headers, "Content-Type": "application/x-www-form-urlencoded" }' : wireBinary ? `, headers: { "Content-Type": ${reviewed?.binaryContentType === "blob" ? '(typeof Blob !== "undefined" && data instanceof Blob && data.type ? data.type : "application/octet-stream")' : '"application/octet-stream"'}, ...options?.headers }` : reviewed?.jsonBody ? ', headers: { "Content-Type": "application/json", ...options?.headers }' : ""} });`);
     operationLines.push("  }");
   }
   operationLines.push("}", "");

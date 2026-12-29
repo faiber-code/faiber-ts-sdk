@@ -2016,8 +2016,7 @@ export type TeacherBrandingRoomBrandGetResponse = ApiEnvelope<import("./live-typ
 
 /** Backend query type: ReadQuery. */
 export interface PresentationMemberStateGetQuery extends QueryParams {
-  /** Inspect a sheet without changing the audience view. Teachers only. */
-  sheet?: number;
+  "sheet"?: number;
   "since"?: number | null;
 }
 /** Backend response type: raw-response. */
@@ -2036,7 +2035,7 @@ export type PresentationMemberControlPostResponse = ApiEnvelope<{revision:number
 /** Backend response type: raw-response. */
 export type PresentationMemberFileGetResponse = ArrayBuffer;
 
-/** Backend request type: raw bytes. */
+/** Backend request type: binary byte stream. */
 export type PresentationUploadPutInput = Blob | ArrayBuffer | Uint8Array;
 /** Backend query type: UploadQuery. */
 export interface PresentationUploadPutQuery extends QueryParams {

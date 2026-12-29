@@ -853,21 +853,26 @@ export default {
     "response": "ApiEnvelope<import(\"./live-types.js\").PresentationState>"
   },
   "session:GET /api/v1/rooms/{room}/presentation": {
+    // Preserve the published teacher query for newer servers. Older revisions ignore it.
+    "optionalQueryFields": { "sheet": "number" },
     "response": "ApiEnvelope<import(\"./live-types.js\").PresentationState>"
   },
   "session:POST /api/v1/public/live-sessions/{room}/presentation": {
     "response": "ApiEnvelope<{revision:number}>",
     "input": "import(\"./live-types.js\").PresentationAction",
+    "actionEncoding": "json",
     "jsonBody": true
   },
   "session:POST /api/v1/rooms/{room}/presentation": {
     "response": "ApiEnvelope<{revision:number}>",
     "input": "import(\"./live-types.js\").PresentationAction",
+    "actionEncoding": "json",
     "jsonBody": true
   },
   "session:POST /api/v1/rooms/{room}/presentation/control": {
     "response": "ApiEnvelope<{revision:number}>",
     "input": "import(\"./live-types.js\").PresentationAction",
+    "actionEncoding": "json",
     "jsonBody": true
   },
   "session:GET /api/v1/public/live-sessions/{room}/presentation/files/{file}": {
@@ -888,7 +893,7 @@ export default {
   "session:PUT /api/v1/rooms/{room}/presentation/files/{file}": {
     "response": "ApiEnvelope<import(\"./live-types.js\").PresentationFile>",
     "input": "Blob | ArrayBuffer | Uint8Array",
-    "binaryContentType": "blob"
+    "binaryContentType": "application/octet-stream"
   },
   "session:POST /api/v1/session-invitations/{invite}/admit": {
     "response": "ApiEnvelope<{room_id:string}>"
