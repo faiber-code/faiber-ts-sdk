@@ -15,10 +15,10 @@
     "src/flow.rs"
   ],
   "inventory_source": "sdk",
-  "inventory_revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae",
-  "sdk_source_revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae",
+  "inventory_revision": "2ad57022e0b0aa07247b026ce76a1ff21a61a38e",
+  "sdk_source_revision": "2ad57022e0b0aa07247b026ce76a1ff21a61a38e",
   "canonical_revision": null,
-  "source_tree_checksum": "39ab287dca21864f8aef7fcd4d95e71ef8c6b3cc30c45b97619cdfb0d1c5c4f9",
+  "source_tree_checksum": "b6eec20ed919c3f0b9768e540203d27b41c19553b418da5ded6f060f897642ec",
   "source_files": [
     {
       "path": "infera-erp/Cargo.lock",
@@ -30,23 +30,23 @@
     },
     {
       "path": "infera-erp/docs/erp_service.yaml",
-      "checksum": "919245499b0195636431d2aae773ca720e94b1dc7d3b7b2d06e56861f95b9a1e"
+      "checksum": "15497007cc1b488e9a931b32c8020a9d87762aebba019eee9827ab50ba904b84"
     },
     {
       "path": "infera-erp/src/auth.rs",
-      "checksum": "b5ae8c0c7edf88cf6108e200501c42607bca969b147e05a622a29f1de880fe16"
+      "checksum": "d80ecf725fbb3ae34a0bbcca69f726335cbaab4a03549e6a348db534bfd7a3f6"
     },
     {
       "path": "infera-erp/src/flow.json",
-      "checksum": "6616aca441742cc61622287ac9fdcdea1c3a35f220eae5927287736af467c56a"
+      "checksum": "2d8e31c7ca0f70e88d0e52ff5187d9018e56fe620a9695a9ecdd195897bcc606"
     },
     {
       "path": "infera-erp/src/flow.rs",
-      "checksum": "c45474aa757e513352b85221d051fc5f98306ad397a5017e50575b070b8ec86b"
+      "checksum": "9a256bf3eae0170e68d3d05bcc74cfff375fe8ffc0b8f58f68457aab9169551f"
     },
     {
       "path": "infera-erp/src/lib.rs",
-      "checksum": "8c162dc6e7401a89114fb24dec8d1b1f64d5966c3d851f4cb22726cb1407edc8"
+      "checksum": "27550844b394957a9c6bf7087a08c5fed7d48540102be1d89f03f64504b65b24"
     },
     {
       "path": "infera-erp/src/main.rs",
@@ -66,15 +66,15 @@
     },
     {
       "path": "infera-erp/src/operations/routes.rs",
-      "checksum": "d2ee1a61a1ba060e3e6aaa09a2e997b5e4c4df2baa44187b24f41f1887f7e70f"
+      "checksum": "947d16d171f42e7151f3a7406ddde2bf6b1a37e57505879250b509bf0ffa5ec0"
     },
     {
       "path": "infera-erp/src/operations/schema.sql",
-      "checksum": "45fab56ddca1140563f6415f01b1e2fd2b138766e232d81b9642894548a8d252"
+      "checksum": "979f7530168e683164896eec2d4e2bd84ad178b840a0ddcaa13e3fa7d0015a40"
     },
     {
       "path": "infera-erp/src/operations/store.rs",
-      "checksum": "18befcdaf0db11465e3699bf13dc5721ab02ab986ab3ba51d769c04dbbe23775"
+      "checksum": "1ae9e01a3652d1823ab5434fc45f52f9bc73a56d368f07ac9dc6aed2ae20d0a4"
     },
     {
       "path": "infera-erp/src/operations/transformers.rs",
@@ -83,8 +83,8 @@
   ],
   "source_decision": {
     "status": "pending",
-    "revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae",
-    "source_tree_checksum": "39ab287dca21864f8aef7fcd4d95e71ef8c6b3cc30c45b97619cdfb0d1c5c4f9",
+    "revision": "2ad57022e0b0aa07247b026ce76a1ff21a61a38e",
+    "source_tree_checksum": "b6eec20ed919c3f0b9768e540203d27b41c19553b418da5ded6f060f897642ec",
     "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
   },
   "relationship_review": {
@@ -116,7 +116,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "c1db06ba7aecf223e05c4b00beb2e8fd6a90f26b1389d2f1bce8764e9af9fdad",
+      "source_checksum": "a1ccebf1beb8eda8bbb204690f6f8200c3b07b5c1595f0e2faba095a0b907379",
       "handler": {
         "path": "infera-erp/src/flow.rs",
         "line": 49,
@@ -148,7 +148,8 @@
         "module": "operations::routes",
         "handler": "audit",
         "permissions": [
-          "erp:audit"
+          "erp:audit_own",
+          "erp:audit_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "query": "QueryParams",
@@ -157,17 +158,17 @@
         "formUrlEncoded": false,
         "signature": "async fn audit(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "242e2105a85d84dedaf81b5c70affc3876d7ab7d01fee142111078915a9eca93",
+      "source_checksum": "90b477b64aa420001ad308427bbc9122439f480b4fcde6e6c2000abbe175c29d",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 286,
+        "line": 305,
         "name": "audit",
         "signature": "async fn audit(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Inspect revision snapshots, optionally narrowed to an exact record key.",
-        "authorization": "erp:audit or admin:erp:audit in this organization"
+        "authorization": "erp:audit_own or erp:audit_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -189,7 +190,7 @@
         "module": "operations::routes",
         "handler": "catalog",
         "permissions": [
-          "erp:list"
+          "erp:list_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "query": "QueryParams",
@@ -198,7 +199,7 @@
         "formUrlEncoded": false,
         "signature": "async fn catalog(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "24af73652344e0491308c84fa97000f2553db8d6828581718bf9ccabcbe57399",
+      "source_checksum": "ecc399a4cc2371bddf12d1526f15c1b36dfa8d7a91e0f74ee1bcb5673ea98aa1",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
         "line": 61,
@@ -208,7 +209,7 @@
       "review": {
         "status": "pending",
         "meaning": "Find catalog entries by code, barcode or name. Excludes product recipes and financial configuration.",
-        "authorization": "erp:list or admin:erp:list in this organization"
+        "authorization": "erp:list_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -230,7 +231,7 @@
         "module": "operations::routes",
         "handler": "get_catalog",
         "permissions": [
-          "erp:read"
+          "erp:read_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "pathParam": "(String, String)",
@@ -239,7 +240,7 @@
         "formUrlEncoded": false,
         "signature": "async fn get_catalog( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, ) -> Reply"
       },
-      "source_checksum": "c55975b4acb2bfad05e8e1cbaa58ffd407945d35cf6aeafd6804df54910c2b90",
+      "source_checksum": "df3dcf21817fc612b629762ec2fd33689160127de90a8c1ad9cd1c27c897c8f8",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
         "line": 67,
@@ -249,7 +250,7 @@
       "review": {
         "status": "pending",
         "meaning": "Read one catalog record including its revision and any component requirements.",
-        "authorization": "erp:read or admin:erp:read in this organization"
+        "authorization": "erp:read_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -271,7 +272,7 @@
         "module": "operations::routes",
         "handler": "master",
         "permissions": [
-          "erp:master"
+          "erp:master_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Master",
@@ -281,7 +282,7 @@
         "formUrlEncoded": false,
         "signature": "async fn master( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(m): Json<Master>, ) -> Reply"
       },
-      "source_checksum": "d2fd774661dc324d32abd3884cbe78a85382e6892def8aeb8f61d60effb65a4d",
+      "source_checksum": "4a185bad369b0a0c80e853c8616771eaf6b1172adad1cff67e3b3ce465b5078b",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
         "line": 82,
@@ -291,7 +292,7 @@
       "review": {
         "status": "pending",
         "meaning": "Create with revision zero or replace one catalog record using its latest revision. Unit and tracking are immutable.",
-        "authorization": "erp:master or admin:erp:master in this organization"
+        "authorization": "erp:master_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -313,7 +314,7 @@
         "module": "operations::routes",
         "handler": "toggle",
         "permissions": [
-          "erp:master"
+          "erp:master_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Rev",
@@ -323,7 +324,7 @@
         "formUrlEncoded": false,
         "signature": "async fn toggle( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(rev): Json<Rev>, ) -> Reply"
       },
-      "source_checksum": "ac3c607d1d0507ae7cabdd7d6b88cfa496b2353bc7218378e623bfa90501be63",
+      "source_checksum": "0b7d0716eeefa30a1eeba499c649c8d6687de903e5acdf64af246a156230a606",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
         "line": 95,
@@ -333,7 +334,7 @@
       "review": {
         "status": "pending",
         "meaning": "Activate or deactivate one record. Refuses deactivation when inventory or open orders depend on it.",
-        "authorization": "erp:master or admin:erp:master in this organization"
+        "authorization": "erp:master_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -355,7 +356,7 @@
         "module": "operations::routes",
         "handler": "movements",
         "permissions": [
-          "erp:report"
+          "erp:report_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "query": "QueryParams",
@@ -364,17 +365,17 @@
         "formUrlEncoded": false,
         "signature": "async fn movements(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "0d4541efc864b0d53c84497ad014376db00f5063b5c6812c931ea06e26e4920b",
+      "source_checksum": "c98f37b00ae86357a5d7f3eeac238815e76367565ff1df7fbb4668ab76af3201",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 268,
+        "line": 287,
         "name": "movements",
         "signature": "async fn movements(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Trace stock movements and reservations in descending sequence.",
-        "authorization": "erp:report or admin:erp:report in this organization"
+        "authorization": "erp:report_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -396,7 +397,8 @@
         "module": "operations::routes",
         "handler": "orders",
         "permissions": [
-          "erp:list"
+          "erp:list_own",
+          "erp:list_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "query": "QueryParams",
@@ -405,7 +407,7 @@
         "formUrlEncoded": false,
         "signature": "async fn orders(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "ac40528acc5a38d523cefef78e6a7070e36014ec014f3c96ea42649e25af2d17",
+      "source_checksum": "8a8df37a4b7a432e0a169456298b87c026dd83773cf070295e3b793f5545e2a1",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
         "line": 108,
@@ -415,7 +417,7 @@
       "review": {
         "status": "pending",
         "meaning": "Search order headers without line details or scheduling information.",
-        "authorization": "erp:list or admin:erp:list in this organization"
+        "authorization": "erp:list_own or erp:list_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -446,17 +448,17 @@
         "formUrlEncoded": false,
         "signature": "async fn create(State(s): Service, Extension(w): Who, Json(draft): Json<Draft>) -> Reply"
       },
-      "source_checksum": "c5151965373a1cd6626c11a416a1830a46c3a186f314b87ec4b36ddd21cecc6f",
+      "source_checksum": "2246e25635b4ee28c93418b58b1a3edef6bce8fbe40957e85360992d0f285520",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 117,
+        "line": 136,
         "name": "create",
         "signature": "async fn create(State(s): Service, Extension(w): Who, Json(draft): Json<Draft>) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Create an unapproved order with a unique reference. Drafts do not reserve stock.",
-        "authorization": "erp:create or admin:erp:create in this organization"
+        "authorization": "erp:create in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -478,7 +480,8 @@
         "module": "operations::routes",
         "handler": "get_orders",
         "permissions": [
-          "erp:read"
+          "erp:read_own",
+          "erp:read_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "pathParam": "Uuid",
@@ -487,17 +490,17 @@
         "formUrlEncoded": false,
         "signature": "async fn get_orders(State(s): Service, Extension(w): Who, Path(id): Path<Uuid>) -> Reply"
       },
-      "source_checksum": "0e83a19919c53bc4f3aa69c9fe04efa4fd91d694c7da7df99446ea75360d45ce",
+      "source_checksum": "38cafca75de7419e57eb377ef9158a1496155ce4bbafc08271b135557e3e8b44",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 114,
+        "line": 133,
         "name": "get_orders",
         "signature": "async fn get_orders(State(s): Service, Extension(w): Who, Path(id): Path<Uuid>) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Read a complete order with holds, inspections and fulfilled quantities.",
-        "authorization": "erp:read or admin:erp:read in this organization"
+        "authorization": "erp:read_own or erp:read_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -519,7 +522,8 @@
         "module": "operations::routes",
         "handler": "update",
         "permissions": [
-          "erp:update"
+          "erp:update_own",
+          "erp:update_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Edit",
@@ -529,17 +533,17 @@
         "formUrlEncoded": false,
         "signature": "async fn update( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(edit): Json<Edit>, ) -> Reply"
       },
-      "source_checksum": "21a4df40899988b79483a501ecacc84fd33cbd127422e392e7288dc7c0dd2338",
+      "source_checksum": "f17e265c84386269741fcf842cf5ced3ea4294b9bd9cc2d2fadb4f177a1f1026",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 149,
+        "line": 168,
         "name": "update",
         "signature": "async fn update( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(edit): Json<Edit>, ) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Replace an unapproved draft. Its reference and kind must match.",
-        "authorization": "erp:update or admin:erp:update in this organization"
+        "authorization": "erp:update_own or erp:update_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -561,7 +565,8 @@
         "module": "operations::routes",
         "handler": "approve",
         "permissions": [
-          "erp:approve"
+          "erp:approve_own",
+          "erp:approve_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Rev",
@@ -571,17 +576,17 @@
         "formUrlEncoded": false,
         "signature": "async fn approve( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Rev>, ) -> Reply"
       },
-      "source_checksum": "b040d503a672231edeaf77757b4222543a725fe5d9983a410c7cec9c36201c34",
+      "source_checksum": "8540241a6bb582bfe64fa5915e5566f752f77602378de626a96ee59aea35d205",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 168,
+        "line": 187,
         "name": "approve",
         "signature": "async fn approve( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Rev>, ) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Approve a draft subject to the budget, capacity and inventory checks for its kind.",
-        "authorization": "erp:approve or admin:erp:approve in this organization"
+        "authorization": "erp:approve_own or erp:approve_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -603,7 +608,8 @@
         "module": "operations::routes",
         "handler": "cancel",
         "permissions": [
-          "erp:cancel"
+          "erp:cancel_own",
+          "erp:cancel_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Cancel",
@@ -613,17 +619,17 @@
         "formUrlEncoded": false,
         "signature": "async fn cancel( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Cancel>, ) -> Reply"
       },
-      "source_checksum": "a11008a869596b4d9f56bbca4764df9daa53951b5a2f9839765dd8f902ebe527",
+      "source_checksum": "aa04a9363f96a1790e23194f29671c361353b3e13dbff0aa7a8f59e859cb207e",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 224,
+        "line": 243,
         "name": "cancel",
         "signature": "async fn cancel( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Cancel>, ) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Release holds and cancel a document before its first fulfillment. Supply a reason.",
-        "authorization": "erp:cancel or admin:erp:cancel in this organization"
+        "authorization": "erp:cancel_own or erp:cancel_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -645,7 +651,8 @@
         "module": "operations::routes",
         "handler": "fulfill",
         "permissions": [
-          "erp:fulfill"
+          "erp:fulfill_own",
+          "erp:fulfill_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Fulfill",
@@ -655,17 +662,17 @@
         "formUrlEncoded": false,
         "signature": "async fn fulfill( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Fulfill>, ) -> Reply"
       },
-      "source_checksum": "95d7d71d2d2c5492b64c29026c412d5bd64e16b737b19eac76412bd28f59b3bb",
+      "source_checksum": "eb7e9e5fb8baf2d6a43efba0dcfda3a3712b45e6ff0387ee4838287f30e4213a",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 204,
+        "line": 223,
         "name": "fulfill",
         "signature": "async fn fulfill( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Fulfill>, ) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Post remaining quantities or specify a partial purchase or sale by line. Updates stock and records invoices atomically.",
-        "authorization": "erp:fulfill or admin:erp:fulfill in this organization"
+        "authorization": "erp:fulfill_own or erp:fulfill_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -687,7 +694,8 @@
         "module": "operations::routes",
         "handler": "inspect",
         "permissions": [
-          "erp:inspect"
+          "erp:inspect_own",
+          "erp:inspect_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Check",
@@ -697,17 +705,17 @@
         "formUrlEncoded": false,
         "signature": "async fn inspect( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Check>, ) -> Reply"
       },
-      "source_checksum": "510a7819d616e321c0aa732690ab6624a1892937d621a9365aac3504cc7d8c69",
+      "source_checksum": "40d57cf97b911c5e130e863b4cb024c2c8b4d0da96dd57d13ced798f21fc9065",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 178,
+        "line": 197,
         "name": "inspect",
         "signature": "async fn inspect( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Check>, ) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Record inspection results before fulfillment. A rejected inspection can be repeated.",
-        "authorization": "erp:inspect or admin:erp:inspect in this organization"
+        "authorization": "erp:inspect_own or erp:inspect_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -729,7 +737,8 @@
         "module": "operations::routes",
         "handler": "return_goods",
         "permissions": [
-          "erp:return"
+          "erp:return_own",
+          "erp:return_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "ReturnInput",
@@ -739,17 +748,17 @@
         "formUrlEncoded": false,
         "signature": "async fn return_goods( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<ReturnInput>, ) -> Reply"
       },
-      "source_checksum": "9ebab58de039e8b2d37e7f081d06bac31159ea7b969fa3ab59a9963f63eaacf3",
+      "source_checksum": "b393f4201e5fc94914d5eecdd49cff4a94ad290e0900ee72853fb7bbd3ad9fc2",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 214,
+        "line": 233,
         "name": "return_goods",
         "signature": "async fn return_goods( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<ReturnInput>, ) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Return a shipment in part or in full. Stock, return history and a linked credit are committed together.",
-        "authorization": "erp:return or admin:erp:return in this organization"
+        "authorization": "erp:return_own or erp:return_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -771,7 +780,8 @@
         "module": "operations::routes",
         "handler": "outbox",
         "permissions": [
-          "erp:export"
+          "erp:export_own",
+          "erp:export_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "query": "QueryParams",
@@ -780,17 +790,17 @@
         "formUrlEncoded": false,
         "signature": "async fn outbox(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "229db583dd2726a3ad242b402b735f8deff44c49bd1dbb42417206c5d7ee0e66",
+      "source_checksum": "40e39b23ad0b0885085195007e2fb6044cce0d0ff7265b77be33fe50777fbfe6",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 292,
+        "line": 326,
         "name": "outbox",
         "signature": "async fn outbox(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Read unacknowledged accounting invoices in creation order. Set status to all to include acknowledged invoices.",
-        "authorization": "erp:export or admin:erp:export in this organization"
+        "authorization": "erp:export_own or erp:export_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -812,7 +822,8 @@
         "module": "operations::routes",
         "handler": "ack",
         "permissions": [
-          "erp:acknowledge"
+          "erp:acknowledge_own",
+          "erp:acknowledge_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Receipt",
@@ -822,17 +833,17 @@
         "formUrlEncoded": false,
         "signature": "async fn ack( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Receipt>, ) -> Reply"
       },
-      "source_checksum": "8d631f960b3b954748cfb7c0f437ce4be7b9788f312dde4518b183fd5979b02e",
+      "source_checksum": "1c180b460fa05dec753d101ceaf0de17e27eb50b64ab6c4091c1767e05015122",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 298,
+        "line": 346,
         "name": "ack",
         "signature": "async fn ack( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Receipt>, ) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Save the downstream accounting receipt. Repeating the same receipt is safe.",
-        "authorization": "erp:acknowledge or admin:erp:acknowledge in this organization"
+        "authorization": "erp:acknowledge_own or erp:acknowledge_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -854,7 +865,7 @@
         "module": "operations::routes",
         "handler": "planning",
         "permissions": [
-          "erp:plan"
+          "erp:plan_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "query": "QueryParams",
@@ -863,17 +874,17 @@
         "formUrlEncoded": false,
         "signature": "async fn planning(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "d4110359c042db197af0d47807b6b82519da047d2c9b9e736e4963d488e4ff17",
+      "source_checksum": "0dab0c30b84225c0318cc4bdc8fa7cbcdd149c18a5f5498e5825825b4fa9028a",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 235,
+        "line": 254,
         "name": "planning",
         "signature": "async fn planning(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Calculate net requirements by SKU for a warehouse through an optional inclusive ISO date.",
-        "authorization": "erp:plan or admin:erp:plan in this organization"
+        "authorization": "erp:plan_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -895,22 +906,33 @@
         "module": "operations::routes",
         "handler": "session",
         "permissions": [
-          "erp:configure",
-          "erp:list",
-          "erp:read",
-          "erp:master",
+          "erp:configure_all",
+          "erp:list_own",
+          "erp:list_all",
+          "erp:read_own",
+          "erp:read_all",
+          "erp:master_all",
           "erp:create",
-          "erp:update",
-          "erp:approve",
-          "erp:inspect",
-          "erp:fulfill",
-          "erp:cancel",
-          "erp:return",
-          "erp:plan",
-          "erp:report",
-          "erp:audit",
-          "erp:export",
-          "erp:acknowledge"
+          "erp:update_own",
+          "erp:update_all",
+          "erp:approve_own",
+          "erp:approve_all",
+          "erp:inspect_own",
+          "erp:inspect_all",
+          "erp:fulfill_own",
+          "erp:fulfill_all",
+          "erp:cancel_own",
+          "erp:cancel_all",
+          "erp:return_own",
+          "erp:return_all",
+          "erp:plan_all",
+          "erp:report_all",
+          "erp:audit_own",
+          "erp:audit_all",
+          "erp:export_own",
+          "erp:export_all",
+          "erp:acknowledge_own",
+          "erp:acknowledge_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "responseEnvelope": "api",
@@ -918,7 +940,7 @@
         "formUrlEncoded": false,
         "signature": "async fn session(State(s): Service, Extension(w): Who) -> Reply"
       },
-      "source_checksum": "0cdb3b36705626f85fc0b99eebe1b78ddf5466a43709f5fa0c08921f6ae2d3d3",
+      "source_checksum": "b1de92674214bdf4b75470cffb903432d26b1709220739379da9db509b55f3da",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
         "line": 48,
@@ -950,7 +972,7 @@
         "module": "operations::routes",
         "handler": "settings",
         "permissions": [
-          "erp:configure"
+          "erp:configure_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "body": "Settings",
@@ -959,7 +981,7 @@
         "formUrlEncoded": false,
         "signature": "async fn settings(State(s): Service, Extension(w): Who, Json(input): Json<Settings>) -> Reply"
       },
-      "source_checksum": "fc19b1801c32b05ad1868cb580ffd390d07377b12db5ede064ab7b486967bacb",
+      "source_checksum": "cbb5c7ac87729c2782a03b0c8dec82956ddbb987573684e460d59ae41e1a5285",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
         "line": 54,
@@ -969,7 +991,7 @@
       "review": {
         "status": "pending",
         "meaning": "Set currency before the first project or order, require separate approval and install optional modules.",
-        "authorization": "erp:configure or admin:erp:configure in this organization"
+        "authorization": "erp:configure_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -991,7 +1013,7 @@
         "module": "operations::routes",
         "handler": "stock",
         "permissions": [
-          "erp:report"
+          "erp:report_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "query": "QueryParams",
@@ -1000,17 +1022,17 @@
         "formUrlEncoded": false,
         "signature": "async fn stock(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
-      "source_checksum": "590caeaa4ba49fd454f30bc9be8fd56131effbd0874055d55f67a0c633854819",
+      "source_checksum": "83fff69275eb482d793ca614478f91a18ae9bbda7639fec467d4847b017c366e",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 262,
+        "line": 281,
         "name": "stock",
         "signature": "async fn stock(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "List quantity, reservations and usable balance by warehouse, SKU and lot.",
-        "authorization": "erp:report or admin:erp:report in this organization"
+        "authorization": "erp:report_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1032,7 +1054,7 @@
         "module": "operations::routes",
         "handler": "summary",
         "permissions": [
-          "erp:report"
+          "erp:report_all"
         ],
         "source": "infera-erp/src/operations/routes.rs",
         "responseEnvelope": "api",
@@ -1040,17 +1062,17 @@
         "formUrlEncoded": false,
         "signature": "async fn summary(State(s): Service, Extension(w): Who) -> Reply"
       },
-      "source_checksum": "441e672840c4f1c93b270ca3f5863d963bf95d01ce64cf8cfcd8ac6be5b78609",
+      "source_checksum": "fdad40008d72339dd7d502576bd223d47d8eadc7c4c209e0d07b2b9d249ea93f",
       "handler": {
         "path": "infera-erp/src/operations/routes.rs",
-        "line": 274,
+        "line": 293,
         "name": "summary",
         "signature": "async fn summary(State(s): Service, Extension(w): Who) -> Reply"
       },
       "review": {
         "status": "pending",
         "meaning": "Read counts of outstanding operations, late orders and exceptions.",
-        "authorization": "erp:report or admin:erp:report in this organization"
+        "authorization": "erp:report_all in the active organization"
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1085,7 +1107,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "5e9b880ba7ac5903a118221bcac4195d1465589693469604aad106e4e3280852",
+      "source_checksum": "55c21a4fc251a622632b5c2d015fedda73b300afce2c084c078947f7a5a44bb3",
       "handler": {
         "path": "infera-erp/src/flow.rs",
         "line": 52,
@@ -1130,7 +1152,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "1797ee953d7250299a70bfff0740b8b9e8fc9db0c2f8419e5b717cb00d37a1e9",
+      "source_checksum": "7586a40584c8d5e32a5ad1799048efbb61b8130c28b3a6d8e4e8d5b79e74dc67",
       "handler": {
         "path": "infera-erp/src/main.rs",
         "line": 48,
@@ -1175,7 +1197,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "6040493508ee323f1ec7e17cc45afe4d6cefd4d6f2631cc0d94b311e9b3b3a58",
+      "source_checksum": "6efd3856cdf4c43a5fd1fa5cc1218503396685b5513c3f131b2a64644f82d183",
       "handler": {
         "path": "infera-erp/src/main.rs",
         "line": 52,

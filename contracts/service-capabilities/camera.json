@@ -16,10 +16,10 @@
     "src/flow.rs"
   ],
   "inventory_source": "sdk",
-  "inventory_revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b",
-  "sdk_source_revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b",
+  "inventory_revision": "514e2249db8571831b1308290ba5bf523ec1f0db",
+  "sdk_source_revision": "514e2249db8571831b1308290ba5bf523ec1f0db",
   "canonical_revision": null,
-  "source_tree_checksum": "05d4c4a16cce6143203c79505a7050143c773b435dcc42bb2948ac810991bc3d",
+  "source_tree_checksum": "666fe14076dbf1fa870788c033defa741f0e1e35763c53c2768e323b77fc9131",
   "source_files": [
     {
       "path": "infera-camera/Cargo.lock",
@@ -31,11 +31,11 @@
     },
     {
       "path": "infera-camera/docs/camera_service.yaml",
-      "checksum": "c49502272f0e295ac2563c2aa6f51b08b5042adbb68482af52d4a0754353f62d"
+      "checksum": "6591401612e78a5a487bc96e2eaaf7fded64c835278ba2c4912682380fe5143f"
     },
     {
       "path": "infera-camera/src/auth.rs",
-      "checksum": "f5c12553c2aaa7347cc61e10a4eb9b49e9f26dd020933fc1dbbbf94346559143"
+      "checksum": "f2cebaaefbdf530d731acd53185bdc1edcf27693fe6dd29b028befc0ec163006"
     },
     {
       "path": "infera-camera/src/edge.rs",
@@ -43,15 +43,15 @@
     },
     {
       "path": "infera-camera/src/flow.json",
-      "checksum": "b2f9970b7f1fcd5cb31ad649db4e59cab3868c601f28ef5d821b7f07c042070b"
+      "checksum": "0917d421029ef00ff4cc84b99f9cb5dde4cc5af6fdb8d867a643fb022f767e77"
     },
     {
       "path": "infera-camera/src/flow.rs",
-      "checksum": "f80a657075a8549fb696ca6ab5299bb7d4fb8a2a83d690f25d773fe51649db13"
+      "checksum": "f36052d61d08f5e3f625f6bf0b09dd98d89c394145e091c408c42d05822f0f73"
     },
     {
       "path": "infera-camera/src/lib.rs",
-      "checksum": "73d8dee917f9a18413b5d01c413885ecee409e4fc6ede5ce942e5739309370f0"
+      "checksum": "af07ddbd42cee0daf96d3615105a3b39ae771a5141576fee74b46409d296c4da"
     },
     {
       "path": "infera-camera/src/main.rs",
@@ -62,18 +62,22 @@
       "checksum": "c680df5994342c8263bcad087a3ada9dbad1b55b5b766d7a9509d5fcec824509"
     },
     {
+      "path": "infera-camera/src/ownership.rs",
+      "checksum": "1ad74b27b61783c90d44e6fb8ce89d41e91a11a2a61b5543ce93ba819cd9831b"
+    },
+    {
       "path": "infera-camera/src/routes.rs",
-      "checksum": "af593b4960d184217613e04ff038cc95472e566a0514d24f156ed83d380da567"
+      "checksum": "641eebdf260d58e712984dfd84cc88c72091377a5e5e222df48ab5fdc434e8bb"
     },
     {
       "path": "infera-camera/src/schema.sql",
-      "checksum": "a78b09b8da29a0f61cd95e405f209272db0124ad19bb76f1b420a0129aca6a6e"
+      "checksum": "82b5493ce2afacc008577d5c95bdc9283bc51dac1bd27016888709171da521ab"
     }
   ],
   "source_decision": {
     "status": "pending",
-    "revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b",
-    "source_tree_checksum": "05d4c4a16cce6143203c79505a7050143c773b435dcc42bb2948ac810991bc3d",
+    "revision": "514e2249db8571831b1308290ba5bf523ec1f0db",
+    "source_tree_checksum": "666fe14076dbf1fa870788c033defa741f0e1e35763c53c2768e323b77fc9131",
     "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
   },
   "relationship_review": {
@@ -105,7 +109,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "7517952a7083ba924d0991def6c60e8f3196ad18d9818d22c2a186fde6cbcb89",
+      "source_checksum": "58caeffbdd0a575da7f9b71965c76ab814347022e4f0ca1df044a8f00f0d391a",
       "handler": {
         "path": "infera-camera/src/flow.rs",
         "line": 53,
@@ -137,26 +141,27 @@
         "module": "routes",
         "handler": "alerts",
         "permissions": [
-          "camera:alerts"
+          "camera:alerts_own",
+          "camera:alerts_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "query": "Filter",
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn alerts(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+        "signature": "async fn alerts( State(s): State<AppState>, Extension(a): Extension<Actor>, Query(q): Query<Filter>, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "519767a4b78fb9fccea229b76d9139451ff71de5f0a51934adbd616139683195",
+      "source_checksum": "d8125e1ffa2819bf86e9e2abcfc5f8594b02b4392322baee1bc45df444944072",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 200,
+        "line": 269,
         "name": "alerts",
-        "signature": "async fn alerts(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+        "signature": "async fn alerts( State(s): State<AppState>, Extension(a): Extension<Actor>, Query(q): Query<Filter>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Read alerts by source, time and open state. Default 50, maximum 200, newest first.",
-        "authorization": "Requires IDP camera:alerts via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:alerts_own or camera:alerts_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -178,7 +183,8 @@
         "module": "routes",
         "handler": "ack",
         "permissions": [
-          "camera:acknowledge"
+          "camera:acknowledge_own",
+          "camera:acknowledge_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "pathParam": "Uuid",
@@ -191,17 +197,17 @@
         ],
         "contentType": "application/json"
       },
-      "source_checksum": "047b9e4172331d236b5da2ba0a4f54d318ca2fc77143118c5dbc6d1cb7ce77e2",
+      "source_checksum": "953e9993fc777812911387b3ddcca3cd0b3f2381256ba061a26c8ee942b23650",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 205,
+        "line": 282,
         "name": "ack",
         "signature": "async fn ack( State(s): State<AppState>, Extension(a): Extension<Actor>, Path(id): Path<Uuid>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Mark an alert acknowledged. Repeating the request preserves the first actor and timestamp.",
-        "authorization": "Requires IDP camera:acknowledge via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:acknowledge_own or camera:acknowledge_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -223,25 +229,26 @@
         "module": "routes",
         "handler": "audit",
         "permissions": [
-          "camera:audit"
+          "camera:audit_own",
+          "camera:audit_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn audit(State(s): State<AppState>) -> Result<Json<Value>>"
+        "signature": "async fn audit(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
       },
-      "source_checksum": "cc60fd95c722d10174c145f780d6e11758efa60580f92f47fe0249cfdc1b8cfc",
+      "source_checksum": "209d84ca45221b20a6c7c078b676abf710daabe4adfd8565fa2848bce47ae30a",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 178,
+        "line": 238,
         "name": "audit",
-        "signature": "async fn audit(State(s): State<AppState>) -> Result<Json<Value>>"
+        "signature": "async fn audit(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Read the newest 200 configuration mutations in reverse revision order.",
-        "authorization": "Requires IDP camera:audit via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:audit_own or camera:audit_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -263,25 +270,26 @@
         "module": "routes",
         "handler": "config",
         "permissions": [
-          "camera:read"
+          "camera:read_own",
+          "camera:read_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn config(State(s): State<AppState>) -> Result<Json<Value>>"
+        "signature": "async fn config(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
       },
-      "source_checksum": "c73d2b9544e664d1edc26a2232e7817b1621d63cf96939511534d3718758cd78",
+      "source_checksum": "3acc0bbecf767f1ec317ad4acbedbad295ab3f7d4c56618fa61ceff516181140",
       "handler": {
         "path": "infera-camera/src/routes.rs",
         "line": 48,
         "name": "config",
-        "signature": "async fn config(State(s): State<AppState>) -> Result<Json<Value>>"
+        "signature": "async fn config(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Fetch the full configuration, node names and current revision.",
-        "authorization": "Requires IDP camera:read via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:read_own or camera:read_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -303,26 +311,27 @@
         "module": "routes",
         "handler": "events",
         "permissions": [
-          "camera:events"
+          "camera:events_own",
+          "camera:events_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "query": "Filter",
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn events(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+        "signature": "async fn events( State(s): State<AppState>, Extension(a): Extension<Actor>, Query(q): Query<Filter>, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "2e27146ffd555a31390843a9a0236d41af96fca61c5e2388085c49d9660cfb89",
+      "source_checksum": "cd7115fbb0b2ba41d88708de7d634b532c99dfe494653852b623ed53742a1b7b",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 195,
+        "line": 257,
         "name": "events",
-        "signature": "async fn events(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+        "signature": "async fn events( State(s): State<AppState>, Extension(a): Extension<Actor>, Query(q): Query<Filter>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Read observations by source, time and label. Default 30, maximum 100, newest first.",
-        "authorization": "Requires IDP camera:events via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:events_own or camera:events_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -344,19 +353,31 @@
         "module": "routes",
         "handler": "identity",
         "permissions": [
-          "camera:acknowledge",
-          "camera:alerts",
-          "camera:audit",
-          "camera:events",
-          "camera:install",
-          "camera:layout",
-          "camera:list",
-          "camera:monitor",
-          "camera:pipeline",
-          "camera:read",
-          "camera:rule",
-          "camera:source",
-          "camera:view"
+          "camera:acknowledge_all",
+          "camera:acknowledge_own",
+          "camera:alerts_all",
+          "camera:alerts_own",
+          "camera:audit_all",
+          "camera:audit_own",
+          "camera:events_all",
+          "camera:events_own",
+          "camera:install_all",
+          "camera:layout_all",
+          "camera:layout_own",
+          "camera:list_all",
+          "camera:list_own",
+          "camera:monitor_all",
+          "camera:monitor_own",
+          "camera:pipeline_all",
+          "camera:pipeline_own",
+          "camera:read_all",
+          "camera:read_own",
+          "camera:rule_all",
+          "camera:rule_own",
+          "camera:source_all",
+          "camera:source_own",
+          "camera:view_all",
+          "camera:view_own"
         ],
         "source": "infera-camera/src/routes.rs",
         "responseEnvelope": "api",
@@ -364,7 +385,7 @@
         "formUrlEncoded": false,
         "signature": "async fn identity(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Json<Value>"
       },
-      "source_checksum": "32cea6db74aba6f25630214261264f3a65113964d5bf6e07825bbff500c1b982",
+      "source_checksum": "d9f557264ecf8e49ef7570be0207ba9bcfb0e2c0a1b5317be58e8409bb0f9e6b",
       "handler": {
         "path": "infera-camera/src/routes.rs",
         "line": 32,
@@ -396,25 +417,26 @@
         "module": "routes",
         "handler": "index",
         "permissions": [
-          "camera:list"
+          "camera:list_own",
+          "camera:list_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn index(State(s): State<AppState>) -> Result<Json<Value>>"
+        "signature": "async fn index(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
       },
-      "source_checksum": "377e15f257c5ec53d6d5071b4c7032e6d4beadce53ace0da792a704fd6f94c07",
+      "source_checksum": "79e8bc78c0111a22c45d52e9df9d00df4dfd8006754d53585ba76a8e9a0f6711",
       "handler": {
         "path": "infera-camera/src/routes.rs",
         "line": 37,
         "name": "index",
-        "signature": "async fn index(State(s): State<AppState>) -> Result<Json<Value>>"
+        "signature": "async fn index(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "List enabled flags, names and identifiers at the current revision, without camera configuration.",
-        "authorization": "Requires IDP camera:list via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:list_own or camera:list_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -436,7 +458,8 @@
         "module": "routes",
         "handler": "remove",
         "permissions": [
-          "camera:layout"
+          "camera:layout_own",
+          "camera:layout_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "pathParam": "String",
@@ -450,17 +473,17 @@
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "64ae2f7ee2c2801cfd0ef69ec568fc6784a0d14fd842bf2204dfc062b67813ab",
+      "source_checksum": "bec01bf757b0c49555fb7529f0f206d7462defe31f465c7d732a2f659e2e6d59",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 70,
+        "line": 76,
         "name": "remove",
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Remove the ordered source grid. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:layout via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:layout_own or camera:layout_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -482,7 +505,8 @@
         "module": "routes",
         "handler": "save",
         "permissions": [
-          "camera:layout"
+          "camera:layout_own",
+          "camera:layout_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "body": "Layout",
@@ -497,17 +521,17 @@
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "03d4e83b81702532c3f53e9a2917c8066ed852836e05a616d78f9c6d58eb759f",
+      "source_checksum": "01b28a55d4d5a67ec1f1acc51a30a90a779f1677e15a7ace391762bfbd246e51",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 60,
+        "line": 66,
         "name": "save",
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Create or replace the ordered source grid. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:layout via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:layout_own or camera:layout_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -529,7 +553,7 @@
         "module": "routes",
         "handler": "remove",
         "permissions": [
-          "camera:install"
+          "camera:install_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "pathParam": "String",
@@ -543,17 +567,17 @@
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "f10698f84dbd72b6c54e0936e6b5b0e9978f67778264a7aec276963b53e1c031",
+      "source_checksum": "526858e717d19132d6a350227893b88ca44249044cca9e6f570d4ec1597b4e02",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 70,
+        "line": 76,
         "name": "remove",
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Remove the model definition and checksum. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:install via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:install_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -575,7 +599,7 @@
         "module": "routes",
         "handler": "save",
         "permissions": [
-          "camera:install"
+          "camera:install_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "body": "Model",
@@ -590,17 +614,17 @@
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "fe402e4a3c0c7988e9241d1aab49cc6a114408e78b6f91df8fdd0d7cd9ea7572",
+      "source_checksum": "f5015cfe71cec29b65c80152504e5ce5971fe2fe13da6e4eb2ea42cd28570b2d",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 60,
+        "line": 66,
         "name": "save",
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Create or replace the model definition and checksum. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:install via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:install_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -622,7 +646,7 @@
         "module": "routes",
         "handler": "remove",
         "permissions": [
-          "camera:install"
+          "camera:install_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "pathParam": "String",
@@ -636,17 +660,17 @@
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "b76df9b3fb2cadedd61ad45e20b6600298610de04fec39373dcfa457e2ac552b",
+      "source_checksum": "c13446f5efaf2d87210150e8760245465ecda54e5f4f8a3f43504469eaa6ce6c",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 70,
+        "line": 76,
         "name": "remove",
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Remove the adapter module. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:install via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:install_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -668,7 +692,7 @@
         "module": "routes",
         "handler": "save",
         "permissions": [
-          "camera:install"
+          "camera:install_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "body": "Value",
@@ -683,17 +707,17 @@
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "3c9031fd1eac744244e14239690eadc41c7fc1eb6fb1efeb607fa8bdf8e5af2c",
+      "source_checksum": "4b27ce803cb513cc5a7c172a63634ae9928d246a589ab66941317f0da807c012",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 60,
+        "line": 66,
         "name": "save",
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Enable an adapter module. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:install via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:install_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -715,7 +739,8 @@
         "module": "routes",
         "handler": "remove",
         "permissions": [
-          "camera:pipeline"
+          "camera:pipeline_own",
+          "camera:pipeline_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "pathParam": "String",
@@ -729,17 +754,17 @@
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "86daa5e831a52c47a7049295600a900ffd1228e1ca6da554f2eca83a099a027e",
+      "source_checksum": "a27450b7ba90fffeeb4360a95544f2a342adb4f3fb4dc59fdce82b08ee70fa4d",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 70,
+        "line": 76,
         "name": "remove",
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Remove the ordered analysis pipeline. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:pipeline via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:pipeline_own or camera:pipeline_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -761,7 +786,8 @@
         "module": "routes",
         "handler": "save",
         "permissions": [
-          "camera:pipeline"
+          "camera:pipeline_own",
+          "camera:pipeline_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "body": "Pipeline",
@@ -776,17 +802,17 @@
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "9b7facad1c142eac83c734cdb63809d88c122a7801f0ec445d8ad7e79bab446e",
+      "source_checksum": "60a2addf5afef03606e782f5a8371ececdc697677cb63dcb55eb6eada6266ab3",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 60,
+        "line": 66,
         "name": "save",
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Create or replace the ordered analysis pipeline. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:pipeline via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:pipeline_own or camera:pipeline_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -808,7 +834,8 @@
         "module": "routes",
         "handler": "preview",
         "permissions": [
-          "camera:view"
+          "camera:view_own",
+          "camera:view_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "pathParam": "Uuid",
@@ -816,19 +843,19 @@
         "responseEnvelope": "raw-response",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn preview(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Response>"
+        "signature": "async fn preview( State(s): State<AppState>, Extension(a): Extension<Actor>, Path(id): Path<Uuid>, ) -> Result<Response>"
       },
-      "source_checksum": "f1f51fe595552400d3d4e6ec6e4736e7191532a31775d78c9e3793c17b9b4676",
+      "source_checksum": "cf11a2565726c8affbe1ba2e225390a56a7ba2e85336339a445e048e82c59901",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 159,
+        "line": 212,
         "name": "preview",
-        "signature": "async fn preview(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Response>"
+        "signature": "async fn preview( State(s): State<AppState>, Extension(a): Extension<Actor>, Path(id): Path<Uuid>, ) -> Result<Response>"
       },
       "review": {
         "status": "pending",
         "meaning": "Read the latest JPEG. HTTP 404 indicates no active preview at the current revision.",
-        "authorization": "Requires IDP camera:view via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:view_own or camera:view_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -850,7 +877,8 @@
         "module": "routes",
         "handler": "remove",
         "permissions": [
-          "camera:rule"
+          "camera:rule_own",
+          "camera:rule_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "pathParam": "String",
@@ -864,17 +892,17 @@
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "05770f7b601df17750a177ba98511506922387f648268b76561501e111f87fa9",
+      "source_checksum": "8e1c8fd9215f940eeaee9ca4be129b5a09293053fa650362e01dbb978f7dc099",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 70,
+        "line": 76,
         "name": "remove",
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Remove the count threshold and alert delivery rule. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:rule via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:rule_own or camera:rule_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -896,7 +924,8 @@
         "module": "routes",
         "handler": "save",
         "permissions": [
-          "camera:rule"
+          "camera:rule_own",
+          "camera:rule_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "body": "Rule",
@@ -911,17 +940,17 @@
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "646d0a0d5b9eb5a9c95653834f0071a0f2ee50303ae8ee5b70c65afe36fc04bc",
+      "source_checksum": "5a976b93adf40fb2df20afe637d317ba01fa29f079573b5e0eb6bfd4daa0e613",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 60,
+        "line": 66,
         "name": "save",
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Create or replace the count threshold and alert delivery rule. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:rule via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:rule_own or camera:rule_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -943,7 +972,8 @@
         "module": "routes",
         "handler": "remove",
         "permissions": [
-          "camera:source"
+          "camera:source_own",
+          "camera:source_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "pathParam": "String",
@@ -957,17 +987,17 @@
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "0748edb35ba99d9c5c82a255219191b40d35269fb58541dfba4edf97e7580001",
+      "source_checksum": "d3dd20eaae7775f034a6a601525dcfa9a88eae426a4a739901c947b264e14e68",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 70,
+        "line": 76,
         "name": "remove",
         "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Remove the node and local source alias. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:source via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:source_own or camera:source_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -989,7 +1019,8 @@
         "module": "routes",
         "handler": "save",
         "permissions": [
-          "camera:source"
+          "camera:source_own",
+          "camera:source_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "body": "Source",
@@ -1004,17 +1035,17 @@
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
         "contentType": "application/json"
       },
-      "source_checksum": "db54c7c4fc17291defa8d4d323aa94daf53c5fde30cf066d7158e73ffb822cd3",
+      "source_checksum": "c4d0792f014577916930dc67e27fba246670dc5c83a72c7d08d629ac6caba0d7",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 60,
+        "line": 66,
         "name": "save",
         "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Create or replace the node and local source alias. A stale revision returns HTTP 409.",
-        "authorization": "Requires IDP camera:source via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:source_own or camera:source_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1036,25 +1067,26 @@
         "module": "routes",
         "handler": "status",
         "permissions": [
-          "camera:monitor"
+          "camera:monitor_own",
+          "camera:monitor_all"
         ],
         "source": "infera-camera/src/routes.rs",
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn status(State(s): State<AppState>) -> Result<Json<Value>>"
+        "signature": "async fn status(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
       },
-      "source_checksum": "2608ec82061286fb434d3b608da36fb27dfebc9055451c618a8e4cb5b599231a",
+      "source_checksum": "c528b2d8929482de40077c7f46c2769a20ee0c532036af6fb0371fb17574c772",
       "handler": {
         "path": "infera-camera/src/routes.rs",
-        "line": 154,
+        "line": 182,
         "name": "status",
-        "signature": "async fn status(State(s): State<AppState>) -> Result<Json<Value>>"
+        "signature": "async fn status(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
       },
       "review": {
         "status": "pending",
         "meaning": "Inspect each reporting node's last heartbeat and online state.",
-        "authorization": "Requires IDP camera:monitor via user Bearer token or secure session cookie."
+        "authorization": "Requires IDP camera:monitor_own or camera:monitor_all via user Bearer token or secure session cookie."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1084,7 +1116,7 @@
         "formUrlEncoded": false,
         "signature": "async fn config( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, ) -> Result<Json<Value>>"
       },
-      "source_checksum": "17702ab3ec07ba156d34538f3ab6287b7ca70006aae3d81e47fb414653f484dc",
+      "source_checksum": "36ae7e5c0ca8bd33a187957fdbdb82fbe8e2f1283f9678d49fef903ee553bce4",
       "handler": {
         "path": "infera-camera/src/edge.rs",
         "line": 23,
@@ -1129,7 +1161,7 @@
         ],
         "contentType": "application/json"
       },
-      "source_checksum": "4941bd8d60b6892b892ed5b7b30b1164608e883e1c6991e61fb1abf02199ba39",
+      "source_checksum": "a8c34db06ee9a4841adc6d3930584aae80a052a768cf18819f35751fdcfce522",
       "handler": {
         "path": "infera-camera/src/edge.rs",
         "line": 86,
@@ -1174,7 +1206,7 @@
         ],
         "contentType": "application/json"
       },
-      "source_checksum": "3b6ce2bb4bb349b82c9fb9fb7e85120482adad9d67363222fa77e19614d5541e",
+      "source_checksum": "fc3d8b8054894a8dda136b0c7d4dedd10b0b36b58727d37d4da850ac27f95710",
       "handler": {
         "path": "infera-camera/src/edge.rs",
         "line": 57,
@@ -1221,7 +1253,7 @@
         "signature": "async fn upload( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Path(id): Path<Uuid>, h: HeaderMap, bytes: Bytes, ) -> Result<Json<Value>>",
         "contentType": "image/jpeg"
       },
-      "source_checksum": "943c0277c466bf01f8b557dcf47f45e719c579e99d967f37e6494e3fdcb46427",
+      "source_checksum": "a02fa906f1c2af55f45e7c066460796d4cfbd949ea59c67ceb5e775a54aff526",
       "handler": {
         "path": "infera-camera/src/edge.rs",
         "line": 30,
@@ -1266,7 +1298,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "57627f9351795ebd41376726bf0228e02ddbb96a866c214b5aec2acc18dec5d8",
+      "source_checksum": "87bbe6082afc64b1904123449391e206af512f21fdb81ba152e079aff0efdf02",
       "handler": {
         "path": "infera-camera/src/flow.rs",
         "line": 56,
@@ -1304,17 +1336,17 @@
           "name": "/health",
           "body": "\n                |axum::extract::State(s): axum::extract::State<AppState>| async move {\n                    sqlx::query(\"SELECT 1\")\n                        .execute(&s.db)\n                        .await\n                        .map_err(ApiError::from)?;\n                    Ok::<_, ApiError>(ok(json!({\"service\":\"infera-camera\",\"status\":\"healthy\"})))\n                },\n            ",
           "signature": "get(closure)",
-          "line": 213,
-          "end_line": 221
+          "line": 217,
+          "end_line": 225
         },
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "45580edc3a1474adaf27da4a2cba69fcd7f0e68593688e153003607c2e2a391f",
+      "source_checksum": "3575ea5e59634ab6c993263518a897f59bed96c76c82202b772ee23786bc60f9",
       "handler": {
         "path": "infera-camera/src/lib.rs",
-        "line": 213,
+        "line": 217,
         "name": "inline",
         "signature": "get(closure)"
       },

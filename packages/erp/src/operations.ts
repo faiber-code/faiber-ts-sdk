@@ -18,7 +18,7 @@ export class ErpOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:audit or admin:erp:audit in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:audit_own or erp:audit_all in the active organization.
    */
   audit(params?: T.AuditQuery, options?: RequestOptions) {
     return this.client.request<T.AuditResponse>({ ...options, method: "GET", url: `/api/v1/erp/audit`, params });
@@ -29,7 +29,7 @@ export class ErpOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:list or admin:erp:list in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:list_all in the active organization.
    */
   catalog(params?: T.CatalogQuery, options?: RequestOptions) {
     return this.client.request<T.CatalogResponse>({ ...options, method: "GET", url: `/api/v1/erp/catalog`, params });
@@ -41,7 +41,7 @@ export class ErpOperations extends ServiceApi {
    * @param code Backend path identifier `code`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:read or admin:erp:read in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:read_all in the active organization.
    */
   master(kind: import("./types.js").ErpCatalogKind, code: string, options?: RequestOptions) {
     return this.client.request<T.MasterResponse>({ ...options, method: "GET", url: `/api/v1/erp/catalog/${encodeURIComponent(kind)}/${encodeURIComponent(code)}` });
@@ -54,7 +54,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:master or admin:erp:master in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:master_all in the active organization.
    */
   saveMaster(kind: import("./types.js").ErpCatalogKind, code: string, data: T.SaveMasterInput, options?: RequestOptions<T.SaveMasterInput>) {
     return this.client.request<T.SaveMasterResponse, T.SaveMasterInput>({ ...options, method: "PUT", url: `/api/v1/erp/catalog/${encodeURIComponent(kind)}/${encodeURIComponent(code)}`, data: data });
@@ -67,7 +67,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:master or admin:erp:master in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:master_all in the active organization.
    */
   toggleMaster(kind: import("./types.js").ErpCatalogKind, code: string, data: T.ToggleMasterInput, options?: RequestOptions<T.ToggleMasterInput>) {
     return this.client.request<T.ToggleMasterResponse, T.ToggleMasterInput>({ ...options, method: "POST", url: `/api/v1/erp/catalog/${encodeURIComponent(kind)}/${encodeURIComponent(code)}/toggle`, data: data });
@@ -78,7 +78,7 @@ export class ErpOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:report or admin:erp:report in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:report_all in the active organization.
    */
   movements(params?: T.MovementsQuery, options?: RequestOptions) {
     return this.client.request<T.MovementsResponse>({ ...options, method: "GET", url: `/api/v1/erp/movements`, params });
@@ -89,7 +89,7 @@ export class ErpOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:list or admin:erp:list in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:list_own or erp:list_all in the active organization.
    */
   orders(params?: T.OrdersQuery, options?: RequestOptions) {
     return this.client.request<T.OrdersResponse>({ ...options, method: "GET", url: `/api/v1/erp/orders`, params });
@@ -100,7 +100,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:create or admin:erp:create in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:create in the active organization.
    */
   createOrder(data: T.CreateOrderInput, options?: RequestOptions<T.CreateOrderInput>) {
     return this.client.request<T.CreateOrderResponse, T.CreateOrderInput>({ ...options, method: "POST", url: `/api/v1/erp/orders`, data: data });
@@ -111,7 +111,7 @@ export class ErpOperations extends ServiceApi {
    * @param id Backend path identifier `id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:read or admin:erp:read in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:read_own or erp:read_all in the active organization.
    */
   order(id: string, options?: RequestOptions) {
     return this.client.request<T.OrderResponse>({ ...options, method: "GET", url: `/api/v1/erp/orders/${encodeURIComponent(id)}` });
@@ -123,7 +123,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:update or admin:erp:update in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:update_own or erp:update_all in the active organization.
    */
   updateOrder(id: string, data: T.UpdateOrderInput, options?: RequestOptions<T.UpdateOrderInput>) {
     return this.client.request<T.UpdateOrderResponse, T.UpdateOrderInput>({ ...options, method: "PUT", url: `/api/v1/erp/orders/${encodeURIComponent(id)}`, data: data });
@@ -135,7 +135,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:approve or admin:erp:approve in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:approve_own or erp:approve_all in the active organization.
    */
   approve(id: string, data: T.ApproveInput, options?: RequestOptions<T.ApproveInput>) {
     return this.client.request<T.ApproveResponse, T.ApproveInput>({ ...options, method: "POST", url: `/api/v1/erp/orders/${encodeURIComponent(id)}/approve`, data: data });
@@ -147,7 +147,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:cancel or admin:erp:cancel in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:cancel_own or erp:cancel_all in the active organization.
    */
   cancel(id: string, data: T.CancelInput, options?: RequestOptions<T.CancelInput>) {
     return this.client.request<T.CancelResponse, T.CancelInput>({ ...options, method: "POST", url: `/api/v1/erp/orders/${encodeURIComponent(id)}/cancel`, data: data });
@@ -159,7 +159,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:fulfill or admin:erp:fulfill in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:fulfill_own or erp:fulfill_all in the active organization.
    */
   fulfill(id: string, data: T.FulfillInput, options?: RequestOptions<T.FulfillInput>) {
     return this.client.request<T.FulfillResponse, T.FulfillInput>({ ...options, method: "POST", url: `/api/v1/erp/orders/${encodeURIComponent(id)}/fulfill`, data: data });
@@ -171,7 +171,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:inspect or admin:erp:inspect in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:inspect_own or erp:inspect_all in the active organization.
    */
   inspect(id: string, data: T.InspectInput, options?: RequestOptions<T.InspectInput>) {
     return this.client.request<T.InspectResponse, T.InspectInput>({ ...options, method: "POST", url: `/api/v1/erp/orders/${encodeURIComponent(id)}/inspect`, data: data });
@@ -183,7 +183,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:return or admin:erp:return in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:return_own or erp:return_all in the active organization.
    */
   returnGoods(id: string, data: T.ReturnGoodsInput, options?: RequestOptions<T.ReturnGoodsInput>) {
     return this.client.request<T.ReturnGoodsResponse, T.ReturnGoodsInput>({ ...options, method: "POST", url: `/api/v1/erp/orders/${encodeURIComponent(id)}/returns`, data: data });
@@ -194,7 +194,7 @@ export class ErpOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:export or admin:erp:export in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:export_own or erp:export_all in the active organization.
    */
   outbox(params?: T.OutboxQuery, options?: RequestOptions) {
     return this.client.request<T.OutboxResponse>({ ...options, method: "GET", url: `/api/v1/erp/outbox`, params });
@@ -206,7 +206,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:acknowledge or admin:erp:acknowledge in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:acknowledge_own or erp:acknowledge_all in the active organization.
    */
   acknowledge(id: string, data: T.AcknowledgeInput, options?: RequestOptions<T.AcknowledgeInput>) {
     return this.client.request<T.AcknowledgeResponse, T.AcknowledgeInput>({ ...options, method: "POST", url: `/api/v1/erp/outbox/${encodeURIComponent(id)}/ack`, data: data });
@@ -217,7 +217,7 @@ export class ErpOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:plan or admin:erp:plan in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:plan_all in the active organization.
    */
   planning(params: T.PlanningQuery, options?: RequestOptions) {
     return this.client.request<T.PlanningResponse>({ ...options, method: "GET", url: `/api/v1/erp/planning`, params });
@@ -238,7 +238,7 @@ export class ErpOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:configure or admin:erp:configure in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:configure_all in the active organization.
    */
   configure(data: T.ConfigureInput, options?: RequestOptions<T.ConfigureInput>) {
     return this.client.request<T.ConfigureResponse, T.ConfigureInput>({ ...options, method: "PUT", url: `/api/v1/erp/settings`, data: data });
@@ -249,7 +249,7 @@ export class ErpOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:report or admin:erp:report in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:report_all in the active organization.
    */
   stock(params?: T.StockQuery, options?: RequestOptions) {
     return this.client.request<T.StockResponse>({ ...options, method: "GET", url: `/api/v1/erp/stock`, params });
@@ -259,7 +259,7 @@ export class ErpOperations extends ServiceApi {
    * Calls `GET /api/v1/erp/summary` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:report or admin:erp:report in this organization.
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: erp:report_all in the active organization.
    */
   summary(options?: RequestOptions) {
     return this.client.request<T.SummaryResponse>({ ...options, method: "GET", url: `/api/v1/erp/summary` });

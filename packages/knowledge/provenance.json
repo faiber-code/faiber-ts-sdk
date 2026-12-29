@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-knowledge",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "source_revisions": {
     "knowledge": {
       "directory": "infera-knowledge",
@@ -15,8 +15,8 @@
     "packages/knowledge/src/types.ts": "ce41a54acb372370886d0db7f97df6cf5a85f064b2b52878c5a6cae42965994b"
   },
   "capability_review_sha256": "ca0e61e77470bc3948b150b3d01a9997a7d40618c44e1681591095cfc582b3f4",
-  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
-  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
+  "source_pin_file_sha256": "05a548d9102b48cd34fd589edf212be938f1ba48ac6a58dfb1c52172dac33087",
+  "http_contract_file_sha256": "69e1e8f159b457200131cc8e589a8fdb7de43d42dd634686c320ef122475a11d",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 86,

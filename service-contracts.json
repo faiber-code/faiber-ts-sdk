@@ -32077,7 +32077,8 @@
       "module": "operations::routes",
       "handler": "audit",
       "permissions": [
-        "erp:audit"
+        "erp:audit_own",
+        "erp:audit_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "query": "QueryParams",
@@ -32092,7 +32093,7 @@
       "module": "operations::routes",
       "handler": "catalog",
       "permissions": [
-        "erp:list"
+        "erp:list_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "query": "QueryParams",
@@ -32107,7 +32108,7 @@
       "module": "operations::routes",
       "handler": "get_catalog",
       "permissions": [
-        "erp:read"
+        "erp:read_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "pathParam": "(String, String)",
@@ -32122,7 +32123,7 @@
       "module": "operations::routes",
       "handler": "master",
       "permissions": [
-        "erp:master"
+        "erp:master_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Master",
@@ -32138,7 +32139,7 @@
       "module": "operations::routes",
       "handler": "toggle",
       "permissions": [
-        "erp:master"
+        "erp:master_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Rev",
@@ -32154,7 +32155,7 @@
       "module": "operations::routes",
       "handler": "movements",
       "permissions": [
-        "erp:report"
+        "erp:report_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "query": "QueryParams",
@@ -32169,7 +32170,8 @@
       "module": "operations::routes",
       "handler": "orders",
       "permissions": [
-        "erp:list"
+        "erp:list_own",
+        "erp:list_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "query": "QueryParams",
@@ -32199,7 +32201,8 @@
       "module": "operations::routes",
       "handler": "get_orders",
       "permissions": [
-        "erp:read"
+        "erp:read_own",
+        "erp:read_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "pathParam": "Uuid",
@@ -32214,7 +32217,8 @@
       "module": "operations::routes",
       "handler": "update",
       "permissions": [
-        "erp:update"
+        "erp:update_own",
+        "erp:update_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Edit",
@@ -32230,7 +32234,8 @@
       "module": "operations::routes",
       "handler": "approve",
       "permissions": [
-        "erp:approve"
+        "erp:approve_own",
+        "erp:approve_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Rev",
@@ -32246,7 +32251,8 @@
       "module": "operations::routes",
       "handler": "cancel",
       "permissions": [
-        "erp:cancel"
+        "erp:cancel_own",
+        "erp:cancel_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Cancel",
@@ -32262,7 +32268,8 @@
       "module": "operations::routes",
       "handler": "fulfill",
       "permissions": [
-        "erp:fulfill"
+        "erp:fulfill_own",
+        "erp:fulfill_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Fulfill",
@@ -32278,7 +32285,8 @@
       "module": "operations::routes",
       "handler": "inspect",
       "permissions": [
-        "erp:inspect"
+        "erp:inspect_own",
+        "erp:inspect_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Check",
@@ -32294,7 +32302,8 @@
       "module": "operations::routes",
       "handler": "return_goods",
       "permissions": [
-        "erp:return"
+        "erp:return_own",
+        "erp:return_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "ReturnInput",
@@ -32310,7 +32319,8 @@
       "module": "operations::routes",
       "handler": "outbox",
       "permissions": [
-        "erp:export"
+        "erp:export_own",
+        "erp:export_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "query": "QueryParams",
@@ -32325,7 +32335,8 @@
       "module": "operations::routes",
       "handler": "ack",
       "permissions": [
-        "erp:acknowledge"
+        "erp:acknowledge_own",
+        "erp:acknowledge_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Receipt",
@@ -32341,7 +32352,7 @@
       "module": "operations::routes",
       "handler": "planning",
       "permissions": [
-        "erp:plan"
+        "erp:plan_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "query": "QueryParams",
@@ -32356,22 +32367,33 @@
       "module": "operations::routes",
       "handler": "session",
       "permissions": [
-        "erp:configure",
-        "erp:list",
-        "erp:read",
-        "erp:master",
+        "erp:configure_all",
+        "erp:list_own",
+        "erp:list_all",
+        "erp:read_own",
+        "erp:read_all",
+        "erp:master_all",
         "erp:create",
-        "erp:update",
-        "erp:approve",
-        "erp:inspect",
-        "erp:fulfill",
-        "erp:cancel",
-        "erp:return",
-        "erp:plan",
-        "erp:report",
-        "erp:audit",
-        "erp:export",
-        "erp:acknowledge"
+        "erp:update_own",
+        "erp:update_all",
+        "erp:approve_own",
+        "erp:approve_all",
+        "erp:inspect_own",
+        "erp:inspect_all",
+        "erp:fulfill_own",
+        "erp:fulfill_all",
+        "erp:cancel_own",
+        "erp:cancel_all",
+        "erp:return_own",
+        "erp:return_all",
+        "erp:plan_all",
+        "erp:report_all",
+        "erp:audit_own",
+        "erp:audit_all",
+        "erp:export_own",
+        "erp:export_all",
+        "erp:acknowledge_own",
+        "erp:acknowledge_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "responseEnvelope": "api",
@@ -32385,7 +32407,7 @@
       "module": "operations::routes",
       "handler": "settings",
       "permissions": [
-        "erp:configure"
+        "erp:configure_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "body": "Settings",
@@ -32400,7 +32422,7 @@
       "module": "operations::routes",
       "handler": "stock",
       "permissions": [
-        "erp:report"
+        "erp:report_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "query": "QueryParams",
@@ -32415,7 +32437,7 @@
       "module": "operations::routes",
       "handler": "summary",
       "permissions": [
-        "erp:report"
+        "erp:report_all"
       ],
       "source": "infera-erp/src/operations/routes.rs",
       "responseEnvelope": "api",
@@ -32507,13 +32529,15 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:list"
+        "accounting:list_own",
+        "accounting:list_all",
+        "accounting:create"
       ],
       "source": "infera-accounting/src/lib.rs",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32528,7 +32552,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32536,7 +32560,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:chart"
+        "accounting:chart_own",
+        "accounting:chart_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32544,7 +32569,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32552,7 +32577,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:asset"
+        "accounting:asset_own",
+        "accounting:asset_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32560,7 +32586,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "GET",
@@ -32568,7 +32594,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:audit"
+        "accounting:audit_own",
+        "accounting:audit_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32576,7 +32603,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32584,7 +32611,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:cheque"
+        "accounting:cheque_own",
+        "accounting:cheque_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32592,7 +32620,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32600,7 +32628,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:budget"
+        "accounting:budget_own",
+        "accounting:budget_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32608,7 +32637,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32616,7 +32645,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:cheque"
+        "accounting:cheque_own",
+        "accounting:cheque_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32624,7 +32654,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32632,7 +32662,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:close"
+        "accounting:close_own",
+        "accounting:close_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32640,7 +32671,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32648,7 +32679,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:credit"
+        "accounting:credit_own",
+        "accounting:credit_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32656,7 +32688,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32664,7 +32696,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:depreciate"
+        "accounting:depreciate_own",
+        "accounting:depreciate_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32672,7 +32705,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32680,7 +32713,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:draft"
+        "accounting:draft_own",
+        "accounting:draft_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32688,7 +32722,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32696,7 +32730,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:import"
+        "accounting:import_own",
+        "accounting:import_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32704,7 +32739,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32712,7 +32747,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:invoice"
+        "accounting:invoice_own",
+        "accounting:invoice_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32720,7 +32756,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "GET",
@@ -32728,7 +32764,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:members"
+        "accounting:members_list_own",
+        "accounting:members_list_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32736,7 +32773,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32744,7 +32781,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:members"
+        "accounting:members_own",
+        "accounting:members_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32752,7 +32790,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32760,7 +32798,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:settle"
+        "accounting:settle_own",
+        "accounting:settle_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32768,7 +32807,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32776,7 +32815,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:periods"
+        "accounting:periods_own",
+        "accounting:periods_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32784,7 +32824,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32792,7 +32832,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:post"
+        "accounting:post_own",
+        "accounting:post_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32800,7 +32841,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32808,7 +32849,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:reconcile"
+        "accounting:reconcile_own",
+        "accounting:reconcile_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32816,7 +32858,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "GET",
@@ -32824,7 +32866,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:list"
+        "accounting:list_own",
+        "accounting:list_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32832,7 +32875,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "GET",
@@ -32840,14 +32883,15 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:read"
+        "accounting:read_own",
+        "accounting:read_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "(Uuid, Uuid)",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "GET",
@@ -32855,7 +32899,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:report"
+        "accounting:report_own",
+        "accounting:report_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32863,7 +32908,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32871,7 +32916,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:reverse"
+        "accounting:reverse_own",
+        "accounting:reverse_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32879,7 +32925,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32887,7 +32933,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:statement"
+        "accounting:statement_own",
+        "accounting:statement_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32895,7 +32942,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "GET",
@@ -32903,7 +32950,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:export"
+        "accounting:export_own",
+        "accounting:export_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32911,7 +32959,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "POST",
@@ -32919,7 +32967,8 @@
       "module": "lib",
       "handler": "handle",
       "permissions": [
-        "accounting:unreconcile"
+        "accounting:unreconcile_own",
+        "accounting:unreconcile_all"
       ],
       "source": "infera-accounting/src/lib.rs",
       "pathParam": "Uuid",
@@ -32927,7 +32976,7 @@
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
     },
     {
       "method": "GET",
@@ -33013,14 +33062,15 @@
       "module": "routes",
       "handler": "alerts",
       "permissions": [
-        "camera:alerts"
+        "camera:alerts_own",
+        "camera:alerts_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "query": "Filter",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn alerts(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+      "signature": "async fn alerts( State(s): State<AppState>, Extension(a): Extension<Actor>, Query(q): Query<Filter>, ) -> Result<Json<Value>>"
     },
     {
       "method": "POST",
@@ -33028,7 +33078,8 @@
       "module": "routes",
       "handler": "ack",
       "permissions": [
-        "camera:acknowledge"
+        "camera:acknowledge_own",
+        "camera:acknowledge_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "pathParam": "Uuid",
@@ -33047,13 +33098,14 @@
       "module": "routes",
       "handler": "audit",
       "permissions": [
-        "camera:audit"
+        "camera:audit_own",
+        "camera:audit_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn audit(State(s): State<AppState>) -> Result<Json<Value>>"
+      "signature": "async fn audit(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
     },
     {
       "method": "GET",
@@ -33061,13 +33113,14 @@
       "module": "routes",
       "handler": "config",
       "permissions": [
-        "camera:read"
+        "camera:read_own",
+        "camera:read_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn config(State(s): State<AppState>) -> Result<Json<Value>>"
+      "signature": "async fn config(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
     },
     {
       "method": "GET",
@@ -33075,14 +33128,15 @@
       "module": "routes",
       "handler": "events",
       "permissions": [
-        "camera:events"
+        "camera:events_own",
+        "camera:events_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "query": "Filter",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn events(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+      "signature": "async fn events( State(s): State<AppState>, Extension(a): Extension<Actor>, Query(q): Query<Filter>, ) -> Result<Json<Value>>"
     },
     {
       "method": "GET",
@@ -33090,19 +33144,31 @@
       "module": "routes",
       "handler": "identity",
       "permissions": [
-        "camera:acknowledge",
-        "camera:alerts",
-        "camera:audit",
-        "camera:events",
-        "camera:install",
-        "camera:layout",
-        "camera:list",
-        "camera:monitor",
-        "camera:pipeline",
-        "camera:read",
-        "camera:rule",
-        "camera:source",
-        "camera:view"
+        "camera:acknowledge_all",
+        "camera:acknowledge_own",
+        "camera:alerts_all",
+        "camera:alerts_own",
+        "camera:audit_all",
+        "camera:audit_own",
+        "camera:events_all",
+        "camera:events_own",
+        "camera:install_all",
+        "camera:layout_all",
+        "camera:layout_own",
+        "camera:list_all",
+        "camera:list_own",
+        "camera:monitor_all",
+        "camera:monitor_own",
+        "camera:pipeline_all",
+        "camera:pipeline_own",
+        "camera:read_all",
+        "camera:read_own",
+        "camera:rule_all",
+        "camera:rule_own",
+        "camera:source_all",
+        "camera:source_own",
+        "camera:view_all",
+        "camera:view_own"
       ],
       "source": "infera-camera/src/routes.rs",
       "responseEnvelope": "api",
@@ -33116,13 +33182,14 @@
       "module": "routes",
       "handler": "index",
       "permissions": [
-        "camera:list"
+        "camera:list_own",
+        "camera:list_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn index(State(s): State<AppState>) -> Result<Json<Value>>"
+      "signature": "async fn index(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
     },
     {
       "method": "DELETE",
@@ -33130,7 +33197,8 @@
       "module": "routes",
       "handler": "remove",
       "permissions": [
-        "camera:layout"
+        "camera:layout_own",
+        "camera:layout_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "pathParam": "String",
@@ -33150,7 +33218,8 @@
       "module": "routes",
       "handler": "save",
       "permissions": [
-        "camera:layout"
+        "camera:layout_own",
+        "camera:layout_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "body": "Layout",
@@ -33171,7 +33240,7 @@
       "module": "routes",
       "handler": "remove",
       "permissions": [
-        "camera:install"
+        "camera:install_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "pathParam": "String",
@@ -33191,7 +33260,7 @@
       "module": "routes",
       "handler": "save",
       "permissions": [
-        "camera:install"
+        "camera:install_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "body": "Model",
@@ -33212,7 +33281,7 @@
       "module": "routes",
       "handler": "remove",
       "permissions": [
-        "camera:install"
+        "camera:install_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "pathParam": "String",
@@ -33232,7 +33301,7 @@
       "module": "routes",
       "handler": "save",
       "permissions": [
-        "camera:install"
+        "camera:install_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "body": "Value",
@@ -33253,7 +33322,8 @@
       "module": "routes",
       "handler": "remove",
       "permissions": [
-        "camera:pipeline"
+        "camera:pipeline_own",
+        "camera:pipeline_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "pathParam": "String",
@@ -33273,7 +33343,8 @@
       "module": "routes",
       "handler": "save",
       "permissions": [
-        "camera:pipeline"
+        "camera:pipeline_own",
+        "camera:pipeline_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "body": "Pipeline",
@@ -33294,7 +33365,8 @@
       "module": "routes",
       "handler": "preview",
       "permissions": [
-        "camera:view"
+        "camera:view_own",
+        "camera:view_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "pathParam": "Uuid",
@@ -33302,7 +33374,7 @@
       "responseEnvelope": "raw-response",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn preview(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Response>"
+      "signature": "async fn preview( State(s): State<AppState>, Extension(a): Extension<Actor>, Path(id): Path<Uuid>, ) -> Result<Response>"
     },
     {
       "method": "DELETE",
@@ -33310,7 +33382,8 @@
       "module": "routes",
       "handler": "remove",
       "permissions": [
-        "camera:rule"
+        "camera:rule_own",
+        "camera:rule_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "pathParam": "String",
@@ -33330,7 +33403,8 @@
       "module": "routes",
       "handler": "save",
       "permissions": [
-        "camera:rule"
+        "camera:rule_own",
+        "camera:rule_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "body": "Rule",
@@ -33351,7 +33425,8 @@
       "module": "routes",
       "handler": "remove",
       "permissions": [
-        "camera:source"
+        "camera:source_own",
+        "camera:source_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "pathParam": "String",
@@ -33371,7 +33446,8 @@
       "module": "routes",
       "handler": "save",
       "permissions": [
-        "camera:source"
+        "camera:source_own",
+        "camera:source_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "body": "Source",
@@ -33392,13 +33468,14 @@
       "module": "routes",
       "handler": "status",
       "permissions": [
-        "camera:monitor"
+        "camera:monitor_own",
+        "camera:monitor_all"
       ],
       "source": "infera-camera/src/routes.rs",
       "responseEnvelope": "api",
       "multipart": false,
       "formUrlEncoded": false,
-      "signature": "async fn status(State(s): State<AppState>) -> Result<Json<Value>>"
+      "signature": "async fn status(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Result<Json<Value>>"
     },
     {
       "method": "GET",
@@ -33504,8 +33581,8 @@
         "name": "/health",
         "body": "\n                |axum::extract::State(s): axum::extract::State<AppState>| async move {\n                    sqlx::query(\"SELECT 1\")\n                        .execute(&s.db)\n                        .await\n                        .map_err(ApiError::from)?;\n                    Ok::<_, ApiError>(ok(json!({\"service\":\"infera-camera\",\"status\":\"healthy\"})))\n                },\n            ",
         "signature": "get(closure)",
-        "line": 213,
-        "end_line": 221
+        "line": 217,
+        "end_line": 225
       },
       "responseEnvelope": "api",
       "multipart": false,

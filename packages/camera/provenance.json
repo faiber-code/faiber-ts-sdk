@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-camera",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "source_revisions": {
     "camera": {
       "directory": "infera-camera",
-      "revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b"
+      "revision": "514e2249db8571831b1308290ba5bf523ec1f0db"
     }
   },
   "package_source_sha256": {
     "packages/camera/src/index.ts": "28d92df60637e131885c25cfcd1283b393753e77bf435753ad7b6964554377bc",
-    "packages/camera/src/operations.ts": "38d01a90b8cb4de54c62e88049fdabacc048bf9c0621cc4a43db22e391aa79ac",
+    "packages/camera/src/operations.ts": "9f8345300aad07f1bf38fb9978d97c1659a9d0eb7ceac093564f58b49987d3cb",
     "packages/camera/src/operations.types.ts": "c82c9630c8a260d97445665efdd1bc98b99045d64882299a82f72c3fbcca84d2",
-    "packages/camera/src/types.ts": "dbcd4f36cbe18c297436cce84afb38c93f038f573a9249ed2ea7b98892a885bc"
+    "packages/camera/src/types.ts": "793d010cc77281c8698f3cfb237764a7366f97a61e74f6ff31b2ab399c2843b5"
   },
-  "capability_review_sha256": "313358c9fd80846650eb6d736ac4034043dd82954682498040f8bafbd37b5ca5",
-  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
-  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
+  "capability_review_sha256": "d95759b9281541ea9f0c8da03156bcdce0b90be253d075a405dc50538f9ed1b5",
+  "source_pin_file_sha256": "05a548d9102b48cd34fd589edf212be938f1ba48ac6a58dfb1c52172dac33087",
+  "http_contract_file_sha256": "69e1e8f159b457200131cc8e589a8fdb7de43d42dd634686c320ef122475a11d",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 28,
-    "sha256": "7daf8c783449f9e3d77d05caf93e13c65fc4dfd50289e978badeca18ccd51416"
+    "sha256": "18edddd3c347f38fc6d9c5bf56610882232af254e5e9a022727c8a5a5d1ce488"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

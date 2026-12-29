@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-erp",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "source_revisions": {
     "erp": {
       "directory": "infera-erp",
-      "revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae"
+      "revision": "2ad57022e0b0aa07247b026ce76a1ff21a61a38e"
     }
   },
   "package_source_sha256": {
     "packages/erp/src/index.ts": "7a6aa6e642f19f2f12a508983b580b0cde505b8d3193c5abafefc8142eeb8a1a",
-    "packages/erp/src/operations.ts": "25fc97b129065fb2e4f2d46037e295b5a48a609f30e3543bb4f0d9af80eed889",
+    "packages/erp/src/operations.ts": "47e07b83539fd6f247687f5b9c3185f3c16f5559ab721d5ce8dbacba10f14fd0",
     "packages/erp/src/operations.types.ts": "6e5b037bf3b7482566cd3557b5c3c20af20b83c1d7b19607db318a3451f160a3",
-    "packages/erp/src/types.ts": "6f9a885cb205f376c20932fe9203e522e18f904a5b50d29e0155abd9c7c9ca49"
+    "packages/erp/src/types.ts": "c45e09cdb55b77e1217002923f7de5cc455837b0fa14c1159526d2e8667ef9a8"
   },
-  "capability_review_sha256": "a23eea701090cf78347993bc5edcfcffb1057d7c63dc55420d5a2e6e44d90184",
-  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
-  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
+  "capability_review_sha256": "59ca287d54f7a3f834d627fb6bcc27bfbf054ef7d665838f45a1e2ffc39ebc4a",
+  "source_pin_file_sha256": "05a548d9102b48cd34fd589edf212be938f1ba48ac6a58dfb1c52172dac33087",
+  "http_contract_file_sha256": "69e1e8f159b457200131cc8e589a8fdb7de43d42dd634686c320ef122475a11d",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 26,
-    "sha256": "788091e93b9786d9a59c310484e264f4c5ceac12fdbb20d8c96601b4ad3d4b34"
+    "sha256": "cff7ed232b1d6401e9ca0f6af2aba94dd6e5177882098a247588fc0e0a80151a"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

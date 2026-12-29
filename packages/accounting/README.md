@@ -38,7 +38,7 @@ const response = await api.createDraft(book.id, adjustment, {
 console.log(response.status, response.data.data.id);
 ```
 
-Use a secure HttpOnly cookie session from an authorized origin or configure an in-memory `tokenProvider` for Bearer authentication. Do not send identity or role headers. Each book requires active membership, and IDP separately grants each `accounting:<action>` permission. `books()` returns the caller’s accessible books and action list. Membership can be revoked at any time.
+Use a secure HttpOnly cookie session from an authorized origin or configure an in-memory `tokenProvider` for Bearer authentication. Do not send identity or role headers. Each book requires active membership, and IDP separately grants each `accounting:<action>_own` or `accounting:<action>_all` permission. `books()` returns the caller’s accessible books and action list. Membership can be revoked at any time.
 
 Start with `createBook`, `openPeriod` and `createAccount`. The example assumes an open period and configured accounts. `createDraft` does not affect balances. An authorized reviewer calls `postJournal(book.id, {id})`. Books with separate approval require another user. `reverseJournal` appends a compensating entry. Closing a period blocks further postings to that period.
 
@@ -52,6 +52,10 @@ The [complete SDK](https://www.npmjs.com/package/@faiber/faiber-ts-sdk) also exp
 
 ## Correct an invoice or bank match
 
-For a manual invoice, call `issueCredit(book, credit)` with the original account mapping, counterparty and direction. Set `credit.invoice.credit_for` to the original external invoice reference. Give the credit its own external reference and date. Each line needs an `original_line` starting at 1, the original description, tax rate and unit price, and the number of units to credit. The `accounting:credit` permission is required. ERP-originated credits use `importErpInvoice` in creation order after the original invoice. Refund the remaining credit balance with `recordPayment` using the credit record UUID.
+For a manual invoice, call `issueCredit(book, credit)` with the original account mapping, counterparty and direction. Set `credit.invoice.credit_for` to the original external invoice reference. Give the credit its own external reference and date. Each line needs an `original_line` starting at 1, the original description, tax rate and unit price, and the number of units to credit. The `accounting:credit_own` or `accounting:credit_all` permission is required. ERP-originated credits use `importErpInvoice` in creation order after the original invoice. Refund the remaining credit balance with `recordPayment` using the credit record UUID.
 
-To correct an incorrect match, first review `report(book, { kind: "reconciliation" })`. With `accounting:unreconcile` and an open statement period, use `unreconcilePayment(book, { id: statementId, reason })`. Both sides become unmatched. The posted payment and invoice settlement stay intact.
+To correct an incorrect match, first review `report(book, { kind: "reconciliation" })`. With `accounting:unreconcile_own` or `accounting:unreconcile_all` and an open statement period, use `unreconcilePayment(book, { id: statementId, reason })`. Both sides become unmatched. The posted payment and invoice settlement stay intact.
+
+## Permission scopes
+
+The `_own` scope applies to books the principal created. The `_all` scope still requires active membership. Use the selected book’s `actions` to decide which controls to show. Membership visibility uses `members_list` and changes use `members`, each with the appropriate scope. A caller with only `accounting:create` receives an empty list.

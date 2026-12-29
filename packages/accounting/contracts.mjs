@@ -15,7 +15,12 @@ publicGet("/ready","ready","Check database access. A successful response is an e
 publicGet("/api/openapi.json","openApi","Inspect the service route and permission catalog.","AccountingOpenApi");
 publicGet("/api/v1/integration/flow","flow","Inspect the queue and supported event payloads.","FlowMetadata");
 const base = "/api/v1/accounting/books";
-const auth = (suffix,action) => "IDP accounting:"+action+(suffix?" and active membership in this book.":" using Bearer or cookie authentication.");
+const auth = (suffix,action) => {
+  if(action==="create") return "IDP accounting:create. The principal becomes the initial book member.";
+  const scoped="IDP accounting:"+action+"_own or accounting:"+action+"_all";
+  return scoped+(suffix?" and active membership in this book.":
+    ". With only accounting:create the directory returns no books.");
+};
 const path = suffix => base+(suffix?"/{book}/"+suffix:"");
 const read = (suffix,op,action,response,purpose,query) =>
   register("GET",path(suffix),op,purpose,auth(suffix,action),success(response),query);
@@ -25,7 +30,7 @@ const write = (suffix,op,action,input,purpose) =>
 read("","books","list","BookDirectory","List accessible books, the current user UUID and available accounting actions.");
 read("records","records","list","Summary[]","List up to 100 newest references per page, without amounts, participants or journal lines.","RecordFilter");
 read("records/{id}","record","read","Detail","Inspect the source document, ledger postings and links.");
-read("members","members","members","Membership[]","List access grants for this book, including revoked access.","PageFilter");
+read("members","members","members_list","Membership[]","List access grants for this book, including revoked access.","PageFilter");
 read("reports","report","report","ReportRow[]","Read trial balance, ledger movements, financial statements, aging, reconciliation or expense budgets. Monetary aggregates are decimal integer strings.","ReportFilter");
 read("audit","audit","audit","AuditEntry[]","List successful actions in reverse sequence without raw request bodies.","PageFilter");
 read("tax-register","taxRegister","export","TaxRow[]","Export itemized invoice and tax data for review, in pages of 100. This does not submit a tax return.","RegisterFilter");

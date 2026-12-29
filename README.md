@@ -1,8 +1,8 @@
 # Faiber TypeScript SDK
 
-## 3.2.0
+## 3.3.0
 
-ERP, Accounting and Camera add 85 typed operations. To use these APIs, install version 3.2.0 and verify that the services are available in your project.
+ERP, Accounting and Camera expose 85 typed operations. Version 3.3 adds per-action ownership scopes. An `_own` grant applies to the caller’s resources and `_all` applies within the project and any required active book memberships. To use these APIs, install version 3.3.0 and verify that the services are available in your project.
 
 | Client | Package | Project domain | Operations |
 |---|---|---|---|

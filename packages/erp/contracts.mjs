@@ -12,7 +12,7 @@ export const erpContract = {
     "typeBase": "Configure",
     "response": "import(\"./types.js\").ErpEnvelope<null>",
     "purpose": "Set currency before the first project or order, require separate approval and install optional modules.",
-    "auth": "erp:configure or admin:erp:configure in this organization",
+    "auth": "erp:configure_all in the active organization",
     "input": "import(\"./types.js\").ErpSettings"
   },
   "erp:GET /api/v1/erp/catalog": {
@@ -20,7 +20,7 @@ export const erpContract = {
     "typeBase": "Catalog",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpCatalogEntry[]>",
     "purpose": "Find catalog entries by code, barcode or name. Excludes product recipes and financial configuration.",
-    "auth": "erp:list or admin:erp:list in this organization",
+    "auth": "erp:list_all in the active organization",
     "query": "import(\"./types.js\").ErpCatalogFilter"
   },
   "erp:GET /api/v1/erp/catalog/{kind}/{code}": {
@@ -28,7 +28,7 @@ export const erpContract = {
     "typeBase": "Master",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpMaster>",
     "purpose": "Read one catalog record including its revision and any component requirements.",
-    "auth": "erp:read or admin:erp:read in this organization",
+    "auth": "erp:read_all in the active organization",
     "pathTypes": {
       "kind": "import(\"./types.js\").ErpCatalogKind",
       "code": "string"
@@ -39,7 +39,7 @@ export const erpContract = {
     "typeBase": "SaveMaster",
     "response": "import(\"./types.js\").ErpEnvelope<null>",
     "purpose": "Create with revision zero or replace one catalog record using its latest revision. Unit and tracking are immutable.",
-    "auth": "erp:master or admin:erp:master in this organization",
+    "auth": "erp:master_all in the active organization",
     "pathTypes": {
       "kind": "import(\"./types.js\").ErpCatalogKind",
       "code": "string"
@@ -51,7 +51,7 @@ export const erpContract = {
     "typeBase": "ToggleMaster",
     "response": "import(\"./types.js\").ErpEnvelope<null>",
     "purpose": "Activate or deactivate one record. Refuses deactivation when inventory or open orders depend on it.",
-    "auth": "erp:master or admin:erp:master in this organization",
+    "auth": "erp:master_all in the active organization",
     "pathTypes": {
       "kind": "import(\"./types.js\").ErpCatalogKind",
       "code": "string"
@@ -63,7 +63,7 @@ export const erpContract = {
     "typeBase": "Orders",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderHeader[]>",
     "purpose": "Search order headers without line details or scheduling information.",
-    "auth": "erp:list or admin:erp:list in this organization",
+    "auth": "erp:list_own or erp:list_all in the active organization",
     "query": "import(\"./types.js\").ErpOrderFilter"
   },
   "erp:GET /api/v1/erp/orders/{id}": {
@@ -71,7 +71,7 @@ export const erpContract = {
     "typeBase": "Order",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrder>",
     "purpose": "Read a complete order with holds, inspections and fulfilled quantities.",
-    "auth": "erp:read or admin:erp:read in this organization",
+    "auth": "erp:read_own or erp:read_all in the active organization",
     "pathTypes": {
       "id": "string"
     }
@@ -81,7 +81,7 @@ export const erpContract = {
     "typeBase": "CreateOrder",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>",
     "purpose": "Create an unapproved order with a unique reference. Drafts do not reserve stock.",
-    "auth": "erp:create or admin:erp:create in this organization",
+    "auth": "erp:create in the active organization",
     "input": "import(\"./types.js\").ErpDraft"
   },
   "erp:PUT /api/v1/erp/orders/{id}": {
@@ -89,7 +89,7 @@ export const erpContract = {
     "typeBase": "UpdateOrder",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>",
     "purpose": "Replace an unapproved draft. Its reference and kind must match.",
-    "auth": "erp:update or admin:erp:update in this organization",
+    "auth": "erp:update_own or erp:update_all in the active organization",
     "pathTypes": {
       "id": "string"
     },
@@ -100,7 +100,7 @@ export const erpContract = {
     "typeBase": "Approve",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>",
     "purpose": "Approve a draft subject to the budget, capacity and inventory checks for its kind.",
-    "auth": "erp:approve or admin:erp:approve in this organization",
+    "auth": "erp:approve_own or erp:approve_all in the active organization",
     "pathTypes": {
       "id": "string"
     },
@@ -111,7 +111,7 @@ export const erpContract = {
     "typeBase": "Inspect",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>",
     "purpose": "Record inspection results before fulfillment. A rejected inspection can be repeated.",
-    "auth": "erp:inspect or admin:erp:inspect in this organization",
+    "auth": "erp:inspect_own or erp:inspect_all in the active organization",
     "pathTypes": {
       "id": "string"
     },
@@ -122,7 +122,7 @@ export const erpContract = {
     "typeBase": "Fulfill",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>",
     "purpose": "Post remaining quantities or specify a partial purchase or sale by line. Updates stock and records invoices atomically.",
-    "auth": "erp:fulfill or admin:erp:fulfill in this organization",
+    "auth": "erp:fulfill_own or erp:fulfill_all in the active organization",
     "pathTypes": {
       "id": "string"
     },
@@ -133,7 +133,7 @@ export const erpContract = {
     "typeBase": "ReturnGoods",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>",
     "purpose": "Return a shipment in part or in full. Stock, return history and a linked credit are committed together.",
-    "auth": "erp:return or admin:erp:return in this organization",
+    "auth": "erp:return_own or erp:return_all in the active organization",
     "pathTypes": {
       "id": "string"
     },
@@ -144,7 +144,7 @@ export const erpContract = {
     "typeBase": "Cancel",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>",
     "purpose": "Release holds and cancel a document before its first fulfillment. Supply a reason.",
-    "auth": "erp:cancel or admin:erp:cancel in this organization",
+    "auth": "erp:cancel_own or erp:cancel_all in the active organization",
     "pathTypes": {
       "id": "string"
     },
@@ -155,7 +155,7 @@ export const erpContract = {
     "typeBase": "Planning",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpRequirements>",
     "purpose": "Calculate net requirements by SKU for a warehouse through an optional inclusive ISO date.",
-    "auth": "erp:plan or admin:erp:plan in this organization",
+    "auth": "erp:plan_all in the active organization",
     "query": "import(\"./types.js\").ErpPlanningFilter",
     "requiredQuery": true
   },
@@ -164,7 +164,7 @@ export const erpContract = {
     "typeBase": "Stock",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpBin[]>",
     "purpose": "List quantity, reservations and usable balance by warehouse, SKU and lot.",
-    "auth": "erp:report or admin:erp:report in this organization",
+    "auth": "erp:report_all in the active organization",
     "query": "import(\"./types.js\").ErpLocationFilter"
   },
   "erp:GET /api/v1/erp/movements": {
@@ -172,7 +172,7 @@ export const erpContract = {
     "typeBase": "Movements",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpMove[]>",
     "purpose": "Trace stock movements and reservations in descending sequence.",
-    "auth": "erp:report or admin:erp:report in this organization",
+    "auth": "erp:report_all in the active organization",
     "query": "import(\"./types.js\").ErpLocationFilter"
   },
   "erp:GET /api/v1/erp/summary": {
@@ -180,14 +180,14 @@ export const erpContract = {
     "typeBase": "Summary",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpSummary>",
     "purpose": "Read counts of outstanding operations, late orders and exceptions.",
-    "auth": "erp:report or admin:erp:report in this organization"
+    "auth": "erp:report_all in the active organization"
   },
   "erp:GET /api/v1/erp/audit": {
     "methodName": "audit",
     "typeBase": "Audit",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpAuditEntry[]>",
     "purpose": "Inspect revision snapshots, optionally narrowed to an exact record key.",
-    "auth": "erp:audit or admin:erp:audit in this organization",
+    "auth": "erp:audit_own or erp:audit_all in the active organization",
     "query": "import(\"./types.js\").ErpAuditFilter"
   },
   "erp:GET /api/v1/erp/outbox": {
@@ -195,7 +195,7 @@ export const erpContract = {
     "typeBase": "Outbox",
     "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOutboxEntry[]>",
     "purpose": "Read unacknowledged accounting invoices in creation order. Set status to all to include acknowledged invoices.",
-    "auth": "erp:export or admin:erp:export in this organization",
+    "auth": "erp:export_own or erp:export_all in the active organization",
     "query": "import(\"./types.js\").ErpInvoiceFilter"
   },
   "erp:POST /api/v1/erp/outbox/{id}/ack": {
@@ -203,7 +203,7 @@ export const erpContract = {
     "typeBase": "Acknowledge",
     "response": "import(\"./types.js\").ErpEnvelope<null>",
     "purpose": "Save the downstream accounting receipt. Repeating the same receipt is safe.",
-    "auth": "erp:acknowledge or admin:erp:acknowledge in this organization",
+    "auth": "erp:acknowledge_own or erp:acknowledge_all in the active organization",
     "pathTypes": {
       "id": "string"
     },

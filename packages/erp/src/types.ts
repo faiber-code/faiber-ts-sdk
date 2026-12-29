@@ -1,7 +1,7 @@
 /** ISO calendar dates and integer quantities. Monetary values are integer minor units. */
 export type ErpDate = string;
 export type ErpUuid = string;
-export type ErpPermission = "configure"|"list"|"read"|"master"|"create"|"update"|"approve"|"inspect"|"fulfill"|"return"|"cancel"|"plan"|"report"|"audit"|"export"|"acknowledge";
+export type ErpPermission = "configure_all"|"list_own"|"list_all"|"read_own"|"read_all"|"master_all"|"create"|"update_own"|"update_all"|"approve_own"|"approve_all"|"inspect_own"|"inspect_all"|"fulfill_own"|"fulfill_all"|"cancel_own"|"cancel_all"|"return_own"|"return_all"|"plan_all"|"report_all"|"audit_own"|"audit_all"|"export_own"|"export_all"|"acknowledge_own"|"acknowledge_all";
 export type ErpModule = "procurement"|"sales"|"manufacturing"|"quality"|"planning"|"maintenance"|"projects";
 export type ErpCatalogKind = "warehouse"|"partner"|"item"|"project"|"center";
 export type ErpOrderKind = "purchase"|"sale"|"transfer"|"produce"|"forecast"|"maintenance"|"stocktake"|"scrap"|"receive"|"issue";
@@ -60,7 +60,7 @@ export interface ErpDraft {
   lines: ErpOrderLine[];
 }
 export interface ErpOrderEdit extends ErpRevision {draft: ErpDraft}
-export interface ErpOrderHeader extends ErpRevision {id: ErpUuid; reference: string; kind: ErpOrderKind; status: ErpStatus}
+export interface ErpOrderHeader extends ErpRevision {own?:boolean; id: ErpUuid; reference: string; kind: ErpOrderKind; status: ErpStatus}
 export interface ErpOrderResult extends ErpRevision {id: ErpUuid}
 export interface ErpHold {sku:string;lot:string;quantity:number;expires:ErpDate|null}
 export interface ErpInspection {pass:boolean;note:string}
@@ -132,7 +132,7 @@ export interface ErpInvoice {
   currency:string;
   lines:ErpInvoiceLine[];
 }
-export interface ErpOutboxEntry {id:ErpUuid;order_id:ErpUuid;invoice:ErpInvoice;receipt:string|null;created_at:string}
+export interface ErpOutboxEntry {own?:boolean; id:ErpUuid;order_id:ErpUuid;invoice:ErpInvoice;receipt:string|null;created_at:string}
 export interface ErpPage {limit?:number;offset?:number}
 export interface ErpCatalogFilter extends ErpPage {kind?:ErpCatalogKind;search?:string}
 export interface ErpOrderFilter extends ErpPage {kind?:ErpOrderKind;status?:ErpStatus;search?:string}

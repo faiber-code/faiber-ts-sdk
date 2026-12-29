@@ -17,13 +17,13 @@ export interface FlowField { name:string;field_type:string;required:boolean;desc
 export interface FlowEvent { event_name:string;payload_fields:FlowField[] }
 export interface FlowCatalog {queue:string;events:FlowEvent[]}
 export type FlowMetadata = Success<FlowCatalog>;
-export type Action = "list"|"read"|"members"|"report"|"audit"|"export"|"create"|"chart"|"periods"|"close"|"draft"|"post"|"reverse"|"invoice"|"import"|"settle"|"cheque"|"statement"|"reconcile"|"unreconcile"|"credit"|"budget"|"asset"|"depreciate";
+export type Action = "list"|"read"|"members"|"members_list"|"report"|"audit"|"export"|"create"|"chart"|"periods"|"close"|"draft"|"post"|"reverse"|"invoice"|"import"|"settle"|"cheque"|"statement"|"reconcile"|"unreconcile"|"credit"|"budget"|"asset"|"depreciate";
 export type RecordKind = "account"|"period"|"journal"|"reversal"|"invoice"|"credit"|"payment"|"cheque"|"statement"|"budget"|"asset"|"depreciation";
 export type RecordStatus = "registered"|"open"|"closed"|"draft"|"posted"|"reversed"|"pending"|"bounced"|"cleared"|"matched"|"unmatched"|"paid"|"credited"|"partial"|"depreciated";
 export type AccountClass = "asset"|"liability"|"equity"|"income"|"expense";
 export type Direction = "sale"|"purchase";
 export interface NewBook { name:string;currency:string;separate_approval?:boolean }
-export interface Book extends NewBook {id:UUID; separate_approval:boolean}
+export interface Book extends NewBook {id:UUID; own?:boolean; actions?:Action[]; separate_approval:boolean}
 export interface BookDirectory { books:Book[];principal:UUID;actions:Action[] }
 export interface Membership { principal:UUID;active:boolean }
 export interface Mutation { id:UUID }

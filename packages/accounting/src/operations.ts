@@ -17,7 +17,7 @@ export class AccountingOperations extends ServiceApi {
    * Calls `GET /api/v1/accounting/books` through the shared IDP-aware Faiber client.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:list using Bearer or cookie authentication..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:list_own or accounting:list_all. With only accounting:create the directory returns no books..
    */
   books(options?: RequestOptions) {
     return this.client.request<T.BooksResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books` });
@@ -28,7 +28,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:create using Bearer or cookie authentication..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:create. The principal becomes the initial book member..
    */
   createBook(data: T.CreateBookInput, options?: RequestOptions<T.CreateBookInput>) {
     return this.client.request<T.CreateBookResponse, T.CreateBookInput>({ ...options, method: "POST", url: `/api/v1/accounting/books`, data: data });
@@ -40,7 +40,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:chart and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:chart_own or accounting:chart_all and active membership in this book..
    */
   createAccount(book: import("./types.js").UUID, data: T.CreateAccountInput, options?: RequestOptions<T.CreateAccountInput>) {
     return this.client.request<T.CreateAccountResponse, T.CreateAccountInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/accounts`, data: data });
@@ -52,7 +52,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:asset and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:asset_own or accounting:asset_all and active membership in this book..
    */
   registerAsset(book: import("./types.js").UUID, data: T.RegisterAssetInput, options?: RequestOptions<T.RegisterAssetInput>) {
     return this.client.request<T.RegisterAssetResponse, T.RegisterAssetInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/assets`, data: data });
@@ -64,7 +64,7 @@ export class AccountingOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:audit and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:audit_own or accounting:audit_all and active membership in this book..
    */
   audit(book: import("./types.js").UUID, params?: T.AuditQuery, options?: RequestOptions) {
     return this.client.request<T.AuditResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/audit`, params });
@@ -76,7 +76,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:cheque and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:cheque_own or accounting:cheque_all and active membership in this book..
    */
   bounceCheque(book: import("./types.js").UUID, data: T.BounceChequeInput, options?: RequestOptions<T.BounceChequeInput>) {
     return this.client.request<T.BounceChequeResponse, T.BounceChequeInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/bounce`, data: data });
@@ -88,7 +88,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:budget and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:budget_own or accounting:budget_all and active membership in this book..
    */
   createBudget(book: import("./types.js").UUID, data: T.CreateBudgetInput, options?: RequestOptions<T.CreateBudgetInput>) {
     return this.client.request<T.CreateBudgetResponse, T.CreateBudgetInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/budgets`, data: data });
@@ -100,7 +100,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:cheque and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:cheque_own or accounting:cheque_all and active membership in this book..
    */
   registerCheque(book: import("./types.js").UUID, data: T.RegisterChequeInput, options?: RequestOptions<T.RegisterChequeInput>) {
     return this.client.request<T.RegisterChequeResponse, T.RegisterChequeInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/cheques`, data: data });
@@ -112,7 +112,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:close and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:close_own or accounting:close_all and active membership in this book..
    */
   closePeriod(book: import("./types.js").UUID, data: T.ClosePeriodInput, options?: RequestOptions<T.ClosePeriodInput>) {
     return this.client.request<T.ClosePeriodResponse, T.ClosePeriodInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/close`, data: data });
@@ -124,7 +124,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:credit and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:credit_own or accounting:credit_all and active membership in this book..
    */
   issueCredit(book: import("./types.js").UUID, data: T.IssueCreditInput, options?: RequestOptions<T.IssueCreditInput>) {
     return this.client.request<T.IssueCreditResponse, T.IssueCreditInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/credit-notes`, data: data });
@@ -136,7 +136,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:depreciate and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:depreciate_own or accounting:depreciate_all and active membership in this book..
    */
   depreciateAsset(book: import("./types.js").UUID, data: T.DepreciateAssetInput, options?: RequestOptions<T.DepreciateAssetInput>) {
     return this.client.request<T.DepreciateAssetResponse, T.DepreciateAssetInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/depreciate`, data: data });
@@ -148,7 +148,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:draft and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:draft_own or accounting:draft_all and active membership in this book..
    */
   createDraft(book: import("./types.js").UUID, data: T.CreateDraftInput, options?: RequestOptions<T.CreateDraftInput>) {
     return this.client.request<T.CreateDraftResponse, T.CreateDraftInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/drafts`, data: data });
@@ -160,7 +160,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:import and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:import_own or accounting:import_all and active membership in this book..
    */
   importErpInvoice(book: import("./types.js").UUID, data: T.ImportErpInvoiceInput, options?: RequestOptions<T.ImportErpInvoiceInput>) {
     return this.client.request<T.ImportErpInvoiceResponse, T.ImportErpInvoiceInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/imports/erp`, data: data });
@@ -172,7 +172,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:invoice and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:invoice_own or accounting:invoice_all and active membership in this book..
    */
   issueInvoice(book: import("./types.js").UUID, data: T.IssueInvoiceInput, options?: RequestOptions<T.IssueInvoiceInput>) {
     return this.client.request<T.IssueInvoiceResponse, T.IssueInvoiceInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/invoices`, data: data });
@@ -184,7 +184,7 @@ export class AccountingOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:members and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:members_list_own or accounting:members_list_all and active membership in this book..
    */
   members(book: import("./types.js").UUID, params?: T.MembersQuery, options?: RequestOptions) {
     return this.client.request<T.MembersResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/members`, params });
@@ -196,7 +196,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:members and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:members_own or accounting:members_all and active membership in this book..
    */
   setMember(book: import("./types.js").UUID, data: T.SetMemberInput, options?: RequestOptions<T.SetMemberInput>) {
     return this.client.request<T.SetMemberResponse, T.SetMemberInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/members`, data: data });
@@ -208,7 +208,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:settle and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:settle_own or accounting:settle_all and active membership in this book..
    */
   recordPayment(book: import("./types.js").UUID, data: T.RecordPaymentInput, options?: RequestOptions<T.RecordPaymentInput>) {
     return this.client.request<T.RecordPaymentResponse, T.RecordPaymentInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/payments`, data: data });
@@ -220,7 +220,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:periods and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:periods_own or accounting:periods_all and active membership in this book..
    */
   openPeriod(book: import("./types.js").UUID, data: T.OpenPeriodInput, options?: RequestOptions<T.OpenPeriodInput>) {
     return this.client.request<T.OpenPeriodResponse, T.OpenPeriodInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/periods`, data: data });
@@ -232,7 +232,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:post and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:post_own or accounting:post_all and active membership in this book..
    */
   postJournal(book: import("./types.js").UUID, data: T.PostJournalInput, options?: RequestOptions<T.PostJournalInput>) {
     return this.client.request<T.PostJournalResponse, T.PostJournalInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/post`, data: data });
@@ -244,7 +244,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:reconcile and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:reconcile_own or accounting:reconcile_all and active membership in this book..
    */
   reconcilePayment(book: import("./types.js").UUID, data: T.ReconcilePaymentInput, options?: RequestOptions<T.ReconcilePaymentInput>) {
     return this.client.request<T.ReconcilePaymentResponse, T.ReconcilePaymentInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/reconcile`, data: data });
@@ -256,7 +256,7 @@ export class AccountingOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:list and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:list_own or accounting:list_all and active membership in this book..
    */
   records(book: import("./types.js").UUID, params?: T.RecordsQuery, options?: RequestOptions) {
     return this.client.request<T.RecordsResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/records`, params });
@@ -268,7 +268,7 @@ export class AccountingOperations extends ServiceApi {
    * @param id Backend path identifier `id`.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:read and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:read_own or accounting:read_all and active membership in this book..
    */
   record(book: import("./types.js").UUID, id: import("./types.js").UUID, options?: RequestOptions) {
     return this.client.request<T.RecordResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/records/${encodeURIComponent(id)}` });
@@ -280,7 +280,7 @@ export class AccountingOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:report and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:report_own or accounting:report_all and active membership in this book..
    */
   report(book: import("./types.js").UUID, params?: T.ReportQuery, options?: RequestOptions) {
     return this.client.request<T.ReportResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/reports`, params });
@@ -292,7 +292,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:reverse and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:reverse_own or accounting:reverse_all and active membership in this book..
    */
   reverseJournal(book: import("./types.js").UUID, data: T.ReverseJournalInput, options?: RequestOptions<T.ReverseJournalInput>) {
     return this.client.request<T.ReverseJournalResponse, T.ReverseJournalInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/reverse`, data: data });
@@ -304,7 +304,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:statement and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:statement_own or accounting:statement_all and active membership in this book..
    */
   recordBankLine(book: import("./types.js").UUID, data: T.RecordBankLineInput, options?: RequestOptions<T.RecordBankLineInput>) {
     return this.client.request<T.RecordBankLineResponse, T.RecordBankLineInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/statements`, data: data });
@@ -316,7 +316,7 @@ export class AccountingOperations extends ServiceApi {
    * @param params Typed query parameters; omitted members retain backend defaults.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:export and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:export_own or accounting:export_all and active membership in this book..
    */
   taxRegister(book: import("./types.js").UUID, params?: T.TaxRegisterQuery, options?: RequestOptions) {
     return this.client.request<T.TaxRegisterResponse>({ ...options, method: "GET", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/tax-register`, params });
@@ -328,7 +328,7 @@ export class AccountingOperations extends ServiceApi {
    * @param data Typed JSON request body.
    * @param options Axios headers, timeout, cancellation signal, credentials, adapter, and other request options.
    * @returns The complete Axios response, including the typed handler payload, status, and headers.
-   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:unreconcile and active membership in this book..
+   * @throws AxiosError for authentication, permission, validation, not-found, conflict, or transport failures; required permission: IDP accounting:unreconcile_own or accounting:unreconcile_all and active membership in this book..
    */
   unreconcilePayment(book: import("./types.js").UUID, data: T.UnreconcilePaymentInput, options?: RequestOptions<T.UnreconcilePaymentInput>) {
     return this.client.request<T.UnreconcilePaymentResponse, T.UnreconcilePaymentInput>({ ...options, method: "POST", url: `/api/v1/accounting/books/${encodeURIComponent(book)}/unreconcile`, data: data });

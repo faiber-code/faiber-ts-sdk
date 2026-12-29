@@ -62,7 +62,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * List enabled flags, names and identifiers at the current revision, without camera configuration.
-   * Calls `GET /api/v1/camera/index` through FaiberClient. Requires IDP camera:list via user Bearer token or secure session cookie.
+   * Calls `GET /api/v1/camera/index` through FaiberClient. Requires IDP camera:list_own or camera:list_all via user Bearer token or secure session cookie.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
    * @returns The complete Axios response including the typed payload and headers.
    * @throws AxiosError on network, authorization, validation, missing record or conflict errors.
@@ -76,7 +76,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Fetch the full configuration, node names and current revision.
-   * Calls `GET /api/v1/camera/config` through FaiberClient. Requires IDP camera:read via user Bearer token or secure session cookie.
+   * Calls `GET /api/v1/camera/config` through FaiberClient. Requires IDP camera:read_own or camera:read_all via user Bearer token or secure session cookie.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
    * @returns The complete Axios response including the typed payload and headers.
    * @throws AxiosError on network, authorization, validation, missing record or conflict errors.
@@ -90,7 +90,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Inspect each reporting node's last heartbeat and online state.
-   * Calls `GET /api/v1/camera/status` through FaiberClient. Requires IDP camera:monitor via user Bearer token or secure session cookie.
+   * Calls `GET /api/v1/camera/status` through FaiberClient. Requires IDP camera:monitor_own or camera:monitor_all via user Bearer token or secure session cookie.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
    * @returns The complete Axios response including the typed payload and headers.
    * @throws AxiosError on network, authorization, validation, missing record or conflict errors.
@@ -104,7 +104,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Read the newest 200 configuration mutations in reverse revision order.
-   * Calls `GET /api/v1/camera/audit` through FaiberClient. Requires IDP camera:audit via user Bearer token or secure session cookie.
+   * Calls `GET /api/v1/camera/audit` through FaiberClient. Requires IDP camera:audit_own or camera:audit_all via user Bearer token or secure session cookie.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
    * @returns The complete Axios response including the typed payload and headers.
    * @throws AxiosError on network, authorization, validation, missing record or conflict errors.
@@ -118,7 +118,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Read observations by source, time and label. Default 30, maximum 100, newest first.
-   * Calls `GET /api/v1/camera/events` through FaiberClient. Requires IDP camera:events via user Bearer token or secure session cookie.
+   * Calls `GET /api/v1/camera/events` through FaiberClient. Requires IDP camera:events_own or camera:events_all via user Bearer token or secure session cookie.
    * @param params Optional source, time, limit and operation-specific filters.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
    * @returns The complete Axios response including the typed payload and headers.
@@ -134,7 +134,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Read alerts by source, time and open state. Default 50, maximum 200, newest first.
-   * Calls `GET /api/v1/camera/alerts` through FaiberClient. Requires IDP camera:alerts via user Bearer token or secure session cookie.
+   * Calls `GET /api/v1/camera/alerts` through FaiberClient. Requires IDP camera:alerts_own or camera:alerts_all via user Bearer token or secure session cookie.
    * @param params Optional source, time, limit and operation-specific filters.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
    * @returns The complete Axios response including the typed payload and headers.
@@ -150,7 +150,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Read the latest JPEG. HTTP 404 indicates no active preview at the current revision.
-   * Calls `GET /api/v1/camera/preview/{id}` through FaiberClient. Requires IDP camera:view via user Bearer token or secure session cookie.
+   * Calls `GET /api/v1/camera/preview/{id}` through FaiberClient. Requires IDP camera:view_own or camera:view_all via user Bearer token or secure session cookie.
    * @param id Source UUID.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
    * @returns The complete Axios response including JPEG bytes and headers.
@@ -166,7 +166,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Mark an alert acknowledged. Repeating the request preserves the first actor and timestamp.
-   * Calls `POST /api/v1/camera/alerts/{id}/acknowledge` through FaiberClient. Requires IDP camera:acknowledge via user Bearer token or secure session cookie.
+   * Calls `POST /api/v1/camera/alerts/{id}/acknowledge` through FaiberClient. Requires IDP camera:acknowledge_own or camera:acknowledge_all via user Bearer token or secure session cookie.
    * @param id Alert UUID.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
    * @returns The complete Axios response including the typed payload and headers.
@@ -183,7 +183,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Enable an adapter module. A stale revision returns HTTP 409.
-   * Calls `PUT /api/v1/camera/modules/{id}` through FaiberClient. Requires IDP camera:install via user Bearer token or secure session cookie.
+   * Calls `PUT /api/v1/camera/modules/{id}` through FaiberClient. Requires IDP camera:install_all via user Bearer token or secure session cookie.
    * @param id Registered adapter name.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
@@ -201,7 +201,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Remove the adapter module. Validation rejects dangling dependencies. A stale revision returns HTTP 409.
-   * Calls `DELETE /api/v1/camera/modules/{id}` through FaiberClient. Requires IDP camera:install via user Bearer token or secure session cookie.
+   * Calls `DELETE /api/v1/camera/modules/{id}` through FaiberClient. Requires IDP camera:install_all via user Bearer token or secure session cookie.
    * @param id Registered adapter name.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
@@ -219,7 +219,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Create or replace the model definition and checksum. A stale revision returns HTTP 409.
-   * Calls `PUT /api/v1/camera/models/{id}` through FaiberClient. Requires IDP camera:install via user Bearer token or secure session cookie.
+   * Calls `PUT /api/v1/camera/models/{id}` through FaiberClient. Requires IDP camera:install_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param data Typed JSON request.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
@@ -238,7 +238,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Remove the model definition and checksum. Validation rejects dangling dependencies. A stale revision returns HTTP 409.
-   * Calls `DELETE /api/v1/camera/models/{id}` through FaiberClient. Requires IDP camera:install via user Bearer token or secure session cookie.
+   * Calls `DELETE /api/v1/camera/models/{id}` through FaiberClient. Requires IDP camera:install_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
@@ -256,7 +256,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Create or replace the node and local source alias. A stale revision returns HTTP 409.
-   * Calls `PUT /api/v1/camera/sources/{id}` through FaiberClient. Requires IDP camera:source via user Bearer token or secure session cookie.
+   * Calls `PUT /api/v1/camera/sources/{id}` through FaiberClient. Requires IDP camera:source_own or camera:source_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param data Typed JSON request.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
@@ -275,7 +275,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Remove the node and local source alias. Validation rejects dangling dependencies. A stale revision returns HTTP 409.
-   * Calls `DELETE /api/v1/camera/sources/{id}` through FaiberClient. Requires IDP camera:source via user Bearer token or secure session cookie.
+   * Calls `DELETE /api/v1/camera/sources/{id}` through FaiberClient. Requires IDP camera:source_own or camera:source_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
@@ -293,7 +293,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Create or replace the ordered analysis pipeline. A stale revision returns HTTP 409.
-   * Calls `PUT /api/v1/camera/pipelines/{id}` through FaiberClient. Requires IDP camera:pipeline via user Bearer token or secure session cookie.
+   * Calls `PUT /api/v1/camera/pipelines/{id}` through FaiberClient. Requires IDP camera:pipeline_own or camera:pipeline_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param data Typed JSON request.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
@@ -312,7 +312,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Remove the ordered analysis pipeline. Validation rejects dangling dependencies. A stale revision returns HTTP 409.
-   * Calls `DELETE /api/v1/camera/pipelines/{id}` through FaiberClient. Requires IDP camera:pipeline via user Bearer token or secure session cookie.
+   * Calls `DELETE /api/v1/camera/pipelines/{id}` through FaiberClient. Requires IDP camera:pipeline_own or camera:pipeline_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
@@ -330,7 +330,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Create or replace the count threshold and alert delivery rule. A stale revision returns HTTP 409.
-   * Calls `PUT /api/v1/camera/rules/{id}` through FaiberClient. Requires IDP camera:rule via user Bearer token or secure session cookie.
+   * Calls `PUT /api/v1/camera/rules/{id}` through FaiberClient. Requires IDP camera:rule_own or camera:rule_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param data Typed JSON request.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
@@ -349,7 +349,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Remove the count threshold and alert delivery rule. Validation rejects dangling dependencies. A stale revision returns HTTP 409.
-   * Calls `DELETE /api/v1/camera/rules/{id}` through FaiberClient. Requires IDP camera:rule via user Bearer token or secure session cookie.
+   * Calls `DELETE /api/v1/camera/rules/{id}` through FaiberClient. Requires IDP camera:rule_own or camera:rule_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.
@@ -367,7 +367,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Create or replace the ordered source grid. A stale revision returns HTTP 409.
-   * Calls `PUT /api/v1/camera/layouts/{id}` through FaiberClient. Requires IDP camera:layout via user Bearer token or secure session cookie.
+   * Calls `PUT /api/v1/camera/layouts/{id}` through FaiberClient. Requires IDP camera:layout_own or camera:layout_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param data Typed JSON request.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
@@ -386,7 +386,7 @@ export class CameraOperations extends ServiceApi {
   }
   /**
    * Remove the ordered source grid. Validation rejects dangling dependencies. A stale revision returns HTTP 409.
-   * Calls `DELETE /api/v1/camera/layouts/{id}` through FaiberClient. Requires IDP camera:layout via user Bearer token or secure session cookie.
+   * Calls `DELETE /api/v1/camera/layouts/{id}` through FaiberClient. Requires IDP camera:layout_own or camera:layout_all via user Bearer token or secure session cookie.
    * @param id Record UUID.
    * @param revision Snapshot revision for If-Match, including zero on the initial write.
    * @param options Axios timeout, cancellation signal, credentials, headers and adapter.

@@ -29,9 +29,10 @@ export interface CameraOpenApi {
 export interface FlowField { name: string; field_type: string; required: boolean; description: string }
 export interface FlowEvent { event_name: string; payload_fields: FlowField[] }
 export interface FlowCatalog { queue: string; events: FlowEvent[] }
-export type Action =
+export type ScopedAction =
   | "list" | "read" | "monitor" | "events" | "alerts" | "audit" | "view"
-  | "acknowledge" | "install" | "pipeline" | "source" | "layout" | "rule";
+  | "acknowledge" | "pipeline" | "source" | "layout" | "rule";
+export type Action = `${ScopedAction}_${"own"|"all"}` | "install_all";
 export type BuiltinAdapter = "motion" | "hog" | "haar" | "ocr" | "qr" | "line" | "quality";
 export type OnnxAdapter = "yolo8" | "yolo8_seg" | "density" | "yunet" | "sface";
 export type Adapter = BuiltinAdapter | OnnxAdapter;
@@ -50,6 +51,7 @@ export interface Identity {
 export interface Summary { id: UUID; name: string; enabled: boolean }
 export interface Change { revision: Revision }
 export interface Directory extends Change {
+  owned?: OwnedResources;
   modules: Adapter[];
   sources: Summary[];
   models: Summary[];
@@ -104,7 +106,8 @@ export interface Configuration {
   modules: Adapter[]; sources: Source[]; models: Model[];
   pipelines: Pipeline[]; rules: Rule[]; layouts: Layout[];
 }
-export interface Snapshot extends Change { config: Configuration; nodes: string[] }
+export interface OwnedResources { sources: UUID[]; pipelines: UUID[]; layouts: UUID[]; rules: UUID[] }
+export interface Snapshot extends Change { owned?: OwnedResources; config: Configuration; nodes: string[] }
 export type Resource = "modules" | "sources" | "models" | "pipelines" | "rules" | "layouts";
 export interface AuditEntry {
   rev: Revision; actor: string; changed: Timestamp; resource: Resource;
@@ -147,6 +150,7 @@ export interface AlertDetails {
   zone: string | null; captured_at: Timestamp;
 }
 export interface Alert {
+  owned?: boolean;
   id: UUID; source_id: UUID; created: Timestamp; details: AlertDetails;
   acknowledged: Timestamp | null; actor: string | null; delivery: Delivery; attempts: number;
 }

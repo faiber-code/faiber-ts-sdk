@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-ts-sdk",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "source_revisions": {
     "asset": {
       "directory": "infera-asset",
@@ -81,25 +81,25 @@
     },
     "erp": {
       "directory": "infera-erp",
-      "revision": "cb43e4a97641cafeba7d21d0b50eb96e2b6bc6ae"
+      "revision": "2ad57022e0b0aa07247b026ce76a1ff21a61a38e"
     },
     "accounting": {
       "directory": "infera-accounting",
-      "revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77"
+      "revision": "3c96cde8c6ba270c4c1ef1fd7258bbc1a5a5ac3b"
     },
     "camera": {
       "directory": "infera-camera",
-      "revision": "e48a583d9978c073b0528ea1fcd7ebca4e86904b"
+      "revision": "514e2249db8571831b1308290ba5bf523ec1f0db"
     }
   },
   "package_source_sha256": {
     "packages/sdk/src/capabilities.ts": "90ef5d54db3dcab9e2d5641f42d0a8c87b2bbdf088fca46dc50043be15d1c4f4",
-    "packages/sdk/src/erp-accounting.ts": "23560e4eaa83bd419d8d0b7652b1fd8ad93bb16b6e731e766755267ed26ec1dc",
+    "packages/sdk/src/erp-accounting.ts": "d4c34a47bc40e118e32c05233781d32cdc7905a3793e45ca38b113c3de9e2821",
     "packages/sdk/src/index.ts": "1603a0d50c7d5a29a7f6ecfe981271ec66d921c1486f699d2cebcf5e16e19719"
   },
   "capability_review_sha256": null,
-  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
-  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
+  "source_pin_file_sha256": "05a548d9102b48cd34fd589edf212be938f1ba48ac6a58dfb1c52172dac33087",
+  "http_contract_file_sha256": "69e1e8f159b457200131cc8e589a8fdb7de43d42dd634686c320ef122475a11d",
   "public_contract": {
     "kind": "shared-client-or-facade"
   },

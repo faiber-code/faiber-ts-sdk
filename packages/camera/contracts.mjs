@@ -14,7 +14,9 @@ operation("GET","/health","health","Check service and database health. HTTP 503 
 operation("GET","/api/openapi.json","openApi","Inspect the service's Flow trigger manifest and declared permissions.",publicRoute,type("CameraOpenApi"));
 operation("GET","/api/v1/integration/flow","flow","Inspect the queue and enabled automation actions.",publicRoute,success("FlowCatalog"));
 const root = "/api/v1/camera/";
-const permission = action => "Requires IDP camera:"+action+" via user Bearer token or secure session cookie.";
+const permission = action => "Requires IDP "+
+  (action==="install"?"camera:install_all":"camera:"+action+"_own or camera:"+action+"_all")+
+  " via user Bearer token or secure session cookie.";
 function read(name, action, purpose, response, query) {
   operation("GET",root+name,name,purpose,name==="identity"?"Requires any camera action permission via user Bearer token or secure session cookie.":permission(action),success(response),{query});
 }

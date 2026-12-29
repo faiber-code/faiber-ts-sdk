@@ -15,10 +15,10 @@
     "src/flow.rs"
   ],
   "inventory_source": "sdk",
-  "inventory_revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77",
-  "sdk_source_revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77",
+  "inventory_revision": "3c96cde8c6ba270c4c1ef1fd7258bbc1a5a5ac3b",
+  "sdk_source_revision": "3c96cde8c6ba270c4c1ef1fd7258bbc1a5a5ac3b",
   "canonical_revision": null,
-  "source_tree_checksum": "aa44e4e17d854d9427e90572277099cc19afe9cd78c75ed00184b375f8581e0c",
+  "source_tree_checksum": "6da3db5695fb76c7dded369060e39ded4262a80c879fdd0dd610c35a79a59859",
   "source_files": [
     {
       "path": "infera-accounting/Cargo.lock",
@@ -30,19 +30,19 @@
     },
     {
       "path": "infera-accounting/docs/accounting_service.yaml",
-      "checksum": "570c622d91cb0f6e26afc53888ff42938f2300f88625bccdccbe011b8c617cec"
+      "checksum": "042f5755c02b8526fd51efb91e985faf89a79bc884ef2eba798c8dc931c3a9a7"
     },
     {
       "path": "infera-accounting/src/flow.json",
-      "checksum": "a970152b48bef398f4612f33944a04319c74c73c58d409bfaa3f5cd425a3ecd7"
+      "checksum": "a40690a21cbb035cc5f1494209ada07fd61d2824eaa62551992c31d1d0486a57"
     },
     {
       "path": "infera-accounting/src/flow.rs",
-      "checksum": "284958073d18a6267107441e91f25712e91079bec02f447158a032c2965825ec"
+      "checksum": "ccd835489ccf0a01a3d79d76b17e8723c68d58d55f211f4c08895f1ed83f79c6"
     },
     {
       "path": "infera-accounting/src/lib.rs",
-      "checksum": "e69d4f63175e0dd1bdb2e7ba796a893fde8443ffa66614b0346058aa504c1a53"
+      "checksum": "20aff35e4066d20c819d37495512c392be15ddffcd15662a36201414f656d10a"
     },
     {
       "path": "infera-accounting/src/main.rs",
@@ -62,11 +62,11 @@
     },
     {
       "path": "infera-accounting/src/reports.rs",
-      "checksum": "5407e6e2a72de9c337d2e2bed01ed25be79196ad1df2df9f10fb3965168d16f2"
+      "checksum": "9148124b0eff6aced17e34f435957f84ba3f3aad38e890bb1e42e093dc685ebb"
     },
     {
       "path": "infera-accounting/src/routes.rs",
-      "checksum": "fd05f1a44edb410e155137f3838158c4ddf78c34e8958c7b9f5ba52b1051a435"
+      "checksum": "b406a722e857882847ab3b234b405601b7f5fb88ff25b4cc67f511e4b5781bba"
     },
     {
       "path": "infera-accounting/src/schema.sql",
@@ -79,8 +79,8 @@
   ],
   "source_decision": {
     "status": "pending",
-    "revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77",
-    "source_tree_checksum": "aa44e4e17d854d9427e90572277099cc19afe9cd78c75ed00184b375f8581e0c",
+    "revision": "3c96cde8c6ba270c4c1ef1fd7258bbc1a5a5ac3b",
+    "source_tree_checksum": "6da3db5695fb76c7dded369060e39ded4262a80c879fdd0dd610c35a79a59859",
     "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
   },
   "relationship_review": {
@@ -112,7 +112,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "e6e09b128cd35b77ce8f7d7596ba383350b1b2945d59a314963962192fdef606",
+      "source_checksum": "7fa047f43b36d9666051adb4cf7bb66972450a6067f352c34a2c736c1dc94e03",
       "handler": {
         "path": "infera-accounting/src/flow.rs",
         "line": 60,
@@ -144,25 +144,27 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:list"
+          "accounting:list_own",
+          "accounting:list_all",
+          "accounting:create"
         ],
         "source": "infera-accounting/src/lib.rs",
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "9cb1a2c0304e1e225234e048bda85f57fcbb8136decb043282368833b9723324",
+      "source_checksum": "ea814c8c34ffd474a7f6874f6a4a35dd5f97852680379d8fcb47bf5f3081535f",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "List accessible books, the current user UUID and available accounting actions.",
-        "authorization": "IDP accounting:list using Bearer or cookie authentication."
+        "authorization": "IDP accounting:list_own or accounting:list_all. With only accounting:create the directory returns no books."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -191,19 +193,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "3b520486be2a4c8e71b5fcfac50aa8c731deb9c05710fd7ee1c8106bbe6d64c3",
+      "source_checksum": "41c02c84f1f7b42074c78a5449669f0f719dc0a578ce7a2591d49dc849d1430c",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Open an independent book and grant the initiating user access.",
-        "authorization": "IDP accounting:create using Bearer or cookie authentication."
+        "authorization": "IDP accounting:create. The principal becomes the initial book member."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -225,7 +227,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:chart"
+          "accounting:chart_own",
+          "accounting:chart_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -233,19 +236,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "1bb8e958c5032e73ef3280319c01745e7d9d2398760adcc025c5446616454352",
+      "source_checksum": "b4330106bb51de4d58b34a9a08f6c841d741d86e9026fdb77a362354d7357199",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Add a unique account code with a fixed financial statement classification.",
-        "authorization": "IDP accounting:chart and active membership in this book."
+        "authorization": "IDP accounting:chart_own or accounting:chart_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -267,7 +270,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:asset"
+          "accounting:asset_own",
+          "accounting:asset_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -275,19 +279,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "fcd81c53b7357c408c59ea40d3ae092ab717aa6d96491a56c18b0180c23bf5c7",
+      "source_checksum": "b56bef925d579d84da9f45c41d4c9802a732633dfe27c4f12d15802e69d26522",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Register an existing capital asset with straight-line depreciation parameters. Record acquisition separately.",
-        "authorization": "IDP accounting:asset and active membership in this book."
+        "authorization": "IDP accounting:asset_own or accounting:asset_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -309,7 +313,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:audit"
+          "accounting:audit_own",
+          "accounting:audit_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -317,19 +322,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "80bfbfe51a86170bbfee55694d4bd11b000ca1f83c6142b8baf74f1bed54c3b5",
+      "source_checksum": "ce71879f15118317095ffe69f927f6c7747c695ecb683c9d2483700d796f117f",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "List successful actions in reverse sequence without raw request bodies.",
-        "authorization": "IDP accounting:audit and active membership in this book."
+        "authorization": "IDP accounting:audit_own or accounting:audit_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -351,7 +356,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:cheque"
+          "accounting:cheque_own",
+          "accounting:cheque_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -359,19 +365,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "edf57f807051aa134056dbb9b8d2cde33ea9360191ee68d80a3db2ec27047fbc",
+      "source_checksum": "6a564ce0a481b84ebe827b45ca92c8a62f34a1b4f694b38eba384eb0736b5457",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Mark a pending cheque as bounced without changing the general ledger.",
-        "authorization": "IDP accounting:cheque and active membership in this book."
+        "authorization": "IDP accounting:cheque_own or accounting:cheque_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -393,7 +399,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:budget"
+          "accounting:budget_own",
+          "accounting:budget_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -401,19 +408,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "e01ee63e4398428c46975ad34f507652158f49ba80fc4e803b23587c9f009797",
+      "source_checksum": "73b1443ea122b16e3a140f06ea58cd56190a89c39c9649b61579f4a927366ccf",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Plan one expense account per period and optional cost center.",
-        "authorization": "IDP accounting:budget and active membership in this book."
+        "authorization": "IDP accounting:budget_own or accounting:budget_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -435,7 +442,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:cheque"
+          "accounting:cheque_own",
+          "accounting:cheque_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -443,19 +451,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "9b9f19eac1a7f37cf04f3546ab33ca182e894d45e6b11bd776f05e2ad117363e",
+      "source_checksum": "d1f5ca0c126241c597e2fdd909b89bd0ace58e6796ff4e96b36de4fc67b6b612",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Register a pending cheque against an outstanding invoice.",
-        "authorization": "IDP accounting:cheque and active membership in this book."
+        "authorization": "IDP accounting:cheque_own or accounting:cheque_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -477,7 +485,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:close"
+          "accounting:close_own",
+          "accounting:close_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -485,19 +494,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "c9e8a43508bc89e6406a52de5694b44f5899d85a7d1bb4088f186f0add57eb8b",
+      "source_checksum": "4397571ee6bdc734091d77e1af70c68a2249856ccff650be05f35431f0853ee1",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Lock an open fiscal period permanently. Later postings to that period fail.",
-        "authorization": "IDP accounting:close and active membership in this book."
+        "authorization": "IDP accounting:close_own or accounting:close_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -519,7 +528,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:credit"
+          "accounting:credit_own",
+          "accounting:credit_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -527,19 +537,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "c50b7abd30698b6c5c1aaa9eea66ecb9478d7a42a177c699f8f5dc723124d2f4",
+      "source_checksum": "cf4e654446e84132b6fa5556899f8ff2cdc63aeaf8fe223977c4c6766553cba2",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Credit one or more original invoice lines. A paid invoice can leave an outstanding refund.",
-        "authorization": "IDP accounting:credit and active membership in this book."
+        "authorization": "IDP accounting:credit_own or accounting:credit_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -561,7 +571,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:depreciate"
+          "accounting:depreciate_own",
+          "accounting:depreciate_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -569,19 +580,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "d94e2423162ca9e842501e0dff407826e67c340f48bd08c55aeefa487b34214e",
+      "source_checksum": "c07d2fdf63855391672e8ee3e4de722e1fcfa59f34b7068d95e3a137130d5c47",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Post the next monthly depreciation charge. Reuse an X-Idempotency-Key UUID on retries to avoid advancing twice.",
-        "authorization": "IDP accounting:depreciate and active membership in this book."
+        "authorization": "IDP accounting:depreciate_own or accounting:depreciate_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -603,7 +614,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:draft"
+          "accounting:draft_own",
+          "accounting:draft_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -611,19 +623,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "569c89532a1a55c7a57d4401cffde737f5d5862e849c15fc400939c5b6803791",
+      "source_checksum": "8cb00b37929305c606f8af456f3a5c52154df8421b5fce70b403d0ed53f61f17",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Prepare a balanced journal draft in an open period. No posting occurs yet.",
-        "authorization": "IDP accounting:draft and active membership in this book."
+        "authorization": "IDP accounting:draft_own or accounting:draft_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -645,7 +657,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:import"
+          "accounting:import_own",
+          "accounting:import_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -653,19 +666,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "1cf35e1aac70ae4b10d5f83a7fcc98ed5eb57dc9787cce53422b4ba413a1867e",
+      "source_checksum": "13d5c709e5cee4b3583d9b0e182f49ab1d4dd32dacd4900c39f0448afb5047e8",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Import one ERP invoice or a linked credit in creation order. An identical external reference and body replay safely, while a changed body conflicts.",
-        "authorization": "IDP accounting:import and active membership in this book."
+        "authorization": "IDP accounting:import_own or accounting:import_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -687,7 +700,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:invoice"
+          "accounting:invoice_own",
+          "accounting:invoice_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -695,19 +709,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "4f960be8781c73f656395cd92f74336f501ab3531bbec62c65bf5776404071f4",
+      "source_checksum": "d119a5b9e1a9d7e441697d9f5790f44e0429998c1502279717a6c83f4ce4f77d",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Post a customer invoice or supplier bill and its tax lines using configured accounts.",
-        "authorization": "IDP accounting:invoice and active membership in this book."
+        "authorization": "IDP accounting:invoice_own or accounting:invoice_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -729,7 +743,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:members"
+          "accounting:members_list_own",
+          "accounting:members_list_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -737,19 +752,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "f4ceb23e58a57a1ffdba838bd2a065924f4115f168669d6dc344388fec134bcd",
+      "source_checksum": "a0d7782b788fa462e48f6174dae28951a43945e536be65bdfea4d5f470fb16c5",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "List access grants for this book, including revoked access.",
-        "authorization": "IDP accounting:members and active membership in this book."
+        "authorization": "IDP accounting:members_list_own or accounting:members_list_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -771,7 +786,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:members"
+          "accounting:members_own",
+          "accounting:members_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -779,19 +795,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "adf14d15cd66aef7ea2dc9ee157fa6540c481263c83f020d4f48f22070cef5b6",
+      "source_checksum": "fc633f0bdbf9b281948ca8a70898c430f4bf7e47ccf646c3895fe6bfe725f317",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Grant or revoke another user’s access. The user must also have each IDP action permission.",
-        "authorization": "IDP accounting:members and active membership in this book."
+        "authorization": "IDP accounting:members_own or accounting:members_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -813,7 +829,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:settle"
+          "accounting:settle_own",
+          "accounting:settle_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -821,19 +838,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "610bac54b8a75412ef4b611e532e0ad2b7e47286791c192525e3e0c56dfffff3",
+      "source_checksum": "2ce71a2018a27bacfc3400a241f7c67997343a4525b790b0365333e719335556",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Apply a payment to an invoice or a refund to a credit. Clearing a cheque is atomic with settlement.",
-        "authorization": "IDP accounting:settle and active membership in this book."
+        "authorization": "IDP accounting:settle_own or accounting:settle_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -855,7 +872,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:periods"
+          "accounting:periods_own",
+          "accounting:periods_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -863,19 +881,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "fc22a752964f65cb840d2f0a4432b28a0f0b1623b34fcf8482d279db944b9bef",
+      "source_checksum": "da714347c9ee2fc1aacda2430227c2387fa6434257e192e1f07ba23c89f7427f",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Create a fiscal period with inclusive, nonoverlapping boundaries.",
-        "authorization": "IDP accounting:periods and active membership in this book."
+        "authorization": "IDP accounting:periods_own or accounting:periods_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -897,7 +915,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:post"
+          "accounting:post_own",
+          "accounting:post_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -905,19 +924,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "8d721945e4144f19753cd5570e4ff7e1a80d5d5aa26fe249bb0d0e13d35a704e",
+      "source_checksum": "238e881970a2cfc087dd6990faf47cacd9f1399b89bf73ca2d840a9075e3b5c7",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Post an existing draft exactly once. A second user is required in dual approval books.",
-        "authorization": "IDP accounting:post and active membership in this book."
+        "authorization": "IDP accounting:post_own or accounting:post_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -939,7 +958,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:reconcile"
+          "accounting:reconcile_own",
+          "accounting:reconcile_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -947,19 +967,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "d30be1563e7fed1a6a73346372d4418492e6ad8ef3d23e7f15e64f49dc3da7a7",
+      "source_checksum": "11d0843d7d5d310d5bb9da92be7453b42246199a362b10f1011a81a0ce01ee5d",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Match one unmatched bank row and payment with the same signed amount and bank account.",
-        "authorization": "IDP accounting:reconcile and active membership in this book."
+        "authorization": "IDP accounting:reconcile_own or accounting:reconcile_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -981,7 +1001,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:list"
+          "accounting:list_own",
+          "accounting:list_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -989,19 +1010,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "cc38fdb48e9f7113153438cf330156d9d59fcf4c916ff892ee720607b4bc23fe",
+      "source_checksum": "48df03911a24b899b1b97418c613cb02de81cd1575878b6c29360e5218b19c82",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "List up to 100 newest references per page, without amounts, participants or journal lines.",
-        "authorization": "IDP accounting:list and active membership in this book."
+        "authorization": "IDP accounting:list_own or accounting:list_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1023,26 +1044,27 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:read"
+          "accounting:read_own",
+          "accounting:read_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "(Uuid, Uuid)",
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "38bafcc85d245e04af12aea15ef94a860a0626633ea50f89fa4bcf284fbf2067",
+      "source_checksum": "b6552621814fa5f948e0a3bc1c9be729320c2c1726bafc24729c4fb3cb5e3592",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Inspect the source document, ledger postings and links.",
-        "authorization": "IDP accounting:read and active membership in this book."
+        "authorization": "IDP accounting:read_own or accounting:read_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1064,7 +1086,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:report"
+          "accounting:report_own",
+          "accounting:report_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -1072,19 +1095,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "3139ff6297c30a7e68a544ed87498dcf499404192268e01fcb119fd2ae4bc920",
+      "source_checksum": "b7c803298d4daf5dbeb2f6f6e23f5f8026a9a94a2b3526a5efe3cafe43936df1",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Read trial balance, ledger movements, financial statements, aging, reconciliation or expense budgets. Monetary aggregates are decimal integer strings.",
-        "authorization": "IDP accounting:report and active membership in this book."
+        "authorization": "IDP accounting:report_own or accounting:report_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1106,7 +1129,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:reverse"
+          "accounting:reverse_own",
+          "accounting:reverse_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -1114,19 +1138,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "5421930038ee7e97ae8d18a252027a257681e0e26282ed2b05aa46af87e4384b",
+      "source_checksum": "100eff82f832ab50c5349af36d092bf3726ed974fd96fd4bbf3bcb4812d85d8e",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Append a compensating journal for a posted manual entry in an open period.",
-        "authorization": "IDP accounting:reverse and active membership in this book."
+        "authorization": "IDP accounting:reverse_own or accounting:reverse_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1148,7 +1172,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:statement"
+          "accounting:statement_own",
+          "accounting:statement_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -1156,19 +1181,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "53522cb17d8fdfb758a036a1b26641201700e6cd01dc368faaaea5e9575f327f",
+      "source_checksum": "567d9350a5dcae1fe38690eb792a66165b5984828807d46aff1f7e76824cc605",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Register a signed statement row with a unique reference.",
-        "authorization": "IDP accounting:statement and active membership in this book."
+        "authorization": "IDP accounting:statement_own or accounting:statement_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1190,7 +1215,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:export"
+          "accounting:export_own",
+          "accounting:export_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -1198,19 +1224,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "78c6638308fd106c59600b6f2aca12c3918c32230a88de7aa158bb1c8fd96023",
+      "source_checksum": "4fd7bba6d60dd8ae05b8ac8d8a2cabe6059bd254754620ab4d801336facf3ff8",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Export itemized invoice and tax data for review, in pages of 100. This does not submit a tax return.",
-        "authorization": "IDP accounting:export and active membership in this book."
+        "authorization": "IDP accounting:export_own or accounting:export_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1232,7 +1258,8 @@
         "module": "lib",
         "handler": "handle",
         "permissions": [
-          "accounting:unreconcile"
+          "accounting:unreconcile_own",
+          "accounting:unreconcile_all"
         ],
         "source": "infera-accounting/src/lib.rs",
         "pathParam": "Uuid",
@@ -1240,19 +1267,19 @@
         "responseEnvelope": "api",
         "multipart": false,
         "formUrlEncoded": false,
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
-      "source_checksum": "321dc61357080bfe03caddedbb6374a9230023cb2e9ca311b3859c6066060c90",
+      "source_checksum": "c03d48efa8fd208bbb36376acf251ab04cb90c14151276332bb9e91d12541813",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
-        "line": 159,
+        "line": 166,
         "name": "handle",
-        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<(axum::Extension<FlowActor>, Json<Value>)>"
       },
       "review": {
         "status": "pending",
         "meaning": "Remove a bank match in an open period and record the reason. Existing payment postings are retained.",
-        "authorization": "IDP accounting:unreconcile and active membership in this book."
+        "authorization": "IDP accounting:unreconcile_own or accounting:unreconcile_all and active membership in this book."
       },
       "sdk": {
         "status": "requires_wire_verification",
@@ -1287,7 +1314,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "0d19b1c2a76ec28d7d2e8167413c949774ba7136f78bbc3c57283841a5132d1a",
+      "source_checksum": "c7676a754ebd5fa48472a837796016de4cfe9b3b0f1476bc34173d58dda6b10c",
       "handler": {
         "path": "infera-accounting/src/flow.rs",
         "line": 63,
@@ -1332,7 +1359,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "a3370e740233022a5371adf6b86dfff4b4685ef00a712c08ad9462177b012eff",
+      "source_checksum": "9d77b24e4170ee5668e1529dcd5169a6a7f70a1ec1287999629883f664a229cd",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 54,
@@ -1377,7 +1404,7 @@
         "multipart": false,
         "formUrlEncoded": false
       },
-      "source_checksum": "4a56776398c7a6e8f8a00508eb3f912b041da8892b9dfbc88dee9e48b47d694b",
+      "source_checksum": "9fb686bf2e68fcc99a7d8084f16b2c37474b599c99f26c11ceaf37d3ef291924",
       "handler": {
         "path": "infera-accounting/src/lib.rs",
         "line": 60,

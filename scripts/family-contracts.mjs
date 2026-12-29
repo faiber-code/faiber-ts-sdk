@@ -64,20 +64,29 @@ function actions(service, sources) {
   assert.match(guard,/validate_for_service\s*\(/);
   if (service==="erp") {
     const grants = strings(file.source.match(/const PERMISSIONS[^=]+=\s*&\[([^\]]+)\]/)[1]);
-    for (const [,method,path,action] of declaration(file,"required").body.matchAll(
-      /\(\s*"(\w+)"\s*,\s*"([^"]+)"\s*\)\s*=>\s*"(\w+)"/g)) {
-      result.set(method+" "+path,action==="any"?grants:[action]);
+    for (const [,method,path,scope] of declaration(file,"required").body.matchAll(
+      /\(\s*"(\w+)"\s*,\s*"([^"]+)"\s*\)\s*=>\s*(PERMISSIONS|&\[[^\]]+\])/g)) {
+      result.set(method+" "+path,scope==="PERMISSIONS"?grants:strings(scope));
     }
-    assert.match(guard,/grants\.contains\(&grant\)/);
+    assert.ok(compact(guard).includes("required_grants.iter().any(|grant|grants.contains(grant))"));
+    assert.ok(compact(guard).includes('grant.ends_with("_own")'));
+    assert.ok(compact(guard).includes('grant.ends_with("_all")&&grants.contains(grant)'));
   } else {
     for (const [,methods,resources,action] of declaration(file,"action").body.matchAll(
       /\(([^,()]*"[^,()]*),([^()]+)\)\s*=>\s*Some\("(\w+)"\)/g)) {
       for (const method of strings(methods)) for (const resource of strings(resources)) {
-        result.set(method+" "+resource,[action]);
+        result.set(method+" "+resource,action==="any"?["any"]:
+          action==="install"?["install_all"]:[action+"_own",action+"_all"]);
       }
     }
-    assert.match(guard,/g\s*==\s*required/);
-    assert.ok(compact(guard).includes('grants.is_empty()||(required!="any"'));
+    const registered=strings(file.source.match(/const OWNABLE[^=]+=\s*&\[([^\]]+)\]/)[1]);
+    const operations=[...new Set([...result.values()].flat().filter(a=>a.endsWith("_own")).map(a=>a.slice(0,-4)))];
+    assert.deepEqual(registered.sort(),operations.sort(),"Permission drift in Camera action scopes");
+    assert.ok(compact(declaration(file,"registered").body).includes('grant=="install_all"'));
+    const scope=compact(declaration(file,"scope").body);
+    assert.ok(scope.includes('self.grants.contains(&all)') && scope.includes('OWNABLE.contains(&action)&&self.grants.contains(&own)'));
+    assert.ok(compact(guard).includes("filter(|v|registered(v))"));
+    assert.ok(compact(guard).includes('ifrequired!="any"{actor.scope(required)?;'));
     assert.ok(compact(guard).includes('verb!="GET"&&verb!="HEAD"&&header(h,"content-type")'));
     assert.match(guard,/Some\("application\/json"\)/);
     const node=declaration(file,"edge").body;
@@ -94,7 +103,8 @@ function accountingRoutes(sources, add) {
   const mounted = compact(declaration(lib,"app").body);
   assert.ok(mounted.includes("for&(method,path,_)inROUTES{router=router.route(path,ifmethod==\"GET\"{get(handle)}else{post(handle)}"));
   const body = compact(declaration(lib,"handle").body);
-  for (const part of ["m==method&&p==matched.as_str()", "validate_for_service(", "allowed.contains(&action)",
+  for (const part of ["m==method&&p==matched.as_str()", "validate_for_service(", "scopes.contains_key(action)", 'value.ends_with("_all")', 'value.ends_with("_own")',
+    "AND($2ORb.created_by=$1)", "AND($2ORcreated_by=$3)FORUPDATE", "AND($2ORcreated_by=$3)FORSHARE",
     'letoperation=ifmatched.as_str().ends_with("/bounce"){"bounce"}else{action};',
     "ctx.apply(operation,&body)", "ctx.get("]) {
     assert.ok(body.includes(part),"Unreviewed accounting dispatch: "+part);
@@ -126,7 +136,9 @@ function accountingRoutes(sources, add) {
       assert.ok(shape,"Missing accounting payload for "+action);
       fields.body=shape[1];
     }
-    add(lib,"handle",method,path,[action],fields);
+    const grants=action==="create"?[action]:[action+"_own",action+"_all"];
+    if(method==="GET" && !fields.pathParam) grants.push("create");
+    add(lib,"handle",method,path,grants,fields);
   }
 }
 
@@ -168,7 +180,9 @@ export function extractFamily(service, root) {
       grants=grants.map(g=>service+":"+g);
       assert.deepEqual([...byRoute.get(key)??[]].sort(),[...grants].sort(),"Permission drift "+key);
       byRoute.delete(key);
-      if (grants.length===1) assert.ok(review.auth.includes(grants[0]),"SDK permission drift "+key);
+      if (grants.length<=3) for (const grant of grants) {
+        assert.ok(review.auth.includes(grant),"SDK permission drift "+key+" "+grant);
+      }
     }
     const module=file.path.slice(4,-3).replaceAll("/","::");
     const entry={method,path,module,handler,permissions:grants,source:directory+"/"+file.path,

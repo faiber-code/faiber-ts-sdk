@@ -14,7 +14,9 @@ export interface TransferOptions {
 }
 /**
  * Post one selected ERP invoice to a specified accounting book and acknowledge the ERP outbox.
- * Requires accounting:import with book access plus erp:acknowledge. Use erp:export to read entries.
+ * Requires accounting:import_own or accounting:import_all with active book membership,
+ * plus erp:acknowledge_own or erp:acknowledge_all for the originating order.
+ * Outbox reads separately require erp:export_own or erp:export_all.
  * @param sdk Clients authenticated for the same project.
  * @param entry One unmodified ERP outbox entry.
  * @param target Explicit ledger accounts, expected currency, document direction and book.

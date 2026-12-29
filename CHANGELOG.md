@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.3.0
+
+- Added per-action ownership scopes, book-specific capabilities and ownership indicators for ERP, Accounting and Camera.
+
+## 3.2.0
+
+- Added ERP, Accounting and Camera clients and the ERP invoice handoff.
+
 ## 3.1.0 — 2026-12-28
 
 - CRM workflow node reads now expose `lead_count`. Both lead list methods expose `total_count` and `total_pages` for all visible matches in `response.data.data`.

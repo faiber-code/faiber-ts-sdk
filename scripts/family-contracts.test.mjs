@@ -38,17 +38,20 @@ function fixture(t, name) {
 
 test("ERP rejects shadow mounts and unreviewed route changes",t=>{
   const mutate=fixture(t,"erp");
+  mutate("auth",'&["list_own", "list_all"]','&["list_all"]',/Permission drift/);
   mutate("main",".merge(operations::routes(state))",'.merge(operations::routes(state)).nest("/new", external())',/Unreviewed nested mount/);
   mutate("operations/routes",'.route("/api/v1/erp/stock", get(stock))','.route("/new", get(stock))',/Unreviewed GET/);
 });
 test("Accounting checks the registrar, write discriminator and per-method grants",t=>{
   const mutate=fixture(t,"accounting");
+  mutate("lib","AND ($2 OR created_by=$3) FOR UPDATE","FOR UPDATE",/Unreviewed accounting dispatch/);
   mutate("lib",'ends_with("/bounce")','ends_with("/refund")',/Unreviewed accounting dispatch/);
   mutate("routes",'"/api/v1/accounting/books", "list"','"/api/v1/accounting/books", "create"',/Permission drift/);
   mutate("routes",'("POST", "/api/v1/accounting/books", "create")','("DELETE", "/api/v1/accounting/books", "create")',/Unknown accounting registration/);
 });
 test("Camera detects stale mutation types, optimistic locking and binary transport",t=>{
   const mutate=fixture(t,"camera");
+  mutate("auth",'actor.scope(required)?','actor.scope("list")?',/assert|false/);
   mutate("routes","upsert!(models, Model)","upsert!(models, Source)",/strictly equal/);
   mutate("routes","header::IF_MATCH","header::IF_RANGE",/IF_MATCH/);
   mutate("edge",'"image/jpeg"','"image/png"',/jpeg/);

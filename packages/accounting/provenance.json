@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-accounting",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "source_revisions": {
     "accounting": {
       "directory": "infera-accounting",
-      "revision": "9be1e0510bb8e79a7585e620a00c1f085a838d77"
+      "revision": "3c96cde8c6ba270c4c1ef1fd7258bbc1a5a5ac3b"
     }
   },
   "package_source_sha256": {
     "packages/accounting/src/index.ts": "29c319c57fad6c4c50de247153860ae71f1e03bc88219d935d203b4dddaa8899",
-    "packages/accounting/src/operations.ts": "5edcd57f05a16017d3663815e8ee1bf3146356d87c6ad7973bebf4278d66d459",
+    "packages/accounting/src/operations.ts": "6764cee3cf49902b073b1b81228aa646372ea5482f946a003472ff3bf9e9d843",
     "packages/accounting/src/operations.types.ts": "bb9458040838423df42b86c4b2ddcd6e2ceb4f4884f56b49d2bd1ed8a4670b72",
-    "packages/accounting/src/types.ts": "c9ca8e5a76047419de7248eb0e1be926705a7882815ab191bf352c7f720a533d"
+    "packages/accounting/src/types.ts": "9c03861b146161e541f1efeabcd8609fbf26eb9ea275dbe8ba0f6bf62f13a8d9"
   },
-  "capability_review_sha256": "c3a8d1b8182b727e22d5266a77746ec777e2632e71b31746e00677ec40b88af5",
-  "source_pin_file_sha256": "87b628882644186b531cb0ba2bb3e2fa9c7dc522468b629bd76e2f3e67c0a552",
-  "http_contract_file_sha256": "8a8bda04fc8de9e47fe90567516bb1727caa5734c57c97c478a33a09e87ceaf2",
+  "capability_review_sha256": "1fe81a5409d82bae67749654facf68ecf7f9a2c5047f22369b480f879dad7a33",
+  "source_pin_file_sha256": "05a548d9102b48cd34fd589edf212be938f1ba48ac6a58dfb1c52172dac33087",
+  "http_contract_file_sha256": "69e1e8f159b457200131cc8e589a8fdb7de43d42dd634686c320ef122475a11d",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 31,
-    "sha256": "ab4a0b6b6ed0f02888a6f79c3a85d25b20826ee30d4e842f1be756ef4677a798"
+    "sha256": "e7754c4e503401ea6987b40619f26a928fcc9f82b4296527cf616f0c621ac791"
   },
   "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
 }

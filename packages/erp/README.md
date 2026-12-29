@@ -48,7 +48,7 @@ The complete [Faiber TypeScript SDK](https://www.npmjs.com/package/@faiber/faibe
 
 ## Return shipped or received goods
 
-A user with `erp:return` can return all or part of a sale or purchase. Select an invoice from the order’s shipments and pass a date and reason. To return specific quantities, supply the quantities in original order-line order, including zeros. Omitting quantities returns everything still eligible on that shipment.
+A user with `erp:return_own` or `erp:return_all` can return all or part of a sale or purchase. Select an invoice from the order’s shipments and pass a date and reason. To return specific quantities, supply the quantities in original order-line order, including zeros. Omitting quantities returns everything still eligible on that shipment.
 
 ```ts
 const { data: { data: order } } = await erp.operations.order(orderId);
@@ -61,3 +61,7 @@ await erp.operations.returnGoods(orderId, {
 ```
 
 Read `returns` to inspect stock corrections and the linked credit IDs. The outbox includes `credit_for` and a one-based `original_line` on each credit line. Import the original invoice first, then its credits in creation order. Retry against the same Accounting book and ledger codes.
+
+## Permission scopes
+
+ERP scopes order actions, audit entries, invoice exports and acknowledgements to the creating user or the organization. Shared catalog, planning, stock and setup operations require their specific `_all` grants. Order creation requires `erp:create`.
