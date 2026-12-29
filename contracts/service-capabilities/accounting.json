@@ -1,0 +1,1317 @@
+{
+  "schema_version": "1.0",
+  "service": "accounting",
+  "directory": "Service/infera-accounting",
+  "scope": "business",
+  "purpose": {
+    "en": "Book-scoped double-entry journals, periods, invoices, payments, cheque tracking, reconciliation and financial reporting.",
+    "fa": "ثبت دوطرفه اسناد، دوره مالی، صورتحساب، پرداخت، پیگیری چک، مغایرت‌گیری و گزارش‌های مالی برای هر دفتر."
+  },
+  "sources": [
+    "src/lib.rs",
+    "src/routes.rs",
+    "src/methods.rs",
+    "src/reports.rs",
+    "src/flow.rs"
+  ],
+  "inventory_source": "sdk",
+  "inventory_revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612",
+  "sdk_source_revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612",
+  "canonical_revision": null,
+  "source_tree_checksum": "a6773c0b8c5311a715b198971435f50cf84df3543885b2a7906d3bc05b423b15",
+  "source_files": [
+    {
+      "path": "infera-accounting/Cargo.lock",
+      "checksum": "b1683f53fdc88170d06cfc07dce2f6bd2b6a7cad94cc619b2ed1f33378f3af7f"
+    },
+    {
+      "path": "infera-accounting/Cargo.toml",
+      "checksum": "4e6278a7a1f4ba981cd3eb6aaba213d07569c2099d80b15b4f27cbf4b8a4586a"
+    },
+    {
+      "path": "infera-accounting/docs/accounting_service.yaml",
+      "checksum": "4cfd6ce59e0d1085157e0ed5b72de1aa61c755a24b29af7fbfbd0efbe2f30593"
+    },
+    {
+      "path": "infera-accounting/src/flow.json",
+      "checksum": "90dec42a0dbd8ff160e49034f0ddada7aa744233588061723609d2d8e9814bcf"
+    },
+    {
+      "path": "infera-accounting/src/flow.rs",
+      "checksum": "284958073d18a6267107441e91f25712e91079bec02f447158a032c2965825ec"
+    },
+    {
+      "path": "infera-accounting/src/lib.rs",
+      "checksum": "e69d4f63175e0dd1bdb2e7ba796a893fde8443ffa66614b0346058aa504c1a53"
+    },
+    {
+      "path": "infera-accounting/src/main.rs",
+      "checksum": "8e557ffc7734f30475a1e7004b03e1b21f69320315429cb4f7824e2b75a8e989"
+    },
+    {
+      "path": "infera-accounting/src/methods.rs",
+      "checksum": "b817cece9edaac41d2f06eb11b72e8e4e5c1a5f82acf8f9e5c9f64dfa5e7812e"
+    },
+    {
+      "path": "infera-accounting/src/models.rs",
+      "checksum": "737162e6adc0e13787a8d96fc8988da49c7b906663b7a689091a47087c8abd45"
+    },
+    {
+      "path": "infera-accounting/src/reports.rs",
+      "checksum": "28f02f330844c5588497a08febff2adaf3735763a0c1f0f6b27dc19f9adaf94d"
+    },
+    {
+      "path": "infera-accounting/src/routes.rs",
+      "checksum": "d8d3e701cc0feec89a5866a68be57c96bb08a5c2ff0364ef20030ece7c2ec63b"
+    },
+    {
+      "path": "infera-accounting/src/schema.sql",
+      "checksum": "474fc56016172acf56f8e0a44bffd14e52f2da7a73804ab0b06647fe5121c3ed"
+    },
+    {
+      "path": "infera-accounting/src/trial.sql",
+      "checksum": "8e8f1cac81a0f4944b9a421cc0bfc6c9b6aac755bc109d2e975cb6e9ad6be24c"
+    }
+  ],
+  "source_decision": {
+    "status": "pending",
+    "revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612",
+    "source_tree_checksum": "a6773c0b8c5311a715b198971435f50cf84df3543885b2a7906d3bc05b423b15",
+    "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
+  },
+  "relationship_review": {
+    "status": "pending"
+  },
+  "router_reconciliation": {
+    "unresolved": [],
+    "duplicates": []
+  },
+  "operations": [
+    {
+      "id": "GET /api/openapi.json",
+      "registration": {
+        "method": "GET",
+        "path": "/api/openapi.json",
+        "module": "flow",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-accounting/src/flow.rs",
+        "inline_handler": {
+          "path": "infera-accounting/src/flow.rs",
+          "name": "/api/openapi.json",
+          "body": "|| async { Json(schema()) }",
+          "signature": "get(closure)",
+          "line": 60,
+          "end_line": 60
+        },
+        "responseEnvelope": "raw",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "9cede874d07299990aaf4ecfbb6daf66493f708a4ddcd2be312f8fa8b51cfa16",
+      "handler": {
+        "path": "infera-accounting/src/flow.rs",
+        "line": 60,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Inspect the service route and permission catalog.",
+        "authorization": "Public service metadata."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.openApi",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").AccountingOpenApi"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/accounting/books",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/accounting/books",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:list"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "a1887b562afd7066f399ec1debd0b7d740e1e53e50b88d94de77cf3d42b33f71",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "List accessible books, the current user UUID and available accounting actions.",
+        "authorization": "IDP accounting:list using Bearer or cookie authentication."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.books",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").BookDirectory>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:create"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "body": "Book",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "fb9233da3921701431fec98782a4396512dc5cf553caf615e908334d1dd1ccf3",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Open an independent book and grant the initiating user access.",
+        "authorization": "IDP accounting:create using Bearer or cookie authentication."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.createBook",
+        "query": null,
+        "input": "import(\"./types.js\").NewBook",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/accounts",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/accounts",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:chart"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Account",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "5b3792e1ec3867451410f52b39a7f6e9e8b5330b2e87e06a41d73ea235d5e94f",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Add a unique account code with a fixed financial statement classification.",
+        "authorization": "IDP accounting:chart and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.createAccount",
+        "query": null,
+        "input": "import(\"./types.js\").Account",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/assets",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/assets",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:asset"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Asset",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "80cde521f70aff6af8f7cadfcffcb497b406d900451694e4bd917021af31fe8e",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Register an existing capital asset with straight-line depreciation parameters. Record acquisition separately.",
+        "authorization": "IDP accounting:asset and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.registerAsset",
+        "query": null,
+        "input": "import(\"./types.js\").Asset",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/accounting/books/{book}/audit",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/accounting/books/{book}/audit",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:audit"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "query": "reports::Query",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "2d2abb489963c4a247b36f33df8cbf8d194b7a42d199cf6b90f490a7fce22402",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "List successful actions in reverse sequence without raw request bodies.",
+        "authorization": "IDP accounting:audit and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.audit",
+        "query": "import(\"./types.js\").PageFilter",
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").AuditEntry[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/bounce",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/bounce",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:cheque"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Target",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "898f71cb60c5053b25fe741e16d4f87201aa7526e814e2335db2c84d31bdf462",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Mark a pending cheque as bounced without changing the general ledger.",
+        "authorization": "IDP accounting:cheque and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.bounceCheque",
+        "query": null,
+        "input": "import(\"./types.js\").Target",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/budgets",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/budgets",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:budget"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Budget",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "39958ee6b83e331c31692f3be5c357ff799910dbd440c205261b2bbdbb8ad3f0",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Plan one expense account per period and optional cost center.",
+        "authorization": "IDP accounting:budget and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.createBudget",
+        "query": null,
+        "input": "import(\"./types.js\").Budget",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/cheques",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/cheques",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:cheque"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Cheque",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "7246a7c3ef8ee92297db4cee9a439ed3897618cb4df0f5351d3c5af9ab2c82ed",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Register a pending cheque against an outstanding invoice.",
+        "authorization": "IDP accounting:cheque and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.registerCheque",
+        "query": null,
+        "input": "import(\"./types.js\").Cheque",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/close",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/close",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:close"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Target",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "ef37d48bccd3930db55fbf53e4ee7ea7d465468562806d28fb49bd6bb1b26891",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Lock an open fiscal period permanently. Later postings to that period fail.",
+        "authorization": "IDP accounting:close and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.closePeriod",
+        "query": null,
+        "input": "import(\"./types.js\").Target",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/depreciate",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/depreciate",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:depreciate"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Target",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "46cd795affad09fe33fe88bdcb88913b17292b7d11da714f34638a77cd7c06f4",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Post the next monthly depreciation charge. Reuse an X-Idempotency-Key UUID on retries to avoid advancing twice.",
+        "authorization": "IDP accounting:depreciate and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.depreciateAsset",
+        "query": null,
+        "input": "import(\"./types.js\").Target",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/drafts",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/drafts",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:draft"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Draft",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "69f9f3a2f1e8b6ff2c0d20cac0a6f6460133c608dfa2c33cef3d56a4f4d6c4d6",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Prepare a balanced journal draft in an open period. No posting occurs yet.",
+        "authorization": "IDP accounting:draft and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.createDraft",
+        "query": null,
+        "input": "import(\"./types.js\").Draft",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/imports/erp",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/imports/erp",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:import"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Billing",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "046d3f1c571f764cd97f94ad21d5f4897fd6634271086b3558f790f3ffe61641",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Import one ERP invoice. An identical external reference and body replay safely, while a changed body conflicts.",
+        "authorization": "IDP accounting:import and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.importErpInvoice",
+        "query": null,
+        "input": "import(\"./types.js\").ErpBilling",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/invoices",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/invoices",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:invoice"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Billing",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "9bb3750ccd336e4210c6f7b297bb797c308ca2c332ce6f7761ad300f98097901",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Post a customer invoice or supplier bill and its tax lines using configured accounts.",
+        "authorization": "IDP accounting:invoice and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.issueInvoice",
+        "query": null,
+        "input": "import(\"./types.js\").ManualBilling",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/accounting/books/{book}/members",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/accounting/books/{book}/members",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:members"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "query": "reports::Query",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "493994a3f4da81e9711013c0a2cc5bfeaf261673270c3dfe689028051f636e87",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "List access grants for this book, including revoked access.",
+        "authorization": "IDP accounting:members and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.members",
+        "query": "import(\"./types.js\").PageFilter",
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Membership[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/members",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/members",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:members"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Member",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "4958a93cb55380e43454a742619b689bc7bb2250b33f831c4d4157f1db411651",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Grant or revoke another user’s access. The user must also have each IDP action permission.",
+        "authorization": "IDP accounting:members and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.setMember",
+        "query": null,
+        "input": "import(\"./types.js\").Membership",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/payments",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/payments",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:settle"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Payment",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "e0ab8ddfefcd8dba0a579e651e2c01ab634184ac7560e361d64d5b4f8a2722bd",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Apply a full or partial payment to one invoice. Clearing a cheque is atomic with settlement.",
+        "authorization": "IDP accounting:settle and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.recordPayment",
+        "query": null,
+        "input": "import(\"./types.js\").Payment",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/periods",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/periods",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:periods"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Period",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "fd25813899fd1e2d3645d12437355d3028d001feef3913a81e0f5fcfdffec446",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Create a fiscal period with inclusive, nonoverlapping boundaries.",
+        "authorization": "IDP accounting:periods and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.openPeriod",
+        "query": null,
+        "input": "import(\"./types.js\").Period",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/post",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/post",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:post"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Target",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "6691618c75d18843848144cddcd15b000df52d64bfd06cad777ba2fab4a04914",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Post an existing draft exactly once. A second user is required in dual approval books.",
+        "authorization": "IDP accounting:post and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.postJournal",
+        "query": null,
+        "input": "import(\"./types.js\").Target",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/reconcile",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/reconcile",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:reconcile"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "MatchPayment",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "13604af2c9ea859f02a1bdc4992a2336284b542cca42fec49e2b2a2b04d3f223",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Match one unmatched bank row and payment with the same signed amount and bank account.",
+        "authorization": "IDP accounting:reconcile and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.reconcilePayment",
+        "query": null,
+        "input": "import(\"./types.js\").Reconciliation",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/accounting/books/{book}/records",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/accounting/books/{book}/records",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:list"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "query": "reports::Query",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "50d6f31cbf043407fbac80d6947fd474b5cfcd1f27382c2d20c43812929b4c8f",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "List up to 100 newest references per page, without amounts, participants or journal lines.",
+        "authorization": "IDP accounting:list and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.records",
+        "query": "import(\"./types.js\").RecordFilter",
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Summary[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/accounting/books/{book}/records/{id}",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/accounting/books/{book}/records/{id}",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:read"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "(Uuid, Uuid)",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "531465e1ea2a86bcc7ee2c08baf4ed21e959e5e5f2fc952fe825055e203e4c05",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Inspect the source document, ledger postings and links.",
+        "authorization": "IDP accounting:read and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.record",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Detail>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/accounting/books/{book}/reports",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/accounting/books/{book}/reports",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:report"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "query": "reports::Query",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "5599498c854813653d37b2f0ef1ae3a9c6769190a94dc236116ae4377baa3fcd",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read trial balance, ledger movements, financial statements, aging or expense budgets. Monetary aggregates are decimal integer strings.",
+        "authorization": "IDP accounting:report and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.report",
+        "query": "import(\"./types.js\").ReportFilter",
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").ReportRow[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/reverse",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/reverse",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:reverse"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Reversal",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "526797a7477c9475219054d3a02104dc9b56244c7fb677f344f50b6b41f09515",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Append a compensating journal for a posted manual entry in an open period.",
+        "authorization": "IDP accounting:reverse and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.reverseJournal",
+        "query": null,
+        "input": "import(\"./types.js\").Reversal",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/accounting/books/{book}/statements",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/accounting/books/{book}/statements",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:statement"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "body": "Statement",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "52a16af004fe1d8c01bdc8f0348df9dfefcd819ce3d07e81e81d5fb796d1e24c",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Register a signed statement row with a unique reference.",
+        "authorization": "IDP accounting:statement and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.recordBankLine",
+        "query": null,
+        "input": "import(\"./types.js\").BankLine",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Mutation>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/accounting/books/{book}/tax-register",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/accounting/books/{book}/tax-register",
+        "module": "lib",
+        "handler": "handle",
+        "permissions": [
+          "accounting:export"
+        ],
+        "source": "infera-accounting/src/lib.rs",
+        "pathParam": "Uuid",
+        "query": "reports::Query",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "6f91cb31fddd967fe2ee13f00b227ab4756241f912d5e2998c51065dd6d0e3af",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 159,
+        "name": "handle",
+        "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Export itemized invoice and tax data for review, in pages of 100. This does not submit a tax return.",
+        "authorization": "IDP accounting:export and active membership in this book."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.taxRegister",
+        "query": "import(\"./types.js\").RegisterFilter",
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").TaxRow[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/integration/flow",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/integration/flow",
+        "module": "flow",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-accounting/src/flow.rs",
+        "inline_handler": {
+          "path": "infera-accounting/src/flow.rs",
+          "name": "/api/v1/integration/flow",
+          "body": "move || async move { Json(metadata(has_actions)) }",
+          "signature": "get(closure)",
+          "line": 63,
+          "end_line": 63
+        },
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "1172969204109ba604eac67f21c946f05f848288157c10f693d4395558ace349",
+      "handler": {
+        "path": "infera-accounting/src/flow.rs",
+        "line": 63,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Inspect the queue and supported event payloads.",
+        "authorization": "Public service metadata."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.flow",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").FlowMetadata"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /health",
+      "registration": {
+        "method": "GET",
+        "path": "/health",
+        "module": "lib",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-accounting/src/lib.rs",
+        "inline_handler": {
+          "path": "infera-accounting/src/lib.rs",
+          "name": "/health",
+          "body": "|| async {\n                Json(json!({\"data\":{\"service\":\"infera-accounting\",\"status\":\"healthy\"}}))\n            }",
+          "signature": "get(closure)",
+          "line": 54,
+          "end_line": 56
+        },
+        "responseEnvelope": "raw",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "809bfd1a745e3d010206a0e53fc66d042c7bd15b650bbe5d2298eb81c414c281",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 54,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Check service liveness.",
+        "authorization": "Public service metadata."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.health",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").ServiceHealth"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /ready",
+      "registration": {
+        "method": "GET",
+        "path": "/ready",
+        "module": "lib",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-accounting/src/lib.rs",
+        "inline_handler": {
+          "path": "infera-accounting/src/lib.rs",
+          "name": "/ready",
+          "body": "|State(s): State<AppState>| async move {\n                if sqlx::query(\"SELECT 1 FROM acc_books LIMIT 1\")\n                    .execute(&s.pool)\n                    .await\n                    .is_ok()\n                {\n                    StatusCode::OK\n                } else {\n                    StatusCode::SERVICE_UNAVAILABLE\n                }\n            }",
+          "signature": "get(closure)",
+          "line": 60,
+          "end_line": 70
+        },
+        "responseEnvelope": "no-content",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "41d8c4b2ab885d9860bf238a4eb55cab49162d6c791cf233a2ded0b6e6cb664f",
+      "handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "line": 60,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Check database access. A successful response is an empty body and 503 indicates failure.",
+        "authorization": "Public service metadata."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-accounting",
+        "exported_operation": "AccountingApi.operations.ready",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Readiness"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1339 @@
+{
+  "schema_version": "1.0",
+  "service": "camera",
+  "directory": "Service/infera-camera",
+  "scope": "business",
+  "purpose": {
+    "en": "Configurable camera sources, local processing assignments, sampled previews, object counts, alerts and monitoring layouts.",
+    "fa": "مدیریت منابع دوربین، پردازش محلی، پیش‌نمایش، شمارش اشیا، هشدارها و چیدمان نمایشگرها."
+  },
+  "sources": [
+    "src/lib.rs",
+    "src/routes.rs",
+    "src/auth.rs",
+    "src/models.rs",
+    "src/edge.rs",
+    "src/flow.rs"
+  ],
+  "inventory_source": "sdk",
+  "inventory_revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5",
+  "sdk_source_revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5",
+  "canonical_revision": null,
+  "source_tree_checksum": "05d4c4a16cce6143203c79505a7050143c773b435dcc42bb2948ac810991bc3d",
+  "source_files": [
+    {
+      "path": "infera-camera/Cargo.lock",
+      "checksum": "9506029746becf668f31c8a8f9af476d988b771c4d7bafd4bc1cdd69b4339ab9"
+    },
+    {
+      "path": "infera-camera/Cargo.toml",
+      "checksum": "568908ea37d34813cb05acc3389478f361d8765f7bf9a5a5327c533873bb4f0f"
+    },
+    {
+      "path": "infera-camera/docs/camera_service.yaml",
+      "checksum": "c49502272f0e295ac2563c2aa6f51b08b5042adbb68482af52d4a0754353f62d"
+    },
+    {
+      "path": "infera-camera/src/auth.rs",
+      "checksum": "f5c12553c2aaa7347cc61e10a4eb9b49e9f26dd020933fc1dbbbf94346559143"
+    },
+    {
+      "path": "infera-camera/src/edge.rs",
+      "checksum": "b8c8a61c63c9d0ce036d473f846de5f6580fb8685084a6efe6c529c98f743bc4"
+    },
+    {
+      "path": "infera-camera/src/flow.json",
+      "checksum": "b2f9970b7f1fcd5cb31ad649db4e59cab3868c601f28ef5d821b7f07c042070b"
+    },
+    {
+      "path": "infera-camera/src/flow.rs",
+      "checksum": "f80a657075a8549fb696ca6ab5299bb7d4fb8a2a83d690f25d773fe51649db13"
+    },
+    {
+      "path": "infera-camera/src/lib.rs",
+      "checksum": "73d8dee917f9a18413b5d01c413885ecee409e4fc6ede5ce942e5739309370f0"
+    },
+    {
+      "path": "infera-camera/src/main.rs",
+      "checksum": "3cbbd600dfe45f3c63289566a2999154c858c5a3362e891ab1186929c77e5b66"
+    },
+    {
+      "path": "infera-camera/src/models.rs",
+      "checksum": "c680df5994342c8263bcad087a3ada9dbad1b55b5b766d7a9509d5fcec824509"
+    },
+    {
+      "path": "infera-camera/src/routes.rs",
+      "checksum": "af593b4960d184217613e04ff038cc95472e566a0514d24f156ed83d380da567"
+    },
+    {
+      "path": "infera-camera/src/schema.sql",
+      "checksum": "a78b09b8da29a0f61cd95e405f209272db0124ad19bb76f1b420a0129aca6a6e"
+    }
+  ],
+  "source_decision": {
+    "status": "pending",
+    "revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5",
+    "source_tree_checksum": "05d4c4a16cce6143203c79505a7050143c773b435dcc42bb2948ac810991bc3d",
+    "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
+  },
+  "relationship_review": {
+    "status": "pending"
+  },
+  "router_reconciliation": {
+    "unresolved": [],
+    "duplicates": []
+  },
+  "operations": [
+    {
+      "id": "GET /api/openapi.json",
+      "registration": {
+        "method": "GET",
+        "path": "/api/openapi.json",
+        "module": "flow",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-camera/src/flow.rs",
+        "inline_handler": {
+          "path": "infera-camera/src/flow.rs",
+          "name": "/api/openapi.json",
+          "body": "|| async { Json(schema()) }",
+          "signature": "get(closure)",
+          "line": 53,
+          "end_line": 53
+        },
+        "responseEnvelope": "raw",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "7517952a7083ba924d0991def6c60e8f3196ad18d9818d22c2a186fde6cbcb89",
+      "handler": {
+        "path": "infera-camera/src/flow.rs",
+        "line": 53,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Inspect the service's Flow trigger manifest and declared permissions.",
+        "authorization": "Public service metadata."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.openApi",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").CameraOpenApi"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/camera/alerts",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/camera/alerts",
+        "module": "routes",
+        "handler": "alerts",
+        "permissions": [
+          "camera:alerts"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "query": "Filter",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn alerts(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+      },
+      "source_checksum": "519767a4b78fb9fccea229b76d9139451ff71de5f0a51934adbd616139683195",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 200,
+        "name": "alerts",
+        "signature": "async fn alerts(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read alerts by source, time and open state. Default 50, maximum 200, newest first.",
+        "authorization": "Requires IDP camera:alerts via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.alerts",
+        "query": "import(\"./types.js\").AlertFilter",
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Alert[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/camera/alerts/{id}/acknowledge",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/camera/alerts/{id}/acknowledge",
+        "module": "routes",
+        "handler": "ack",
+        "permissions": [
+          "camera:acknowledge"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn ack( State(s): State<AppState>, Extension(a): Extension<Actor>, Path(id): Path<Uuid>, ) -> Result<Json<Value>>",
+        "requiredHeaders": [
+          "Content-Type"
+        ],
+        "contentType": "application/json"
+      },
+      "source_checksum": "047b9e4172331d236b5da2ba0a4f54d318ca2fc77143118c5dbc6d1cb7ce77e2",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 205,
+        "name": "ack",
+        "signature": "async fn ack( State(s): State<AppState>, Extension(a): Extension<Actor>, Path(id): Path<Uuid>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Mark an alert acknowledged. Repeating the request preserves the first actor and timestamp.",
+        "authorization": "Requires IDP camera:acknowledge via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.acknowledge",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Acknowledgement>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/camera/audit",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/camera/audit",
+        "module": "routes",
+        "handler": "audit",
+        "permissions": [
+          "camera:audit"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn audit(State(s): State<AppState>) -> Result<Json<Value>>"
+      },
+      "source_checksum": "cc60fd95c722d10174c145f780d6e11758efa60580f92f47fe0249cfdc1b8cfc",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 178,
+        "name": "audit",
+        "signature": "async fn audit(State(s): State<AppState>) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read the newest 200 configuration mutations in reverse revision order.",
+        "authorization": "Requires IDP camera:audit via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.audit",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").AuditEntry[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/camera/config",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/camera/config",
+        "module": "routes",
+        "handler": "config",
+        "permissions": [
+          "camera:read"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn config(State(s): State<AppState>) -> Result<Json<Value>>"
+      },
+      "source_checksum": "c73d2b9544e664d1edc26a2232e7817b1621d63cf96939511534d3718758cd78",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 48,
+        "name": "config",
+        "signature": "async fn config(State(s): State<AppState>) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Fetch the full configuration, node names and current revision.",
+        "authorization": "Requires IDP camera:read via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.config",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Snapshot>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/camera/events",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/camera/events",
+        "module": "routes",
+        "handler": "events",
+        "permissions": [
+          "camera:events"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "query": "Filter",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn events(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+      },
+      "source_checksum": "2e27146ffd555a31390843a9a0236d41af96fca61c5e2388085c49d9660cfb89",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 195,
+        "name": "events",
+        "signature": "async fn events(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read observations by source, time and label. Default 30, maximum 100, newest first.",
+        "authorization": "Requires IDP camera:events via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.events",
+        "query": "import(\"./types.js\").EventFilter",
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Observation[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/camera/identity",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/camera/identity",
+        "module": "routes",
+        "handler": "identity",
+        "permissions": [
+          "camera:acknowledge",
+          "camera:alerts",
+          "camera:audit",
+          "camera:events",
+          "camera:install",
+          "camera:layout",
+          "camera:list",
+          "camera:monitor",
+          "camera:pipeline",
+          "camera:read",
+          "camera:rule",
+          "camera:source",
+          "camera:view"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn identity(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Json<Value>"
+      },
+      "source_checksum": "32cea6db74aba6f25630214261264f3a65113964d5bf6e07825bbff500c1b982",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 32,
+        "name": "identity",
+        "signature": "async fn identity(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Json<Value>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Get the authenticated principal, available adapters and notification capabilities.",
+        "authorization": "Requires any camera action permission via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.identity",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Identity>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/camera/index",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/camera/index",
+        "module": "routes",
+        "handler": "index",
+        "permissions": [
+          "camera:list"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn index(State(s): State<AppState>) -> Result<Json<Value>>"
+      },
+      "source_checksum": "377e15f257c5ec53d6d5071b4c7032e6d4beadce53ace0da792a704fd6f94c07",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 37,
+        "name": "index",
+        "signature": "async fn index(State(s): State<AppState>) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "List enabled flags, names and identifiers at the current revision, without camera configuration.",
+        "authorization": "Requires IDP camera:list via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.index",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Directory>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "DELETE /api/v1/camera/layouts/{id}",
+      "registration": {
+        "method": "DELETE",
+        "path": "/api/v1/camera/layouts/{id}",
+        "module": "routes",
+        "handler": "remove",
+        "permissions": [
+          "camera:layout"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "64ae2f7ee2c2801cfd0ef69ec568fc6784a0d14fd842bf2204dfc062b67813ab",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 70,
+        "name": "remove",
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Remove the ordered source grid. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:layout via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.removeLayout",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/camera/layouts/{id}",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/camera/layouts/{id}",
+        "module": "routes",
+        "handler": "save",
+        "permissions": [
+          "camera:layout"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "body": "Layout",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "03d4e83b81702532c3f53e9a2917c8066ed852836e05a616d78f9c6d58eb759f",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 60,
+        "name": "save",
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Create or replace the ordered source grid. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:layout via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.saveLayout",
+        "query": null,
+        "input": "import(\"./types.js\").Layout",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "DELETE /api/v1/camera/models/{id}",
+      "registration": {
+        "method": "DELETE",
+        "path": "/api/v1/camera/models/{id}",
+        "module": "routes",
+        "handler": "remove",
+        "permissions": [
+          "camera:install"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "f10698f84dbd72b6c54e0936e6b5b0e9978f67778264a7aec276963b53e1c031",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 70,
+        "name": "remove",
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Remove the model definition and checksum. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:install via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.removeModel",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/camera/models/{id}",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/camera/models/{id}",
+        "module": "routes",
+        "handler": "save",
+        "permissions": [
+          "camera:install"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "body": "Model",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "fe402e4a3c0c7988e9241d1aab49cc6a114408e78b6f91df8fdd0d7cd9ea7572",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 60,
+        "name": "save",
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Create or replace the model definition and checksum. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:install via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.saveModel",
+        "query": null,
+        "input": "import(\"./types.js\").Model",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "DELETE /api/v1/camera/modules/{id}",
+      "registration": {
+        "method": "DELETE",
+        "path": "/api/v1/camera/modules/{id}",
+        "module": "routes",
+        "handler": "remove",
+        "permissions": [
+          "camera:install"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "b76df9b3fb2cadedd61ad45e20b6600298610de04fec39373dcfa457e2ac552b",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 70,
+        "name": "remove",
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Remove the adapter module. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:install via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.uninstallModule",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/camera/modules/{id}",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/camera/modules/{id}",
+        "module": "routes",
+        "handler": "save",
+        "permissions": [
+          "camera:install"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "body": "Value",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "3c9031fd1eac744244e14239690eadc41c7fc1eb6fb1efeb607fa8bdf8e5af2c",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 60,
+        "name": "save",
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Enable an adapter module. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:install via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.installModule",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "DELETE /api/v1/camera/pipelines/{id}",
+      "registration": {
+        "method": "DELETE",
+        "path": "/api/v1/camera/pipelines/{id}",
+        "module": "routes",
+        "handler": "remove",
+        "permissions": [
+          "camera:pipeline"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "86daa5e831a52c47a7049295600a900ffd1228e1ca6da554f2eca83a099a027e",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 70,
+        "name": "remove",
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Remove the ordered analysis pipeline. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:pipeline via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.removePipeline",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/camera/pipelines/{id}",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/camera/pipelines/{id}",
+        "module": "routes",
+        "handler": "save",
+        "permissions": [
+          "camera:pipeline"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "body": "Pipeline",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "9b7facad1c142eac83c734cdb63809d88c122a7801f0ec445d8ad7e79bab446e",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 60,
+        "name": "save",
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Create or replace the ordered analysis pipeline. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:pipeline via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.savePipeline",
+        "query": null,
+        "input": "import(\"./types.js\").Pipeline",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/camera/preview/{id}",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/camera/preview/{id}",
+        "module": "routes",
+        "handler": "preview",
+        "permissions": [
+          "camera:view"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "pathParam": "Uuid",
+        "binaryResponse": true,
+        "responseEnvelope": "raw-response",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn preview(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Response>"
+      },
+      "source_checksum": "f1f51fe595552400d3d4e6ec6e4736e7191532a31775d78c9e3793c17b9b4676",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 159,
+        "name": "preview",
+        "signature": "async fn preview(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Response>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read the latest JPEG. HTTP 404 indicates no active preview at the current revision.",
+        "authorization": "Requires IDP camera:view via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.preview",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").JpegResponse"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "DELETE /api/v1/camera/rules/{id}",
+      "registration": {
+        "method": "DELETE",
+        "path": "/api/v1/camera/rules/{id}",
+        "module": "routes",
+        "handler": "remove",
+        "permissions": [
+          "camera:rule"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "05770f7b601df17750a177ba98511506922387f648268b76561501e111f87fa9",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 70,
+        "name": "remove",
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Remove the count threshold and alert delivery rule. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:rule via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.removeRule",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/camera/rules/{id}",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/camera/rules/{id}",
+        "module": "routes",
+        "handler": "save",
+        "permissions": [
+          "camera:rule"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "body": "Rule",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "646d0a0d5b9eb5a9c95653834f0071a0f2ee50303ae8ee5b70c65afe36fc04bc",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 60,
+        "name": "save",
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Create or replace the count threshold and alert delivery rule. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:rule via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.saveRule",
+        "query": null,
+        "input": "import(\"./types.js\").Rule",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "DELETE /api/v1/camera/sources/{id}",
+      "registration": {
+        "method": "DELETE",
+        "path": "/api/v1/camera/sources/{id}",
+        "module": "routes",
+        "handler": "remove",
+        "permissions": [
+          "camera:source"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "0748edb35ba99d9c5c82a255219191b40d35269fb58541dfba4edf97e7580001",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 70,
+        "name": "remove",
+        "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Remove the node and local source alias. Validation rejects dangling dependencies. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:source via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.removeSource",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/camera/sources/{id}",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/camera/sources/{id}",
+        "module": "routes",
+        "handler": "save",
+        "permissions": [
+          "camera:source"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "body": "Source",
+        "pathParam": "String",
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+        "contentType": "application/json"
+      },
+      "source_checksum": "db54c7c4fc17291defa8d4d323aa94daf53c5fde30cf066d7158e73ffb822cd3",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 60,
+        "name": "save",
+        "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Create or replace the node and local source alias. A stale revision returns HTTP 409.",
+        "authorization": "Requires IDP camera:source via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.saveSource",
+        "query": null,
+        "input": "import(\"./types.js\").Source",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/camera/status",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/camera/status",
+        "module": "routes",
+        "handler": "status",
+        "permissions": [
+          "camera:monitor"
+        ],
+        "source": "infera-camera/src/routes.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn status(State(s): State<AppState>) -> Result<Json<Value>>"
+      },
+      "source_checksum": "2608ec82061286fb434d3b608da36fb27dfebc9055451c618a8e4cb5b599231a",
+      "handler": {
+        "path": "infera-camera/src/routes.rs",
+        "line": 154,
+        "name": "status",
+        "signature": "async fn status(State(s): State<AppState>) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Inspect each reporting node's last heartbeat and online state.",
+        "authorization": "Requires IDP camera:monitor via user Bearer token or secure session cookie."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.status",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").NodeStatus[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/edge/config",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/edge/config",
+        "module": "edge",
+        "handler": "config",
+        "permissions": [
+          "node:assigned"
+        ],
+        "source": "infera-camera/src/edge.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn config( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, ) -> Result<Json<Value>>"
+      },
+      "source_checksum": "17702ab3ec07ba156d34538f3ab6287b7ca70006aae3d81e47fb414653f484dc",
+      "handler": {
+        "path": "infera-camera/src/edge.rs",
+        "line": 23,
+        "name": "config",
+        "signature": "async fn config( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Fetch only active pipelines assigned to this node.",
+        "authorization": "Requires the assigned node's Bearer token. Use a separate server-side FaiberClient."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.edgeConfig",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").NodeConfig>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/edge/events",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/edge/events",
+        "module": "edge",
+        "handler": "event",
+        "permissions": [
+          "node:assigned"
+        ],
+        "source": "infera-camera/src/edge.rs",
+        "body": "Observation",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn event( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Json(e): Json<Observation>, ) -> Result<Response>",
+        "requiredHeaders": [
+          "Content-Type"
+        ],
+        "contentType": "application/json"
+      },
+      "source_checksum": "4941bd8d60b6892b892ed5b7b30b1164608e883e1c6991e61fb1abf02199ba39",
+      "handler": {
+        "path": "infera-camera/src/edge.rs",
+        "line": 86,
+        "name": "event",
+        "signature": "async fn event( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Json(e): Json<Observation>, ) -> Result<Response>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Submit a sample under a stable event UUID. Replays do not create extra alerts.",
+        "authorization": "Requires the assigned node's Bearer token. Use a separate server-side FaiberClient."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.edgeEvent",
+        "query": null,
+        "input": "import(\"./types.js\").Observation",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").EventReceipt>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/edge/heartbeat",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/edge/heartbeat",
+        "module": "edge",
+        "handler": "heartbeat",
+        "permissions": [
+          "node:assigned"
+        ],
+        "source": "infera-camera/src/edge.rs",
+        "body": "Heartbeat",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn heartbeat( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Json(report): Json<Heartbeat>, ) -> Result<Json<Value>>",
+        "requiredHeaders": [
+          "Content-Type"
+        ],
+        "contentType": "application/json"
+      },
+      "source_checksum": "3b6ce2bb4bb349b82c9fb9fb7e85120482adad9d67363222fa77e19614d5541e",
+      "handler": {
+        "path": "infera-camera/src/edge.rs",
+        "line": 57,
+        "name": "heartbeat",
+        "signature": "async fn heartbeat( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Json(report): Json<Heartbeat>, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Report worker status and backlog. HTTP 409 requests a configuration refresh.",
+        "authorization": "Requires the assigned node's Bearer token. Use a separate server-side FaiberClient."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.edgeHeartbeat",
+        "query": null,
+        "input": "import(\"./types.js\").Heartbeat",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Change>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/edge/preview/{id}",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/edge/preview/{id}",
+        "module": "edge",
+        "handler": "upload",
+        "permissions": [
+          "node:assigned"
+        ],
+        "source": "infera-camera/src/edge.rs",
+        "pathParam": "Uuid",
+        "binary": true,
+        "requiredHeaders": [
+          "If-Match",
+          "Content-Type"
+        ],
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn upload( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Path(id): Path<Uuid>, h: HeaderMap, bytes: Bytes, ) -> Result<Json<Value>>",
+        "contentType": "image/jpeg"
+      },
+      "source_checksum": "943c0277c466bf01f8b557dcf47f45e719c579e99d967f37e6494e3fdcb46427",
+      "handler": {
+        "path": "infera-camera/src/edge.rs",
+        "line": 30,
+        "name": "upload",
+        "signature": "async fn upload( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Path(id): Path<Uuid>, h: HeaderMap, bytes: Bytes, ) -> Result<Json<Value>>"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Upload a privacy-filtered JPEG up to 128 KiB for an enabled source using the capture-time revision.",
+        "authorization": "Requires the assigned node's Bearer token. Use a separate server-side FaiberClient."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.edgePreview",
+        "query": null,
+        "input": "import(\"./types.js\").JpegInput",
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").Accepted>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/integration/flow",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/integration/flow",
+        "module": "flow",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-camera/src/flow.rs",
+        "inline_handler": {
+          "path": "infera-camera/src/flow.rs",
+          "name": "/api/v1/integration/flow",
+          "body": "move || async move { Json(metadata(has_actions)) }",
+          "signature": "get(closure)",
+          "line": 56,
+          "end_line": 56
+        },
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "57627f9351795ebd41376726bf0228e02ddbb96a866c214b5aec2acc18dec5d8",
+      "handler": {
+        "path": "infera-camera/src/flow.rs",
+        "line": 56,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Inspect the queue and enabled automation actions.",
+        "authorization": "Public service metadata."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.flow",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").FlowCatalog>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /health",
+      "registration": {
+        "method": "GET",
+        "path": "/health",
+        "module": "lib",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-camera/src/lib.rs",
+        "inline_handler": {
+          "path": "infera-camera/src/lib.rs",
+          "name": "/health",
+          "body": "\n                |axum::extract::State(s): axum::extract::State<AppState>| async move {\n                    sqlx::query(\"SELECT 1\")\n                        .execute(&s.db)\n                        .await\n                        .map_err(ApiError::from)?;\n                    Ok::<_, ApiError>(ok(json!({\"service\":\"infera-camera\",\"status\":\"healthy\"})))\n                },\n            ",
+          "signature": "get(closure)",
+          "line": 213,
+          "end_line": 221
+        },
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "45580edc3a1474adaf27da4a2cba69fcd7f0e68593688e153003607c2e2a391f",
+      "handler": {
+        "path": "infera-camera/src/lib.rs",
+        "line": 213,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Check service and database health. HTTP 503 indicates database failure.",
+        "authorization": "Public service metadata."
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-camera",
+        "exported_operation": "CameraApi.operations.health",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").Success<import(\"./types.js\").CameraHealth>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    }
+  ]
+}

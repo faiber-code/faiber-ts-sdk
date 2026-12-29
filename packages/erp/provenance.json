@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "package": "@faiber/faiber-erp",
+  "version": "3.2.0",
+  "source_revisions": {
+    "erp": {
+      "directory": "infera-erp",
+      "revision": "57296081fcfb3d0fd9678fc28819cd613190a18c"
+    }
+  },
+  "package_source_sha256": {
+    "packages/erp/src/index.ts": "7a6aa6e642f19f2f12a508983b580b0cde505b8d3193c5abafefc8142eeb8a1a",
+    "packages/erp/src/operations.ts": "5bb5eac19262b7b97f6b3cb6aa702959d34d8afa6095f48bfb0582ed4a7c8a48",
+    "packages/erp/src/operations.types.ts": "262707be9bee42d9a1974e063ca36d65946f4705f55af43613120cee794f3524",
+    "packages/erp/src/types.ts": "2e8110fabfb11a5b0b7ce696f6c1409fe920e43eb1481333257edb2487b049ed"
+  },
+  "capability_review_sha256": "d62b087f9305beb1e580d84f1a20b238d7e13f3cae25e2e72628a7043053299a",
+  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
+  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "public_contract": {
+    "kind": "source-extracted-http",
+    "operation_count": 25,
+    "sha256": "9e6415c957e6221bb328c4d48e5c6b8e032889dc4e0094d03412fd4d1fd226f6"
+  },
+  "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-asset",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "source_revisions": {
     "asset": {
       "directory": "infera-asset",
@@ -23,8 +23,8 @@
     "packages/asset/src/types.ts": "f318da35ad0fb3e52d7774974993c85bfd3f27cf38c0c33af08ac7ede479dc33"
   },
   "capability_review_sha256": "27f2fbaa5a58b96d9a7f7666f0b7cb9a9145a5a76c67c5876e965859da092237",
-  "source_pin_file_sha256": "203d9a0c3ab2e78d4a4586fa7d24bcecbe5bac6773ac9aa65f0e6f6c162da0e6",
-  "http_contract_file_sha256": "81c5e7713835a1ae83326679367c67df40f82d779bd38b66b2befae7b10c9437",
+  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
+  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 146,

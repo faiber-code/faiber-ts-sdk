@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-session",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "source_revisions": {
     "session": {
       "directory": "infera-session",
@@ -21,8 +21,8 @@
     "packages/session/src/types.ts": "1d66388c362deba53bab68d12cb33f7d107e5612aed63766da7e14fee80f0f94"
   },
   "capability_review_sha256": "6d51b56107772902bf71e179352ba32a4b4fd29ced4ffc2b87ef83d94b5566d5",
-  "source_pin_file_sha256": "203d9a0c3ab2e78d4a4586fa7d24bcecbe5bac6773ac9aa65f0e6f6c162da0e6",
-  "http_contract_file_sha256": "81c5e7713835a1ae83326679367c67df40f82d779bd38b66b2befae7b10c9437",
+  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
+  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 91,

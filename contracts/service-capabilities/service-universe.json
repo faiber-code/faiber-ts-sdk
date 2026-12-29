@@ -272,6 +272,52 @@
         "src/auth.rs",
         "src/places.rs"
       ]
+    },
+    "erp": {
+      "directory": "Service/infera-erp",
+      "scope": "business",
+      "purpose": {
+        "en": "Organization-scoped procurement, production, fulfillment, inventory, planning, quality checks and accounting exports.",
+        "fa": "خرید، تولید، تحویل سفارش، انبار، برنامه‌ریزی، کنترل کیفیت و خروجی حسابداری در محدوده سازمان."
+      },
+      "sources": [
+        "src/main.rs",
+        "src/operations/routes.rs",
+        "src/auth.rs",
+        "src/operations/store.rs",
+        "src/flow.rs"
+      ]
+    },
+    "accounting": {
+      "directory": "Service/infera-accounting",
+      "scope": "business",
+      "purpose": {
+        "en": "Book-scoped double-entry journals, periods, invoices, payments, cheque tracking, reconciliation and financial reporting.",
+        "fa": "ثبت دوطرفه اسناد، دوره مالی، صورتحساب، پرداخت، پیگیری چک، مغایرت‌گیری و گزارش‌های مالی برای هر دفتر."
+      },
+      "sources": [
+        "src/lib.rs",
+        "src/routes.rs",
+        "src/methods.rs",
+        "src/reports.rs",
+        "src/flow.rs"
+      ]
+    },
+    "camera": {
+      "directory": "Service/infera-camera",
+      "scope": "business",
+      "purpose": {
+        "en": "Configurable camera sources, local processing assignments, sampled previews, object counts, alerts and monitoring layouts.",
+        "fa": "مدیریت منابع دوربین، پردازش محلی، پیش‌نمایش، شمارش اشیا، هشدارها و چیدمان نمایشگرها."
+      },
+      "sources": [
+        "src/lib.rs",
+        "src/routes.rs",
+        "src/auth.rs",
+        "src/models.rs",
+        "src/edge.rs",
+        "src/flow.rs"
+      ]
     }
   },
   "runtime_packages": {

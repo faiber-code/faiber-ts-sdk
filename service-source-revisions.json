@@ -74,5 +74,17 @@
   "gis": {
     "directory": "infera-gis",
     "revision": "0bc8423a51887450b928e7b372153014cd47e582"
+  },
+  "erp": {
+    "directory": "infera-erp",
+    "revision": "57296081fcfb3d0fd9678fc28819cd613190a18c"
+  },
+  "accounting": {
+    "directory": "infera-accounting",
+    "revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612"
+  },
+  "camera": {
+    "directory": "infera-camera",
+    "revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5"
   }
 }

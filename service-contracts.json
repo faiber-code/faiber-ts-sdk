@@ -32050,5 +32050,1417 @@
       "multipart": false,
       "formUrlEncoded": false
     }
+  ],
+  "erp": [
+    {
+      "method": "GET",
+      "path": "/api/openapi.json",
+      "module": "flow",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-erp/src/flow.rs",
+      "inline_handler": {
+        "path": "infera-erp/src/flow.rs",
+        "name": "/api/openapi.json",
+        "body": "|| async { Json(schema()) }",
+        "signature": "get(closure)",
+        "line": 49,
+        "end_line": 49
+      },
+      "responseEnvelope": "raw",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/audit",
+      "module": "operations::routes",
+      "handler": "audit",
+      "permissions": [
+        "erp:audit"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "query": "QueryParams",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn audit(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/catalog",
+      "module": "operations::routes",
+      "handler": "catalog",
+      "permissions": [
+        "erp:list"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "query": "QueryParams",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn catalog(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/catalog/{kind}/{code}",
+      "module": "operations::routes",
+      "handler": "get_catalog",
+      "permissions": [
+        "erp:read"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "pathParam": "(String, String)",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn get_catalog( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, ) -> Reply"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/erp/catalog/{kind}/{code}",
+      "module": "operations::routes",
+      "handler": "master",
+      "permissions": [
+        "erp:master"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Master",
+      "pathParam": "(String, String)",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn master( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(m): Json<Master>, ) -> Reply"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/erp/catalog/{kind}/{code}/toggle",
+      "module": "operations::routes",
+      "handler": "toggle",
+      "permissions": [
+        "erp:master"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Rev",
+      "pathParam": "(String, String)",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn toggle( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(rev): Json<Rev>, ) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/movements",
+      "module": "operations::routes",
+      "handler": "movements",
+      "permissions": [
+        "erp:report"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "query": "QueryParams",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn movements(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/orders",
+      "module": "operations::routes",
+      "handler": "orders",
+      "permissions": [
+        "erp:list"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "query": "QueryParams",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn orders(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/erp/orders",
+      "module": "operations::routes",
+      "handler": "create",
+      "permissions": [
+        "erp:create"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Draft",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn create(State(s): Service, Extension(w): Who, Json(draft): Json<Draft>) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/orders/{id}",
+      "module": "operations::routes",
+      "handler": "get_orders",
+      "permissions": [
+        "erp:read"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn get_orders(State(s): Service, Extension(w): Who, Path(id): Path<Uuid>) -> Reply"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/erp/orders/{id}",
+      "module": "operations::routes",
+      "handler": "update",
+      "permissions": [
+        "erp:update"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Edit",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn update( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(edit): Json<Edit>, ) -> Reply"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/erp/orders/{id}/approve",
+      "module": "operations::routes",
+      "handler": "approve",
+      "permissions": [
+        "erp:approve"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Rev",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn approve( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Rev>, ) -> Reply"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/erp/orders/{id}/cancel",
+      "module": "operations::routes",
+      "handler": "cancel",
+      "permissions": [
+        "erp:cancel"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Cancel",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn cancel( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Cancel>, ) -> Reply"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/erp/orders/{id}/fulfill",
+      "module": "operations::routes",
+      "handler": "fulfill",
+      "permissions": [
+        "erp:fulfill"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Fulfill",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn fulfill( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Fulfill>, ) -> Reply"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/erp/orders/{id}/inspect",
+      "module": "operations::routes",
+      "handler": "inspect",
+      "permissions": [
+        "erp:inspect"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Check",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn inspect( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Check>, ) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/outbox",
+      "module": "operations::routes",
+      "handler": "outbox",
+      "permissions": [
+        "erp:export"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "query": "QueryParams",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn outbox(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/erp/outbox/{id}/ack",
+      "module": "operations::routes",
+      "handler": "ack",
+      "permissions": [
+        "erp:acknowledge"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Receipt",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn ack( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Receipt>, ) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/planning",
+      "module": "operations::routes",
+      "handler": "planning",
+      "permissions": [
+        "erp:plan"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "query": "QueryParams",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn planning(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/session",
+      "module": "operations::routes",
+      "handler": "session",
+      "permissions": [
+        "erp:configure",
+        "erp:list",
+        "erp:read",
+        "erp:master",
+        "erp:create",
+        "erp:update",
+        "erp:approve",
+        "erp:inspect",
+        "erp:fulfill",
+        "erp:cancel",
+        "erp:plan",
+        "erp:report",
+        "erp:audit",
+        "erp:export",
+        "erp:acknowledge"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn session(State(s): Service, Extension(w): Who) -> Reply"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/erp/settings",
+      "module": "operations::routes",
+      "handler": "settings",
+      "permissions": [
+        "erp:configure"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "body": "Settings",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn settings(State(s): Service, Extension(w): Who, Json(input): Json<Settings>) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/stock",
+      "module": "operations::routes",
+      "handler": "stock",
+      "permissions": [
+        "erp:report"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "query": "QueryParams",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn stock(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/erp/summary",
+      "module": "operations::routes",
+      "handler": "summary",
+      "permissions": [
+        "erp:report"
+      ],
+      "source": "infera-erp/src/operations/routes.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn summary(State(s): Service, Extension(w): Who) -> Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integration/flow",
+      "module": "flow",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-erp/src/flow.rs",
+      "inline_handler": {
+        "path": "infera-erp/src/flow.rs",
+        "name": "/api/v1/integration/flow",
+        "body": "move || async move { Json(metadata(has_actions)) }",
+        "signature": "get(closure)",
+        "line": 52,
+        "end_line": 52
+      },
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "module": "main",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-erp/src/main.rs",
+      "inline_handler": {
+        "path": "infera-erp/src/main.rs",
+        "name": "/health",
+        "body": "|| async { Json(json!({\"status\":\"healthy\",\"service\":\"infera-erp\"})) }",
+        "signature": "get(closure)",
+        "line": 48,
+        "end_line": 48
+      },
+      "responseEnvelope": "raw",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "module": "main",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-erp/src/main.rs",
+      "inline_handler": {
+        "path": "infera-erp/src/main.rs",
+        "name": "/ready",
+        "body": "move || async move {\n                if sqlx::query(\"SELECT 1\").execute(&pool).await.is_ok() {\n                    StatusCode::OK\n                } else {\n                    StatusCode::SERVICE_UNAVAILABLE\n                }\n            }",
+        "signature": "get(closure)",
+        "line": 52,
+        "end_line": 58
+      },
+      "responseEnvelope": "no-content",
+      "multipart": false,
+      "formUrlEncoded": false
+    }
+  ],
+  "accounting": [
+    {
+      "method": "GET",
+      "path": "/api/openapi.json",
+      "module": "flow",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-accounting/src/flow.rs",
+      "inline_handler": {
+        "path": "infera-accounting/src/flow.rs",
+        "name": "/api/openapi.json",
+        "body": "|| async { Json(schema()) }",
+        "signature": "get(closure)",
+        "line": 60,
+        "end_line": 60
+      },
+      "responseEnvelope": "raw",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounting/books",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:list"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:create"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "body": "Book",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/accounts",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:chart"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Account",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/assets",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:asset"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Asset",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounting/books/{book}/audit",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:audit"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "query": "reports::Query",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/bounce",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:cheque"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Target",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/budgets",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:budget"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Budget",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/cheques",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:cheque"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Cheque",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/close",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:close"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Target",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/depreciate",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:depreciate"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Target",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/drafts",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:draft"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Draft",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/imports/erp",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:import"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Billing",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/invoices",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:invoice"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Billing",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounting/books/{book}/members",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:members"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "query": "reports::Query",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/members",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:members"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Member",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/payments",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:settle"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Payment",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/periods",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:periods"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Period",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/post",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:post"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Target",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/reconcile",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:reconcile"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "MatchPayment",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounting/books/{book}/records",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:list"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "query": "reports::Query",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounting/books/{book}/records/{id}",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:read"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "(Uuid, Uuid)",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounting/books/{book}/reports",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:report"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "query": "reports::Query",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/reverse",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:reverse"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Reversal",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounting/books/{book}/statements",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:statement"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "body": "Statement",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounting/books/{book}/tax-register",
+      "module": "lib",
+      "handler": "handle",
+      "permissions": [
+        "accounting:export"
+      ],
+      "source": "infera-accounting/src/lib.rs",
+      "pathParam": "Uuid",
+      "query": "reports::Query",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn handle( State(state): State<AppState>, matched: MatchedPath, params: std::result::Result< Path<HashMap<String, String>>, axum::extract::rejection::PathRejection, >, req: Request, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integration/flow",
+      "module": "flow",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-accounting/src/flow.rs",
+      "inline_handler": {
+        "path": "infera-accounting/src/flow.rs",
+        "name": "/api/v1/integration/flow",
+        "body": "move || async move { Json(metadata(has_actions)) }",
+        "signature": "get(closure)",
+        "line": 63,
+        "end_line": 63
+      },
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "module": "lib",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-accounting/src/lib.rs",
+      "inline_handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "name": "/health",
+        "body": "|| async {\n                Json(json!({\"data\":{\"service\":\"infera-accounting\",\"status\":\"healthy\"}}))\n            }",
+        "signature": "get(closure)",
+        "line": 54,
+        "end_line": 56
+      },
+      "responseEnvelope": "raw",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "module": "lib",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-accounting/src/lib.rs",
+      "inline_handler": {
+        "path": "infera-accounting/src/lib.rs",
+        "name": "/ready",
+        "body": "|State(s): State<AppState>| async move {\n                if sqlx::query(\"SELECT 1 FROM acc_books LIMIT 1\")\n                    .execute(&s.pool)\n                    .await\n                    .is_ok()\n                {\n                    StatusCode::OK\n                } else {\n                    StatusCode::SERVICE_UNAVAILABLE\n                }\n            }",
+        "signature": "get(closure)",
+        "line": 60,
+        "end_line": 70
+      },
+      "responseEnvelope": "no-content",
+      "multipart": false,
+      "formUrlEncoded": false
+    }
+  ],
+  "camera": [
+    {
+      "method": "GET",
+      "path": "/api/openapi.json",
+      "module": "flow",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-camera/src/flow.rs",
+      "inline_handler": {
+        "path": "infera-camera/src/flow.rs",
+        "name": "/api/openapi.json",
+        "body": "|| async { Json(schema()) }",
+        "signature": "get(closure)",
+        "line": 53,
+        "end_line": 53
+      },
+      "responseEnvelope": "raw",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/alerts",
+      "module": "routes",
+      "handler": "alerts",
+      "permissions": [
+        "camera:alerts"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "query": "Filter",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn alerts(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/camera/alerts/{id}/acknowledge",
+      "module": "routes",
+      "handler": "ack",
+      "permissions": [
+        "camera:acknowledge"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "pathParam": "Uuid",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn ack( State(s): State<AppState>, Extension(a): Extension<Actor>, Path(id): Path<Uuid>, ) -> Result<Json<Value>>",
+      "requiredHeaders": [
+        "Content-Type"
+      ],
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/audit",
+      "module": "routes",
+      "handler": "audit",
+      "permissions": [
+        "camera:audit"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn audit(State(s): State<AppState>) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/config",
+      "module": "routes",
+      "handler": "config",
+      "permissions": [
+        "camera:read"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn config(State(s): State<AppState>) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/events",
+      "module": "routes",
+      "handler": "events",
+      "permissions": [
+        "camera:events"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "query": "Filter",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn events(State(s): State<AppState>, Query(q): Query<Filter>) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/identity",
+      "module": "routes",
+      "handler": "identity",
+      "permissions": [
+        "camera:acknowledge",
+        "camera:alerts",
+        "camera:audit",
+        "camera:events",
+        "camera:install",
+        "camera:layout",
+        "camera:list",
+        "camera:monitor",
+        "camera:pipeline",
+        "camera:read",
+        "camera:rule",
+        "camera:source",
+        "camera:view"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn identity(State(s): State<AppState>, Extension(a): Extension<Actor>) -> Json<Value>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/index",
+      "module": "routes",
+      "handler": "index",
+      "permissions": [
+        "camera:list"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn index(State(s): State<AppState>) -> Result<Json<Value>>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/camera/layouts/{id}",
+      "module": "routes",
+      "handler": "remove",
+      "permissions": [
+        "camera:layout"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/camera/layouts/{id}",
+      "module": "routes",
+      "handler": "save",
+      "permissions": [
+        "camera:layout"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "body": "Layout",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/camera/models/{id}",
+      "module": "routes",
+      "handler": "remove",
+      "permissions": [
+        "camera:install"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/camera/models/{id}",
+      "module": "routes",
+      "handler": "save",
+      "permissions": [
+        "camera:install"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "body": "Model",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/camera/modules/{id}",
+      "module": "routes",
+      "handler": "remove",
+      "permissions": [
+        "camera:install"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/camera/modules/{id}",
+      "module": "routes",
+      "handler": "save",
+      "permissions": [
+        "camera:install"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "body": "Value",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/camera/pipelines/{id}",
+      "module": "routes",
+      "handler": "remove",
+      "permissions": [
+        "camera:pipeline"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/camera/pipelines/{id}",
+      "module": "routes",
+      "handler": "save",
+      "permissions": [
+        "camera:pipeline"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "body": "Pipeline",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/preview/{id}",
+      "module": "routes",
+      "handler": "preview",
+      "permissions": [
+        "camera:view"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "pathParam": "Uuid",
+      "binaryResponse": true,
+      "responseEnvelope": "raw-response",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn preview(State(s): State<AppState>, Path(id): Path<Uuid>) -> Result<Response>"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/camera/rules/{id}",
+      "module": "routes",
+      "handler": "remove",
+      "permissions": [
+        "camera:rule"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/camera/rules/{id}",
+      "module": "routes",
+      "handler": "save",
+      "permissions": [
+        "camera:rule"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "body": "Rule",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/camera/sources/{id}",
+      "module": "routes",
+      "handler": "remove",
+      "permissions": [
+        "camera:source"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn remove( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/camera/sources/{id}",
+      "module": "routes",
+      "handler": "save",
+      "permissions": [
+        "camera:source"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "body": "Source",
+      "pathParam": "String",
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn save( State(s): State<AppState>, Extension(a): Extension<Actor>, uri: axum::http::Uri, Path(id): Path<String>, h: HeaderMap, Json(record): Json<Value>, ) -> Result<Json<Value>>",
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/camera/status",
+      "module": "routes",
+      "handler": "status",
+      "permissions": [
+        "camera:monitor"
+      ],
+      "source": "infera-camera/src/routes.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn status(State(s): State<AppState>) -> Result<Json<Value>>"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/edge/config",
+      "module": "edge",
+      "handler": "config",
+      "permissions": [
+        "node:assigned"
+      ],
+      "source": "infera-camera/src/edge.rs",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn config( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, ) -> Result<Json<Value>>"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/edge/events",
+      "module": "edge",
+      "handler": "event",
+      "permissions": [
+        "node:assigned"
+      ],
+      "source": "infera-camera/src/edge.rs",
+      "body": "Observation",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn event( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Json(e): Json<Observation>, ) -> Result<Response>",
+      "requiredHeaders": [
+        "Content-Type"
+      ],
+      "contentType": "application/json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/edge/heartbeat",
+      "module": "edge",
+      "handler": "heartbeat",
+      "permissions": [
+        "node:assigned"
+      ],
+      "source": "infera-camera/src/edge.rs",
+      "body": "Heartbeat",
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn heartbeat( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Json(report): Json<Heartbeat>, ) -> Result<Json<Value>>",
+      "requiredHeaders": [
+        "Content-Type"
+      ],
+      "contentType": "application/json"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/edge/preview/{id}",
+      "module": "edge",
+      "handler": "upload",
+      "permissions": [
+        "node:assigned"
+      ],
+      "source": "infera-camera/src/edge.rs",
+      "pathParam": "Uuid",
+      "binary": true,
+      "requiredHeaders": [
+        "If-Match",
+        "Content-Type"
+      ],
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false,
+      "signature": "async fn upload( State(s): State<AppState>, Extension(Node(node)): Extension<Node>, Path(id): Path<Uuid>, h: HeaderMap, bytes: Bytes, ) -> Result<Json<Value>>",
+      "contentType": "image/jpeg"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integration/flow",
+      "module": "flow",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-camera/src/flow.rs",
+      "inline_handler": {
+        "path": "infera-camera/src/flow.rs",
+        "name": "/api/v1/integration/flow",
+        "body": "move || async move { Json(metadata(has_actions)) }",
+        "signature": "get(closure)",
+        "line": 56,
+        "end_line": 56
+      },
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "module": "lib",
+      "handler": "inline",
+      "permissions": [],
+      "source": "infera-camera/src/lib.rs",
+      "inline_handler": {
+        "path": "infera-camera/src/lib.rs",
+        "name": "/health",
+        "body": "\n                |axum::extract::State(s): axum::extract::State<AppState>| async move {\n                    sqlx::query(\"SELECT 1\")\n                        .execute(&s.db)\n                        .await\n                        .map_err(ApiError::from)?;\n                    Ok::<_, ApiError>(ok(json!({\"service\":\"infera-camera\",\"status\":\"healthy\"})))\n                },\n            ",
+        "signature": "get(closure)",
+        "line": 213,
+        "end_line": 221
+      },
+      "responseEnvelope": "api",
+      "multipart": false,
+      "formUrlEncoded": false
+    }
   ]
 }

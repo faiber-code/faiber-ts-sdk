@@ -1,0 +1,1160 @@
+{
+  "schema_version": "1.0",
+  "service": "erp",
+  "directory": "Service/infera-erp",
+  "scope": "business",
+  "purpose": {
+    "en": "Organization-scoped procurement, production, fulfillment, inventory, planning, quality checks and accounting exports.",
+    "fa": "خرید، تولید، تحویل سفارش، انبار، برنامه‌ریزی، کنترل کیفیت و خروجی حسابداری در محدوده سازمان."
+  },
+  "sources": [
+    "src/main.rs",
+    "src/operations/routes.rs",
+    "src/auth.rs",
+    "src/operations/store.rs",
+    "src/flow.rs"
+  ],
+  "inventory_source": "sdk",
+  "inventory_revision": "57296081fcfb3d0fd9678fc28819cd613190a18c",
+  "sdk_source_revision": "57296081fcfb3d0fd9678fc28819cd613190a18c",
+  "canonical_revision": null,
+  "source_tree_checksum": "a5163b845237393a25e60689c2aca06de41b8e1b0735a1927e10377362703afd",
+  "source_files": [
+    {
+      "path": "infera-erp/Cargo.lock",
+      "checksum": "aa46f7809cddf3295f58626f0a3e14ac07d4e61b3f819399b74de0a2a62f7f6f"
+    },
+    {
+      "path": "infera-erp/Cargo.toml",
+      "checksum": "e9bbadf0831d1991c35579fbcee6a2b3dae1872e11a8c18f74021b4a594be964"
+    },
+    {
+      "path": "infera-erp/docs/erp_service.yaml",
+      "checksum": "c8db4ae4b3cd77ac0fbd84609f45e746aceb2c560ebdc28b4b7e354caa15a569"
+    },
+    {
+      "path": "infera-erp/src/auth.rs",
+      "checksum": "cd30d80c6046bd3a155758a7f9c60c18de36d9453bb246382911910e7bd95fb8"
+    },
+    {
+      "path": "infera-erp/src/flow.json",
+      "checksum": "210b74f2a555be40a7dad054476132833ebe6700ea2c72a259f2a3c93bd8ba77"
+    },
+    {
+      "path": "infera-erp/src/flow.rs",
+      "checksum": "c45474aa757e513352b85221d051fc5f98306ad397a5017e50575b070b8ec86b"
+    },
+    {
+      "path": "infera-erp/src/lib.rs",
+      "checksum": "8c162dc6e7401a89114fb24dec8d1b1f64d5966c3d851f4cb22726cb1407edc8"
+    },
+    {
+      "path": "infera-erp/src/main.rs",
+      "checksum": "b8c25bb8839f533633b2bed4655f12d8637082c49bc6631341b89af0724acc6b"
+    },
+    {
+      "path": "infera-erp/src/operations/methods.rs",
+      "checksum": "e74df575a748b15c69a471d5af94091312760b184fed36d141de27bb4ea17705"
+    },
+    {
+      "path": "infera-erp/src/operations/mod.rs",
+      "checksum": "0093cf481bb7c24f1b01406ed39f1877cdd3b3dcfc8f84d075d18a373bfc0c80"
+    },
+    {
+      "path": "infera-erp/src/operations/models.rs",
+      "checksum": "91eaea02badddd289741b374481e9c7ae4914e1fcdfe73ba572820d1ea1aaa2a"
+    },
+    {
+      "path": "infera-erp/src/operations/routes.rs",
+      "checksum": "8f7903e16feae476b1e397d7ac24b664e78f292b627d576b243e38f11a3f3141"
+    },
+    {
+      "path": "infera-erp/src/operations/schema.sql",
+      "checksum": "e52e7d573b4b75f4dfe03dab1ee7e3c8d10ffca4e7f1fe6491fe3e255ff98f86"
+    },
+    {
+      "path": "infera-erp/src/operations/store.rs",
+      "checksum": "ba377f795cd2dd60493aabcfad7613e5e88e5f8d7ff3cb214eaa6eb1a082aac1"
+    },
+    {
+      "path": "infera-erp/src/operations/transformers.rs",
+      "checksum": "ecb2978aa13db8ddab2e0e22233b21a3352fb79b1bab60676f4fdd7b8567c964"
+    }
+  ],
+  "source_decision": {
+    "status": "pending",
+    "revision": "57296081fcfb3d0fd9678fc28819cd613190a18c",
+    "source_tree_checksum": "a5163b845237393a25e60689c2aca06de41b8e1b0735a1927e10377362703afd",
+    "reason": "Local SDK source snapshot. Remote main and deployed compatibility have not been verified."
+  },
+  "relationship_review": {
+    "status": "pending"
+  },
+  "router_reconciliation": {
+    "unresolved": [],
+    "duplicates": []
+  },
+  "operations": [
+    {
+      "id": "GET /api/openapi.json",
+      "registration": {
+        "method": "GET",
+        "path": "/api/openapi.json",
+        "module": "flow",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-erp/src/flow.rs",
+        "inline_handler": {
+          "path": "infera-erp/src/flow.rs",
+          "name": "/api/openapi.json",
+          "body": "|| async { Json(schema()) }",
+          "signature": "get(closure)",
+          "line": 49,
+          "end_line": 49
+        },
+        "responseEnvelope": "raw",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "a340924796ede5aeb165f425bf3c9a59297d21cf470b766f2a82b28824bf1445",
+      "handler": {
+        "path": "infera-erp/src/flow.rs",
+        "line": 49,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read the service route manifest and required permissions.",
+        "authorization": "Public metadata or health endpoint"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.openApi",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").ErpOpenApi"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/audit",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/audit",
+        "module": "operations::routes",
+        "handler": "audit",
+        "permissions": [
+          "erp:audit"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "query": "QueryParams",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn audit(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "source_checksum": "ca860095c99cfe51090949d241bdb510487f5ae54b3379e46fdc2fddd404fac6",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 272,
+        "name": "audit",
+        "signature": "async fn audit(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Inspect revision snapshots, optionally narrowed to an exact record key.",
+        "authorization": "erp:audit or admin:erp:audit in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.audit",
+        "query": "import(\"./types.js\").ErpAuditFilter",
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpAuditEntry[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/catalog",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/catalog",
+        "module": "operations::routes",
+        "handler": "catalog",
+        "permissions": [
+          "erp:list"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "query": "QueryParams",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn catalog(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "source_checksum": "d23ad0092c44a35e3e87e067a6aacd9ea18320d72c9939dd0a99c94b476678bc",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 60,
+        "name": "catalog",
+        "signature": "async fn catalog(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Find catalog entries by code, barcode or name. Excludes product recipes and financial configuration.",
+        "authorization": "erp:list or admin:erp:list in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.catalog",
+        "query": "import(\"./types.js\").ErpCatalogFilter",
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpCatalogEntry[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/catalog/{kind}/{code}",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/catalog/{kind}/{code}",
+        "module": "operations::routes",
+        "handler": "get_catalog",
+        "permissions": [
+          "erp:read"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "pathParam": "(String, String)",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn get_catalog( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, ) -> Reply"
+      },
+      "source_checksum": "f43ee128964320bc16eee7bd1d2c06512f0e0238a466f17d3eec0e833c65e98f",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 66,
+        "name": "get_catalog",
+        "signature": "async fn get_catalog( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read one catalog record including its revision and any component requirements.",
+        "authorization": "erp:read or admin:erp:read in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.master",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpMaster>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/erp/catalog/{kind}/{code}",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/erp/catalog/{kind}/{code}",
+        "module": "operations::routes",
+        "handler": "master",
+        "permissions": [
+          "erp:master"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Master",
+        "pathParam": "(String, String)",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn master( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(m): Json<Master>, ) -> Reply"
+      },
+      "source_checksum": "a80605ada6f69ab7a5b069028dfbba3d2f741137b4065ddd4060f9eb8ddf36ac",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 81,
+        "name": "master",
+        "signature": "async fn master( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(m): Json<Master>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Create with revision zero or replace one catalog record using its latest revision. Unit and tracking are immutable.",
+        "authorization": "erp:master or admin:erp:master in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.saveMaster",
+        "query": null,
+        "input": "import(\"./types.js\").ErpMasterWrite",
+        "response": "import(\"./types.js\").ErpEnvelope<null>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/erp/catalog/{kind}/{code}/toggle",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/erp/catalog/{kind}/{code}/toggle",
+        "module": "operations::routes",
+        "handler": "toggle",
+        "permissions": [
+          "erp:master"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Rev",
+        "pathParam": "(String, String)",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn toggle( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(rev): Json<Rev>, ) -> Reply"
+      },
+      "source_checksum": "e0ca85141129dd6cc8c24f2eb4036049272830ec8cb57ced36301c15fde3729d",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 94,
+        "name": "toggle",
+        "signature": "async fn toggle( State(s): Service, Extension(w): Who, Path((kind, key)): Path<(String, String)>, Json(rev): Json<Rev>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Activate or deactivate one record. Refuses deactivation when inventory or open orders depend on it.",
+        "authorization": "erp:master or admin:erp:master in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.toggleMaster",
+        "query": null,
+        "input": "import(\"./types.js\").ErpRevision",
+        "response": "import(\"./types.js\").ErpEnvelope<null>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/movements",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/movements",
+        "module": "operations::routes",
+        "handler": "movements",
+        "permissions": [
+          "erp:report"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "query": "QueryParams",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn movements(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "source_checksum": "d93678b329c051c41eb75679ab60dd32bb9652ebcfb2493dc739495c97d984e5",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 254,
+        "name": "movements",
+        "signature": "async fn movements(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Trace stock movements and reservations in descending sequence.",
+        "authorization": "erp:report or admin:erp:report in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.movements",
+        "query": "import(\"./types.js\").ErpLocationFilter",
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpMove[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/orders",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/orders",
+        "module": "operations::routes",
+        "handler": "orders",
+        "permissions": [
+          "erp:list"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "query": "QueryParams",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn orders(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "source_checksum": "f296dd1e66ae6ddd7b8d3475a33d9cc602755f174ca872da383cdece0fa310cf",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 107,
+        "name": "orders",
+        "signature": "async fn orders(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Search order headers without line details or scheduling information.",
+        "authorization": "erp:list or admin:erp:list in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.orders",
+        "query": "import(\"./types.js\").ErpOrderFilter",
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderHeader[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/erp/orders",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/erp/orders",
+        "module": "operations::routes",
+        "handler": "create",
+        "permissions": [
+          "erp:create"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Draft",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn create(State(s): Service, Extension(w): Who, Json(draft): Json<Draft>) -> Reply"
+      },
+      "source_checksum": "d42cb68fbcb164abd77a5ee0dff1b4b2c03452c854289f1bd8cde48a121ce329",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 116,
+        "name": "create",
+        "signature": "async fn create(State(s): Service, Extension(w): Who, Json(draft): Json<Draft>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Create an unapproved order with a unique reference. Drafts do not reserve stock.",
+        "authorization": "erp:create or admin:erp:create in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.createOrder",
+        "query": null,
+        "input": "import(\"./types.js\").ErpDraft",
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/orders/{id}",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/orders/{id}",
+        "module": "operations::routes",
+        "handler": "get_orders",
+        "permissions": [
+          "erp:read"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn get_orders(State(s): Service, Extension(w): Who, Path(id): Path<Uuid>) -> Reply"
+      },
+      "source_checksum": "c728ad913e4c55e604d0c73f8aada91d85d97c6283e4a58269af1c87e3889918",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 113,
+        "name": "get_orders",
+        "signature": "async fn get_orders(State(s): Service, Extension(w): Who, Path(id): Path<Uuid>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read a complete order with holds, inspections and fulfilled quantities.",
+        "authorization": "erp:read or admin:erp:read in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.order",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrder>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/erp/orders/{id}",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/erp/orders/{id}",
+        "module": "operations::routes",
+        "handler": "update",
+        "permissions": [
+          "erp:update"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Edit",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn update( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(edit): Json<Edit>, ) -> Reply"
+      },
+      "source_checksum": "8bd2f05df4ed230ff33526ffcb34e40483ae9624f8c2a84f338dec785c66ef97",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 145,
+        "name": "update",
+        "signature": "async fn update( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(edit): Json<Edit>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Replace an unapproved draft. Its reference and kind must match.",
+        "authorization": "erp:update or admin:erp:update in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.updateOrder",
+        "query": null,
+        "input": "import(\"./types.js\").ErpOrderEdit",
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/erp/orders/{id}/approve",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/erp/orders/{id}/approve",
+        "module": "operations::routes",
+        "handler": "approve",
+        "permissions": [
+          "erp:approve"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Rev",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn approve( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Rev>, ) -> Reply"
+      },
+      "source_checksum": "8197d707af430e75f8611f0b2a1f598feac9d3321cf374f02207671bfd9f08f7",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 164,
+        "name": "approve",
+        "signature": "async fn approve( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Rev>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Approve a draft subject to the budget, capacity and inventory checks for its kind.",
+        "authorization": "erp:approve or admin:erp:approve in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.approve",
+        "query": null,
+        "input": "import(\"./types.js\").ErpRevision",
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/erp/orders/{id}/cancel",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/erp/orders/{id}/cancel",
+        "module": "operations::routes",
+        "handler": "cancel",
+        "permissions": [
+          "erp:cancel"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Cancel",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn cancel( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Cancel>, ) -> Reply"
+      },
+      "source_checksum": "2e9db220b97cc39645c1c09a66392753907121555302da6d2c271c81feccc2f9",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 210,
+        "name": "cancel",
+        "signature": "async fn cancel( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Cancel>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Release holds and cancel a document before its first fulfillment. Supply a reason.",
+        "authorization": "erp:cancel or admin:erp:cancel in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.cancel",
+        "query": null,
+        "input": "import(\"./types.js\").ErpCancellation",
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/erp/orders/{id}/fulfill",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/erp/orders/{id}/fulfill",
+        "module": "operations::routes",
+        "handler": "fulfill",
+        "permissions": [
+          "erp:fulfill"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Fulfill",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn fulfill( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Fulfill>, ) -> Reply"
+      },
+      "source_checksum": "4754c137e94f1e2a07d34f7580a591d5578225fda919a00d52a6b87f509aab65",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 200,
+        "name": "fulfill",
+        "signature": "async fn fulfill( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Fulfill>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Post remaining quantities or specify a partial purchase or sale by line. Updates stock and records invoices atomically.",
+        "authorization": "erp:fulfill or admin:erp:fulfill in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.fulfill",
+        "query": null,
+        "input": "import(\"./types.js\").ErpFulfillment",
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/erp/orders/{id}/inspect",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/erp/orders/{id}/inspect",
+        "module": "operations::routes",
+        "handler": "inspect",
+        "permissions": [
+          "erp:inspect"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Check",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn inspect( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Check>, ) -> Reply"
+      },
+      "source_checksum": "1a89444fb223a73578abb56aaea4fb0c2da09999eb86946bdecd8033d35c6a01",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 174,
+        "name": "inspect",
+        "signature": "async fn inspect( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Check>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Record inspection results before fulfillment. A rejected inspection can be repeated.",
+        "authorization": "erp:inspect or admin:erp:inspect in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.inspect",
+        "query": null,
+        "input": "import(\"./types.js\").ErpCheck",
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOrderResult>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/outbox",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/outbox",
+        "module": "operations::routes",
+        "handler": "outbox",
+        "permissions": [
+          "erp:export"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "query": "QueryParams",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn outbox(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "source_checksum": "9e94a5dffb5977ef0dd53e8609e18ddf5084eca13b2022883d609d8d1323fe81",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 278,
+        "name": "outbox",
+        "signature": "async fn outbox(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read unacknowledged accounting invoices in creation order. Set status to all to include acknowledged invoices.",
+        "authorization": "erp:export or admin:erp:export in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.outbox",
+        "query": "import(\"./types.js\").ErpInvoiceFilter",
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpOutboxEntry[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "POST /api/v1/erp/outbox/{id}/ack",
+      "registration": {
+        "method": "POST",
+        "path": "/api/v1/erp/outbox/{id}/ack",
+        "module": "operations::routes",
+        "handler": "ack",
+        "permissions": [
+          "erp:acknowledge"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Receipt",
+        "pathParam": "Uuid",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn ack( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Receipt>, ) -> Reply"
+      },
+      "source_checksum": "7a4ff76863bab99fc651432eb4431c4fdfba3c2a42f9bc74c070933223bc4e94",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 284,
+        "name": "ack",
+        "signature": "async fn ack( State(s): Service, Extension(w): Who, Path(id): Path<Uuid>, Json(input): Json<Receipt>, ) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Save the downstream accounting receipt. Repeating the same receipt is safe.",
+        "authorization": "erp:acknowledge or admin:erp:acknowledge in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.acknowledge",
+        "query": null,
+        "input": "import(\"./types.js\").ErpReceipt",
+        "response": "import(\"./types.js\").ErpEnvelope<null>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/planning",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/planning",
+        "module": "operations::routes",
+        "handler": "planning",
+        "permissions": [
+          "erp:plan"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "query": "QueryParams",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn planning(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "source_checksum": "57483f3459dc0e56d8627ae144f070179d79763c2afa16d2a5ab7e822c0d4602",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 221,
+        "name": "planning",
+        "signature": "async fn planning(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Calculate net requirements by SKU for a warehouse through an optional inclusive ISO date.",
+        "authorization": "erp:plan or admin:erp:plan in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.planning",
+        "query": "import(\"./types.js\").ErpPlanningFilter",
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpRequirements>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/session",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/session",
+        "module": "operations::routes",
+        "handler": "session",
+        "permissions": [
+          "erp:configure",
+          "erp:list",
+          "erp:read",
+          "erp:master",
+          "erp:create",
+          "erp:update",
+          "erp:approve",
+          "erp:inspect",
+          "erp:fulfill",
+          "erp:cancel",
+          "erp:plan",
+          "erp:report",
+          "erp:audit",
+          "erp:export",
+          "erp:acknowledge"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn session(State(s): Service, Extension(w): Who) -> Reply"
+      },
+      "source_checksum": "96cc6b5bc03943329b63998cef6d2cbc93b656d981bb2f5877f13420a4247e7c",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 47,
+        "name": "session",
+        "signature": "async fn session(State(s): Service, Extension(w): Who) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read the organization, current grants, installed modules and settings revision.",
+        "authorization": "Any ERP service permission"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.session",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpSession>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "PUT /api/v1/erp/settings",
+      "registration": {
+        "method": "PUT",
+        "path": "/api/v1/erp/settings",
+        "module": "operations::routes",
+        "handler": "settings",
+        "permissions": [
+          "erp:configure"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "body": "Settings",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn settings(State(s): Service, Extension(w): Who, Json(input): Json<Settings>) -> Reply"
+      },
+      "source_checksum": "c1a94dd0e48b4d1fe6c7d0d8f9819c4633703a294b8ff69c211f6003a6db5b76",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 53,
+        "name": "settings",
+        "signature": "async fn settings(State(s): Service, Extension(w): Who, Json(input): Json<Settings>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Set currency before the first project or order, require separate approval and install optional modules.",
+        "authorization": "erp:configure or admin:erp:configure in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.configure",
+        "query": null,
+        "input": "import(\"./types.js\").ErpSettings",
+        "response": "import(\"./types.js\").ErpEnvelope<null>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/stock",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/stock",
+        "module": "operations::routes",
+        "handler": "stock",
+        "permissions": [
+          "erp:report"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "query": "QueryParams",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn stock(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "source_checksum": "6f0e441e7fbe483f5f412a36f9274e39c4937e84f7bf5dd76bdf9b644c467e35",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 248,
+        "name": "stock",
+        "signature": "async fn stock(State(s): Service, Extension(w): Who, Query(q): Query<QueryParams>) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "List quantity, reservations and usable balance by warehouse, SKU and lot.",
+        "authorization": "erp:report or admin:erp:report in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.stock",
+        "query": "import(\"./types.js\").ErpLocationFilter",
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpBin[]>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/erp/summary",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/erp/summary",
+        "module": "operations::routes",
+        "handler": "summary",
+        "permissions": [
+          "erp:report"
+        ],
+        "source": "infera-erp/src/operations/routes.rs",
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false,
+        "signature": "async fn summary(State(s): Service, Extension(w): Who) -> Reply"
+      },
+      "source_checksum": "c8a13201bb3215f23fc28a386b7bcc937ee223eb78ca9e062223e5c8ae4dbd75",
+      "handler": {
+        "path": "infera-erp/src/operations/routes.rs",
+        "line": 260,
+        "name": "summary",
+        "signature": "async fn summary(State(s): Service, Extension(w): Who) -> Reply"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Read counts of outstanding operations, late orders and exceptions.",
+        "authorization": "erp:report or admin:erp:report in this organization"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.summary",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").ErpEnvelope<import(\"./types.js\").ErpSummary>"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /api/v1/integration/flow",
+      "registration": {
+        "method": "GET",
+        "path": "/api/v1/integration/flow",
+        "module": "flow",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-erp/src/flow.rs",
+        "inline_handler": {
+          "path": "infera-erp/src/flow.rs",
+          "name": "/api/v1/integration/flow",
+          "body": "move || async move { Json(metadata(has_actions)) }",
+          "signature": "get(closure)",
+          "line": 52,
+          "end_line": 52
+        },
+        "responseEnvelope": "api",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "d8481e39f616000408804dd60a7ab313b3c3c3d93db38772d8db2f3662efc842",
+      "handler": {
+        "path": "infera-erp/src/flow.rs",
+        "line": 52,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Discover the ERP Flow queue and its event fields.",
+        "authorization": "Public metadata or health endpoint"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.flow",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").ErpFlowMetadata"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /health",
+      "registration": {
+        "method": "GET",
+        "path": "/health",
+        "module": "main",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-erp/src/main.rs",
+        "inline_handler": {
+          "path": "infera-erp/src/main.rs",
+          "name": "/health",
+          "body": "|| async { Json(json!({\"status\":\"healthy\",\"service\":\"infera-erp\"})) }",
+          "signature": "get(closure)",
+          "line": 48,
+          "end_line": 48
+        },
+        "responseEnvelope": "raw",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "24aec0caf0f18da2040aa32dd02353706f4a248fb0610f512704930821e713a6",
+      "handler": {
+        "path": "infera-erp/src/main.rs",
+        "line": 48,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Check ERP process liveness.",
+        "authorization": "Public metadata or health endpoint"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.health",
+        "query": null,
+        "input": null,
+        "response": "import(\"./types.js\").ErpHealth"
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    },
+    {
+      "id": "GET /ready",
+      "registration": {
+        "method": "GET",
+        "path": "/ready",
+        "module": "main",
+        "handler": "inline",
+        "permissions": [],
+        "source": "infera-erp/src/main.rs",
+        "inline_handler": {
+          "path": "infera-erp/src/main.rs",
+          "name": "/ready",
+          "body": "move || async move {\n                if sqlx::query(\"SELECT 1\").execute(&pool).await.is_ok() {\n                    StatusCode::OK\n                } else {\n                    StatusCode::SERVICE_UNAVAILABLE\n                }\n            }",
+          "signature": "get(closure)",
+          "line": 52,
+          "end_line": 58
+        },
+        "responseEnvelope": "no-content",
+        "multipart": false,
+        "formUrlEncoded": false
+      },
+      "source_checksum": "04955fc007026983ffd6c93e5f4713a90b45bf5bb6638943d024b20ed3bb9774",
+      "handler": {
+        "path": "infera-erp/src/main.rs",
+        "line": 52,
+        "name": "inline",
+        "signature": "get(closure)"
+      },
+      "review": {
+        "status": "pending",
+        "meaning": "Probe the database. The response is empty on success and the service returns HTTP 503 when unavailable.",
+        "authorization": "Public metadata or health endpoint"
+      },
+      "sdk": {
+        "status": "requires_wire_verification",
+        "package": "@faiber/faiber-erp",
+        "exported_operation": "ErpApi.operations.ready",
+        "query": null,
+        "input": null,
+        "response": "\"\""
+      },
+      "manage": {
+        "status": "requires_workflow_verification"
+      }
+    }
+  ]
+}

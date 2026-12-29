@@ -1,3 +1,4 @@
+import { extractFamily, familyContracts } from "./family-contracts.mjs";
 import {load as readAcl} from "js-yaml";
 import { classifyReviewedProtocolAlternatives } from './reviewed-protocol-alternatives.mjs';
 import { sourceIndex } from "./capability-source.mjs";
@@ -23,7 +24,7 @@ const discoveredServicesRoot = process.env.FAIBER_SERVICES_ROOT ?? await (async 
 const servicesRoot = resolve(serviceSources(sdkRoot, discoveredServicesRoot));
 const services = [
   "asset", "chat", "crm", "drm", "flow", "idp", "knowledge", "lms", "messenger",
-  "modules", "payment", "profile", "reservation", "session", "social", "state", "task", "version", "gis",
+  "modules", "payment", "profile", "reservation", "session", "social", "state", "task", "version", "gis", ...Object.keys(familyContracts),
 ];
 const serviceDirectories = { version: "infera_version" };
 try { await access(join(servicesRoot, "infera-version", "src")); serviceDirectories.version = "infera-version"; } catch { /* retain legacy checkout support */ }
@@ -274,7 +275,17 @@ function matchingAngle(source, open) {
 
 const manifest = {};
 const protocolMounts = {};
+// Only temporary audit files may contain a subset. A normal extraction always
+// reconstructs the complete service manifest, even when a scope is inherited.
+const scopedAudit = process.argv[2] && resolve(process.argv[2]) !== join(sdkRoot, "service-contracts.json")
+  ? new Set((process.env.FAIBER_CONTRACT_SERVICES ?? "").split(",").filter(Boolean)) : new Set();
+for (const service of scopedAudit) if (!services.includes(service)) throw new Error("Unknown service: "+service);
 for (const service of services) {
+  if (scopedAudit.size && !scopedAudit.has(service)) continue;
+  if (Object.hasOwn(familyContracts, service)) {
+    manifest[service] = extractFamily(service, servicesRoot);
+    continue;
+  }
   const srcRoot = join(servicesRoot, serviceDirectories[service] ?? `infera-${service}`, "src");
   let router;
   let directRouter = false;

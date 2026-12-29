@@ -1,3 +1,4 @@
+import { familyContracts } from "./family-contracts.mjs";
 import {communityContracts} from "./community-contracts.mjs";
 import {spaceRewardContracts} from "./space-reward-contracts.mjs";
 import { idpVisibilityContracts } from "./idp-visibility-contracts.mjs";
@@ -42,6 +43,11 @@ export const releaseContracts = {
     purpose: 'Read a bounded current local-IDP grant snapshot for one user/service. Never cache this as delegated authorization; equal revision does not extend authority. Unavailable or oversized snapshots fail closed.'
   },
   ...gisContracts,
+  ...familyContracts.erp,
+  ...familyContracts.camera,
+  ...Object.fromEntries(Object.entries(familyContracts.accounting ?? {}).map(([key, contract]) => [key, {
+    ...contract, pathTypes: {book: 'import("./types.js").UUID', id: 'import("./types.js").UUID'},
+  }])),
   ...routerContracts,
   ...lmsBrandingContracts,
   ...socialAdminContracts,

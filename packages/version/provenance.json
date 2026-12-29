@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-version",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "source_revisions": {
     "version": {
       "directory": "infera_version",
@@ -17,8 +17,8 @@
     "packages/version/src/types.ts": "6d9922f8cde0b92430733fcdd5c6e17a148692b1ad7bc244443784e212c14bea"
   },
   "capability_review_sha256": "11b06d6f2aeb50f9f9861e0f4a6fd4bbd1bfa68ac18a9d02d4e57a9204238fad",
-  "source_pin_file_sha256": "203d9a0c3ab2e78d4a4586fa7d24bcecbe5bac6773ac9aa65f0e6f6c162da0e6",
-  "http_contract_file_sha256": "81c5e7713835a1ae83326679367c67df40f82d779bd38b66b2befae7b10c9437",
+  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
+  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 16,

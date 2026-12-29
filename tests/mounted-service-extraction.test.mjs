@@ -22,12 +22,12 @@ fn unused()->Router{Router::new().route("/not-mounted",get(health))}`);
   put('infera_version/src/router.rs',`pub fn routes()->Router{Router::new().route("/health",get(status_route)).route("/api/openapi.json",get(openapi_json))}
 #[utoipa::path(get,path="/")] async fn status_route()->impl IntoResponse{Json(APIResponse{data:HealthResponse{version:"fixture"}})}
 async fn openapi_json()->impl IntoResponse{Json(ApiDoc::openapi())}`);
-  const output=join(root,'contracts.json');execFileSync(process.execPath,[join(sdk,'scripts/extract-service-contracts.mjs'),output],{env:{...process.env,FAIBER_SERVICES_ROOT:root},stdio:'pipe'});
+  const output=join(root,'contracts.json');execFileSync(process.execPath,[join(sdk,'scripts/extract-service-contracts.mjs'),output],{env:{...process.env,FAIBER_SERVICES_ROOT:root,FAIBER_CONTRACT_SERVICES:'social,version,state'},stdio:'pipe'});
   const m=JSON.parse(readFileSync(output));assert.deepEqual(m.social.map(e=>e.path),['/api/v1/admin/social/review','/api/v1/public/posts','/health']);
   assert.deepEqual(m.social[0].permissions,['social:content:read']);assert.equal(m.social[1].query,'Feed');assert.equal(m.social[1].response,'Vec<Item>');
   assert.equal(m.version.find(e=>e.path==='/health').response,'HealthResponse');const openapi=m.version.find(e=>e.path==='/api/openapi.json');assert.equal(openapi.response,'utoipa::openapi::OpenApi');assert.equal(openapi.responseEnvelope,'raw');
   assert.equal(m.state[0].response,'StateProcessHealth');assert.ok(m.state[0].inline_handler);
   put('infera-state/src/main.rs',readFileSync(join(root,'infera-state/src/main.rs'),'utf8').replace('wasm\":true','wasm\":false'));
-  assert.throws(()=>execFileSync(process.execPath,[join(sdk,'scripts/extract-service-contracts.mjs'),output],{env:{...process.env,FAIBER_SERVICES_ROOT:root},stdio:'pipe'}),/mounted source graph requires review/);
+  assert.throws(()=>execFileSync(process.execPath,[join(sdk,'scripts/extract-service-contracts.mjs'),output],{env:{...process.env,FAIBER_SERVICES_ROOT:root,FAIBER_CONTRACT_SERVICES:'social,version,state'},stdio:'pipe'}),/mounted source graph requires review/);
  } finally {rmSync(root,{recursive:true,force:true});}
 });

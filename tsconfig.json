@@ -68,6 +68,15 @@
       "path": "packages/gis"
     },
     {
+      "path": "packages/erp"
+    },
+    {
+      "path": "packages/accounting"
+    },
+    {
+      "path": "packages/camera"
+    },
+    {
       "path": "packages/sdk"
     },
     {

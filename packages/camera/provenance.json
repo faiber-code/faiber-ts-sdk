@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "package": "@faiber/faiber-camera",
+  "version": "3.2.0",
+  "source_revisions": {
+    "camera": {
+      "directory": "infera-camera",
+      "revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5"
+    }
+  },
+  "package_source_sha256": {
+    "packages/camera/src/index.ts": "28d92df60637e131885c25cfcd1283b393753e77bf435753ad7b6964554377bc",
+    "packages/camera/src/operations.ts": "38d01a90b8cb4de54c62e88049fdabacc048bf9c0621cc4a43db22e391aa79ac",
+    "packages/camera/src/operations.types.ts": "c82c9630c8a260d97445665efdd1bc98b99045d64882299a82f72c3fbcca84d2",
+    "packages/camera/src/types.ts": "dbcd4f36cbe18c297436cce84afb38c93f038f573a9249ed2ea7b98892a885bc"
+  },
+  "capability_review_sha256": "7858798e0290c774a020da0b17e48193361a7335098af3ebb5d07e847e0c2704",
+  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
+  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
+  "public_contract": {
+    "kind": "source-extracted-http",
+    "operation_count": 28,
+    "sha256": "7daf8c783449f9e3d77d05caf93e13c65fc4dfd50289e978badeca18ccd51416"
+  },
+  "verification_scope": "Source and contract identity only. This manifest is not proof of deployed compatibility, current authorization, or complete semantic verification."
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-ts-sdk",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "source_revisions": {
     "asset": {
       "directory": "infera-asset",
@@ -78,15 +78,28 @@
     "gis": {
       "directory": "infera-gis",
       "revision": "0bc8423a51887450b928e7b372153014cd47e582"
+    },
+    "erp": {
+      "directory": "infera-erp",
+      "revision": "57296081fcfb3d0fd9678fc28819cd613190a18c"
+    },
+    "accounting": {
+      "directory": "infera-accounting",
+      "revision": "009f9bb834d1eac5faeaf958fb00a80c6e875612"
+    },
+    "camera": {
+      "directory": "infera-camera",
+      "revision": "ba03c41353fbba00b4bef41a32d5ba75d53e62b5"
     }
   },
   "package_source_sha256": {
-    "packages/sdk/src/capabilities.ts": "c69e1cebe223d84b83a536172dffeb83928164de65ac3e92ca9b319f161bd12e",
-    "packages/sdk/src/index.ts": "8ebfb1bc6c39ad78fe8ed27fc85ca37276b17919e822c8b0343cf556f2bad8c9"
+    "packages/sdk/src/capabilities.ts": "6a5906a004b149ac452a4ad1fef196d5e1bd6d9e17ac4349cef11579d697e126",
+    "packages/sdk/src/erp-accounting.ts": "df906dc8a5aa1db602ea098686e4328ffb31761a4953f3ef6218064b362a5692",
+    "packages/sdk/src/index.ts": "1603a0d50c7d5a29a7f6ecfe981271ec66d921c1486f699d2cebcf5e16e19719"
   },
   "capability_review_sha256": null,
-  "source_pin_file_sha256": "203d9a0c3ab2e78d4a4586fa7d24bcecbe5bac6773ac9aa65f0e6f6c162da0e6",
-  "http_contract_file_sha256": "81c5e7713835a1ae83326679367c67df40f82d779bd38b66b2befae7b10c9437",
+  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
+  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
   "public_contract": {
     "kind": "shared-client-or-facade"
   },

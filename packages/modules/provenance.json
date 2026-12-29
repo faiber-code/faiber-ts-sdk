@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "@faiber/faiber-modules",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "source_revisions": {
     "modules": {
       "directory": "infera-modules",
@@ -21,8 +21,8 @@
     "packages/modules/src/types.ts": "22dee68df6a6e5f9dc83249462dbe29fa4173ab07f70c8dde4f717e0ce33cfd6"
   },
   "capability_review_sha256": "0eddd732f44394a2a503ed5fbfbf653738be22d55cd364c84d6a94926223f439",
-  "source_pin_file_sha256": "203d9a0c3ab2e78d4a4586fa7d24bcecbe5bac6773ac9aa65f0e6f6c162da0e6",
-  "http_contract_file_sha256": "81c5e7713835a1ae83326679367c67df40f82d779bd38b66b2befae7b10c9437",
+  "source_pin_file_sha256": "92963dc34249a599bb8f4784d8d0d607be6ef38fa18d3bbed93b1d838b526960",
+  "http_contract_file_sha256": "e652dc7c1da01179644ca71e1c8dbbed8f3b84e2b623a25ee04ec126bf4b825f",
   "public_contract": {
     "kind": "source-extracted-http",
     "operation_count": 256,

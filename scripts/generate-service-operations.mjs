@@ -1,3 +1,6 @@
+import { deepStrictEqual } from "node:assert";
+import { execFileSync } from "node:child_process";
+import { extractFamily, familyContracts } from "./family-contracts.mjs";
 import { productionRust } from "./rust-source.mjs";
 import { serviceSources } from "./service-source-snapshots.mjs";
 import { releaseContracts } from "./release-contract-overrides.mjs";
@@ -539,6 +542,20 @@ function responseDataType(lines, files, module, raw, base) {
 
 for (const [service, endpoints] of Object.entries(manifest)) {
   if (selectedServices.size && !selectedServices.has(service)) continue;
+  if (Object.hasOwn(familyContracts, service)) {
+    deepStrictEqual(endpoints, extractFamily(service, servicesRoot), service+": stale source contracts");
+    if (service === "camera") {
+      // The node transport uses raw JPEGs. Revision-bearing writes use typed If-Match.
+      const source = await readFile(join(root,"packages/camera/src/index.ts"),"utf8");
+      for (const exportName of ["./types.js","./operations.types.js","./operations.js"]) {
+        if (!source.includes('export * from "' + exportName + '"')) throw new Error("Missing Camera export: "+exportName);
+      }
+      if (!source.includes("readonly operations = new CameraOperations(this.client)")) throw new Error("Missing Camera operations");
+      execFileSync(process.execPath, [join(root,"packages/camera/generate.mjs"), ...(checkGenerated?["--check"]:[])], {stdio:"inherit"});
+      console.log(service+": "+(checkGenerated?"compared":"generated")+" "+endpoints.length+" operations");
+      continue;
+    }
+  }
   // A path dependency can define unrelated types named Value or ListQuery.
   // Service DTO lookup must not accidentally consume those crate-local names.
   // Public shared-crate handlers require explicit reviewed wire types below.

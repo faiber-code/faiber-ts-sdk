@@ -1,3 +1,6 @@
+import { CameraApi } from "@faiber/faiber-camera";
+import { AccountingApi } from "@faiber/faiber-accounting";
+import { ErpApi } from "@faiber/faiber-erp";
 import { GisApi } from "@faiber/faiber-gis";
 import { FaiberClient, OpenApiClient, type FaiberSdkConfig, type OpenApiPaths, type ServiceName } from "@faiber/sdk-core";
 import { AssetApi } from "@faiber/faiber-asset";
@@ -40,6 +43,9 @@ export interface FaiberServiceApis {
     state: StateApi;
     drm: DrmApi;
     task: TaskApi;
+    erp: ErpApi;
+    accounting: AccountingApi;
+    camera: CameraApi;
     gis: GisApi;
 }
 export class FaiberSDK {
@@ -89,6 +95,9 @@ export class FaiberSDK {
     get state(): StateApi { return this.api("state", (client) => new StateApi(client)); }
     get drm(): DrmApi { return this.api("drm", (client) => new DrmApi(client)); }
     get task(): TaskApi { return this.api("task", (client) => new TaskApi(client)); }
+    get erp(): ErpApi { return this.api("erp", (client) => new ErpApi(client)); }
+    get accounting(): AccountingApi { return this.api("accounting", (client) => new AccountingApi(client)); }
+    get camera(): CameraApi { return this.api("camera", (client) => new CameraApi(client)); }
     get gis(): GisApi { return this.api("gis", (client) => new GisApi(client)); }
     /** Explains one service or returns the complete service catalog. */
     describe(service?: ServiceName) { return describeFaiber(service); }
@@ -144,3 +153,13 @@ export {CommunityApi} from "@faiber/faiber-social";
 export {DoEconomyApi} from "@faiber/faiber-asset";
 export {readManageAgentProgress} from "@faiber/faiber-manage";
 export type {ManageTurnStatus,ManageTurnUpdate,ManageAgentProgress,ManagePendingQuestion} from "@faiber/faiber-manage";
+
+export { ErpApi };
+export * as ErpService from "@faiber/faiber-erp";
+
+export { AccountingApi };
+export * as AccountingService from "@faiber/faiber-accounting";
+
+export { CameraApi };
+export * as CameraService from "@faiber/faiber-camera";
+export * from "./erp-accounting.js";

@@ -1,5 +1,43 @@
 # Faiber TypeScript SDK
 
+## 3.2.0 candidate
+
+ERP, Accounting and Camera add 82 typed operations. This version is prepared in source. Check the installed version and project service availability before using these APIs.
+
+| Client | Package | Project domain | Operations |
+|---|---|---|---|
+| `sdk.erp` | `@faiber/faiber-erp` | `FAIBER_ERP_URL` | 25 |
+| `sdk.accounting` | `@faiber/faiber-accounting` | `FAIBER_ACCOUNTING_URL` | 29 |
+| `sdk.camera` | `@faiber/faiber-camera` | `FAIBER_CAMERA_URL` | 28 |
+
+Use the same project IDP and project-specific domains. The operator session needs explicit permissions in each service. Keep node credentials out of browser configuration. Camera configuration changes require a current revision. Preview reads return binary JPEG data. Flow discovery is available through the service operations.
+
+```ts
+import { FaiberSDK, domainsFromEnv, transferErpInvoice } from "@faiber/faiber-ts-sdk";
+
+const sdk = new FaiberSDK({
+  domains: domainsFromEnv(process.env, "FAIBER_"),
+  axios: { withCredentials: true, timeout: 10000 },
+});
+
+const { data: snapshot } = await sdk.camera.operations.config();
+const { data: orders } = await sdk.erp.operations.orders();
+const { data: directory } = await sdk.accounting.operations.books();
+
+// Pass an explicitly selected outbox entry and its verified destination.
+// The helper acknowledges the entry only after a successful import.
+const transfer = await transferErpInvoice(sdk, selectedEntry, {
+  book: selectedBookId,
+  direction: "purchase",
+  currency: "IRR",
+  control_account: "AP",
+  offset_account: "EXP",
+  tax_account: "VAT",
+});
+```
+
+The example assumes a session cookie sent by the browser. Server applications should inject an in-memory token provider instead. Resolve account codes in the target book and check the organization and posting date before transfer. Use integer rial amounts for IRR and a stable ERP reference. After an interrupted acknowledgement, retry the same entry in the same book. The two services do not share a transaction. Preserve the accounting receipt and reconcile outstanding ERP entries. A duplicate with different content returns a conflict.
+
 ## 3.1.0 — 2026-12-28
 
 - CRM workflow node reads now expose `lead_count`. Both lead list methods expose `total_count` and `total_pages` for all visible matches in `response.data.data`.
